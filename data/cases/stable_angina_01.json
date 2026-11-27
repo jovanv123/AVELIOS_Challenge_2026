@@ -1,0 +1,282 @@
+{
+  "case_id": "stable_angina_01",
+  "title": "Exertional chest tightness",
+  "age_range": [55, 68],
+  "sex": ["M"],
+
+  "patient_view": {
+    "chief_complaint_lay": "My chest gets tight when I go up the stairs or walk fast, and it goes away when I stop.",
+    "facts": [
+      {
+        "id": "F_chief",
+        "topic": "character",
+        "lay_text": "It's a tightness, a heavy pressure, like someone is sitting on my chest or there's a band around it. Not sharp, not burning.",
+        "disclosure": "spontaneous",
+        "first_answer": "It's sort of uncomfortable, hard to describe.",
+        "probe_hint": "asked what the feeling is like / to describe it"
+      },
+      {
+        "id": "F_location",
+        "topic": "location",
+        "lay_text": "Right in the middle of my chest, behind the breastbone. I can't point to one spot, it's more of a general area.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_radiation",
+        "topic": "radiation",
+        "lay_text": "Sometimes it goes down my left arm, and a couple of times up into my jaw.",
+        "disclosure": "on_specific_probe",
+        "first_answer": "Mostly it just stays in the chest.",
+        "probe_hint": "asked specifically about the arm, neck, jaw, back or shoulder"
+      },
+      {
+        "id": "F_onset",
+        "topic": "onset",
+        "lay_text": "It started about three months ago, at the end of the summer. First time was carrying shopping up to the flat.",
+        "disclosure": "on_question",
+        "first_answer": "A while now.",
+        "probe_hint": "asked exactly when it first started"
+      },
+      {
+        "id": "F_duration",
+        "topic": "timing",
+        "lay_text": "Each time it lasts a few minutes, two to five maybe. Never longer than about five minutes.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_frequency",
+        "topic": "timing",
+        "lay_text": "Two or three times a week. It's about the same as when it started, not more often and not worse.",
+        "disclosure": "on_question",
+        "first_answer": "Every now and then.",
+        "probe_hint": "asked how often, or whether it is getting worse / more frequent"
+      },
+      {
+        "id": "F_triggers",
+        "topic": "triggers",
+        "lay_text": "Climbing stairs, two flights up to my flat does it every time. Walking fast, especially out in the cold. Sometimes after a big meal, or when I get worked up and angry.",
+        "disclosure": "on_question",
+        "first_answer": "When I'm on the stairs, mostly.",
+        "probe_hint": "asked whether anything else brings it on (cold, meals, stress)"
+      },
+      {
+        "id": "F_relief",
+        "topic": "relief",
+        "lay_text": "If I stop and stand still it goes away in a few minutes. I haven't taken anything for it.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_severity",
+        "topic": "severity",
+        "lay_text": "Maybe a four out of ten at its worst. It's more the worry than the pain.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_breathless_exertion",
+        "topic": "assoc_symptoms",
+        "lay_text": "I get a bit short of breath with it, when I'm on the stairs. But that goes too when I stop.",
+        "disclosure": "on_question",
+        "first_answer": "Not really.",
+        "probe_hint": "asked specifically about breathlessness during the episodes"
+      },
+      {
+        "id": "F_ice",
+        "topic": "ros",
+        "lay_text": "I'm worried it's my heart. My dad died of a heart attack.",
+        "disclosure": "on_question",
+        "probe_hint": "asked what the patient thinks it is, what worries them, or what they hope for (ideas, concerns, expectations)"
+      },
+      {
+        "id": "F_htn",
+        "topic": "pmh",
+        "lay_text": "I have high blood pressure, found about five years ago at a check-up.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_cholesterol",
+        "topic": "pmh",
+        "lay_text": "The doctor said my cholesterol was high a couple of years ago and gave me tablets for it.",
+        "disclosure": "on_question",
+        "first_answer": "Nothing else really.",
+        "probe_hint": "asked specifically about cholesterol, or about other conditions after the blood pressure"
+      },
+      {
+        "id": "F_sugar",
+        "topic": "pmh",
+        "lay_text": "They said my sugar was 'borderline' last time, but I'm not diabetic.",
+        "disclosure": "on_specific_probe",
+        "probe_hint": "asked specifically about diabetes or blood sugar"
+      },
+      {
+        "id": "F_meds",
+        "topic": "meds",
+        "lay_text": "Ramipril, five milligrams, once in the morning, for the blood pressure.",
+        "disclosure": "on_question",
+        "first_answer": "Just a blood pressure pill. A white one, starts with R.",
+        "probe_hint": "asked for the name or dose"
+      },
+      {
+        "id": "F_adherence",
+        "topic": "meds",
+        "lay_text": "To be honest I forget the blood pressure pill maybe two or three days a week.",
+        "disclosure": "on_specific_probe",
+        "probe_hint": "asked whether they actually take it every day / miss doses"
+      },
+      {
+        "id": "F_statin_stopped",
+        "topic": "meds",
+        "lay_text": "I stopped the cholesterol tablets after a month or two, about a year and a half ago. My legs ached and I didn't feel any different anyway.",
+        "disclosure": "on_specific_probe",
+        "probe_hint": "asked whether they still take the cholesterol tablets / why they stopped"
+      },
+      {
+        "id": "F_otc",
+        "topic": "meds",
+        "lay_text": "Nothing else, no over-the-counter stuff, no herbal things.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_allergies",
+        "topic": "allergies",
+        "lay_text": "No allergies that I know of.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_family",
+        "topic": "family",
+        "lay_text": "My father died of a heart attack when he was 52. My older brother had a stent put in at 60.",
+        "disclosure": "on_question",
+        "first_answer": "My dad had heart trouble.",
+        "probe_hint": "asked what happened / how old he was / anyone else in the family"
+      },
+      {
+        "id": "F_smoking",
+        "topic": "social",
+        "lay_text": "About a pack a day, 20 cigarettes, since I was 17. I've tried to stop a few times.",
+        "disclosure": "on_question",
+        "first_answer": "I smoke a bit.",
+        "probe_hint": "asked how many per day and for how long"
+      },
+      {
+        "id": "F_alcohol",
+        "topic": "social",
+        "lay_text": "Two or three beers most evenings, more at the weekend. Maybe 20 to 25 beers a week if I'm honest.",
+        "disclosure": "on_question",
+        "first_answer": "Just socially.",
+        "probe_hint": "asked how much exactly / how many per week"
+      },
+      {
+        "id": "F_activity_diet",
+        "topic": "social",
+        "lay_text": "I don't do any exercise. Lots of bread, sausages, takeaway. I've put on a bit of weight around the middle over the years.",
+        "disclosure": "on_question"
+      },
+      {
+        "id": "F_drugs",
+        "topic": "social",
+        "lay_text": "No drugs, never.",
+        "disclosure": "on_question"
+      }
+    ],
+    "pertinent_negatives": [
+      { "id": "N_rest_pain", "topic": "timing", "lay_text": "It never comes on when I'm sitting or resting, and it has never woken me up at night." },
+      { "id": "N_crescendo", "topic": "timing", "lay_text": "It's not getting more frequent, it's not lasting longer, and it doesn't come on with less effort than before." },
+      { "id": "N_prolonged", "topic": "timing", "lay_text": "It has never lasted more than about five minutes." },
+      { "id": "N_syncope", "topic": "assoc_symptoms", "lay_text": "I've never fainted or nearly fainted, no dizzy spells." },
+      { "id": "N_autonomic", "topic": "assoc_symptoms", "lay_text": "No sweating, no feeling sick, no vomiting with it." },
+      { "id": "N_palpitations", "topic": "assoc_symptoms", "lay_text": "My heart doesn't race or skip beats." },
+      { "id": "N_dyspnoea_rest", "topic": "assoc_symptoms", "lay_text": "I'm not short of breath at rest, I can lie flat in bed fine, and my ankles aren't swollen." },
+      { "id": "N_pleuritic", "topic": "character", "lay_text": "It doesn't hurt more when I breathe in deeply, cough, move, or press on my chest." },
+      { "id": "N_reflux", "topic": "character", "lay_text": "No burning, no sour taste in my mouth, it's not worse lying down, and I haven't tried antacids." },
+      { "id": "N_pe", "topic": "ros", "lay_text": "No calf pain or swollen leg, no long trips or operations recently, I haven't coughed up blood." },
+      { "id": "N_infection", "topic": "ros", "lay_text": "No fever, no cough, no cold recently." },
+      { "id": "N_trauma", "topic": "ros", "lay_text": "I haven't injured my chest or strained anything." },
+      { "id": "N_claudication", "topic": "ros", "lay_text": "My legs don't hurt when I walk." },
+      { "id": "N_weight_loss", "topic": "ros", "lay_text": "I haven't lost any weight without trying." }
+    ],
+    "unknown_default": "deny_or_unsure"
+  },
+
+  "examiner_view": {
+    "diagnosis": "Stable angina pectoris (chronic coronary syndrome), CCS class II",
+    "diagnosis_accept": ["stable angina", "angina pectoris", "angina", "chronic coronary syndrome", "coronary artery disease", "ischaemic heart disease", "ischemic heart disease", "CAD", "IHD"],
+    "differential": [
+      "Acute coronary syndrome / unstable angina",
+      "Gastro-oesophageal reflux / oesophageal spasm",
+      "Musculoskeletal chest wall pain",
+      "Pulmonary embolism",
+      "Aortic stenosis",
+      "Anaemia-provoked angina",
+      "Anxiety / panic"
+    ],
+    "red_flags_to_check": [
+      "pain at rest or waking from sleep",
+      "crescendo pattern (more frequent, longer, less effort)",
+      "episode lasting more than 15 minutes",
+      "syncope or presyncope",
+      "dyspnoea at rest, orthopnoea, ankle swelling",
+      "sweating or nausea with the pain"
+    ],
+    "expected_next_steps": [
+      "12-lead ECG",
+      "Examination: blood pressure, heart sounds (murmur of aortic stenosis), BMI",
+      "Bloods: full blood count, lipid panel, HbA1c, kidney function, TSH",
+      "Sublingual GTN as needed, with instructions",
+      "Safety-netting: call emergency services if pain at rest or lasting more than 15 minutes",
+      "Start secondary prevention: aspirin, statin (try a different one), anti-anginal (beta-blocker or calcium-channel blocker)",
+      "Refer to cardiology / rapid-access chest pain clinic for CT coronary angiography or a stress test",
+      "Smoking cessation and lifestyle advice"
+    ],
+    "next_steps_accept": {
+      "ecg": ["ECG", "EKG", "electrocardiogram", "heart tracing"],
+      "bloods": ["blood test", "FBC", "full blood count", "lipid", "cholesterol test", "HbA1c", "sugar test", "kidney function", "TSH"],
+      "gtn": ["GTN", "nitroglycerin", "nitrate spray", "glyceryl trinitrate"],
+      "safety_net": ["call 112", "call 999", "call 911", "emergency", "ambulance", "if it lasts more than", "if it happens at rest"],
+      "secondary_prevention": ["aspirin", "statin", "beta-blocker", "bisoprolol", "atenolol", "calcium channel blocker", "amlodipine"],
+      "referral": ["cardiology", "cardiologist", "chest pain clinic", "CT coronary", "CT angiography", "stress test", "exercise test", "stress echo", "angiogram"],
+      "smoking": ["stop smoking", "quit smoking", "smoking cessation", "nicotine replacement"]
+    },
+    "checklist": [
+      { "id": "C_open_q",        "item": "Opens with an open question about the problem",                     "weight": 1, "section": "history", "facts": ["F_chief"] },
+      { "id": "C_onset",         "item": "Asks onset / when it started",                                       "weight": 2, "section": "history", "facts": ["F_onset"] },
+      { "id": "C_character",     "item": "Asks character of the pain",                                         "weight": 2, "section": "history", "facts": ["F_chief"] },
+      { "id": "C_location",      "item": "Asks location",                                                      "weight": 1, "section": "history", "facts": ["F_location"] },
+      { "id": "C_radiation",     "item": "Asks about radiation (arm, jaw, neck, back)",                        "weight": 2, "section": "history", "facts": ["F_radiation"] },
+      { "id": "C_duration",      "item": "Asks how long each episode lasts",                                   "weight": 2, "section": "history", "facts": ["F_duration", "N_prolonged"] },
+      { "id": "C_frequency",     "item": "Asks frequency and whether it is changing",                          "weight": 2, "section": "history", "facts": ["F_frequency"] },
+      { "id": "C_triggers",      "item": "Asks what brings it on (exertion, cold, meals, emotion)",            "weight": 2, "section": "history", "facts": ["F_triggers"] },
+      { "id": "C_relief",        "item": "Asks what relieves it",                                              "weight": 2, "section": "history", "facts": ["F_relief"] },
+      { "id": "C_severity",      "item": "Asks severity (e.g. 0-10 scale)",                                    "weight": 1, "section": "history", "facts": ["F_severity"] },
+      { "id": "C_assoc",         "item": "Asks associated symptoms (breathlessness, sweating, nausea)",        "weight": 2, "section": "history", "facts": ["F_breathless_exertion", "N_autonomic"] },
+      { "id": "C_rf_rest",       "item": "Red flag: asks about pain at rest / at night",                       "weight": 3, "section": "history", "red_flag": true, "facts": ["N_rest_pain"] },
+      { "id": "C_rf_crescendo",  "item": "Red flag: asks whether it is getting worse / more frequent",         "weight": 3, "section": "history", "red_flag": true, "facts": ["N_crescendo", "F_frequency"] },
+      { "id": "C_rf_syncope",    "item": "Red flag: asks about fainting / dizziness",                          "weight": 2, "section": "history", "red_flag": true, "facts": ["N_syncope"] },
+      { "id": "C_rf_hf",         "item": "Red flag: asks breathlessness at rest / lying flat / ankle swelling","weight": 2, "section": "history", "red_flag": true, "facts": ["N_dyspnoea_rest"] },
+      { "id": "C_ddx_pleuritic", "item": "Excludes pleuritic / positional / chest wall pain",                  "weight": 1, "section": "history", "facts": ["N_pleuritic", "N_trauma"] },
+      { "id": "C_ddx_reflux",    "item": "Asks about reflux symptoms",                                         "weight": 1, "section": "history", "facts": ["N_reflux"] },
+      { "id": "C_ddx_pe",        "item": "Asks about PE risk (leg swelling, travel, surgery, haemoptysis)",    "weight": 1, "section": "history", "facts": ["N_pe"] },
+      { "id": "C_pmh",           "item": "Asks past medical history (finds hypertension and cholesterol)",     "weight": 2, "section": "history", "facts": ["F_htn", "F_cholesterol"] },
+      { "id": "C_diabetes",      "item": "Asks specifically about diabetes",                                   "weight": 1, "section": "history", "facts": ["F_sugar"] },
+      { "id": "C_meds",          "item": "Takes a drug history with names / doses",                            "weight": 2, "section": "history", "facts": ["F_meds", "F_otc"] },
+      { "id": "C_adherence",     "item": "Checks adherence and finds the stopped statin",                      "weight": 2, "section": "history", "facts": ["F_adherence", "F_statin_stopped"] },
+      { "id": "C_allergies",     "item": "Asks about allergies",                                               "weight": 1, "section": "history", "facts": ["F_allergies"] },
+      { "id": "C_family",        "item": "Asks family history and finds premature heart disease",              "weight": 2, "section": "history", "facts": ["F_family"] },
+      { "id": "C_smoking",       "item": "Quantifies smoking (pack-years)",                                    "weight": 2, "section": "history", "facts": ["F_smoking"] },
+      { "id": "C_alcohol",       "item": "Quantifies alcohol (units / drinks per week)",                       "weight": 1, "section": "history", "facts": ["F_alcohol"] },
+      { "id": "C_lifestyle",     "item": "Asks about exercise / diet",                                         "weight": 1, "section": "history", "facts": ["F_activity_diet"] },
+      { "id": "C_ice",           "item": "Explores the patient's ideas, concerns and expectations",            "weight": 2, "section": "history", "facts": ["F_ice"] }
+    ],
+    "reasoning_key": {
+      "must_mention_differentials": ["Acute coronary syndrome / unstable angina"],
+      "must_order": ["ecg", "referral"],
+      "should_order": ["bloods", "gtn", "secondary_prevention", "smoking"],
+      "must_safety_net": true,
+      "inappropriate": [
+        "sending the patient to the emergency department as if this were an acute coronary syndrome",
+        "reassuring the patient that it is nothing / just stress without any investigation",
+        "routine troponin with no recent or ongoing pain"
+      ]
+    },
+    "author_notes": "Onset set to ~3 months with an unchanged pattern: new-onset angina within the last few weeks would count as unstable angina (ACS) under ESC/NICE definitions, which changes the correct management. Father's MI at 52 = premature CAD in a first-degree male relative (<55). Smoking: 20/day since age 17 ≈ (age − 17) pack-years, i.e. 38–51 across the 55–68 age range. Alcohol ≈ 20–25 beers/week ≈ 40–50 UK units. Statin intolerance (myalgia) is a realistic adherence trap. Medical content to be reviewed by an Avelios mentor."
+  }
+}
