@@ -277,12 +277,12 @@ vip/
 
 ## 12. Open decisions (kickoff)
 
-- [ ] Cascaded vs Realtime voice pipeline
-- [ ] STT / TTS providers (cost vs latency vs voice emotion)
-- [ ] Patient LLM model (TTFT vs quality) and grader model
+- [x] Cascaded vs Realtime voice pipeline → **Realtime speech-to-speech** (OpenAI Realtime API)
+- [x] STT / TTS providers → built into Realtime; one voice per persona. Student transcript comes from Realtime's input transcription (grader reads it — check accuracy)
+- [x] Patient LLM model → **`gpt-realtime-2.1`** for the demo, **`gpt-realtime-2.1-mini`** for dev + eval harness runs (≈$0.05 vs ≈$0.015 per conversation-minute, Nov 2026). Fallback if budget is tight: Gemini 3.8 Live (~$0.012/min, free tier, but ~10 min connections need session resumption). Grader model still open
 - [ ] Case 2 topic
-- [ ] Live score HUD during conversation, or only post-session?
-- [ ] Who records the backup video and when
+- [x] Live score HUD → **no, post-session score only**
+- [ ] Backup video → deferred, revisit later
 
 ## 13. Risks
 
