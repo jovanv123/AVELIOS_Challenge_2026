@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>Virtual Interview Patient</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Clinical communication practice</p>
+          <h1>Virtual Interview Patient</h1>
+          <p class="intro">
+            Practise taking a history with a voice or text conversation.
+          </p>
+        </div>
+        <span id="connection-status" class="status" role="status">Not connected</span>
+      </header>
+
+      <section class="session-controls" aria-label="Session controls">
+        <button id="start-voice" class="button button-primary">Start voice session</button>
+        <button id="start-text" class="button button-secondary">Start text session</button>
+        <button id="end-session" class="button button-secondary" disabled>End session</button>
+        <audio id="remote-audio" autoplay></audio>
+      </section>
+
+      <section class="conversation-panel" aria-labelledby="conversation-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Session transcript</p>
+            <h2 id="conversation-title">Conversation</h2>
+          </div>
+          <button id="download-transcript" class="button button-quiet" disabled>
+            Download transcript
+          </button>
+        </div>
+
+        <ol id="transcript" class="transcript" aria-live="polite">
+          <li id="empty-state" class="empty-state">
+            Start a session to begin. Your transcript will appear here.
+          </li>
+        </ol>
+
+        <form id="text-form" class="text-form">
+          <label class="sr-only" for="text-input">Your question</label>
+          <input
+            id="text-input"
+            name="message"
+            type="text"
+            placeholder="Type a question for the patient…"
+            autocomplete="off"
+            disabled
+          />
+          <button id="send-text" class="button button-primary" type="submit" disabled>
+            Send
+          </button>
+        </form>
+      </section>
+
+      <section class="summary-grid" aria-label="Session results">
+        <article class="summary-card">
+          <p class="eyebrow">First patient audio</p>
+          <p id="latency-summary" class="summary-value">No measurements yet</p>
+          <p class="summary-note">End of student turn to first patient audio</p>
+        </article>
+        <article class="summary-card">
+          <p class="eyebrow">Post-session score</p>
+          <p id="score-summary" class="summary-value">Not scored</p>
+          <p class="summary-note">Scoring connects to the grading module when available.</p>
+        </article>
+      </section>
+
+      <p class="notice">
+        The patient case is not wired in yet. Until case and persona data are
+        integrated, the assistant is instructed not to invent a medical history.
+      </p>
+    </main>
+  </body>
+</html>
