@@ -759,7 +759,7 @@ async def game_start(request: Request, payload: GameStartRequest) -> JSONRespons
     except RuntimeError as error:
         logger.exception("Could not read local daily game status")
         raise HTTPException(status_code=500, detail="Daily game status is unavailable.") from error
-    if daily_status["played_today"]:
+    if daily_status["played_today"] and not showcase.enabled():  # showcase: no daily limit for demos
         raise HTTPException(status_code=409, detail="Today's game is already complete. Come back tomorrow.")
     if showcase.enabled() and not payload.case_id:
         # first patient of the run: the scripted demo one; after that, normal random patients
@@ -779,10 +779,13 @@ async def game_status(request: Request) -> JSONResponse:
     require_allowed_origin(request)
     device_id = device_identifier(request)
     try:
-        return JSONResponse(content=daily.status(device_id))
+        status = daily.status(device_id)
     except RuntimeError as error:
         logger.exception("Could not read local daily game status")
         raise HTTPException(status_code=500, detail="Daily game status is unavailable.") from error
+    if showcase.enabled():
+        status["played_today"] = False  # demo runs: play as many patients as needed
+    return JSONResponse(content=status)
 
 
 @app.post("/api/game/exam")
@@ -844,6 +847,12 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
         except (APIError, ValueError, json.JSONDecodeError):
             logger.exception("Communication feedback failed")
             result["communication_error"] = "Feedback on your communication couldn't be generated this time."
+    if showcase.enabled():
+        # Demo runs don't count towards the daily game or the streak.
+        result["streak"] = daily.status(device_id)["streak"]
+        result["practice"] = True
+        session.finished = result
+        return JSONResponse(content=result)
     try:
         saved_result = daily.record_result(
             device_id,

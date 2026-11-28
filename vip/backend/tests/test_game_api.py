@@ -446,3 +446,23 @@ def test_showcase_diagnostics_checks_the_run(monkeypatch):
     assert d["consistency"]["character_breaks"][0]["turn"] == 2
     assert {"angina", "dyspnoea"} <= {j["word"].lower() for j in d["consistency"]["jargon_first"]}
     assert len(d["personality"]["mood"]) == 2 and d["personality"]["thoughts"] == 1
+
+
+def test_showcase_runs_ignore_the_daily_limit_and_keep_the_streak(monkeypatch):
+    install_openai_mocks(monkeypatch)
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    for _ in range(2):  # two patients on the same day: both allowed
+        body = start()
+        result = client.post("/api/game/finish", headers=ORIGIN,
+                             json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
+        assert result["practice"] is True and result["streak"] == 0
+    status = client.post("/api/game/status", headers=ORIGIN, json={}).json()
+    assert status["played_today"] is False and status["streak"] == 0
+
+    monkeypatch.delenv("VIP_SHOWCASE")  # a normal game afterwards still counts, then the limit applies
+    body = start()
+    result = client.post("/api/game/finish", headers=ORIGIN,
+                         json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
+    assert "practice" not in result and result["streak"] == 1
+    again = client.post("/api/game/start", json={"case_id": "stable_angina_01"}, headers=ORIGIN)
+    assert again.status_code == 409
