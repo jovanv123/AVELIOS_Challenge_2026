@@ -137,6 +137,8 @@ and exceptions.
 the sampled personality, live mood (and what moved it), the patient's unspoken thought each reply, which
 facts they revealed or are holding back, and the hidden direction sent to the model. It shows case facts
 in the browser, so use it for demos only. `PORT=8010 ./showcase.sh` picks another port.
+The first patient of each run is scripted in `data/config/showcase.yaml` (by default a smoker who denies it
+until asked again); every later patient is generated normally.
 
 ## The patient engine
 

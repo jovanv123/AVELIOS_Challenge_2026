@@ -1,10 +1,14 @@
-# The patient that showcase mode (./showcase.sh, VIP_SHOWCASE=1) starts every consultation with,
-# so a pitch demo always has something worth uncovering. Normal games ignore this file.
+# The FIRST patient of a showcase run (./showcase.sh, VIP_SHOWCASE=1), so a pitch demo opens with
+# something worth uncovering. Every later patient is generated normally (random case, personality
+# and hidden habits), still with the Under the hood panel. Restart the server to get this one again.
+# Normal games ignore this file.
 #
 # case:       a case id from data/ (comment it out for a random case)
 # archetype:  anxious | chatty | downplayer | stoic | irritable | embarrassed | researcher
 #             (the rest of the person — name, age, traits, voice — is still sampled fresh each run)
 # seed:       pin one exact patient instead (overrides archetype)
+# secrets:    the only facts this patient keeps back (shown under "Secrets" in the panel); every
+#             other fact is answered plainly the first time it's asked
 # facts:      per-fact overrides for this demo only; the case file on disk is not changed.
 #             conceal: true = they deny or play it down the first time it comes up, whatever
 #                            the question, and only admit it when asked again (needs first_answer)
@@ -13,6 +17,13 @@
 
 case: stable_angina_01
 archetype: downplayer
+
+secrets:
+  - F_smoking          # denies it, admits when asked again
+  - F_alcohol          # "just socially" until asked how much
+  - F_radiation        # only if asked about the jaw / neck / back
+  - F_family           # "my dad had heart trouble" until asked what happened
+  - F_statin_stopped   # only if asked whether they still take the cholesterol tablets
 
 facts:
   F_smoking:

@@ -294,13 +294,27 @@ def test_showcase_mode_shows_the_patient_hidden_side_only_when_enabled(monkeypat
 
 def test_showcase_starts_the_scripted_demo_patient(monkeypatch):
     """showcase.yaml: fixed case, forced archetype, smoking turned into a played-down secret."""
+    from vip.backend.game import showcase
     monkeypatch.setenv("VIP_SHOWCASE", "1")
+    showcase.reset()
     body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
     session = game.get(body["session_id"])
     assert session.case_id == "stable_angina_01" and session.persona["archetype"] == "downplayer"
     smoking = next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")
     assert smoking["conceal"] is True and "not really" in smoking["first_answer"].lower()
     assert any("not really" in s["first"].lower() for s in body["showcase"]["secrets"])
+    assert len(body["showcase"]["secrets"]) == 5                       # exactly the scenario's list
+    facts = {f["id"]: f for f in session.case["patient_view"]["facts"]}
+    assert not facts["F_frequency"]["first_answer"] and facts["F_sugar"]["disclosure"] == "on_question"
+    assert facts["F_family"]["first_answer"] and facts["F_radiation"]["disclosure"] == "on_specific_probe"
+    # only the first patient is scripted: the next ones are normal, still with the panel
+    later = [client.post("/api/game/start", json={}, headers=ORIGIN).json() for _ in range(6)]
+    assert all("showcase" in g for g in later)
+    later_sessions = [game.get(g["session_id"]) for g in later]
+    assert any(s.case_id != "stable_angina_01" or s.persona["archetype"] != "downplayer" for s in later_sessions)
+    assert not any(s.case_data and s.case_data["patient_view"] is not None and any(
+        f.get("first_answer", "").endswith("at a party, maybe.") for f in s.case["patient_view"]["facts"])
+        for s in later_sessions)
     # the shared, cached case is untouched: each session changes its own copy
     from vip.backend.cases import load_cases
     assert "conceal" not in next(f for f in load_cases()["stable_angina_01"]["patient_view"]["facts"]
@@ -308,8 +322,10 @@ def test_showcase_starts_the_scripted_demo_patient(monkeypatch):
 
 
 def test_a_concealed_fact_is_denied_once_and_only_counts_when_admitted(monkeypatch):
+    from vip.backend.game import showcase
     calls, _ = install_openai_mocks(monkeypatch)
     monkeypatch.setenv("VIP_SHOWCASE", "1")
+    showcase.reset()
     body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
     session = game.get(body["session_id"])
     deny = {"text": "Smoke? No, not really... I mean, hardly.", "emotion": "neutral", "voice_style": "hesitant",

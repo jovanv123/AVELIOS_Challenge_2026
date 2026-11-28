@@ -16,6 +16,7 @@ from typing import Any
 
 import yaml
 
+from vip.backend.cases import load_cases
 from vip.backend.paths import CONFIG_DIR
 
 from vip.backend.patient.state import OPENING_TURNS, SETTLING_TURNS
@@ -49,17 +50,45 @@ def enabled() -> bool:
     return os.getenv("VIP_SHOWCASE") == "1"
 
 
-def scenario() -> dict[str, Any]:
-    """The scripted demo patient from data/config/showcase.yaml, as game.start() arguments.
+_scripted_done = False  # the scripted patient is only the first one of a showcase run
 
-    Read on every new consultation, so edits apply without restarting the server.
-    """
+
+def reset() -> None:
+    """Make the next consultation the scripted one again (also what a server restart does)."""
+    global _scripted_done
+    _scripted_done = False
+
+
+def next_scenario() -> dict[str, Any]:
+    """game.start() arguments for the next showcase consultation: the scripted demo patient the
+    first time, then {} so every later patient is generated normally (the panel still shows them)."""
+    global _scripted_done
+    if _scripted_done:
+        return {}
+    _scripted_done = True
+    return scenario()
+
+
+def scenario() -> dict[str, Any]:
+    """The scripted demo patient from data/config/showcase.yaml, as game.start() arguments."""
     path = CONFIG_DIR / "showcase.yaml"
     if not path.exists():
         return {}
     conf = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    changes = {fid: dict(change) for fid, change in (conf.get("facts") or {}).items()}
+    keep = conf.get("secrets")
+    if keep and conf.get("case") in load_cases():
+        # Only these facts stay secret; every other one becomes a plain answer, so the patient
+        # behaves exactly like the panel says (no random hidden habits either).
+        for fact in load_cases()[conf["case"]]["patient_view"].get("facts", []):
+            if fact["id"] in keep:
+                continue
+            plain = changes.setdefault(fact["id"], {})
+            plain.update({"conceal": False, "first_answer": ""})
+            if fact.get("disclosure") == "on_specific_probe":
+                plain["disclosure"] = "on_question"
     return {"case_id": conf.get("case"), "seed": conf.get("seed"), "archetype": conf.get("archetype"),
-            "fact_changes": conf.get("facts") or None}
+            "fact_changes": changes or None}
 
 
 def _facts(session: Any) -> dict[str, dict[str, Any]]:
