@@ -1,6 +1,6 @@
 /* VIP · Calm Ward: voice-first, soft clinical greens, one orb at the centre. */
 :root {
-  color-scheme: light;
+  color-scheme: light only;
   --bg: #f3f7f4;
   --surface: #ffffff;
   --line: #d5e2dc;
@@ -28,33 +28,6 @@
   background: var(--bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0f1a17;
-    --surface: #16241f;
-    --line: #2a3d36;
-    --ink: #e4efe9;
-    --muted: #9fb5ab;
-    --accent: #4fb39c;
-    --accent-ink: #0b1714;
-    --ring-1: #18302a;
-    --ring-2: #22443b;
-    --dot-off: #2f453d;
-    --good: #5fd39a;
-    --cost: #f0a090;
-    --cost-bg: #3a1f1a;
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-    --pattern-opacity: 0.07;
-    --glow: rgba(79, 179, 156, 0.10);
-    --glass: rgba(22, 36, 31, 0.82);
-    --gold: #e8b94a;
-    --gold-soft: rgba(232, 185, 74, 0.28);
-    --gold-ink: #f1cf78;
-    --gold-glow: rgba(232, 185, 74, 0.45);
-    --shine: rgba(255, 240, 200, 0.45);
-  }
-}
 
 * { box-sizing: border-box; }
 body { --z: 1; zoom: var(--z); margin: 0; min-width: 320px; min-height: calc(100vh / var(--z)); background: var(--bg); line-height: 1.45; display: flex; flex-direction: column; position: relative; isolation: isolate; }
