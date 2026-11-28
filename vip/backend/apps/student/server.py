@@ -17,28 +17,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import random
-import re
-import secrets
-import threading
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from vip.backend.cases import build_actions, load_cases
+from vip.backend import game
 from vip.backend.llm import friendly_error, load_env
 from vip.backend.llm.chat import stream_reply
 from vip.backend.llm.usage import record_usage
-from vip.backend.patient.distributions import load_distributions
-from vip.backend.patient.epidemiology import match_condition
-from vip.backend.patient.sampler import sample_persona
 
 PAGE_FILE = Path(__file__).with_name("page.html")
-SESSION_TTL = 3 * 3600
-
-_sessions: dict[str, dict] = {}
-_lock = threading.Lock()
 
 
 def _face(mood: str) -> str:
@@ -47,48 +35,6 @@ def _face(mood: str) -> str:
         if word in mood:
             return face
     return "calm"
-
-
-def _new_session() -> tuple[str, dict]:
-    cases = load_cases()
-    case_id = random.choice(list(cases))
-    case, seed = cases[case_id], random.randrange(10_000)
-    persona = sample_persona(case, seed)
-    session = {
-        "case_id": case_id, "seed": seed, "created": time.time(), "spent": 0, "done": [], "turns": 0,
-        # Opaque ids: internal ones like "test_trial_of_ppi" would hint at the diagnosis.
-        "actions": {f"x{i}": {**a, "id": f"x{i}"} for i, a in enumerate(build_actions(case["examiner_view"], persona["sex"]))},
-    }
-    token = secrets.token_urlsafe(16)
-    with _lock:
-        now = time.time()
-        for t in [t for t, s in _sessions.items() if now - s["created"] > SESSION_TTL]:
-            del _sessions[t]
-        _sessions[token] = session
-    return token, session
-
-
-def _public(session: dict) -> dict:
-    case = load_cases()[session["case_id"]]
-    persona = sample_persona(case, session["seed"])
-    complaint = case.get("title") or case["patient_view"]["chief_complaint_lay"]
-    return {
-        "name": persona["name"], "age": persona["age"], "sex": persona["sex"],
-        "complaint": complaint[0].upper() + complaint[1:],
-        "actions": [{"id": a["id"], "group": a["group"], "label": a["label"], "cost": a["cost"]} for a in session["actions"].values()],
-    }
-
-
-def _diagnosis_correct(case: dict, answer: str) -> bool:
-    answer = re.sub(r"\s+", " ", answer.lower()).strip()
-    if len(answer) < 3:
-        return False
-    ev = case["examiner_view"]
-    names = [ev["diagnosis"], *ev.get("diagnosis_accept", [])]
-    if cond := match_condition(case, load_distributions()):
-        names += [cond["label"], *cond.get("aliases", [])]
-    names = [n.lower() for n in names if n]
-    return any(n in answer or (len(answer) >= 6 and answer in n) for n in names)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -116,9 +62,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "bad request"}, 400)
             return None
 
-    def _session(self, body: dict) -> dict | None:
-        with _lock:
-            session = _sessions.get(str(body.get("token", "")))
+    def _session(self, body: dict) -> game.GameSession | None:
+        session = game.get(body.get("token"))
         if session is None:
             self._json({"error": "This consultation has expired. Start a new one."}, 404)
         return session
@@ -135,24 +80,20 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/start":
-            token, session = _new_session()
-            self._json({"token": token, **_public(session)})
+            session = game.start()
+            self._json({"token": session.token, **game.public(session)})
             return
 
         if (session := self._session(body)) is None:
             return
-        case = load_cases()[session["case_id"]]
+        case = session.case
 
         if path == "/api/exam":
-            action = session["actions"].get(str(body.get("action", "")))
-            if action is None:
+            result = game.examine(session, str(body.get("action", "")))
+            if result is None:
                 self._json({"error": "unknown examination"}, 400)
                 return
-            with _lock:
-                if action["id"] not in session["done"]:
-                    session["done"].append(action["id"])
-                    session["spent"] += action["cost"]
-            self._json({"result": action["result"], "spent": session["spent"]})
+            self._json(result)
 
         elif path == "/api/chat":
             question = str(body.get("question", "")).strip()
@@ -160,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
             if not question:
                 self._json({"error": "empty question"}, 400)
                 return
-            persona = sample_persona(case, session["seed"])
+            persona = session.persona
             self.send_response(200)
             self.send_header("Content-Type", "application/x-ndjson")
             self.send_header("Cache-Control", "no-store")
@@ -172,7 +113,7 @@ class Handler(BaseHTTPRequestHandler):
                     elif ev["type"] == "end_turn":
                         if ev.get("usage"):
                             record_usage("student", ev["usage"])
-                        session["turns"] += 1
+                        session.turns += 1
                         out = {"type": "end", "face": _face(ev.get("mood", ""))}
                     else:
                         continue
@@ -187,14 +128,7 @@ class Handler(BaseHTTPRequestHandler):
                     pass
 
         elif path == "/api/finish":
-            answer = str(body.get("diagnosis", ""))
-            self._json({
-                "correct": _diagnosis_correct(case, answer),
-                "diagnosis": case["examiner_view"]["diagnosis"],
-                "spent": session["spent"],
-                "exams": len(session["done"]),
-                "questions": session["turns"],
-            })
+            self._json(game.finish(session, str(body.get("diagnosis", ""))))
         else:
             self._send(404, b"not found", "text/plain")
 

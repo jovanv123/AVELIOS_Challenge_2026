@@ -1,0 +1,126 @@
+"""One consultation as a game: a hidden case and patient, paid examinations, a final diagnosis.
+
+    session = start()                       # random case + seed; nothing examiner-side leaves here
+    public(session)                         # what the student may see: name, age, sex, complaint, exam menu
+    examine(session, "x3")                  # reveals one result, adds its cost
+    finish(session, "stable angina")        # reveals the diagnosis, marks it right or wrong
+
+Used by the voice app (vip/backend/app) and the student preview (vip/backend/apps/student). The
+session also carries the live SessionState, so the patient's mood carries across turns.
+"""
+
+from __future__ import annotations
+
+import random
+import re
+import secrets
+import threading
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+from vip.backend.cases import build_actions, load_cases
+from vip.backend.patient.distributions import load_distributions
+from vip.backend.patient.epidemiology import match_condition
+from vip.backend.patient.sampler import sample_persona
+from vip.backend.patient.state import SessionState
+
+SESSION_TTL_S = 3 * 3600
+
+
+@dataclass
+class GameSession:
+    token: str
+    case_id: str
+    seed: int
+    persona: dict[str, Any]
+    state: SessionState
+    actions: dict[str, dict[str, Any]]      # opaque id ("x3") -> action with its result
+    created: float = field(default_factory=time.time)
+    spent: int = 0
+    done: list[str] = field(default_factory=list)
+    turns: int = 0
+    finished: dict[str, Any] | None = None
+
+    @property
+    def case(self) -> dict[str, Any]:
+        return load_cases()[self.case_id]
+
+
+_sessions: dict[str, GameSession] = {}
+_lock = threading.Lock()
+
+
+def start(case_id: str | None = None, seed: int | None = None) -> GameSession:
+    cases = load_cases()
+    case_id = case_id if case_id in cases else random.choice(list(cases))
+    seed = random.randrange(10_000) if seed is None else seed
+    case = cases[case_id]
+    persona = sample_persona(case, seed)
+    # Opaque action ids: internal ones like "test_trial_of_ppi" would hint at the diagnosis.
+    actions = {f"x{i}": {**a, "id": f"x{i}"} for i, a in enumerate(build_actions(case["examiner_view"], persona["sex"]))}
+    session = GameSession(token=secrets.token_urlsafe(16), case_id=case_id, seed=seed, persona=persona,
+                          state=SessionState(persona, case["patient_view"]), actions=actions)
+    with _lock:
+        now = time.time()
+        for token in [t for t, s in _sessions.items() if now - s.created > SESSION_TTL_S]:
+            del _sessions[token]
+        _sessions[session.token] = session
+    return session
+
+
+def get(token: str | None) -> GameSession | None:
+    with _lock:
+        return _sessions.get(str(token or ""))
+
+
+def clear() -> None:
+    with _lock:
+        _sessions.clear()
+
+
+def public(session: GameSession) -> dict[str, Any]:
+    """Everything the student is allowed to see at the start. No case id, seed or diagnosis."""
+    case, p = session.case, session.persona
+    complaint = case.get("title") or case["patient_view"]["chief_complaint_lay"]
+    return {
+        "name": p["name"], "age": p["age"], "sex": p["sex"],
+        "complaint": complaint[0].upper() + complaint[1:],
+        "actions": [{"id": a["id"], "group": a["group"], "label": a["label"], "cost": a["cost"]}
+                    for a in session.actions.values()],
+    }
+
+
+def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
+    action = session.actions.get(action_id)
+    if action is None:
+        return None
+    with _lock:
+        if action["id"] not in session.done:
+            session.done.append(action["id"])
+            session.spent += action["cost"]
+    return {"result": action["result"], "spent": session.spent}
+
+
+def diagnosis_correct(case: dict[str, Any], answer: str) -> bool:
+    answer = re.sub(r"\s+", " ", answer.lower()).strip()
+    if len(answer) < 3:
+        return False
+    ev = case["examiner_view"]
+    names = [ev["diagnosis"], *ev.get("diagnosis_accept", [])]
+    if cond := match_condition(case, load_distributions()):
+        names += [cond["label"], *cond.get("aliases", [])]
+    names = [n.lower() for n in names if n]
+    return any(n in answer or (len(answer) >= 6 and answer in n) for n in names)
+
+
+def finish(session: GameSession, diagnosis: str) -> dict[str, Any]:
+    """Placeholder result until Nikola's score_session() exists: diagnosis match + effort."""
+    session.finished = {
+        "correct": diagnosis_correct(session.case, diagnosis),
+        "diagnosis": session.case["examiner_view"]["diagnosis"],
+        "spent": session.spent,
+        "exams": len(session.done),
+        "questions": session.turns,
+    }
+    return session.finished

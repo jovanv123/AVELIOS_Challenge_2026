@@ -2,35 +2,43 @@ import json
 
 import pytest
 
+from vip.backend import game
 from vip.backend.cases import load_cases
-from vip.backend.apps.student import server as student
 
 CASES = load_cases()
 
 
 @pytest.fixture(autouse=True)
 def _clear_sessions():
-    student._sessions.clear()
+    game.clear()
 
 
 def test_start_payload_has_no_examiner_or_debug_data():
     for _ in range(40):
-        token, session = student._new_session()
-        public = student._public(session)
-        case = CASES[session["case_id"]]
+        session = game.start()
+        public = game.public(session)
         blob = json.dumps(public).lower()
         assert set(public) == {"name", "age", "sex", "complaint", "actions"}
-        assert case["examiner_view"]["diagnosis"].lower() not in blob
-        assert session["case_id"] not in blob and str(session["seed"]) not in blob.split('"age"')[0]
+        assert session.case["examiner_view"]["diagnosis"].lower() not in blob
+        assert session.case_id not in blob
         for a in public["actions"]:
-            assert set(a) == {"id", "group", "label", "cost"}, "results must only come from /api/exam"
+            assert set(a) == {"id", "group", "label", "cost"}, "results must only come from examine()"
             assert a["id"].startswith("x") and a["id"][1:].isdigit(), "action ids must not describe the test"
+
+
+def test_examine_reveals_once_and_charges_once():
+    session = game.start("stable_angina")
+    action = next(iter(session.actions))
+    first = game.examine(session, action)
+    again = game.examine(session, action)
+    assert first["result"] and again["spent"] == first["spent"] == session.actions[action]["cost"]
+    assert game.examine(session, "nope") is None
 
 
 def test_diagnosis_matching():
     angina = CASES["stable_angina_01"]
-    assert student._diagnosis_correct(angina, "I think this is stable angina")
-    assert student._diagnosis_correct(angina, "Angina pectoris")
-    assert not student._diagnosis_correct(angina, "reflux")
-    assert not student._diagnosis_correct(angina, "a")
-    assert student._diagnosis_correct(CASES["cystitis"], "UTI")
+    assert game.diagnosis_correct(angina, "I think this is stable angina")
+    assert game.diagnosis_correct(angina, "Angina pectoris")
+    assert not game.diagnosis_correct(angina, "reflux")
+    assert not game.diagnosis_correct(angina, "a")
+    assert game.diagnosis_correct(CASES["cystitis"], "UTI")

@@ -16,6 +16,10 @@ from fastapi.staticfiles import StaticFiles
 from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, ValidationError
 
+from vip.backend import game
+from vip.backend.patient.prompt import build_patient_prompt
+from vip.backend.patient.voice import turn_delivery
+
 logger = logging.getLogger(__name__)
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -36,6 +40,10 @@ PATIENT_RESPONSE_SCHEMA = json.loads(
 )
 PATIENT_RESPONSE_PROMPT = (
     GRADING_DIR / "patient_response_prompt.txt"
+).read_text(encoding="utf-8")
+# Used when the session is a game session with a real case + persona (vip/backend/game).
+PATIENT_CASE_RESPONSE_PROMPT = (
+    GRADING_DIR / "patient_case_response_prompt.txt"
 ).read_text(encoding="utf-8")
 DEFAULT_PATIENT_INSTRUCTIONS = (
     "You are a standardized patient in a medical history interview. "
@@ -77,6 +85,20 @@ class TextTurnRequest(BaseModel):
     t_start_ms: int | None = Field(default=None, ge=0)
     t_end_ms: int | None = Field(default=None, ge=0)
     history: list[ConversationTurn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+
+
+class GameStartRequest(BaseModel):
+    case_id: str | None = Field(default=None, max_length=128)
+
+
+class GameExamRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+    action: str = Field(min_length=1, max_length=32)
+
+
+class GameFinishRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+    diagnosis: str = Field(min_length=1, max_length=500)
 
 
 def allowed_origins() -> set[str]:
@@ -270,7 +292,18 @@ async def generate_patient_response(
     student_text: str,
     speech_analysis: dict | None,
     history: list[ConversationTurn],
+    session: game.GameSession | None = None,
 ) -> dict:
+    if session is not None:
+        # Real patient: persona + case facts; the turn carries the live mood/voice state.
+        system_prompt = (
+            build_patient_prompt(session.persona, session.case["patient_view"])
+            + "\n\n" + PATIENT_CASE_RESPONSE_PROMPT
+        )
+        student_text = session.state.wrap_student_turn(student_text, speech_analysis)
+        session.turns += 1
+    else:
+        system_prompt = f"{DEFAULT_PATIENT_INSTRUCTIONS}\n\n{PATIENT_RESPONSE_PROMPT}"
     patient_input = {
         "session_id": session_id,
         "turn": turn,
@@ -286,7 +319,7 @@ async def generate_patient_response(
             messages=[
                 {
                     "role": "system",
-                    "content": f"{DEFAULT_PATIENT_INSTRUCTIONS}\n\n{PATIENT_RESPONSE_PROMPT}",
+                    "content": system_prompt,
                 },
                 {
                     "role": "user",
@@ -324,25 +357,53 @@ async def generate_patient_response(
     return validate_patient_response(response)
 
 
-async def synthesize_patient_response(client: AsyncOpenAI, patient_response: dict) -> bytes:
-    try:
-        audio_response = await client.audio.speech.create(
-            model=os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
-            voice=os.getenv("OPENAI_TTS_VOICE", "marin"),
-            input=patient_response["text"],
-            instructions=(
-                f"Convey a {patient_response['emotion']} emotion. "
-                f"{VOICE_STYLE_INSTRUCTIONS[patient_response['voice_style']]}"
-            ),
-            response_format="mp3",
+def default_voice() -> str:
+    return os.getenv("OPENAI_TTS_VOICE", "marin")
+
+
+def speech_instructions(patient_response: dict, session: game.GameSession | None) -> str:
+    instructions = (
+        f"Convey a {patient_response['emotion']} emotion. "
+        f"{VOICE_STYLE_INSTRUCTIONS[patient_response['voice_style']]}"
+    )
+    if session is not None:
+        voice = session.persona.get("voice") or {}
+        persona_delivery = " ".join([*voice.get("delivery", []), *voice.get("presentation", [])])
+        instructions += (
+            f" Voice of this patient: {persona_delivery}"
+            f" Right now: {turn_delivery(session.state.mood_text())}."
         )
-    except APIError as error:
-        logger.exception("OpenAI patient speech synthesis failed")
-        raise HTTPException(
-            status_code=502,
-            detail=f"OpenAI patient speech failed (HTTP {error.status_code or 502})",
-        ) from error
-    return audio_response.content
+    return instructions
+
+
+async def synthesize_patient_response(
+    client: AsyncOpenAI,
+    patient_response: dict,
+    session: game.GameSession | None = None,
+) -> tuple[bytes, str]:
+    """Returns (mp3 bytes, voice used). Game patients use their own voice, falling back to the default."""
+    persona_voice = ((session.persona.get("voice") or {}).get("tts_voice") if session else None)
+    voices = [v for v in (persona_voice, default_voice()) if v]
+    voices = list(dict.fromkeys(voices))
+    last_error: APIError | None = None
+    for voice in voices:
+        try:
+            audio_response = await client.audio.speech.create(
+                model=os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
+                voice=voice,
+                input=patient_response["text"],
+                instructions=speech_instructions(patient_response, session),
+                response_format="mp3",
+            )
+            return audio_response.content, voice
+        except APIError as error:
+            last_error = error
+            logger.warning("OpenAI speech synthesis failed with voice %s", voice)
+    logger.error("OpenAI patient speech synthesis failed")
+    raise HTTPException(
+        status_code=502,
+        detail=f"OpenAI patient speech failed (HTTP {getattr(last_error, 'status_code', None) or 502})",
+    ) from last_error
 
 
 async def read_and_validate_wav(audio: UploadFile) -> bytes:
@@ -385,6 +446,7 @@ async def build_turn_result(
     speech_analysis: dict | None,
     history: list[ConversationTurn],
 ) -> dict:
+    session = game.get(session_id)  # None for plain sessions without a case
     patient_started = time.perf_counter()
     patient_response = await generate_patient_response(
         client,
@@ -393,10 +455,11 @@ async def build_turn_result(
         student_text,
         speech_analysis,
         history,
+        session,
     )
     patient_llm_ms = round((time.perf_counter() - patient_started) * 1000)
     tts_started = time.perf_counter()
-    audio_bytes = await synthesize_patient_response(client, patient_response)
+    audio_bytes, voice_used = await synthesize_patient_response(client, patient_response, session)
     tts_ms = round((time.perf_counter() - tts_started) * 1000)
     return {
         "schema_version": "vip.voice-turn.v1",
@@ -410,7 +473,8 @@ async def build_turn_result(
             "text": patient_response["text"],
             "emotion": patient_response["emotion"],
             "voice_style": patient_response["voice_style"],
-            "voice": os.getenv("OPENAI_TTS_VOICE", "marin"),
+            "voice": voice_used,
+            "face": session.state.face() if session else None,
             "audio_format": "audio/mpeg",
             "audio_base64": base64.b64encode(audio_bytes).decode("ascii"),
         },
@@ -429,6 +493,35 @@ async def index() -> FileResponse:
 @app.get("/api/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/api/game/start")
+async def game_start(request: Request, payload: GameStartRequest) -> JSONResponse:
+    """Start a consultation with a hidden case and patient. Use the returned session_id for turns."""
+    require_allowed_origin(request)
+    session = game.start(payload.case_id)
+    return JSONResponse(content={"session_id": session.token, **game.public(session)})
+
+
+@app.post("/api/game/exam")
+async def game_exam(request: Request, payload: GameExamRequest) -> JSONResponse:
+    require_allowed_origin(request)
+    session = game.get(payload.session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
+    result = game.examine(session, payload.action)
+    if result is None:
+        raise HTTPException(status_code=422, detail="Unknown examination")
+    return JSONResponse(content=result)
+
+
+@app.post("/api/game/finish")
+async def game_finish(request: Request, payload: GameFinishRequest) -> JSONResponse:
+    require_allowed_origin(request)
+    session = game.get(payload.session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
+    return JSONResponse(content=game.finish(session, payload.diagnosis))
 
 
 @app.post("/api/voice-turn")
