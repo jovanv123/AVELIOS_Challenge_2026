@@ -274,8 +274,11 @@ openers:
   - { text: "So, um, this is probably stupid, but...", archetype: [anxious, downplayer], age: [18, 30] }
   - { text: "Okay so basically...", archetype: [chatty, irritable], age: [18, 35] }
   - { text: "Hi, yeah, so...", archetype: [stoic, downplayer], age: [18, 35] }
-  - { text: "It's probably nothing, but...", archetype: [downplayer] }
-  - { text: "My {nudger} made me come, to be honest...", archetype: [downplayer, irritable] }
+  - { text: "I wouldn't normally bother, but...", archetype: [downplayer] }
+  - { text: "Don't laugh, but...", archetype: [downplayer, chatty] }
+  - { text: "So {nudger} wouldn't stop going on about it...", archetype: [downplayer, irritable] }
+  - { text: "Look, I'm sure it's fine...", archetype: [downplayer] }
+  - { text: "Right, well, I've been putting this off...", archetype: [downplayer, stoic] }
   - { text: "I don't want to waste your time, but...", archetype: [downplayer, stoic] }
   - { text: "It's a bit silly really, but...", archetype: [downplayer, chatty] }
   - { text: "I'm really worried, doctor...", archetype: [anxious] }
@@ -291,6 +294,21 @@ openers:
   - { text: "Look, I've been waiting ages, so...", archetype: [irritable] }
   - { text: "Right, so...", archetype: [irritable, stoic] }
   - { text: "I'll be quick, I've got things to do...", archetype: [irritable], retired: false }
+  - { text: "Third time I've tried to get seen about this, so...", archetype: [irritable] }
+  - { text: "I've had a rotten week, and now this...", archetype: [irritable, anxious] }
+  - { text: "I didn't sleep last night worrying about it...", archetype: [anxious] }
+  - { text: "Oh gosh, okay, so...", archetype: [anxious, chatty] }
+  - { text: "You won't believe the week I've had...", archetype: [chatty] }
+  - { text: "Well, my {nudger} said I should mention it, so...", archetype: [chatty, stoic] }
+  - { text: "There's something that's been going on.", archetype: [stoic] }
+  - { text: "Um, sorry, this is a bit awkward...", archetype: [embarrassed] }
+  - { text: "I'm sorry to bother you with this...", archetype: [embarrassed, anxious] }
+  - { text: "I almost cancelled, actually...", archetype: [embarrassed, downplayer] }
+  - { text: "It's a bit... um. Okay.", archetype: [embarrassed] }
+  - { text: "So I've been reading up a bit, and...", archetype: [researcher] }
+  - { text: "I made a few notes so I don't forget anything...", archetype: [researcher, anxious] }
+  - { text: "I've been keeping track of it, actually...", archetype: [researcher, stoic] }
+  - { text: "I want to rule a couple of things out...", archetype: [researcher] }
 
 # Extra quirks on top of the archetype's core one. No pronouns here (they're habit descriptions).
 speech_quirks:

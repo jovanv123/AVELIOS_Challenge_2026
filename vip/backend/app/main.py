@@ -84,6 +84,8 @@ ELEVENLABS_STYLE_BY_ARCHETYPE = {
     "downplayer": 0.14,
     "stoic": 0.08,
     "irritable": 0.34,
+    "embarrassed": 0.18,
+    "researcher": 0.12,
 }
 ELEVENLABS_STYLE_BY_RESPONSE = {
     "calm": 0.08,

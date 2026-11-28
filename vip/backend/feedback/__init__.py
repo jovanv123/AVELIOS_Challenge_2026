@@ -40,6 +40,8 @@ NEEDS = {
     "stoic": "Open invitations to share; time and silence; don't rush; check how they really feel.",
     "chatty": "Warm but polite steering back to the topic; summarising to keep focus.",
     "irritable": "Patience and respect; acknowledge the frustration (e.g. the wait); stay calm, never defensive.",
+    "embarrassed": "A calm, matter-of-fact and non-judgemental manner; normalise the topic; give permission to share.",
+    "researcher": "Take their reading seriously; explain your reasoning plainly; correct misconceptions without condescension.",
 }
 
 MAX_POINTS = 2  # strengths / improvements shown: the result screen stays one glance

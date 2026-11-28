@@ -5,14 +5,14 @@
 # (Age and sex themselves are drawn from epidemiology.yaml.)
 
 archetype_weights:
-  default: { anxious: 3, chatty: 2, downplayer: 2, stoic: 2, irritable: 1 }
-  "18-24": { anxious: 4, chatty: 2, downplayer: 2, stoic: 1, irritable: 2 }
-  "25-39": { anxious: 3, chatty: 2, downplayer: 2, stoic: 1, irritable: 2 }
-  M_18-24: { anxious: 2, chatty: 2, downplayer: 4, stoic: 1, irritable: 2 }
-  M_25-39: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 2 }
-  M_55-69: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 1 }
-  M_70+:   { anxious: 2, chatty: 2, downplayer: 3, stoic: 3, irritable: 1 }
-  F_70+:   { anxious: 3, chatty: 3, downplayer: 2, stoic: 2, irritable: 1 }
+  default: { anxious: 3, chatty: 2, downplayer: 2, stoic: 2, irritable: 1, embarrassed: 1, researcher: 1 }
+  "18-24": { anxious: 4, chatty: 2, downplayer: 2, stoic: 1, irritable: 2, embarrassed: 2, researcher: 2 }
+  "25-39": { anxious: 3, chatty: 2, downplayer: 2, stoic: 1, irritable: 2, embarrassed: 1, researcher: 2 }
+  M_18-24: { anxious: 2, chatty: 2, downplayer: 4, stoic: 1, irritable: 2, embarrassed: 1, researcher: 1 }
+  M_25-39: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 2, embarrassed: 1, researcher: 1 }
+  M_55-69: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 1, embarrassed: 1, researcher: 1 }
+  M_70+:   { anxious: 2, chatty: 2, downplayer: 3, stoic: 3, irritable: 1, embarrassed: 1, researcher: 1 }
+  F_70+:   { anxious: 3, chatty: 3, downplayer: 2, stoic: 2, irritable: 1, embarrassed: 1, researcher: 1 }
 
 occupations:
   "18-24": { student: 5, apprentice_mechanic: 2, retail_assistant: 2, delivery_rider: 2, barista: 2, trainee_nurse: 1, call_centre_agent: 1 }
