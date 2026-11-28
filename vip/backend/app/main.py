@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from vip.backend import feedback, game
 from vip.backend.game import daily
 from vip.backend.game import showcase
+from vip.backend.paths import PRACTICE_GAMES_FILE
 from vip.backend.patient.prompt import build_patient_prompt
 from vip.backend.patient.voice import turn_delivery
 
@@ -146,6 +147,7 @@ class TextTurnRequest(BaseModel):
 
 class GameStartRequest(BaseModel):
     case_id: str | None = Field(default=None, max_length=128)
+    practice: bool = False  # after today's game: play another one that doesn't count
 
 
 class GameExamRequest(BaseModel):
@@ -178,6 +180,11 @@ def device_identifier(request: Request) -> str:
         return str(UUID(value))
     except ValueError as error:
         raise HTTPException(status_code=422, detail="A valid device identifier is required") from error
+
+
+def practice_player(device_id: str, session: game.GameSession) -> str:
+    """Each practice run counts as its own player, so several runs a day compare with each other."""
+    return f"{device_id}:{session.token}"
 
 
 def allowed_origins() -> set[str]:
@@ -759,7 +766,9 @@ async def game_start(request: Request, payload: GameStartRequest) -> JSONRespons
     except RuntimeError as error:
         logger.exception("Could not read local daily game status")
         raise HTTPException(status_code=500, detail="Daily game status is unavailable.") from error
-    if daily_status["played_today"] and not showcase.enabled():  # showcase: no daily limit for demos
+    # One daily game per device; after it, practice games (and every showcase run) don't count.
+    practice = showcase.enabled() or (daily_status["played_today"] and payload.practice)
+    if daily_status["played_today"] and not practice:
         raise HTTPException(status_code=409, detail="Today's game is already complete. Come back tomorrow.")
     if showcase.enabled() and not payload.case_id:
         # first patient of the run: the scripted demo one; after that, normal random patients
@@ -770,6 +779,7 @@ async def game_start(request: Request, payload: GameStartRequest) -> JSONRespons
         session = game.start(payload.case_id)
     session.device_id = device_id
     session.challenge_date = daily_status["challenge_date"]
+    session.practice = practice
     content = {"session_id": session.token, **game.public(session)}
     if showcase.enabled():
         content["showcase"] = showcase.intro(session)
@@ -849,8 +859,15 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
         except (APIError, ValueError, json.JSONDecodeError):
             logger.exception("Communication feedback failed")
             result["communication_error"] = "Feedback on your communication couldn't be generated this time."
-    if showcase.enabled():
-        # Demo runs don't count towards the daily game or the streak.
+    if session.practice:
+        # Practice and showcase runs: saved in their own store (one entry per run), so results,
+        # statistics and the share text all work, but the daily game and streak are untouched.
+        try:
+            daily.record_result(practice_player(device_id, session), session.challenge_date, session.token,
+                                result, case_id=session.case_id, patient_mood=session.state.face(),
+                                store=PRACTICE_GAMES_FILE)
+        except (RuntimeError, ValueError):
+            logger.exception("Could not save practice result")
         result["streak"] = daily.status(device_id)["streak"]
         result["practice"] = True
         session.finished = result
@@ -897,6 +914,9 @@ async def game_statistics(request: Request, payload: GameStatisticsRequest) -> J
             }
             peers = showcase.statistics_peers(session.case_id, session.challenge_date)
             return JSONResponse(content=daily.statistics_for_results(current_result, peers))
+        if session.finished.get("practice"):  # compared with the other practice runs
+            return JSONResponse(content=daily.statistics(practice_player(device_id, session), session.token,
+                                                         store=PRACTICE_GAMES_FILE))
         return JSONResponse(content=daily.statistics(device_id, session.token))
     except daily.DailyResultNotFound as error:
         raise HTTPException(status_code=404, detail="Statistics are not available for this game.") from error

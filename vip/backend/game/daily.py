@@ -103,10 +103,13 @@ def record_result(
     *,
     case_id: str,
     patient_mood: str,
+    store: Path | None = None,
 ) -> dict[str, Any]:
+    """`store`: another database file (showcase demo runs use their own)."""
+    store = store or DAILY_GAMES_FILE
     challenge_date = date.fromisoformat(challenge_date).isoformat()
     with _lock:
-        database = _read_database(DAILY_GAMES_FILE)
+        database = _read_database(store)
         device = _device(database, device_id)
         if device is None:
             device = {
@@ -150,7 +153,7 @@ def record_result(
         device["streak"] = streak
         device["last_played_date"] = latest_date.isoformat()
         result["streak"] = streak
-        _write_database(DAILY_GAMES_FILE, database)
+        _write_database(store, database)
     return result
 
 
@@ -176,9 +179,9 @@ def _communication_dimensions(report: dict[str, Any]) -> dict[str, dict[str, Any
     }
 
 
-def statistics(device_id: str, session_id: str) -> dict[str, Any]:
+def statistics(device_id: str, session_id: str, store: Path | None = None) -> dict[str, Any]:
     with _lock:
-        database = _read_database(DAILY_GAMES_FILE)
+        database = _read_database(store or DAILY_GAMES_FILE)
         device = _device(database, device_id)
         current = next(
             (item for item in device["results"] if item.get("session_id") == session_id),

@@ -78,7 +78,7 @@ function nowMs() {
 }
 
 function setSessionControls(connected) {
-  const canStart = dailyStatus !== undefined && !dailyStatus.played_today;
+  const canStart = dailyStatus !== undefined;  // after today's game you can still practise
   startVoiceButton.disabled = connected || !canStart;
   startTextButton.disabled = connected || !canStart;
   endSessionButton.disabled = !connected;
@@ -173,7 +173,7 @@ function renderDailyStatus(status) {
   streakDisplay.textContent = `Streak: ${streak}`;
   streakDisplay.setAttribute("aria-label", `${streak} day streak`);
   dailyStatusElement.textContent = status.played_today
-    ? "Today’s game is complete. Come back tomorrow."
+    ? "Today’s game is done. You can keep practising: extra patients don’t change your streak."
     : "";
   setSessionControls(false);
 }
@@ -191,7 +191,7 @@ async function refreshDailyStatus() {
 }
 
 async function startGame() {
-  const game = await postJson("/api/game/start", {});
+  const game = await postJson("/api/game/start", { practice: Boolean(dailyStatus?.played_today) });
   patient = game;
   pointsSpent = 0;
   renderPatient();
@@ -310,7 +310,9 @@ async function submitDiagnosis() {
   try {
     const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
     // a showcase (practice) run doesn't use up today's game
-    renderDailyStatus({ ...dailyStatus, played_today: !result.practice, streak: result.streak });
+    // a practice/showcase run leaves today's status as it was; the daily game marks today as played
+    renderDailyStatus({ ...dailyStatus, played_today: result.practice ? dailyStatus.played_today : true,
+      streak: result.streak });
     scoreSummary.textContent = result.correct ? "diagnosis correct" : "diagnosis missed";
     setStatus("Session finished");
     renderResultScreen(result, answer, patientName, finishedSession);
@@ -495,8 +497,11 @@ function communicationFeedback(feedback, patientName) {
       <div class="fb-card fb-good"><p class="fb-card-title"><span aria-hidden="true">✓</span>What went well</p>${list(feedback.strengths)}</div>
       <div class="fb-card fb-next"><p class="fb-card-title"><span aria-hidden="true">→</span>Try next time</p>${list(feedback.improvements)}</div>
     </div>
-    ${feedback.patient_perspective ? `<p class="fb-section">How ${escapeHtml(patientName)} felt</p>
-      <p class="patient-view">“${escapeHtml(feedback.patient_perspective)}”<small>${escapeHtml(patientName)}</small></p>` : ""}
+    ${feedback.patient_perspective ? `<figure class="patient-felt">
+      <figcaption>How ${escapeHtml(patientName)} felt</figcaption>
+      <blockquote>${escapeHtml(feedback.patient_perspective)}</blockquote>
+      <p>— ${escapeHtml(patientName)}</p>
+    </figure>` : ""}
     <p class="fb-section">Your consultation</p>`;
 }
 

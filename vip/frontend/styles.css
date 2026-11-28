@@ -57,9 +57,11 @@ h1, h2, p { margin-top: 0; }
 .primary-button { border: 0; background: var(--ink); color: var(--bg); border-radius: var(--r-card); padding: 13px 22px; font-weight: 500; font-size: 15px; }
 
 /* ---------- top bar ---------- */
-.topbar { width: min(1480px, calc(100% - 48px)); margin: 0 auto; padding: 18px 0 6px; display: flex; align-items: center; gap: 12px; }
-.brand { font-weight: 700; letter-spacing: 0.08em; font-size: 15px; margin-right: auto; display: inline-flex; align-items: center; gap: 10px; }
-.brand-mark { width: 30px; height: 30px; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
+/* The top bar spans the whole window: logo always in the top-left corner, actions in the top-right. */
+.topbar { width: 100%; box-sizing: border-box; margin: 0; padding: clamp(12px, 1.4vw, 26px) clamp(16px, 2.4vw, 44px) 6px; display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 700; letter-spacing: 0.08em; font-size: clamp(16px, 1.15vw, 24px); margin-right: auto; display: inline-flex; align-items: center; gap: 0.6em; }
+.brand-mark svg { width: 48%; height: 48%; }
+.brand-mark { width: 1.9em; height: 1.9em; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
 .status { font-size: 13px; color: var(--muted); }
 .status[data-state="error"] { color: var(--cost); }
 .streak-display { color: var(--muted); font-size: 13px; white-space: nowrap; }
@@ -203,19 +205,21 @@ body.docked .scrim { display: none !important; }
 .share-result > p { margin: 6px 0 0 !important; font-size: 12px; }
 
 /* ---------- clues: golden sweep over the words that gave something away ---------- */
+/* A clue in the patient's words: the letters themselves turn metallic gold (no background box),
+   with a shine running through them when it's first found. */
 .clue-mark {
-  color: inherit; border-radius: var(--r-chip); padding: 0 0.12em; margin: 0 -0.04em;
+  background: linear-gradient(100deg, #8a6100 0%, #b07c08 28%, #e9b949 46%, #fff1c2 50%, #e9b949 54%, #b07c08 72%, #8a6100 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--gold-ink);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background-image: linear-gradient(105deg, transparent 40%, var(--shine) 50%, transparent 60%), linear-gradient(var(--gold-soft), var(--gold-soft));
-  background-repeat: no-repeat; background-size: 250% 100%, 100% 100%; background-position: 150% 0, 0 0;
-  box-shadow: inset 0 -2px 0 var(--gold), 0 0 0 transparent;
+  font-weight: 600;
 }
 .clue-mark.fresh { animation: clue-sweep 1.6s cubic-bezier(0.25, 0.7, 0.2, 1) both; }
 @keyframes clue-sweep {
-  0%   { background-size: 250% 100%, 0% 100%;   background-position: 150% 0, 0 0; box-shadow: inset 0 0 0 var(--gold), 0 0 0 transparent; }
-  40%  { background-size: 250% 100%, 100% 100%; background-position: 150% 0, 0 0; box-shadow: inset 0 -2px 0 var(--gold), 0 0 0 transparent; }
-  65%  { box-shadow: inset 0 -2px 0 var(--gold), 0 0 16px var(--gold-glow); }
-  100% { background-size: 250% 100%, 100% 100%; background-position: -50% 0, 0 0; box-shadow: inset 0 -2px 0 var(--gold), 0 0 0 transparent; }
+  0%   { background-position: 0% 0;   filter: drop-shadow(0 0 0 transparent); }
+  55%  { filter: drop-shadow(0 0 6px var(--gold-glow)); }
+  100% { background-position: 100% 0; filter: drop-shadow(0 0 0 transparent); }
 }
 
 .clues-panel .panel-head h2 { display: flex; align-items: center; gap: 8px; }
@@ -345,8 +349,13 @@ body[data-audio="on"] .bars { display: flex; }
 .bd-total { border-bottom: 0; border-top: 2px solid var(--ink); margin-top: -1px; padding: 14px 0; }
 .bd-total span { font-weight: 700; font-size: 16px; }
 .bd-total b { font-size: 26px; color: var(--ink); }
-.patient-view { background: var(--ring-1); border-radius: var(--r-card); padding: 12px 16px; font-size: 15px; font-style: italic; margin: 0; }
-.patient-view small { display: block; font-style: normal; color: var(--muted); margin-top: 4px; }
+/* "How <name> felt": the patient's own words, centred as a quote between the feedback and the score. */
+.patient-felt { margin: 28px auto 30px; max-width: 620px; padding: 18px 28px 16px; text-align: center;
+  background: var(--ring-1); border-radius: var(--r-card); }
+.patient-felt figcaption { font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.patient-felt blockquote { position: relative; margin: 10px 0 0; font-size: 17px; line-height: 1.5; font-style: italic; color: var(--ink); }
+.patient-felt blockquote::before { content: "“"; display: block; font-size: 44px; line-height: 0.6; margin-bottom: 4px; color: var(--accent); font-style: normal; }
+.patient-felt p { margin: 10px 0 0 !important; font-size: 14px; color: var(--muted) !important; }
 .modal.wide .modal-actions { justify-content: center; text-align: center; }
 @media (max-width: 560px) { .scores, .fb-lists { grid-template-columns: 1fr; } }
 .statistics-intro { text-align: center; margin: 8px 0 16px !important; }

@@ -17,6 +17,7 @@ ORIGIN = {"origin": LOCAL_ORIGIN, "X-Device-ID": DEVICE_ID}
 @pytest.fixture(autouse=True)
 def isolate_daily_game_database(tmp_path, monkeypatch):
     monkeypatch.setattr(daily, "DAILY_GAMES_FILE", tmp_path / "daily_games.json")
+    monkeypatch.setattr("vip.backend.app.main.PRACTICE_GAMES_FILE", tmp_path / "practice_games.json")
 
 
 def start(case_id="stable_angina_01"):
@@ -492,11 +493,14 @@ def test_showcase_diagnostics_checks_the_run(monkeypatch):
 def test_showcase_runs_ignore_the_daily_limit_and_keep_the_streak(monkeypatch):
     install_openai_mocks(monkeypatch)
     monkeypatch.setenv("VIP_SHOWCASE", "1")
-    for _ in range(2):  # two patients on the same day: both allowed
+    for run in range(2):  # two patients on the same day: both allowed
         body = start()
         result = client.post("/api/game/finish", headers=ORIGIN,
                              json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
         assert result["practice"] is True and result["streak"] == 0
+        # Luka's statistics work for demo runs too: the second run is compared with the first
+        stats = client.post("/api/game/statistics", headers=ORIGIN, json={"session_id": body["session_id"]})
+        assert stats.status_code == 200 and stats.json()["peer_count"] == run
     status = client.post("/api/game/status", headers=ORIGIN, json={}).json()
     assert status["played_today"] is False and status["streak"] == 0
 
@@ -507,3 +511,33 @@ def test_showcase_runs_ignore_the_daily_limit_and_keep_the_streak(monkeypatch):
     assert "practice" not in result and result["streak"] == 1
     again = client.post("/api/game/start", json={"case_id": "stable_angina_01"}, headers=ORIGIN)
     assert again.status_code == 409
+
+
+def test_after_the_daily_game_you_can_practise_without_touching_the_streak(monkeypatch):
+    install_openai_mocks(monkeypatch)
+    daily_game = start()
+    first = client.post("/api/game/finish", headers=ORIGIN,
+                        json={"session_id": daily_game["session_id"], "diagnosis": "stable angina"}).json()
+    assert first["streak"] == 1 and "practice" not in first
+    # a plain start is still refused, a practice start is allowed
+    refused = client.post("/api/game/start", json={"case_id": "stable_angina_01"}, headers=ORIGIN)
+    assert refused.status_code == 409
+    for _ in range(2):
+        body = client.post("/api/game/start", json={"case_id": "stable_angina_01", "practice": True},
+                           headers=ORIGIN).json()
+        result = client.post("/api/game/finish", headers=ORIGIN,
+                             json={"session_id": body["session_id"], "diagnosis": "flu"}).json()
+        assert result["practice"] is True and result["streak"] == 1
+        stats = client.post("/api/game/statistics", headers=ORIGIN, json={"session_id": body["session_id"]})
+        assert stats.status_code == 200
+    status = client.post("/api/game/status", headers=ORIGIN, json={}).json()
+    assert status["played_today"] is True and status["streak"] == 1   # daily result unchanged
+
+
+def test_practice_flag_before_the_daily_game_still_plays_the_daily_game(monkeypatch):
+    install_openai_mocks(monkeypatch)
+    body = client.post("/api/game/start", json={"case_id": "stable_angina_01", "practice": True},
+                       headers=ORIGIN).json()
+    result = client.post("/api/game/finish", headers=ORIGIN,
+                         json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
+    assert "practice" not in result and result["streak"] == 1
