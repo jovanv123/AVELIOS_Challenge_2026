@@ -69,8 +69,10 @@ def test_voice_turn_in_a_game_feeds_speech_analysis_into_mood(monkeypatch):
         "session_id": body["session_id"], "turn": 1, "t_start_ms": 1000, "t_end_ms": 1800, "history_json": "[]",
     }, files={"audio": ("turn.wav", make_wav(), "audio/wav")})
     assert response.status_code == 200
-    assert calls[0]["model"] == "gpt-audio-1.5"
-    assert session.persona["name"] in calls[1]["messages"][0]["content"]
+    assert any(call["model"] == "gpt-audio-1.5" for call in calls)
+    patient_call = next(call for call in calls if call["model"] != "gpt-audio-1.5")
+    assert session.persona["name"] in patient_call["messages"][0]["content"]
+    assert session.transcript[-1]["speech"]["warmth"] is not None  # analysis filled into the log
     assert session.state.turn == 1
     assert session.state.anxiety < before  # a warm voice calms the patient
 
@@ -84,6 +86,7 @@ def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
             {"fact_id": "F_radiation", "phrase": "down my left arm"},
             {"fact_id": "F_smoking", "phrase": "twenty a day"},       # casing differs: still found
             {"fact_id": "F_family", "phrase": "my dad had a heart attack"},  # misquote: no highlight
+            {"fact_id": "F_allergies", "phrase": "no allergies"},      # not a key fact: no golden clue
             {"fact_id": "examiner_secret", "phrase": "arm"},           # not a case fact: dropped
         ],
     }
@@ -105,7 +108,9 @@ def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
 
     result = client.post("/api/game/finish", headers=ORIGIN,
                          json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
-    assert result["clues_found"] == 3 and result["clues_total"] > 3
+    assert result["clues_found"] == 3 and result["clues_total"] > 3  # golden clues only
+    session = game.get(body["session_id"])
+    assert "F_allergies" in session.clues  # still counted for coverage and consistency
     assert 40 < result["score"] < 100 and result["history_points"] > 0
     assert "Onset" in result["missed_topics"] and "Radiation" not in result["missed_topics"]
 
@@ -192,3 +197,17 @@ def test_long_conversation_is_trimmed_not_rejected_and_early_answers_are_remembe
     assert '"a pack a day"' in sent["latest_student_turn"]["text"]   # early answer reminded
 
     assert len(parse_history(json.dumps(long_history))) == MAX_HISTORY_TURNS  # voice-turn path too
+
+
+def test_only_key_facts_become_golden_clues():
+    from vip.backend.game import clues
+    view = {"facts": [
+        {"id": "F_rad", "topic": "radiation", "lay_text": "Down my left arm."},
+        {"id": "F_allergy", "topic": "allergies", "lay_text": "No allergies."},
+        {"id": "F_probe", "topic": "meds", "disclosure": "on_specific_probe", "lay_text": "I stopped the statin."},
+        {"id": "F_nonsmoker", "topic": "social", "first_answer": "No.", "lay_text": "Smoking: Non-smoker."},
+        {"id": "F_family_none", "topic": "family", "lay_text": "Nothing runs in the family."},
+        {"id": "F_onset", "topic": "onset", "lay_text": "Three months ago.", "key": True},  # author's choice
+    ], "pertinent_negatives": [{"id": "N_rest", "lay_text": "Never at rest."}]}
+    golden = {f for f, info in clues.catalog(view).items() if info["golden"]}
+    assert golden == {"F_rad", "F_probe", "F_onset"}

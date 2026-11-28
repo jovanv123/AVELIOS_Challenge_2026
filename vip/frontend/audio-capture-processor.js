@@ -1,5 +1,5 @@
 class VipAudioCaptureProcessor extends AudioWorkletProcessor {
-  constructor() {
+  constructor(options) {
     super();
     this.blockSize = 2048;
     this.samples = new Float32Array(this.blockSize);
@@ -8,7 +8,8 @@ class VipAudioCaptureProcessor extends AudioWorkletProcessor {
     this.speechActive = false;
     this.loudBlocks = 0;
     this.quietSamples = 0;
-    this.silenceLimit = Math.round(sampleRate * 0.65);
+    const silenceMs = options?.processorOptions?.silenceMs ?? 450;
+    this.silenceLimit = Math.round((sampleRate * silenceMs) / 1000);
     this.port.onmessage = ({ data }) => {
       if (data.type === "set_muted") {
         this.muted = data.muted;

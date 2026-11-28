@@ -118,6 +118,11 @@ def install_openai_mocks(monkeypatch, *, analysis: dict | None = None):
             speech_calls.append(kwargs)
             return type("SpeechResponse", (), {"content": b"fake-mp3"})()
 
+    class FakeTranscriptions:
+        async def create(self, **kwargs):
+            speech_calls.append({"transcription": kwargs})
+            return type("Transcription", (), {"text": analysis["text"]})()
+
     class FakeOpenAIClient:
         def __init__(self, *, api_key: str) -> None:
             assert api_key == "test-key"
@@ -129,7 +134,7 @@ def install_openai_mocks(monkeypatch, *, analysis: dict | None = None):
             self.audio = type(
                 "Audio",
                 (),
-                {"speech": FakeSpeech()},
+                {"speech": FakeSpeech(), "transcriptions": FakeTranscriptions()},
             )()
 
         async def __aenter__(self):
@@ -232,16 +237,24 @@ def test_voice_turn_analyzes_patient_and_speaks_with_returned_style(monkeypatch)
     assert result["patient"]["voice_style"] == "worried"
     assert result["patient"]["voice"] == "marin"
     assert result["patient"]["audio_base64"] == base64.b64encode(b"fake-mp3").decode()
-    assert [call["model"] for call in calls] == ["gpt-audio-1.5", "gpt-4.1-mini"]
+    # transcription and voice analysis run side by side, so the call order is not fixed
+    assert sorted(call["model"] for call in calls) == ["gpt-4.1-mini", "gpt-audio-1.5"]
+    analysis_call = next(call for call in calls if call["model"] == "gpt-audio-1.5")
+    patient_call = next(call for call in calls if call["model"] == "gpt-4.1-mini")
+    transcription = next(call["transcription"] for call in speech_calls if "transcription" in call)
+    assert transcription["model"] == "gpt-4o-mini-transcribe"
+    assert transcription["file"][1] == wav_data
+    speech_calls = [call for call in speech_calls if "transcription" not in call]
 
-    audio_message = calls[0]["messages"][1]["content"][1]["input_audio"]
+    audio_message = analysis_call["messages"][1]["content"][1]["input_audio"]
     assert audio_message == {
         "data": base64.b64encode(wav_data).decode("ascii"),
         "format": "wav",
     }
-    patient_context = json.loads(calls[1]["messages"][1]["content"])
+    patient_context = json.loads(patient_call["messages"][1]["content"])
     assert patient_context["latest_student_turn"]["text"] == STUDENT_TEXT
-    assert patient_context["latest_student_turn"]["speech_analysis"] == result["student"]["speech_analysis"]
+    # the voice analysis no longer holds up the reply: it shapes the patient from the next turn
+    assert patient_context["latest_student_turn"]["speech_analysis"] is None
     assert speech_calls[0]["model"] == "gpt-4o-mini-tts"
     assert speech_calls[0]["voice"] == "marin"
     assert speech_calls[0]["instructions"] == (
