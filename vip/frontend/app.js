@@ -23,6 +23,8 @@ const cluesList = document.querySelector("#clues");
 const cluesEmpty = document.querySelector("#clues-empty");
 const openCluesButton = document.querySelector("#open-clues");
 const settingsButton = document.querySelector("#open-settings");
+// Settings opens from the top bar on the start screen and from the foot of the conversation during an interview.
+const settingsButtons = document.querySelectorAll("#open-settings, #open-settings-side");
 const darkModeToggle = document.querySelector("#dark-mode-toggle");
 const automaticVoiceToggle = document.querySelector("#automatic-voice-toggle");
 let voiceInputMode = localStorage.getItem("vip-voice-input-mode") === "automatic" ? "automatic" : "push-to-talk";
@@ -864,15 +866,15 @@ wideScreen.addEventListener("change", applyDock);
 function closePanels() {
   document.querySelectorAll(".panel").forEach((panel) => { panel.hidden = true; });
   scrim.hidden = true;
-  settingsButton.setAttribute("aria-expanded", "false");
+  settingsButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
 }
 function openPanel(id) {
   closePanels();
   document.querySelector(`#${id}`).hidden = false;
   scrim.hidden = false;
-  settingsButton.setAttribute("aria-expanded", String(id === "settings-panel"));
+  settingsButtons.forEach((button) => button.setAttribute("aria-expanded", String(id === "settings-panel")));
 }
-settingsButton.addEventListener("click", () => openPanel("settings-panel"));
+settingsButtons.forEach((button) => button.addEventListener("click", () => openPanel("settings-panel")));
 document.querySelector("#open-exam").addEventListener("click", () => openPanel("exam-panel"));
 document.querySelector("#open-transcript").addEventListener("click", () => openPanel("transcript-panel"));
 openCluesButton.addEventListener("click", () => openPanel("clues-panel"));
