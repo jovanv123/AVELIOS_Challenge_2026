@@ -404,6 +404,14 @@ async def analyze_student_audio(
     return analysis
 
 
+def patient_reasoning(model: str) -> dict[str, str]:
+    """GPT-5-family models think before answering, which costs latency; a patient reply needs no
+    deliberation, so reasoning is off unless OPENAI_PATIENT_REASONING says otherwise."""
+    if not model.startswith(("gpt-5", "o")):
+        return {}
+    return {"reasoning_effort": os.getenv("OPENAI_PATIENT_REASONING", "none")}
+
+
 async def generate_patient_response(
     client: AsyncOpenAI,
     session_id: str,
@@ -447,6 +455,7 @@ async def generate_patient_response(
         session.turns += 1
     else:
         system_prompt = f"{DEFAULT_PATIENT_INSTRUCTIONS}\n\n{PATIENT_RESPONSE_PROMPT}"
+    patient_model = os.getenv("OPENAI_PATIENT_MODEL", "gpt-4.1")  # fastest model that got every test right
     patient_input = {
         "session_id": session_id,
         "turn": turn,
@@ -458,7 +467,8 @@ async def generate_patient_response(
     }
     try:
         completion = await client.chat.completions.create(
-            model=os.getenv("OPENAI_PATIENT_MODEL", "gpt-4.1-mini"),
+            model=patient_model,
+            **patient_reasoning(patient_model),
             messages=[
                 {
                     "role": "system",
@@ -558,6 +568,29 @@ def elevenlabs_voice_settings(
     }
 
 
+# Eleven v3/v4 act out a leading [tag] instead of reading it. The tag comes from the reply's emotion
+# (which follows the mood engine, see SessionState.tune_delivery); a neutral reply uses its voice
+# style, and a plain calm one gets no tag. Only the voice gets it: the transcript stays clean.
+ELEVENLABS_TAG_MODELS = ("eleven_v3", "eleven_v4")
+ELEVENLABS_EMOTION_TAGS = {
+    "anxious": "nervously", "concerned": "worried", "irritated": "annoyed", "sad": "sadly",
+    "relieved": "relieved", "curious": "curious", "reassured": "reassured",
+}
+ELEVENLABS_STYLE_TAGS = {
+    "hesitant": "hesitantly", "worried": "worried", "frustrated": "frustrated", "soft": "softly",
+    "warm": "warmly", "upbeat": "cheerfully",
+}
+
+
+def elevenlabs_text(patient_response: dict, model_id: str) -> str:
+    text = patient_response["text"]
+    if not model_id.startswith(ELEVENLABS_TAG_MODELS):
+        return text
+    tag = (ELEVENLABS_EMOTION_TAGS.get(patient_response.get("emotion"))
+           or ELEVENLABS_STYLE_TAGS.get(patient_response.get("voice_style")))
+    return f"[{tag}] {text}" if tag else text
+
+
 async def synthesize_with_elevenlabs(
     patient_response: dict,
     session: game.GameSession | None,
@@ -576,9 +609,10 @@ async def synthesize_with_elevenlabs(
         )
 
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{quote(voice_id, safe='')}"
+    model_id = os.getenv("ELEVENLABS_TTS_MODEL", "eleven_v4_turbo")
     payload = {
-        "text": patient_response["text"],
-        "model_id": os.getenv("ELEVENLABS_TTS_MODEL", "eleven_multilingual_v2"),
+        "text": elevenlabs_text(patient_response, model_id),
+        "model_id": model_id,
         "voice_settings": elevenlabs_voice_settings(patient_response, session),
     }
     try:

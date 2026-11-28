@@ -144,10 +144,11 @@ def test_consultation_opens_politely_before_the_personality_shows():
     st = SessionState(sample_persona(CASE, 7), CASE["patient_view"])
     first, second, third, fourth = (st.next_turn(q) for q in
                                     ("Hello", "What brings you in?", "When did it start?", "Does it spread?"))
-    assert "greet them back" in first and "main problem" in first
-    assert "greet them back" in second
+    assert "Start your reply with a short greeting back" in first and "They only greeted you" in first
+    assert "never repeat it back" in first
+    assert "don't greet again" in second and "Reply to exactly what they just said" in second
     assert "still settling in" in third
-    assert "settling in" not in fourth and "greet them back" not in fourth
+    assert "settling in" not in fourth and "Reply to exactly" not in fourth
 
 def test_state_reacts_to_jargon_and_empathy():
     p = sample_persona(CASE, 42)
@@ -214,3 +215,17 @@ def test_a_flat_voice_follows_the_patients_mood():
     state.anxiety, state.irritation = 0.1, 0.0
     persona["archetype"] = "chatty"
     assert state.tune_delivery(flat)["voice_style"] == "upbeat"
+
+
+def test_the_first_reply_greets_and_only_names_the_problem_when_asked():
+    from vip.backend.cases import load_cases
+    from vip.backend.patient import SessionState, sample_persona
+    case = load_cases()["stable_angina_01"]
+    for opener, asks in (("Hello.", False), ("Hi, I'm Dr. Vasic.", False), ("Hello Martin, how are you doing?", False),
+                         ("Good morning, what brings you in today?", True), ("How can I help you?", True),
+                         ("What seems to be the problem?", True)):
+        note = SessionState(sample_persona(case, 1), case["patient_view"]).next_turn(opener)
+        assert "Start your reply with a short greeting back" in note
+        assert ("say only the main problem" in note) is asks, opener
+        assert ("They only greeted you" in note) is (opener in ("Hello.", "Hi, I'm Dr. Vasic.")), opener
+        assert ("They asked how you are" in note) is ("how are you" in opener), opener

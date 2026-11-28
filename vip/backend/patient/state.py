@@ -47,6 +47,14 @@ TOPIC_GROUP = {
     "pmh": "background", "meds": "background", "allergies": "background", "family": "background",
     "social": "life",
 }
+# The doctor asking about the problem itself ("what brings you in?"), as opposed to small talk.
+ASKS_COMPLAINT = re.compile(
+    r"(what brings|brought you|how can i help|what can i do for you|what seems to be|what'?s (wrong|the (problem|matter|issue)|going on)|"
+    r"what is (wrong|the (problem|matter|issue))|tell me (about|what|why)|why (are you|have you come)|reason for|what'?s up|"
+    r"what('?s| is) troubling|problem|complain|symptom)", re.IGNORECASE)
+ASKS_HOW_ARE_YOU = re.compile(
+    r"(how are (you|things)|how'?s it going|how have you been|how do you feel|how are you feeling|how'?re you|you ok(ay)?\b|"
+    r"you doing (ok|okay|well|alright)|how'?s (your day|everything))", re.IGNORECASE)
 SCARY = re.compile(r"\b(heart attack|serious|cancer|emergency|hospital|surgery|operation)\b", re.IGNORECASE)
 
 
@@ -227,17 +235,34 @@ class SessionState:
         return None
 
     # --- the first few turns -----------------------------------------------
-    def _opening_direction(self) -> str | None:
+    def _opening_direction(self, student_text: str = "") -> str | None:
         """A consultation starts like any meeting with a stranger: greet back, then name the problem
         briefly. The personality (chattiness, worry, joking...) builds up over the next turns
         instead of everything pouring out at the first "Hi"."""
+        reserved = ("Don't say your own name unless they ask for it (they already know it, never repeat it "
+                    "back), and don't offer your age, job, family or any story about yourself. Personality "
+                    "shows only faintly for now: polite and a little reserved.")
+        if self.turn == 1:
+            # The very first reply always opens with a greeting, then answers whatever they asked.
+            start = ("These are the doctor's first words to you; you've only just sat down with a doctor you "
+                     "don't know. Start your reply with a short greeting back, in your own words. ")
+            if ASKS_COMPLAINT.search(student_text):
+                return (start + "They asked about your problem, so after the greeting say only the main "
+                        "problem in one or two plain sentences. " + reserved)
+            if ASKS_HOW_ARE_YOU.search(student_text):
+                return (start + "They asked how you are: after the greeting add a few words on how you feel "
+                        "today, without saying why. Don't mention your problem or why you came yet; that "
+                        "comes when they ask. " + reserved)
+            # Just a hello or an introduction: nothing was asked, so there is nothing to answer.
+            return (start + "They only greeted you; they didn't ask you anything. So your whole reply is that "
+                    "greeting, two to five words (you may add something like \"nice to meet you\" if they "
+                    "introduced themselves). Don't say how you are, don't thank them for asking, and don't "
+                    "mention your problem or why you came. " + reserved)
         if self.turn <= OPENING_TURNS:
-            return ("This is the very start of the consultation and you've only just sat down. If the doctor "
-                    "only greets you or introduces themselves, just greet them back politely in a few words "
-                    "(and give your name if asked); don't start on your problem yet. If they ask what brings "
-                    "you in, say only the main problem in one or two short, plain sentences, the way you'd "
-                    "tell a stranger; keep every other detail until they ask. Your personality shows only "
-                    "faintly for now: a little polite and reserved.")
+            return ("This is still the start of the consultation. You've already greeted the doctor, so don't "
+                    "greet again. Reply to exactly what they just said and to nothing else: if they ask what "
+                    "brings you in, say only the main problem in one or two plain sentences. Don't repeat "
+                    "anything you've already said. " + reserved)
         if self.turn <= SETTLING_TURNS:
             return ("You're still settling in: keep answers brief and let your usual personality start to "
                     "show a little more.")
@@ -285,7 +310,7 @@ class SessionState:
                 + ". You never finished that thought. React like a real person would, in your own way; "
                 "if what you didn't get to say matters, you can come back to it later.")
             self.interrupted = None
-        if opening := self._opening_direction():
+        if opening := self._opening_direction(student_text):
             lines.append(opening)
         lines += self._concealment()
         cue = self._volunteer_cue()

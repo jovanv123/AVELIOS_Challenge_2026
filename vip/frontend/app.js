@@ -50,6 +50,11 @@ const RELEASE_TAIL_MS = 120;
 const MIN_HOLD_MS = 250;
 const READY_STATUS = "Hold to talk · or hold Space";
 let isHolding = false;
+// While Space or the talk button is held, the orb's cross stays turned (see .core-cross in styles.css).
+function setHolding(value) {
+  isHolding = value;
+  document.body.dataset.holding = value ? "on" : "off";
+}
 let releasePending = false;
 // Barge-in: the reply now playing (so the student can cut it off) and a promise that settles
 // once the current turn has fully wound down.
@@ -916,7 +921,7 @@ function pressToTalk() {
     return;
   }
   interruptPatient(); // talking over the patient cuts them off where they are
-  isHolding = true;
+  setHolding(true);
   updateMicLabel();
   muteAudioCapture(false);
   beginStudentTurn();
@@ -926,7 +931,7 @@ function releaseToTalk() {
   if (!isHolding) {
     return;
   }
-  isHolding = false;
+  setHolding(false);
   updateMicLabel();
   if (!activeTurn) {
     muteAudioCapture(true);
@@ -954,7 +959,7 @@ function endReleasedTurn() {
 
 // Drop a hold without sending it (tap too short, switched to typing, session ended).
 function cancelHold() {
-  isHolding = false;
+  setHolding(false);
   releasePending = false;
   if (activeTurn) {
     turnNumber -= 1;
@@ -1607,7 +1612,7 @@ function cleanupSession() {
   audioProcessor = undefined;
   microphone?.getTracks().forEach((track) => track.stop());
   microphone = undefined;
-  isHolding = false;
+  setHolding(false);
   releasePending = false;
   playback?.timers.forEach(clearTimeout);
   playback = null;
