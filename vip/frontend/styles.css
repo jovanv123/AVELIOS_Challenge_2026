@@ -306,16 +306,21 @@ body.docked .scrim { display: none !important; }
 .core-cross { position: absolute; inset: 0; pointer-events: none; }
 .core-cross i { position: absolute; left: 50%; top: 50%; background: #ffffff; border-radius: 3px;
   transform: translate(-50%, -50%); transition: transform 0.32s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.22s ease; }
+.core-cross { transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1); }
+body[data-holding="on"] .core-cross { transform: rotate(45deg); }  /* held to talk: the cross turns into an x */
 .core-cross .arm-v { width: 15%; height: 50%; }
 .core-cross .arm-h { width: 50%; height: 15%; }
 body[data-audio="on"] .core-cross .arm-h { transform: translate(-50%, -50%) scaleX(0.12); opacity: 0; }
 body[data-audio="on"] .core-cross .arm-v { transform: translate(-50%, -50%) scale(0.4, 0.9); opacity: 0; transition-delay: 0.06s; }
 body[data-phase="thinking"] .core-cross { animation: cross-think 1.2s ease-in-out infinite; }
 @keyframes cross-think { 50% { transform: rotate(90deg) scale(0.86); } }
-.bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6%;
+.bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4.2%;
   opacity: 0; transform: scaleX(0.2); transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.3, 0.7, 0.3, 1); }
-.bars i { display: block; width: 6%; height: 46%; border-radius: 99px; background: #ffffff; transform: scaleY(0.15); transition: transform 0.07s linear; }
+.bars i { display: block; width: 5%; height: 40%; border-radius: 99px; background: #ffffff; transform: scaleY(0.15); transition: transform 0.07s linear; }
 body[data-audio="on"] .bars { opacity: 1; transform: none; transition-delay: 0.08s; }
+/* the bars stay inside the circle: about 60% of its width, the outer ones shorter, like a waveform */
+.bars i:nth-child(1), .bars i:nth-child(7) { height: 24%; }
+.bars i:nth-child(2), .bars i:nth-child(6) { height: 32%; }
 @media (prefers-reduced-motion: reduce) { .core-cross, .core-cross i, .bars { animation: none !important; transition: none !important; } }
 
 /* ---------- message stack (LIFO): newest big at the bottom, older pushed up and fading ---------- */

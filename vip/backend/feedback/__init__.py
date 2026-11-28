@@ -79,7 +79,8 @@ SCHEMA = {
 
 
 def model_name() -> str:
-    return os.getenv("OPENAI_FEEDBACK_MODEL") or os.getenv("OPENAI_PATIENT_MODEL", "gpt-4.1-mini")
+    # not on the live path (it runs while the result screen loads), so the strongest model
+    return os.getenv("OPENAI_FEEDBACK_MODEL", "gpt-5.5")
 
 
 def build_input(session: Any) -> dict[str, Any]:
@@ -135,9 +136,13 @@ async def communication_feedback(client: Any, session: Any) -> dict[str, Any] | 
     """Score the consultation's communication; None when the student never said anything."""
     if not session.transcript:
         return None
+    model = model_name()
+    # GPT-5-family models take no temperature; with function tools this endpoint needs reasoning "none"
+    sampling = ({"reasoning_effort": os.getenv("OPENAI_FEEDBACK_REASONING", "none")} if model.startswith(("gpt-5", "o"))
+                else {"temperature": 0})
     completion = await client.chat.completions.create(
-        model=model_name(),
-        temperature=0,
+        model=model,
+        **sampling,
         messages=[
             {"role": "system", "content": PROMPT},
             {"role": "user", "content": json.dumps(build_input(session), ensure_ascii=False)},

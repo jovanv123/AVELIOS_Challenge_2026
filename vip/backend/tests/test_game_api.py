@@ -174,6 +174,7 @@ def test_elevenlabs_tts_uses_patient_demographics_and_style(monkeypatch):
     monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
     monkeypatch.setenv("ELEVENLABS_API_KEY", "test-elevenlabs-key")
     monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fallback-voice")
+    monkeypatch.setenv("ELEVENLABS_TTS_MODEL", "eleven_flash_v2_5")  # no emotion tags on this model
     body = start("stable_angina_01")
     session = game.get(body["session_id"])
     session.persona["archetype"] = "chatty"
@@ -558,3 +559,15 @@ def test_the_total_score_is_history_diagnosis_communication_minus_exams():
     assert result["points"]["communication"] == 20
     assert result["score"] == sum(result["points"].values())
     assert game.add_communication(dict(result), 100)["score"] <= 100
+
+
+def test_eleven_v4_acts_out_the_reply_emotion_with_a_tag_but_the_transcript_stays_clean():
+    from vip.backend.app.main import elevenlabs_text
+    worried = {"text": "Is it my heart?", "emotion": "anxious", "voice_style": "worried"}
+    assert elevenlabs_text(worried, "eleven_v4_turbo") == "[nervously] Is it my heart?"
+    assert elevenlabs_text({**worried, "emotion": "irritated"}, "eleven_v3_conversational").startswith("[annoyed] ")
+    # neutral: the voice style decides; plain calm gets nothing
+    assert elevenlabs_text({"text": "Hi.", "emotion": "neutral", "voice_style": "soft"}, "eleven_v4") == "[softly] Hi."
+    assert elevenlabs_text({"text": "Hi.", "emotion": "neutral", "voice_style": "calm"}, "eleven_v4_turbo") == "Hi."
+    # older models would read a tag out loud, so they never get one
+    assert elevenlabs_text(worried, "eleven_flash_v2_5") == "Is it my heart?"
