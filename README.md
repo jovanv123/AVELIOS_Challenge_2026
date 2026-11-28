@@ -72,6 +72,8 @@ exposing the API-key-backed voice-turn and text-turn endpoints publicly.
    speech. Never put the key in frontend files or paste it into chat. The
    `.env` file is git-ignored. Save `.env` and any edited case, configuration,
    or persona files as UTF-8, including on Windows.
+   To use ElevenLabs for patient speech instead, set `TTS_PROVIDER=elevenlabs`,
+   add `ELEVENLABS_API_KEY`, and configure the voice IDs described below.
    OpenAI currently lists `gpt-4o-mini-tts` for shutdown on January 6, 2027, so
    keep `OPENAI_TTS_MODEL` configurable and replace it before that date.
 
@@ -99,9 +101,26 @@ The voice turn passes through three backend stages: `gpt-audio-1.5` analyzes the
 student's WAV and produces the verbatim transcript plus observable language and
 voice metadata; `gpt-4.1-mini` receives that transcript, metadata, and
 conversation history and returns patient text with `emotion` and `voice_style`;
-`gpt-4o-mini-tts` speaks the reply using the returned style. The analysis,
+the configured TTS provider speaks the reply using the returned style. With
+the default `TTS_PROVIDER=openai`, this is `gpt-4o-mini-tts`. The analysis,
 patient response, and TTS run sequentially, so their combined latency is
 visible in the end-of-turn-to-first-audio measurement.
+
+### ElevenLabs patient voice output
+
+Set `TTS_PROVIDER=elevenlabs` and `ELEVENLABS_API_KEY` in the root `.env`.
+ElevenLabs voice IDs come from your account's voice library; the app does not
+guess IDs from a voice's name or metadata. Configure
+`ELEVENLABS_VOICE_ID_M_YOUNGER`, `ELEVENLABS_VOICE_ID_M_OLDER`,
+`ELEVENLABS_VOICE_ID_F_YOUNGER`, and `ELEVENLABS_VOICE_ID_F_OLDER` to select
+voices for game patients (the age-band boundary is 55). `ELEVENLABS_VOICE_ID`
+is the fallback for an unconfigured demographic bucket and for non-game
+sessions. The selected ID stays fixed for that patient session.
+
+Patient archetypes influence ElevenLabs' style setting, the LLM's per-turn
+`voice_style` controls stability/style, and the sampled persona speaking rate
+controls speed. Speech analysis and patient response generation still use
+OpenAI; only the audio synthesis provider changes.
 
 The browser retains only the current turn's microphone samples in memory,
 including a short pre-roll. Raw student audio is sent to OpenAI for analysis,

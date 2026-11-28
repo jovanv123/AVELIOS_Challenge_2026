@@ -1,9 +1,13 @@
 {
   "case_id": "stable_angina_01",
   "title": "Exertional chest tightness",
-  "age_range": [55, 68],
-  "sex": ["M"],
-
+  "age_range": [
+    55,
+    68
+  ],
+  "sex": [
+    "M"
+  ],
   "patient_view": {
     "chief_complaint_lay": "My chest gets tight when I go up the stairs or walk fast, and it goes away when I stop.",
     "facts": [
@@ -179,27 +183,92 @@
       }
     ],
     "pertinent_negatives": [
-      { "id": "N_rest_pain", "topic": "timing", "lay_text": "It never comes on when I'm sitting or resting, and it has never woken me up at night." },
-      { "id": "N_crescendo", "topic": "timing", "lay_text": "It's not getting more frequent, it's not lasting longer, and it doesn't come on with less effort than before." },
-      { "id": "N_prolonged", "topic": "timing", "lay_text": "It has never lasted more than about five minutes." },
-      { "id": "N_syncope", "topic": "assoc_symptoms", "lay_text": "I've never fainted or nearly fainted, no dizzy spells." },
-      { "id": "N_autonomic", "topic": "assoc_symptoms", "lay_text": "No sweating, no feeling sick, no vomiting with it." },
-      { "id": "N_palpitations", "topic": "assoc_symptoms", "lay_text": "My heart doesn't race or skip beats." },
-      { "id": "N_dyspnoea_rest", "topic": "assoc_symptoms", "lay_text": "I'm not short of breath at rest, I can lie flat in bed fine, and my ankles aren't swollen." },
-      { "id": "N_pleuritic", "topic": "character", "lay_text": "It doesn't hurt more when I breathe in deeply, cough, move, or press on my chest." },
-      { "id": "N_reflux", "topic": "character", "lay_text": "No burning, no sour taste in my mouth, it's not worse lying down, and I haven't tried antacids." },
-      { "id": "N_pe", "topic": "ros", "lay_text": "No calf pain or swollen leg, no long trips or operations recently, I haven't coughed up blood." },
-      { "id": "N_infection", "topic": "ros", "lay_text": "No fever, no cough, no cold recently." },
-      { "id": "N_trauma", "topic": "ros", "lay_text": "I haven't injured my chest or strained anything." },
-      { "id": "N_claudication", "topic": "ros", "lay_text": "My legs don't hurt when I walk." },
-      { "id": "N_weight_loss", "topic": "ros", "lay_text": "I haven't lost any weight without trying." }
+      {
+        "id": "N_rest_pain",
+        "topic": "timing",
+        "lay_text": "It never comes on when I'm sitting or resting, and it has never woken me up at night."
+      },
+      {
+        "id": "N_crescendo",
+        "topic": "timing",
+        "lay_text": "It's not getting more frequent, it's not lasting longer, and it doesn't come on with less effort than before."
+      },
+      {
+        "id": "N_prolonged",
+        "topic": "timing",
+        "lay_text": "It has never lasted more than about five minutes."
+      },
+      {
+        "id": "N_syncope",
+        "topic": "assoc_symptoms",
+        "lay_text": "I've never fainted or nearly fainted, no dizzy spells."
+      },
+      {
+        "id": "N_autonomic",
+        "topic": "assoc_symptoms",
+        "lay_text": "No sweating, no feeling sick, no vomiting with it."
+      },
+      {
+        "id": "N_palpitations",
+        "topic": "assoc_symptoms",
+        "lay_text": "My heart doesn't race or skip beats."
+      },
+      {
+        "id": "N_dyspnoea_rest",
+        "topic": "assoc_symptoms",
+        "lay_text": "I'm not short of breath at rest, I can lie flat in bed fine, and my ankles aren't swollen."
+      },
+      {
+        "id": "N_pleuritic",
+        "topic": "character",
+        "lay_text": "It doesn't hurt more when I breathe in deeply, cough, move, or press on my chest."
+      },
+      {
+        "id": "N_reflux",
+        "topic": "character",
+        "lay_text": "No burning, no sour taste in my mouth, it's not worse lying down, and I haven't tried antacids."
+      },
+      {
+        "id": "N_pe",
+        "topic": "ros",
+        "lay_text": "No calf pain or swollen leg, no long trips or operations recently, I haven't coughed up blood."
+      },
+      {
+        "id": "N_infection",
+        "topic": "ros",
+        "lay_text": "No fever, no cough, no cold recently."
+      },
+      {
+        "id": "N_trauma",
+        "topic": "ros",
+        "lay_text": "I haven't injured my chest or strained anything."
+      },
+      {
+        "id": "N_claudication",
+        "topic": "ros",
+        "lay_text": "My legs don't hurt when I walk."
+      },
+      {
+        "id": "N_weight_loss",
+        "topic": "ros",
+        "lay_text": "I haven't lost any weight without trying."
+      }
     ],
     "unknown_default": "deny_or_unsure"
   },
-
   "examiner_view": {
     "diagnosis": "Stable angina pectoris (chronic coronary syndrome), CCS class II",
-    "diagnosis_accept": ["stable angina", "angina pectoris", "angina", "chronic coronary syndrome", "coronary artery disease", "ischaemic heart disease", "ischemic heart disease", "CAD", "IHD"],
+    "diagnosis_accept": [
+      "stable angina",
+      "angina pectoris",
+      "angina",
+      "chronic coronary syndrome",
+      "coronary artery disease",
+      "ischaemic heart disease",
+      "ischemic heart disease",
+      "CAD",
+      "IHD"
+    ],
     "differential": [
       "Acute coronary syndrome / unstable angina",
       "Gastro-oesophageal reflux / oesophageal spasm",
@@ -228,48 +297,344 @@
       "Smoking cessation and lifestyle advice"
     ],
     "next_steps_accept": {
-      "ecg": ["ECG", "EKG", "electrocardiogram", "heart tracing"],
-      "bloods": ["blood test", "FBC", "full blood count", "lipid", "cholesterol test", "HbA1c", "sugar test", "kidney function", "TSH"],
-      "gtn": ["GTN", "nitroglycerin", "nitrate spray", "glyceryl trinitrate"],
-      "safety_net": ["call 112", "call 999", "call 911", "emergency", "ambulance", "if it lasts more than", "if it happens at rest"],
-      "secondary_prevention": ["aspirin", "statin", "beta-blocker", "bisoprolol", "atenolol", "calcium channel blocker", "amlodipine"],
-      "referral": ["cardiology", "cardiologist", "chest pain clinic", "CT coronary", "CT angiography", "stress test", "exercise test", "stress echo", "angiogram"],
-      "smoking": ["stop smoking", "quit smoking", "smoking cessation", "nicotine replacement"]
+      "ecg": [
+        "ECG",
+        "EKG",
+        "electrocardiogram",
+        "heart tracing"
+      ],
+      "bloods": [
+        "blood test",
+        "FBC",
+        "full blood count",
+        "lipid",
+        "cholesterol test",
+        "HbA1c",
+        "sugar test",
+        "kidney function",
+        "TSH"
+      ],
+      "gtn": [
+        "GTN",
+        "nitroglycerin",
+        "nitrate spray",
+        "glyceryl trinitrate"
+      ],
+      "safety_net": [
+        "call 112",
+        "call 999",
+        "call 911",
+        "emergency",
+        "ambulance",
+        "if it lasts more than",
+        "if it happens at rest"
+      ],
+      "secondary_prevention": [
+        "aspirin",
+        "statin",
+        "beta-blocker",
+        "bisoprolol",
+        "atenolol",
+        "calcium channel blocker",
+        "amlodipine"
+      ],
+      "referral": [
+        "cardiology",
+        "cardiologist",
+        "chest pain clinic",
+        "CT coronary",
+        "CT angiography",
+        "stress test",
+        "exercise test",
+        "stress echo",
+        "angiogram"
+      ],
+      "smoking": [
+        "stop smoking",
+        "quit smoking",
+        "smoking cessation",
+        "nicotine replacement"
+      ]
     },
     "checklist": [
-      { "id": "C_open_q",        "item": "Opens with an open question about the problem",                     "weight": 1, "section": "history", "facts": ["F_chief"] },
-      { "id": "C_onset",         "item": "Asks onset / when it started",                                       "weight": 2, "section": "history", "facts": ["F_onset"] },
-      { "id": "C_character",     "item": "Asks character of the pain",                                         "weight": 2, "section": "history", "facts": ["F_chief"] },
-      { "id": "C_location",      "item": "Asks location",                                                      "weight": 1, "section": "history", "facts": ["F_location"] },
-      { "id": "C_radiation",     "item": "Asks about radiation (arm, jaw, neck, back)",                        "weight": 2, "section": "history", "facts": ["F_radiation"] },
-      { "id": "C_duration",      "item": "Asks how long each episode lasts",                                   "weight": 2, "section": "history", "facts": ["F_duration", "N_prolonged"] },
-      { "id": "C_frequency",     "item": "Asks frequency and whether it is changing",                          "weight": 2, "section": "history", "facts": ["F_frequency"] },
-      { "id": "C_triggers",      "item": "Asks what brings it on (exertion, cold, meals, emotion)",            "weight": 2, "section": "history", "facts": ["F_triggers"] },
-      { "id": "C_relief",        "item": "Asks what relieves it",                                              "weight": 2, "section": "history", "facts": ["F_relief"] },
-      { "id": "C_severity",      "item": "Asks severity (e.g. 0-10 scale)",                                    "weight": 1, "section": "history", "facts": ["F_severity"] },
-      { "id": "C_assoc",         "item": "Asks associated symptoms (breathlessness, sweating, nausea)",        "weight": 2, "section": "history", "facts": ["F_breathless_exertion", "N_autonomic"] },
-      { "id": "C_rf_rest",       "item": "Red flag: asks about pain at rest / at night",                       "weight": 3, "section": "history", "red_flag": true, "facts": ["N_rest_pain"] },
-      { "id": "C_rf_crescendo",  "item": "Red flag: asks whether it is getting worse / more frequent",         "weight": 3, "section": "history", "red_flag": true, "facts": ["N_crescendo", "F_frequency"] },
-      { "id": "C_rf_syncope",    "item": "Red flag: asks about fainting / dizziness",                          "weight": 2, "section": "history", "red_flag": true, "facts": ["N_syncope"] },
-      { "id": "C_rf_hf",         "item": "Red flag: asks breathlessness at rest / lying flat / ankle swelling","weight": 2, "section": "history", "red_flag": true, "facts": ["N_dyspnoea_rest"] },
-      { "id": "C_ddx_pleuritic", "item": "Excludes pleuritic / positional / chest wall pain",                  "weight": 1, "section": "history", "facts": ["N_pleuritic", "N_trauma"] },
-      { "id": "C_ddx_reflux",    "item": "Asks about reflux symptoms",                                         "weight": 1, "section": "history", "facts": ["N_reflux"] },
-      { "id": "C_ddx_pe",        "item": "Asks about PE risk (leg swelling, travel, surgery, haemoptysis)",    "weight": 1, "section": "history", "facts": ["N_pe"] },
-      { "id": "C_pmh",           "item": "Asks past medical history (finds hypertension and cholesterol)",     "weight": 2, "section": "history", "facts": ["F_htn", "F_cholesterol"] },
-      { "id": "C_diabetes",      "item": "Asks specifically about diabetes",                                   "weight": 1, "section": "history", "facts": ["F_sugar"] },
-      { "id": "C_meds",          "item": "Takes a drug history with names / doses",                            "weight": 2, "section": "history", "facts": ["F_meds", "F_otc"] },
-      { "id": "C_adherence",     "item": "Checks adherence and finds the stopped statin",                      "weight": 2, "section": "history", "facts": ["F_adherence", "F_statin_stopped"] },
-      { "id": "C_allergies",     "item": "Asks about allergies",                                               "weight": 1, "section": "history", "facts": ["F_allergies"] },
-      { "id": "C_family",        "item": "Asks family history and finds premature heart disease",              "weight": 2, "section": "history", "facts": ["F_family"] },
-      { "id": "C_smoking",       "item": "Quantifies smoking (pack-years)",                                    "weight": 2, "section": "history", "facts": ["F_smoking"] },
-      { "id": "C_alcohol",       "item": "Quantifies alcohol (units / drinks per week)",                       "weight": 1, "section": "history", "facts": ["F_alcohol"] },
-      { "id": "C_lifestyle",     "item": "Asks about exercise / diet",                                         "weight": 1, "section": "history", "facts": ["F_activity_diet"] },
-      { "id": "C_ice",           "item": "Explores the patient's ideas, concerns and expectations",            "weight": 2, "section": "history", "facts": ["F_ice"] }
+      {
+        "id": "C_open_q",
+        "item": "Opens with an open question about the problem",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_chief"
+        ]
+      },
+      {
+        "id": "C_onset",
+        "item": "Asks onset / when it started",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_onset"
+        ]
+      },
+      {
+        "id": "C_character",
+        "item": "Asks character of the pain",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_chief"
+        ]
+      },
+      {
+        "id": "C_location",
+        "item": "Asks location",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_location"
+        ]
+      },
+      {
+        "id": "C_radiation",
+        "item": "Asks about radiation (arm, jaw, neck, back)",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_radiation"
+        ]
+      },
+      {
+        "id": "C_duration",
+        "item": "Asks how long each episode lasts",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_duration",
+          "N_prolonged"
+        ]
+      },
+      {
+        "id": "C_frequency",
+        "item": "Asks frequency and whether it is changing",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_frequency"
+        ]
+      },
+      {
+        "id": "C_triggers",
+        "item": "Asks what brings it on (exertion, cold, meals, emotion)",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_triggers"
+        ]
+      },
+      {
+        "id": "C_relief",
+        "item": "Asks what relieves it",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_relief"
+        ]
+      },
+      {
+        "id": "C_severity",
+        "item": "Asks severity (e.g. 0-10 scale)",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_severity"
+        ]
+      },
+      {
+        "id": "C_assoc",
+        "item": "Asks associated symptoms (breathlessness, sweating, nausea)",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_breathless_exertion",
+          "N_autonomic"
+        ]
+      },
+      {
+        "id": "C_rf_rest",
+        "item": "Red flag: asks about pain at rest / at night",
+        "weight": 3,
+        "section": "history",
+        "red_flag": true,
+        "facts": [
+          "N_rest_pain"
+        ]
+      },
+      {
+        "id": "C_rf_crescendo",
+        "item": "Red flag: asks whether it is getting worse / more frequent",
+        "weight": 3,
+        "section": "history",
+        "red_flag": true,
+        "facts": [
+          "N_crescendo",
+          "F_frequency"
+        ]
+      },
+      {
+        "id": "C_rf_syncope",
+        "item": "Red flag: asks about fainting / dizziness",
+        "weight": 2,
+        "section": "history",
+        "red_flag": true,
+        "facts": [
+          "N_syncope"
+        ]
+      },
+      {
+        "id": "C_rf_hf",
+        "item": "Red flag: asks breathlessness at rest / lying flat / ankle swelling",
+        "weight": 2,
+        "section": "history",
+        "red_flag": true,
+        "facts": [
+          "N_dyspnoea_rest"
+        ]
+      },
+      {
+        "id": "C_ddx_pleuritic",
+        "item": "Excludes pleuritic / positional / chest wall pain",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "N_pleuritic",
+          "N_trauma"
+        ]
+      },
+      {
+        "id": "C_ddx_reflux",
+        "item": "Asks about reflux symptoms",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "N_reflux"
+        ]
+      },
+      {
+        "id": "C_ddx_pe",
+        "item": "Asks about PE risk (leg swelling, travel, surgery, haemoptysis)",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "N_pe"
+        ]
+      },
+      {
+        "id": "C_pmh",
+        "item": "Asks past medical history (finds hypertension and cholesterol)",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_htn",
+          "F_cholesterol"
+        ]
+      },
+      {
+        "id": "C_diabetes",
+        "item": "Asks specifically about diabetes",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_sugar"
+        ]
+      },
+      {
+        "id": "C_meds",
+        "item": "Takes a drug history with names / doses",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_meds",
+          "F_otc"
+        ]
+      },
+      {
+        "id": "C_adherence",
+        "item": "Checks adherence and finds the stopped statin",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_adherence",
+          "F_statin_stopped"
+        ]
+      },
+      {
+        "id": "C_allergies",
+        "item": "Asks about allergies",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_allergies"
+        ]
+      },
+      {
+        "id": "C_family",
+        "item": "Asks family history and finds premature heart disease",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_family"
+        ]
+      },
+      {
+        "id": "C_smoking",
+        "item": "Quantifies smoking (pack-years)",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_smoking"
+        ]
+      },
+      {
+        "id": "C_alcohol",
+        "item": "Quantifies alcohol (units / drinks per week)",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_alcohol"
+        ]
+      },
+      {
+        "id": "C_lifestyle",
+        "item": "Asks about exercise / diet",
+        "weight": 1,
+        "section": "history",
+        "facts": [
+          "F_activity_diet"
+        ]
+      },
+      {
+        "id": "C_ice",
+        "item": "Explores the patient's ideas, concerns and expectations",
+        "weight": 2,
+        "section": "history",
+        "facts": [
+          "F_ice"
+        ]
+      }
     ],
     "reasoning_key": {
-      "must_mention_differentials": ["Acute coronary syndrome / unstable angina"],
-      "must_order": ["ecg", "referral"],
-      "should_order": ["bloods", "gtn", "secondary_prevention", "smoking"],
+      "must_mention_differentials": [
+        "Acute coronary syndrome / unstable angina"
+      ],
+      "must_order": [
+        "ecg",
+        "referral"
+      ],
+      "should_order": [
+        "bloods",
+        "gtn",
+        "secondary_prevention",
+        "smoking"
+      ],
       "must_safety_net": true,
       "inappropriate": [
         "sending the patient to the emergency department as if this were an acute coronary syndrome",
@@ -277,6 +642,34 @@
         "routine troponin with no recent or ongoing pain"
       ]
     },
-    "author_notes": "Onset set to ~3 months with an unchanged pattern: new-onset angina within the last few weeks would count as unstable angina (ACS) under ESC/NICE definitions, which changes the correct management. Father's MI at 52 = premature CAD in a first-degree male relative (<55). Smoking: 20/day since age 17 ≈ (age − 17) pack-years, i.e. 38–51 across the 55–68 age range. Alcohol ≈ 20–25 beers/week ≈ 40–50 UK units. Statin intolerance (myalgia) is a realistic adherence trap. Medical content to be reviewed by an Avelios mentor."
+    "author_notes": "Onset set to ~3 months with an unchanged pattern: new-onset angina within the last few weeks would count as unstable angina (ACS) under ESC/NICE definitions, which changes the correct management. Father's MI at 52 = premature CAD in a first-degree male relative (<55). Smoking: 20/day since age 17 ≈ (age − 17) pack-years, i.e. 38–51 across the 55–68 age range. Alcohol ≈ 20–25 beers/week ≈ 40–50 UK units. Statin intolerance (myalgia) is a realistic adherence trap. Medical content to be reviewed by an Avelios mentor.",
+    "exam": {
+      "vitals": {
+        "bp": "152/94",
+        "hr": 78,
+        "rr": 15,
+        "temp_c": 36.8,
+        "spo2": 97,
+        "bmi": 30.5
+      },
+      "findings": [
+        "heart sounds normal, no murmur",
+        "chest clear",
+        "no ankle oedema",
+        "chest wall not tender"
+      ]
+    },
+    "tests": {
+      "ecg_rest": "sinus rhythm, no ischaemic changes",
+      "bloods": {
+        "total_cholesterol_mmol_l": 6.9,
+        "ldl_mmol_l": 4.6,
+        "hba1c_percent": 6.1,
+        "hb_g_dl": 14.8,
+        "creatinine_umol_l": 88,
+        "tsh": "normal"
+      },
+      "ct_coronary_angiography": "60-70% stenosis of proximal LAD"
+    }
   }
 }

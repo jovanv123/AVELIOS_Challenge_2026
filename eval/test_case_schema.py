@@ -57,6 +57,18 @@ def test_exam_and_tests_complete():
     assert not bad, "\n".join(bad)
 
 
+def test_hand_written_cases_complete():
+    """data/cases/*.json (old full format) also need vitals, findings and tests — the game picks cases at random."""
+    bad = []
+    for p in sorted((DATA / "cases").glob("*.json")):
+        ev = json.loads(p.read_text(encoding="utf-8"))["examiner_view"]
+        exam, tests = ev.get("exam") or {}, ev.get("tests") or {}
+        missing = [v for v in ("temp_c", "hr", "bp", "rr", "spo2") if v not in exam.get("vitals", {})]
+        if missing or not exam.get("findings") or not tests:
+            bad.append(f"{p.name}: missing vitals {missing}, findings {len(exam.get('findings', []))}, tests {len(tests)}")
+    assert not bad, "\n".join(bad)
+
+
 def test_no_diagnosis_leak():
     """The diagnosis must not appear in the complaint or symptom description.
     (Family history / past history may legitimately mention it, e.g. 'mother has migraines'.)"""
