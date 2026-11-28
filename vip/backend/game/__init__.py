@@ -271,23 +271,38 @@ def diagnosis_correct(case: dict[str, Any], answer: str) -> bool:
     return any(n in answer or (len(answer) >= 6 and answer in n) for n in names)
 
 
-HISTORY_POINTS = 60
-DIAGNOSIS_POINTS = 40
+# One total out of 100, made of parts that add up on the result screen:
+#   history taking (weighted clue coverage) 45 + correct diagnosis 30 + communication 25 - exam costs
+HISTORY_POINTS = 45
+DIAGNOSIS_POINTS = 30
+COMMUNICATION_POINTS = 25
+
+
+def _total(points: dict[str, int]) -> int:
+    return max(0, min(100, sum(points.values())))
 
 
 def finish(session: GameSession, diagnosis: str) -> dict[str, Any]:
     """Placeholder result until Nikola's score_session() exists.
 
-    Score out of 100: weighted clue coverage (60) + correct diagnosis (40) - points spent on exams.
+    `points` holds each part of the score (exams negative); `score` is their sum, out of 100.
+    Communication is added by add_communication() once the feedback model has scored it.
     """
     correct = diagnosis_correct(session.case, diagnosis)
     found = clues.summary(session.clues, session.case["patient_view"], session.case.get("examiner_view"))
-    history = round(HISTORY_POINTS * found["coverage"])
-    score = max(0, history + (DIAGNOSIS_POINTS if correct else 0) - session.spent)
+    points = {
+        "history": round(HISTORY_POINTS * found["coverage"]),
+        "diagnosis": DIAGNOSIS_POINTS if correct else 0,
+        "communication": 0,
+        "exams": -session.spent,
+    }
     session.finished = {
         "correct": correct,
-        "score": score,
-        "history_points": history,
+        "score": _total(points),
+        "points": points,
+        "points_max": {"history": HISTORY_POINTS, "diagnosis": DIAGNOSIS_POINTS,
+                       "communication": COMMUNICATION_POINTS},
+        "history_points": points["history"],
         "clues_found": found["found"],
         "clues_total": found["total"],
         "missed_topics": found["missed_topics"],
@@ -297,3 +312,12 @@ def finish(session: GameSession, diagnosis: str) -> dict[str, Any]:
         "questions": session.turns,
     }
     return session.finished
+
+
+def add_communication(result: dict[str, Any], overall: int | None) -> dict[str, Any]:
+    """Fold the communication score (0-100 from the feedback model) into the total."""
+    points = dict(result["points"])
+    points["communication"] = round(COMMUNICATION_POINTS * max(0, min(100, overall or 0)) / 100)
+    result["points"] = points
+    result["score"] = _total(points)
+    return result

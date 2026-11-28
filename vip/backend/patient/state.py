@@ -153,6 +153,39 @@ class SessionState:
             parts.append("a bit impatient")
         return ", ".join(parts)
 
+    # How each personality sounds when nothing in particular is going on (emotion, voice_style).
+    RESTING_VOICE = {
+        "anxious": ("concerned", "hesitant"), "chatty": ("neutral", "upbeat"),
+        "downplayer": ("neutral", "matter_of_fact"), "stoic": ("neutral", "calm"),
+        "irritable": ("irritated", "matter_of_fact"), "embarrassed": ("neutral", "soft"),
+        "researcher": ("curious", "matter_of_fact"),
+    }
+    FLAT_STYLES = {"calm", "matter_of_fact"}
+
+    def voice_for_mood(self) -> tuple[str, str]:
+        """The emotion and voice style the current mood calls for."""
+        if self.irritation >= 0.5:
+            return "irritated", "frustrated"
+        if self.anxiety >= 0.65:
+            return "anxious", "worried"
+        if self.irritation >= 0.25:
+            return "irritated", "matter_of_fact"
+        if self.anxiety >= 0.35:
+            return "concerned", "hesitant"
+        return self.RESTING_VOICE.get(self.persona.get("archetype"), ("neutral", "calm"))
+
+    def tune_delivery(self, response: dict[str, Any]) -> dict[str, Any]:
+        """The patient model nearly always answers "neutral"/"calm", which makes every voice flat.
+        A deliberate choice (relieved, sad, curious...) is kept; a flat one follows the mood."""
+        emotion, style = response.get("emotion"), response.get("voice_style")
+        if emotion != "neutral":
+            return response
+        mood_emotion, mood_style = self.voice_for_mood()
+        tuned = {**response, "emotion": mood_emotion}
+        if style in self.FLAT_STYLES:
+            tuned["voice_style"] = mood_style
+        return tuned
+
     def tts_emotion(self) -> str:
         if self.irritation >= 0.5:
             return "annoyed"
