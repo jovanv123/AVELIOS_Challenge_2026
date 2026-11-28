@@ -31,6 +31,15 @@ EMPATHY = re.compile(
     r"that sounds (hard|difficult|worrying|scary|frightening)|thank you for)",
     re.IGNORECASE,
 )
+# Facts that belong to the same subject: an afterthought must stay on the subject just talked about.
+TOPIC_GROUP = {
+    "character": "complaint", "location": "complaint", "severity": "complaint", "radiation": "complaint",
+    "onset": "timing", "timing": "timing",
+    "triggers": "modifiers", "relief": "modifiers",
+    "assoc_symptoms": "other_symptoms", "ros": "other_symptoms",
+    "pmh": "background", "meds": "background", "allergies": "background", "family": "background",
+    "social": "life",
+}
 SCARY = re.compile(r"\b(heart attack|serious|cancer|emergency|hospital|surgery|operation)\b", re.IGNORECASE)
 
 
@@ -46,6 +55,8 @@ class SessionState:
     irritation: float = field(init=False)
     disclosed: set[str] = field(default_factory=set)
     said: dict[str, str] = field(default_factory=dict)  # fact id -> the words the patient used for it
+    last_groups: set[str] = field(default_factory=set)  # topic groups the last reply talked about
+    offered: str | None = None                          # fact offered as an afterthought this turn
     volunteered: set[str] = field(default_factory=set)
     improv_memory: list[str] = field(default_factory=list)
     turn: int = 0
@@ -128,14 +139,31 @@ class SessionState:
         if phrase and fact_id not in self.said:
             self.said[fact_id] = phrase  # the patient's own words, repeated back so early answers survive history trimming
 
-    def _volunteer_cue(self) -> str | None:
-        """Openness roll. Only on_question facts can be volunteered, never on_specific_probe."""
-        if self.turn < 2 or self.rng.random() >= self.persona["traits"]["openness"]:
+    def note_reply(self, fact_ids: list[str], volunteered: bool) -> None:
+        """After each reply: which facts it talked about (sets the current topic) and whether the
+        patient actually added the offered extra fact (the model can veto it when it doesn't fit)."""
+        topics = {f["id"]: f.get("topic") for f in self.patient_view.get("facts", [])}
+        self.last_groups = {TOPIC_GROUP[topics[i]] for i in fact_ids if topics.get(i) in TOPIC_GROUP}
+        if self.offered and volunteered:
+            self.volunteered.add(self.offered)
+        self.offered = None  # declined offers can come back later, at a better moment
+
+    def _volunteer_cue(self) -> dict[str, Any] | None:
+        """Maybe offer ONE extra fact to add after answering. Code decides whether and which; the model
+        decides if it really fits this question (it may leave it out and says so in `volunteered`).
+        Never on_specific_probe facts; never early, when irritated, or after a reply that touched no
+        case fact (small talk); only a fact from the same topic group as the last reply."""
+        self.offered = None
+        if self.turn <= 2 or self.irritation >= 0.5 or not self.last_groups:
+            return None
+        if self.rng.random() >= self.persona["traits"]["openness"]:
             return None
         for fact in self.patient_view.get("facts", []):
-            if fact.get("disclosure") == "on_question" and fact["id"] not in self.disclosed | self.volunteered:
-                self.volunteered.add(fact["id"])
-                return fact.get("first_answer") or fact["lay_text"]
+            if (fact.get("disclosure") == "on_question"
+                    and TOPIC_GROUP.get(fact.get("topic")) in self.last_groups
+                    and fact["id"] not in self.disclosed | self.volunteered):
+                self.offered = fact["id"]
+                return fact
         return None
 
     # --- improvisation ----------------------------------------------------
@@ -152,7 +180,11 @@ class SessionState:
         lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
         cue = self._volunteer_cue()
         if cue:
-            lines.append(f"If it fits naturally, you could also mention: {cue}")
+            lines.append(
+                "First answer the doctor's question. Then, only if their question was about your health "
+                "problem, you may add this one related thing as a natural afterthought (\"Oh, and...\"): "
+                f"\"{cue.get('first_answer') or cue['lay_text']}\". If it doesn't fit this question, "
+                "leave it out. Set volunteered to true only if you said it.")
         if self.said:
             lines.append("What you've already told the doctor (if it comes up again, say it the same way): "
                          + "; ".join(f'"{p}"' for p in self.said.values()) + ".")
