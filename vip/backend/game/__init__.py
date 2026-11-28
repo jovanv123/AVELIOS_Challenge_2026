@@ -50,6 +50,8 @@ class GameSession:
     turn_clues: dict[int, list[str]] = field(default_factory=dict)   # turn -> fact ids first revealed then
     turn_brushed: dict[int, list[str]] = field(default_factory=dict)  # turn -> concealed facts denied then
     case_data: dict[str, Any] | None = None  # this session's own copy of the case, when a demo changes facts
+    device_id: str | None = None
+    challenge_date: str | None = None
 
     @property
     def case(self) -> dict[str, Any]:
