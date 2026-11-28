@@ -140,6 +140,15 @@ def test_pronouns_are_third_person_for_display():
 
 # --- runtime state ------------------------------------------------------------
 
+def test_consultation_opens_politely_before_the_personality_shows():
+    st = SessionState(sample_persona(CASE, 7), CASE["patient_view"])
+    first, second, third, fourth = (st.next_turn(q) for q in
+                                    ("Hello", "What brings you in?", "When did it start?", "Does it spread?"))
+    assert "greet them back" in first and "main problem" in first
+    assert "greet them back" in second
+    assert "still settling in" in third
+    assert "settling in" not in fourth and "greet them back" not in fourth
+
 def test_state_reacts_to_jargon_and_empathy():
     p = sample_persona(CASE, 42)
     st = SessionState(p, CASE["patient_view"])

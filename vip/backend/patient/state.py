@@ -31,6 +31,11 @@ EMPATHY = re.compile(
     r"that sounds (hard|difficult|worrying|scary|frightening)|thank you for)",
     re.IGNORECASE,
 )
+# Turns 1..OPENING_TURNS: greet back, name only the main problem, personality faint.
+# Up to SETTLING_TURNS: brief answers, personality growing. After that: the full persona.
+OPENING_TURNS = 2
+SETTLING_TURNS = 3
+
 # Facts that belong to the same subject: an afterthought must stay on the subject just talked about.
 TOPIC_GROUP = {
     "character": "complaint", "location": "complaint", "severity": "complaint", "radiation": "complaint",
@@ -166,6 +171,23 @@ class SessionState:
                 return fact
         return None
 
+    # --- the first few turns -----------------------------------------------
+    def _opening_direction(self) -> str | None:
+        """A consultation starts like any meeting with a stranger: greet back, then name the problem
+        briefly. The personality (chattiness, worry, joking...) builds up over the next turns
+        instead of everything pouring out at the first "Hi"."""
+        if self.turn <= OPENING_TURNS:
+            return ("This is the very start of the consultation and you've only just sat down. If the doctor "
+                    "only greets you or introduces themselves, just greet them back politely in a few words "
+                    "(and give your name if asked); don't start on your problem yet. If they ask what brings "
+                    "you in, say only the main problem in one or two short, plain sentences, the way you'd "
+                    "tell a stranger; keep every other detail until they ask. Your personality shows only "
+                    "faintly for now: a little polite and reserved.")
+        if self.turn <= SETTLING_TURNS:
+            return ("You're still settling in: keep answers brief and let your usual personality start to "
+                    "show a little more.")
+        return None
+
     # --- improvisation ----------------------------------------------------
     def add_improv(self, note: str) -> None:
         if note not in self.improv_memory:
@@ -178,6 +200,8 @@ class SessionState:
         self.update_from_speech(speech)
         self.update_from_student(student_text)
         lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
+        if opening := self._opening_direction():
+            lines.append(opening)
         cue = self._volunteer_cue()
         if cue:
             lines.append(
