@@ -10,4 +10,5 @@ DIST_DIR = DATA_DIR / "distributions"          # persona sampling tables
 CONFIG_DIR = DATA_DIR / "config"               # exam costs, voices, pricing
 PERSONA_DIR = DATA_DIR / "personas"            # saved personas (gitignored)
 LOGS_DIR = ROOT / "logs"                       # token usage log (gitignored)
+DAILY_GAMES_FILE = LOGS_DIR / "daily_games.json"
 ENV_FILE = ROOT / ".env"                       # API keys (gitignored)
