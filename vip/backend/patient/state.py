@@ -66,6 +66,11 @@ class SessionState:
     improv_memory: list[str] = field(default_factory=list)
     turn: int = 0
     interrupted: str | None = None  # the patient's last words when the doctor cut them off
+    brushed_off: set[str] = field(default_factory=set)  # concealed facts already denied/played down once
+    # What the last turn did, for the showcase view: why the mood moved, and the hidden note sent.
+    last_reasons: list[str] = field(default_factory=list)
+    last_note: str = ""
+    mood_before: tuple[float, float] = (0.0, 0.0)
 
     def forget_disclosed(self, fact_id: str) -> None:
         """Undo mark_disclosed: the reply was cut off before the patient said this."""
@@ -85,16 +90,20 @@ class SessionState:
         triggered = False
         if JARGON.search(text):
             self.irritation += 0.15 * (1 - traits["health_literacy"])
+            self.last_reasons.append("medical jargon")
             triggered = True
         if RUDE.search(text):
             self.irritation += 0.25
             self.anxiety += 0.05
+            self.last_reasons.append("rude wording")
             triggered = True
         if SCARY.search(text):
             self.anxiety += 0.1 * (0.5 + traits["anxiety"])
+            self.last_reasons.append("scary words")
         if EMPATHY.search(text):
             self.anxiety -= 0.1
             self.irritation -= 0.1
+            self.last_reasons.append("empathy")
             triggered = True
         if not triggered:
             self.irritation -= 0.03  # cools off slowly when nothing provokes it
@@ -109,12 +118,16 @@ class SessionState:
         if audio.get("perceived_warmth") == "high":
             self.anxiety -= 0.06
             self.irritation -= 0.06
+            self.last_reasons.append("warm voice")
         elif audio.get("perceived_warmth") == "low":
             self.irritation += 0.08
+            self.last_reasons.append("cold voice")
         if audio.get("pace") == "fast":
             self.anxiety += 0.04  # feels rushed
+            self.last_reasons.append("rushed pace")
         if language.get("jargon") == "frequent":
             self.irritation += 0.1 * (1 - self.persona["traits"]["health_literacy"])
+            self.last_reasons.append("lots of jargon")
         self.anxiety, self.irritation = _clamp(self.anxiety), _clamp(self.irritation)
 
     def face(self) -> str:
@@ -195,6 +208,24 @@ class SessionState:
                     "show a little more.")
         return None
 
+    # --- concealed facts ("conceal": true): deny once, admit when pressed ----
+    def concealed(self) -> list[dict[str, Any]]:
+        return [f for f in self.patient_view.get("facts", []) if f.get("conceal") and f.get("first_answer")]
+
+    def _concealment(self) -> list[str]:
+        lines = []
+        for fact in self.concealed():
+            if fact["id"] in self.disclosed:
+                continue
+            if fact["id"] in self.brushed_off:
+                lines.append(f'You already brushed this off once ("{fact["first_answer"]}"). If the doctor asks '
+                             f"about it again or follows up, now admit the truth: {fact['lay_text']}")
+            else:
+                lines.append(f'If the doctor asks about this now, do NOT admit it yet: say only something like '
+                             f'"{fact["first_answer"]}" (the truth, which you keep to yourself for now: '
+                             f"{fact['lay_text']})")
+        return lines
+
     # --- improvisation ----------------------------------------------------
     def add_improv(self, note: str) -> None:
         if note not in self.improv_memory:
@@ -204,6 +235,8 @@ class SessionState:
     def next_turn(self, student_text: str, speech: dict[str, Any] | None = None) -> str:
         """Update state from the student's words (and voice, if known) and return the dynamic suffix."""
         self.turn += 1
+        self.last_reasons = []
+        self.mood_before = (self.anxiety, self.irritation)
         self.update_from_speech(speech)
         self.update_from_student(student_text)
         lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
@@ -217,6 +250,7 @@ class SessionState:
             self.interrupted = None
         if opening := self._opening_direction():
             lines.append(opening)
+        lines += self._concealment()
         cue = self._volunteer_cue()
         if cue:
             lines.append(
@@ -229,7 +263,8 @@ class SessionState:
                          + "; ".join(f'"{p}"' for p in self.said.values()) + ".")
         if self.improv_memory:
             lines.append("Things you've already said (stay consistent): " + "; ".join(self.improv_memory) + ".")
-        return "\n".join(lines)
+        self.last_note = "\n".join(lines)
+        return self.last_note
 
     def wrap_student_turn(self, student_text: str, speech: dict[str, Any] | None = None) -> str:
         return f"{student_text}\n\n<patient_state>\n{self.next_turn(student_text, speech)}\n</patient_state>"

@@ -22,6 +22,7 @@ from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from vip.backend import feedback, game
+from vip.backend.game import showcase
 from vip.backend.patient.prompt import build_patient_prompt
 from vip.backend.patient.voice import turn_delivery
 
@@ -392,6 +393,7 @@ async def generate_patient_response(
         system_prompt = (
             build_patient_prompt(session.persona, session.case["patient_view"])
             + "\n\n" + PATIENT_CASE_RESPONSE_PROMPT
+            + (showcase.RESPONSE_PROMPT if showcase.enabled() else "")
         )
         # The reply also tags which case facts it revealed, for the clue highlight and score.
         response_schema = {
@@ -404,6 +406,17 @@ async def generate_patient_response(
                 "volunteered": {"type": "boolean"},
             },
         }
+        if showcase.enabled():
+            # Demo only: the patient's unspoken thought and what it played down this turn.
+            held = showcase.RESPONSE_PROPERTIES["held_back"]
+            fact_ids = response_schema["properties"]["clues"]["items"]["properties"]["fact_id"]
+            response_schema["required"] = [*response_schema["required"], "inner_thought", "held_back"]
+            response_schema["properties"] = {
+                **response_schema["properties"],
+                "inner_thought": showcase.RESPONSE_PROPERTIES["inner_thought"],
+                "held_back": {**held, "items": {**held["items"], "properties": {
+                    **held["items"]["properties"], "fact_id": fact_ids}}},
+            }
         student_text = session.state.wrap_student_turn(student_text, speech_analysis)
         session.turns += 1
     else:
@@ -665,7 +678,8 @@ async def build_turn_result(
     offered = session.state.offered if session else None
     new_clues = (
         game.record_clues(session, patient_response["text"], patient_response.get("clues", []),
-                          bool(patient_response.get("volunteered", False)), turn)
+                          bool(patient_response.get("volunteered", False)), turn,
+                          patient_response.get("held_back"))
         if session else []
     )
     if session and os.getenv("VIP_DEBUG_PATIENT") == "1":
@@ -678,6 +692,8 @@ async def build_turn_result(
     if session:
         game.record_turn(session, turn, student_text, speech_analysis,
                          patient_response["text"], patient_response["emotion"])
+    under_the_hood = (showcase.turn(session, turn, patient_response, offered)
+                      if session and showcase.enabled() else None)
     return {
         "schema_version": "vip.voice-turn.v1",
         "session_id": session_id,
@@ -700,6 +716,7 @@ async def build_turn_result(
             "patient_llm": patient_llm_ms,
             "tts": tts_ms,
         },
+        **({"showcase": under_the_hood} if under_the_hood else {}),
     }
 
 
@@ -717,8 +734,14 @@ async def health() -> dict[str, str]:
 async def game_start(request: Request, payload: GameStartRequest) -> JSONResponse:
     """Start a consultation with a hidden case and patient. Use the returned session_id for turns."""
     require_allowed_origin(request)
-    session = game.start(payload.case_id)
-    return JSONResponse(content={"session_id": session.token, **game.public(session)})
+    if showcase.enabled() and not payload.case_id:
+        session = game.start(**showcase.scenario())  # the scripted demo patient
+    else:
+        session = game.start(payload.case_id)
+    content = {"session_id": session.token, **game.public(session)}
+    if showcase.enabled():
+        content["showcase"] = showcase.intro(session)
+    return JSONResponse(content=content)
 
 
 @app.post("/api/game/exam")

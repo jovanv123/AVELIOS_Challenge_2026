@@ -82,7 +82,13 @@ def render_facts(patient_view: dict[str, Any], complaint: str | None = None, ski
             continue  # the persona's own ideas/concerns/expectations replace it
         lines.append(f"- [{fact['id']}] {fact['lay_text']}")
         lines.append(f"  When to share: {_when_to_share(fact)}")
-        if fact.get("first_answer"):
+        if fact.get("conceal") and fact.get("first_answer"):
+            lines.append(
+                "  This embarrasses you. The FIRST time it comes up, however the doctor puts the question, you "
+                f'play it down or deny it, saying only something like: "{fact["first_answer"]}" No numbers or '
+                "details then. Admit the full truth only when the doctor asks about it again or follows up."
+            )
+        elif fact.get("first_answer"):
             lines.append(
                 f'  The first time it comes up, stay vague, something like: "{fact["first_answer"]}" '
                 "Give the full answer only if the doctor follows up or asks more precisely."

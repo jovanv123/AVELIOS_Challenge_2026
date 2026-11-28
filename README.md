@@ -130,6 +130,14 @@ default, but abuse-monitoring logs may retain content for up to 30 days. See
 <https://developers.openai.com/api/docs/guides/your-data> for current controls
 and exceptions.
 
+### Showcase mode (for the pitch)
+
+`./showcase.sh` (Windows: `powershell -ExecutionPolicy Bypass -File showcase.ps1`) starts the app with
+`VIP_SHOWCASE=1` and opens the browser. Next to the normal game, a dark **Under the hood** panel shows
+the sampled personality, live mood (and what moved it), the patient's unspoken thought each reply, which
+facts they revealed or are holding back, and the hidden direction sent to the model. It shows case facts
+in the browser, so use it for demos only. `PORT=8010 ./showcase.sh` picks another port.
+
 ## The patient engine
 
 `vip/backend/patient` turns one of Nikola's cases into a believable, distinct patient:

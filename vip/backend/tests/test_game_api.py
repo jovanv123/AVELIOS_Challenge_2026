@@ -251,3 +251,105 @@ def test_interrupting_the_patient_takes_back_what_was_not_said(monkeypatch):
     note = json.loads(calls[-1]["messages"][1]["content"])["latest_student_turn"]["text"]
     assert "cut you off mid-sentence" in note and "left arm." in note
     assert session.state.interrupted is None
+
+
+def test_showcase_mode_shows_the_patient_hidden_side_only_when_enabled(monkeypatch):
+    calls, _ = install_openai_mocks(monkeypatch)
+    reply = {
+        "text": "Smoke? A bit. And I'm a bit worried, to be honest.",
+        "emotion": "concerned", "voice_style": "hesitant",
+        "clues": [{"fact_id": "F_smoking", "phrase": "a bit"}], "volunteered": False,
+        "inner_thought": "I don't want a lecture about the cigarettes.",
+        "held_back": [{"fact_id": "F_smoking", "said": "A bit."}, {"fact_id": "F_alcohol", "said": "Socially."},
+                      {"fact_id": "F_onset", "said": ""}, {"fact_id": "not_a_fact", "said": "x"}],
+    }
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: reply)
+
+    plain = start()
+    assert "showcase" not in plain
+    turn = {"session_id": plain["session_id"], "turn": 1, "text": "Do you smoke?", "history": []}
+    assert "showcase" not in client.post("/api/text-turn", headers=ORIGIN, json=turn).json()
+    assert "inner_thought" not in calls[-1]["tools"][0]["function"]["parameters"]["properties"]
+
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    body = start()
+    hood = body["showcase"]
+    assert hood["persona"]["archetype"] and set(hood["persona"]["traits"]) >= {"openness", "anxiety"}
+    assert hood["secrets"] and all(s["id"].startswith("c") for s in hood["secrets"])
+    assert body["showcase"] and "diagnosis" not in json.dumps(hood).lower()
+
+    turn = {"session_id": body["session_id"], "turn": 1, "text": "Sorry to hear that. Do you smoke?", "history": []}
+    shown = client.post("/api/text-turn", headers=ORIGIN, json=turn).json()["showcase"]
+    tool = calls[-1]["tools"][0]["function"]["parameters"]
+    assert {"inner_thought", "held_back"} <= set(tool["required"])
+    assert shown["thought"] == reply["inner_thought"]
+    assert "empathy" in shown["mood"]["reasons"]
+    assert shown["mood"]["anxiety"] <= shown["mood"]["before"]["anxiety"]
+    assert [r["truth"] for r in shown["revealed"]] and shown["revealed"][0]["phrase"].lower() == "a bit"
+    # smoking was revealed this turn, so only alcohol counts as held back; unknown ids are dropped,
+    # not "onset" either: nothing was said instead, it just wasn't mentioned
+    assert [h["said"] for h in shown["held_back"]] == ["Socially."]
+    assert "Current mood" in shown["note"]
+
+
+def test_showcase_starts_the_scripted_demo_patient(monkeypatch):
+    """showcase.yaml: fixed case, forced archetype, smoking turned into a played-down secret."""
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
+    session = game.get(body["session_id"])
+    assert session.case_id == "stable_angina_01" and session.persona["archetype"] == "downplayer"
+    smoking = next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")
+    assert smoking["conceal"] is True and "not really" in smoking["first_answer"].lower()
+    assert any("not really" in s["first"].lower() for s in body["showcase"]["secrets"])
+    # the shared, cached case is untouched: each session changes its own copy
+    from vip.backend.cases import load_cases
+    assert "conceal" not in next(f for f in load_cases()["stable_angina_01"]["patient_view"]["facts"]
+                                 if f["id"] == "F_smoking")
+
+
+def test_a_concealed_fact_is_denied_once_and_only_counts_when_admitted(monkeypatch):
+    calls, _ = install_openai_mocks(monkeypatch)
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
+    session = game.get(body["session_id"])
+    deny = {"text": "Smoke? No, not really... I mean, hardly.", "emotion": "neutral", "voice_style": "hesitant",
+            "clues": [{"fact_id": "F_smoking", "phrase": "not really"}], "volunteered": False,
+            "inner_thought": "I'm not telling him it's a pack a day.", "held_back": []}
+    admit = {**deny, "text": "Alright, it's about twenty a day, since I was seventeen.",
+             "clues": [{"fact_id": "F_smoking", "phrase": "about twenty a day"}]}
+    replies = iter([deny, admit])
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: next(replies))
+
+    turn = {"session_id": body["session_id"], "turn": 1, "text": "Do you smoke?", "history": []}
+    first = client.post("/api/text-turn", headers=ORIGIN, json=turn).json()
+    prompt = calls[-1]["messages"]
+    assert "This embarrasses you" in prompt[0]["content"]
+    assert "do NOT admit it yet" in prompt[1]["content"]
+    assert "F_smoking" not in session.clues and "F_smoking" in session.state.brushed_off
+    assert [h["said"] for h in first["showcase"]["held_back"]][0].startswith("Smoke? No")
+
+    second = client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2, "text": "How many a day?"}).json()
+    assert "You already brushed this off once" in calls[-1]["messages"][1]["content"]
+    assert "F_smoking" in session.clues
+    assert any(r["phrase"].lower() == "about twenty a day" for r in second["showcase"]["revealed"])
+
+
+def test_normal_games_sometimes_hide_smoking_or_heavy_drinking():
+    from vip.backend.cases import load_cases
+    from vip.backend.patient.habits import habit_kind, hidden_habits
+    view = load_cases()["stable_angina_01"]["patient_view"]
+    kinds = {f["id"]: habit_kind(f) for f in view["facts"]}
+    assert kinds["F_smoking"] == "smoking" and kinds["F_alcohol"] == "alcohol" and kinds["F_drugs"] is None
+    assert habit_kind({"id": "F_s", "topic": "social", "lay_text": "Smoking: Ex-smoker."}) is None
+    assert habit_kind({"id": "F_a", "topic": "social", "lay_text": "Alcohol: Social drinking."}) is None
+    rolls = [hidden_habits(view, seed) for seed in range(200)]
+    assert hidden_habits(view, 7) == hidden_habits(view, 7)                  # same patient, same secrets
+    share = sum("F_smoking" in r for r in rolls) / len(rolls)
+    assert 0.35 < share < 0.65                                              # about half the smokers hide it
+    hidden = next(r for r in rolls if "F_smoking" in r)["F_smoking"]
+    assert hidden["conceal"] is True and hidden["first_answer"]
+
+    seed = next(s for s in range(200) if "F_smoking" in hidden_habits(view, s))
+    session = game.start("stable_angina_01", seed=seed)
+    assert next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")["conceal"] is True
+    assert session.state.concealed()
