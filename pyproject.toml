@@ -1,0 +1,10 @@
+[project]
+name = "vip"
+version = "0.1.0"
+description = "VIP – Virtual Interview Patient: a voice-first virtual patient for medical students (hackaTUM 2026, Avelios challenge)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "eval"]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"

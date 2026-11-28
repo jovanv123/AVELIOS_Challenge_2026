@@ -1,5 +1,28 @@
+# --- secrets: never commit (repo is public) ---
 .env
 .env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*credential*
+!**/*credential*.py
+service-account*.json
+.claude/settings.local.json
+
+# --- python / node ---
 __pycache__/
+*.pyc
+.pytest_cache/
 .venv/
+venv/
 node_modules/
+
+# --- not ours to publish (repo is public) ---
+docs/*.pdf
+
+# --- generated ---
+logs/
+data/personas/

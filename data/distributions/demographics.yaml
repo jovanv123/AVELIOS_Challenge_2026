@@ -1,0 +1,112 @@
+# Conditional tables for the persona sampler.
+# Lookup order for any table keyed by group: "<sex>_<age_band>" -> "<age_band>" -> "default".
+# Age bands: "18-24", "25-39", "40-54", "55-69", "70+".
+# Plain mappings are {option: weight}; lists are [{..., weight: n}].
+# (Age and sex themselves are drawn from epidemiology.yaml.)
+
+archetype_weights:
+  default: { anxious: 3, chatty: 2, downplayer: 2, stoic: 2, irritable: 1 }
+  "18-24": { anxious: 4, chatty: 2, downplayer: 2, stoic: 1, irritable: 2 }
+  "25-39": { anxious: 3, chatty: 2, downplayer: 2, stoic: 1, irritable: 2 }
+  M_18-24: { anxious: 2, chatty: 2, downplayer: 4, stoic: 1, irritable: 2 }
+  M_25-39: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 2 }
+  M_55-69: { anxious: 2, chatty: 2, downplayer: 3, stoic: 2, irritable: 1 }
+  M_70+:   { anxious: 2, chatty: 2, downplayer: 3, stoic: 3, irritable: 1 }
+  F_70+:   { anxious: 3, chatty: 3, downplayer: 2, stoic: 2, irritable: 1 }
+
+occupations:
+  "18-24": { student: 5, apprentice_mechanic: 2, retail_assistant: 2, delivery_rider: 2, barista: 2, trainee_nurse: 1, call_centre_agent: 1 }
+  "25-39": { software_developer: 2, nurse: 2, teacher: 1, warehouse_worker: 2, chef: 1, phd_student: 1, social_media_manager: 1, call_centre_agent: 1, parent_on_leave: 1, electrician: 1 }
+  "40-54": { electrician: 2, office_manager: 2, teacher: 2, truck_driver: 2, shop_owner: 1, nurse: 1, chef: 1, accountant: 1 }
+  "55-69": { bus_driver: 3, electrician: 2, office_clerk: 2, teacher: 1, nurse: 1, accountant: 1, shop_owner: 1 }
+  "70+":   { retired_mechanic: 3, retired_farmer: 2, retired_postman: 2, retired_teacher: 1, retired_nurse: 1 }
+
+# Beta(alpha, beta) for health_literacy, by occupation.
+health_literacy_by_occupation:
+  default: [4, 5]
+  nurse: [8, 2]
+  trainee_nurse: [6, 3]
+  retired_nurse: [7, 3]
+  teacher: [6, 4]
+  retired_teacher: [6, 4]
+  phd_student: [6, 4]
+  accountant: [5, 4]
+  software_developer: [5, 4]
+  student: [5, 4]
+  social_media_manager: [4, 4]
+  office_manager: [4, 5]
+  office_clerk: [4, 5]
+  shop_owner: [4, 5]
+  parent_on_leave: [4, 5]
+  call_centre_agent: [3, 5]
+  retail_assistant: [3, 5]
+  barista: [3, 5]
+  chef: [3, 5]
+  delivery_rider: [3, 6]
+  apprentice_mechanic: [3, 6]
+  electrician: [3, 6]
+  bus_driver: [3, 6]
+  truck_driver: [3, 6]
+  warehouse_worker: [3, 6]
+  retired_mechanic: [3, 6]
+  retired_postman: [3, 6]
+  retired_farmer: [2, 6]
+
+# `nudger` = who pushed them to come in (fills {nudger} in visit_reasons; no possessive).
+# `tags` feed the pool conditions (living: [...]) in pools.yaml.
+living:
+  default:
+    - { text: "married", nudger: "partner", weight: 4, tags: [married] }
+    - { text: "single, lives alone", nudger: "best friend", weight: 2, tags: [single, alone] }
+    - { text: "divorced, lives alone", nudger: "sister", weight: 1, tags: [divorced, alone] }
+  "18-24":
+    - { text: "lives with their parents", nudger: "mum", weight: 4, tags: [single, parents] }
+    - { text: "shares a flat with friends", nudger: "flatmate", weight: 4, tags: [single, shared] }
+    - { text: "lives with their partner", nudger: "partner", weight: 1, tags: [partner] }
+    - { text: "single, lives alone in a small flat", nudger: "best friend", weight: 1, tags: [single, alone] }
+  "25-39":
+    - { text: "lives with their partner", nudger: "partner", weight: 4, tags: [partner] }
+    - { text: "married, young kids at home", nudger: "partner", weight: 3, tags: [married, young_kids] }
+    - { text: "single, shares a flat", nudger: "flatmate", weight: 2, tags: [single, shared] }
+    - { text: "single, lives alone", nudger: "best friend", weight: 2, tags: [single, alone] }
+    - { text: "single parent, one child", nudger: "mum", weight: 1, tags: [single, single_parent, young_kids] }
+  "40-54":
+    - { text: "married, teenagers at home", nudger: "partner", weight: 5, tags: [married, teens] }
+    - { text: "divorced, kids every other weekend", nudger: "sister", weight: 2, tags: [divorced, alone] }
+    - { text: "single, lives alone", nudger: "best friend", weight: 1, tags: [single, alone] }
+  M_40-54:
+    - { text: "married, teenagers at home", nudger: "wife", weight: 5, tags: [married, teens] }
+    - { text: "divorced, kids every other weekend", nudger: "sister", weight: 2, tags: [divorced, alone] }
+    - { text: "single, lives alone", nudger: "best friend", weight: 1, tags: [single, alone] }
+  F_40-54:
+    - { text: "married, teenagers at home", nudger: "husband", weight: 5, tags: [married, teens] }
+    - { text: "divorced, kids live with them", nudger: "sister", weight: 2, tags: [divorced, teens] }
+    - { text: "single, lives alone", nudger: "best friend", weight: 1, tags: [single, alone] }
+  M_55-69:
+    - { text: "married", nudger: "wife", weight: 5, tags: [married] }
+    - { text: "divorced, lives alone", nudger: "daughter", weight: 2, tags: [divorced, alone] }
+    - { text: "single, lives alone", nudger: "brother", weight: 1, tags: [single, alone] }
+  M_70+:
+    - { text: "married", nudger: "wife", weight: 5, tags: [married] }
+    - { text: "widowed, lives alone", nudger: "daughter", weight: 3, tags: [widowed, alone] }
+    - { text: "widowed, lives with their daughter's family", nudger: "daughter", weight: 1, tags: [widowed, with_family] }
+  F_55-69:
+    - { text: "married", nudger: "husband", weight: 5, tags: [married] }
+    - { text: "divorced, lives alone", nudger: "son", weight: 2, tags: [divorced, alone] }
+    - { text: "widowed, lives alone", nudger: "son", weight: 1, tags: [widowed, alone] }
+  F_70+:
+    - { text: "married", nudger: "husband", weight: 4, tags: [married] }
+    - { text: "widowed, lives alone", nudger: "son", weight: 3, tags: [widowed, alone] }
+    - { text: "widowed, lives with their son's family", nudger: "daughter-in-law", weight: 1, tags: [widowed, with_family] }
+
+# Names by generation (lookup like the tables above).
+first_names:
+  M_18-24: [Leon, Lukas, Finn, Jonas, Noah, Elias, Ben, Paul, Tim, Ali]
+  M_25-39: [Daniel, Max, Felix, Tobias, Jan, Kevin, Dennis, Marco, Florian, Sebastian]
+  M_40-54: [Michael, Thomas, Stefan, Andreas, Markus, Christian, Frank, Oliver, Jens, Sven]
+  M: [Klaus, Walter, Peter, Josef, Hans, Günter, Dieter, Manfred, Wolfgang, Heinz, Martin, James]
+  F_18-24: [Emma, Mia, Hannah, Lea, Lena, Sophie, Lina, Amelie, Zoe, Leyla]
+  F_25-39: [Laura, Julia, Sarah, Lisa, Katharina, Anna, Jana, Vanessa, Nina, Melanie]
+  F_40-54: [Sabine, Petra, Claudia, Nicole, Susanne, Andrea, Stefanie, Silke, Tanja, Kerstin]
+  F: [Ingrid, Monika, Ursula, Brigitte, Karin, Renate, Helga, Gisela, Elke, Maria, Helen]
+last_names: [Berger, Hoffmann, Schneider, Fischer, Weber, Wagner, Becker, Wood, Taylor, Novak, Huber, Maier, Yilmaz, Kowalski, Popescu, Schmidt]

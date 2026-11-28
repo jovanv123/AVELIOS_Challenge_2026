@@ -235,21 +235,24 @@ Output: one table → slide/screen for judges.
 ## 9. Repo layout
 
 ```
-vip/
-  frontend/                 # Luka
-  backend/
-    app/                    # Luka: ws server, session, stt/llm/tts adapters, latency log
-    patient/                # Jovan: persona sampler, prompt builder, guardrails
-    grading/                # Nikola: score_session, rubric, grader prompts
-  data/
-    cases/*.json            # Nikola
-    personas/*.json         # Jovan (sampled + hand-tuned)
-    distributions/*.yaml    # Jovan
-  eval/                     # harness + test transcripts
-  README.md                 # run instructions
+backend/
+  paths.py                  # all data/config/log paths
+  app/                      # Luka: ws server, session, audio, latency log
+  patient/                  # Jovan: sampler, epidemiology, voice, prompt builder, per-turn state
+  cases/                    # case loading (full + simple_cases.json), exam/test actions
+  llm/                      # OpenAI Realtime: session_config() hand-off, chat, story, usage log
+  grading/                  # Nikola: score_session, rubric, grader prompts
+  apps/student/ · apps/lab/ # local student preview (8766) and debug Patient Lab (8765)
+data/
+  cases/*.json · simple_cases.json   # Nikola
+  distributions/*.yaml               # Jovan: persona sampling tables
+  config/*.yaml                      # voices, exam costs, pricing
+tests/                      # unit tests (pytest, see pyproject.toml)
+eval/                       # case checks + eval harness + test transcripts
+README.md                   # run instructions
 ```
 
-`.env` with API keys — never committed.
+`.env` with API keys — never committed (see `.env.example`).
 
 ---
 

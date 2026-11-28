@@ -3,8 +3,8 @@
   "cases": [
     {
       "case_id": "stable_angina",
-      "age_range": [55, 68],
-      "sex": ["M"],
+      "age_range": [50, 80],
+      "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "chest tightness on exertion",
         "hpi": {
@@ -40,7 +40,7 @@
 
     {
       "case_id": "community_acquired_pneumonia",
-      "age_range": [45, 75],
+      "age_range": [30, 85],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "cough and fever",
@@ -74,7 +74,7 @@
 
     {
       "case_id": "gerd",
-      "age_range": [30, 60],
+      "age_range": [25, 67],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "burning feeling in the chest",
@@ -110,7 +110,7 @@
 
     {
       "case_id": "migraine",
-      "age_range": [18, 40],
+      "age_range": [18, 50],
       "sex": ["F"],
       "patient": {
         "chief_complaint": "recurring bad headaches",
@@ -145,7 +145,7 @@
 
     {
       "case_id": "cystitis",
-      "age_range": [20, 45],
+      "age_range": [18, 50],
       "sex": ["F"],
       "patient": {
         "chief_complaint": "burning when passing urine",
@@ -178,7 +178,7 @@
 
     {
       "case_id": "type2_diabetes_new",
-      "age_range": [45, 65],
+      "age_range": [40, 67],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "always thirsty and tired",
@@ -211,7 +211,7 @@
 
     {
       "case_id": "asthma_exacerbation",
-      "age_range": [18, 35],
+      "age_range": [18, 50],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "wheezy and short of breath",
@@ -244,7 +244,7 @@
 
     {
       "case_id": "acute_appendicitis",
-      "age_range": [16, 30],
+      "age_range": [18, 45],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "tummy pain",
@@ -279,7 +279,7 @@
 
     {
       "case_id": "iron_deficiency_anaemia",
-      "age_range": [25, 45],
+      "age_range": [18, 50],
       "sex": ["F"],
       "patient": {
         "chief_complaint": "tired all the time",
@@ -308,7 +308,7 @@
 
     {
       "case_id": "mechanical_low_back_pain",
-      "age_range": [30, 55],
+      "age_range": [25, 65],
       "sex": ["M", "F"],
       "patient": {
         "chief_complaint": "lower back pain",

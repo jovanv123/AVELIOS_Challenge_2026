@@ -1,0 +1,14 @@
+# Points deducted from the student's score for each examination or investigation they perform.
+# Cheap bedside checks cost little; blood tests a bit more; imaging the most. Ordering something
+# the case doesn't need still costs points and returns e.g. "not indicated".
+costs:
+  vitals: 1          # each vital sign (blood pressure, pulse, ...)
+  exam: 1            # each physical examination (listen to the heart, examine the abdomen, ...)
+  score: 0           # calculated scores (CURB-65)
+  bedside: 2         # ECG, urine dipstick, finger-prick glucose, peak flow, pregnancy test
+  bloods: 4          # one blood panel
+  microbiology: 4    # cultures
+  treatment_trial: 3 # trial of a medicine (e.g. PPI)
+  imaging: 8         # X-ray, ultrasound, "imaging"
+  advanced_imaging: 12  # CT, MRI, angiography
+  other: 3

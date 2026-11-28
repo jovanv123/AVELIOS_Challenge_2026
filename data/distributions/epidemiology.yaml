@@ -1,0 +1,232 @@
+# Who gets which diagnosis, by age and sex.
+#
+# ROUGH, HAND-ESTIMATED NUMBERS (orders of magnitude from primary care), not registry data:
+# validate with the mentors before quoting them anywhere.
+#
+# Used by backend/patient/epidemiology.py to sample a patient's age and sex from the case's
+# diagnosis:
+#     P(age, sex | diagnosis)  ∝  age_curve(age) * sex[sex]  *  consultation_weights[band][sex]
+#                                 (how likely the diagnosis)    (who sees a doctor at all)
+# restricted to the case's own age_range / sex when the case gives them (its facts may depend on
+# age). It also flags implausible case files (angina at 10, prostate problems in a woman).
+
+# Relative number of consultations per (age band, sex) = population share × visits per person-year.
+consultation_weights:
+  "18-24": { M: 12, F: 24 }
+  "25-39": { M: 37, F: 72 }
+  "40-54": { M: 54, F: 82 }
+  "55-69": { M: 83, F: 102 }
+  "70-79": { M: 49, F: 53 }
+  "80-95": { M: 44, F: 47 }
+
+# Condition catalogue. EXAMINER-SIDE: labels never reach the patient prompt.
+#   base:      overall relative frequency among consultations
+#   age_curve: [[age, multiplier], ...] piecewise linear, clamped at the ends
+#   sex:       multiplier per sex (missing = 1, 0 = impossible)
+#   risks:     multipliers for smoking_current, smoking_former, alcohol_heavy, obese,
+#              overweight, sedentary, active (not used yet: lifestyle comes from the case)
+#   aliases:   extra lowercase names to match a case's diagnosis / diagnosis_accept
+#   case_id:   authored case file in data/cases/, or null if nobody has written it yet
+conditions:
+  # --- mostly older ---
+  - id: stable_angina
+    label: Stable angina
+    aliases: [stable angina, angina pectoris, chronic coronary syndrome]
+    base: 2
+    age_curve: [[25, 0.01], [40, 0.15], [50, 0.5], [60, 1.2], [70, 2.0], [85, 2.2]]
+    sex: { M: 1.8 }
+    risks: { smoking_current: 2.5, smoking_former: 1.5, obese: 1.6, overweight: 1.2, sedentary: 1.5, active: 0.7 }
+    case_id: stable_angina_01
+  - id: copd_exacerbation
+    label: COPD exacerbation
+    aliases: [copd, chronic obstructive]
+    base: 2
+    age_curve: [[35, 0.02], [50, 0.4], [65, 1.5], [80, 2.0]]
+    sex: { M: 1.2 }
+    risks: { smoking_current: 8, smoking_former: 4 }
+    case_id: null
+  - id: lung_cancer
+    label: Lung cancer (presenting with cough / weight loss)
+    base: 0.4
+    age_curve: [[40, 0.02], [55, 0.5], [70, 1.5], [85, 1.5]]
+    sex: { M: 1.4 }
+    risks: { smoking_current: 15, smoking_former: 5 }
+    case_id: null
+  - id: heart_failure
+    label: Heart failure
+    base: 1.2
+    age_curve: [[50, 0.1], [65, 0.6], [80, 2.5]]
+    sex: { M: 1.2 }
+    risks: { obese: 1.8, smoking_current: 1.5, sedentary: 1.3 }
+    case_id: null
+  - id: atrial_fibrillation
+    label: Atrial fibrillation
+    base: 1
+    age_curve: [[40, 0.05], [60, 0.6], [80, 2.0]]
+    sex: { M: 1.4 }
+    risks: { alcohol_heavy: 1.6, obese: 1.5 }
+    case_id: null
+  - id: knee_osteoarthritis
+    label: Knee osteoarthritis
+    base: 2.5
+    age_curve: [[35, 0.1], [50, 0.7], [65, 1.5], [80, 1.8]]
+    sex: { F: 1.5 }
+    risks: { obese: 3, overweight: 1.6 }
+    case_id: null
+  - id: bph_luts
+    label: Benign prostatic hyperplasia
+    aliases: [prostatic hyperplasia, bph, enlarged prostate]
+    base: 1.5
+    age_curve: [[40, 0.05], [55, 0.7], [70, 1.8]]
+    sex: { F: 0 }
+    risks: {}
+    case_id: null
+  - id: tia
+    label: Transient ischaemic attack
+    base: 0.7
+    age_curve: [[45, 0.05], [65, 0.8], [80, 2.0]]
+    risks: { smoking_current: 2, obese: 1.3, alcohol_heavy: 1.3 }
+    case_id: null
+  - id: pneumonia
+    label: Community-acquired pneumonia
+    base: 1
+    age_curve: [[20, 0.4], [50, 0.5], [70, 1.2], [85, 2.5]]
+    risks: { smoking_current: 2, smoking_former: 1.3, alcohol_heavy: 1.8 }
+    case_id: null
+  - id: polymyalgia_rheumatica
+    label: Polymyalgia rheumatica
+    base: 0.3
+    age_curve: [[50, 0.1], [65, 1.0], [80, 1.5]]
+    sex: { F: 2 }
+    risks: {}
+    case_id: null
+  # --- middle age ---
+  - id: type2_diabetes_new
+    label: New type 2 diabetes
+    aliases: [type 2 diabetes, t2dm]
+    base: 1.5
+    age_curve: [[25, 0.1], [45, 0.8], [60, 1.4], [75, 1.2]]
+    risks: { obese: 5, overweight: 2, sedentary: 1.6, active: 0.6 }
+    case_id: null
+  - id: gerd
+    label: Gastro-oesophageal reflux
+    aliases: [gord, gerd, reflux]
+    base: 2.5
+    age_curve: [[20, 0.5], [40, 1.0], [60, 1.2], [80, 1.0]]
+    risks: { obese: 2, smoking_current: 1.5, alcohol_heavy: 1.6 }
+    case_id: null
+  - id: biliary_colic
+    label: Gallstones / biliary colic
+    base: 1
+    age_curve: [[20, 0.2], [35, 0.8], [50, 1.2], [70, 1.0]]
+    sex: { F: 2.5 }
+    risks: { obese: 2.5 }
+    case_id: null
+  - id: peptic_ulcer
+    label: Peptic ulcer
+    base: 0.7
+    age_curve: [[25, 0.4], [50, 1.0], [75, 1.4]]
+    risks: { smoking_current: 2, alcohol_heavy: 1.6 }
+    case_id: null
+  - id: low_back_pain
+    label: Mechanical low back pain
+    aliases: [low back pain]
+    base: 5
+    age_curve: [[20, 0.5], [35, 1.0], [50, 1.2], [70, 0.9]]
+    risks: { obese: 1.4, sedentary: 1.3, smoking_current: 1.3 }
+    case_id: null
+  - id: iron_deficiency_anaemia
+    label: Iron deficiency anaemia
+    aliases: [iron deficiency, anaemia, anemia]
+    base: 1.5
+    age_curve: [[18, 1.0], [35, 1.2], [50, 0.9], [70, 1.1], [85, 1.4]]
+    sex: { F: 3 }
+    risks: {}
+    case_id: null
+  # --- mostly younger ---
+  - id: migraine
+    label: Migraine
+    base: 3
+    age_curve: [[18, 1.0], [30, 1.3], [45, 1.0], [60, 0.4], [75, 0.15]]
+    sex: { F: 3 }
+    risks: {}
+    case_id: null
+  - id: asthma_exacerbation
+    label: Asthma exacerbation
+    base: 2
+    age_curve: [[18, 1.5], [35, 1.0], [60, 0.6], [80, 0.4]]
+    risks: { smoking_current: 1.6, obese: 1.4 }
+    case_id: null
+  - id: uti
+    label: Urinary tract infection
+    aliases: [cystitis, uti]
+    base: 3
+    age_curve: [[18, 1.2], [30, 1.0], [50, 0.8], [75, 1.3]]
+    sex: { M: 0.12 }
+    risks: {}
+    case_id: null
+  - id: anxiety_panic
+    label: Panic attacks / anxiety disorder
+    base: 3
+    age_curve: [[18, 1.4], [30, 1.2], [50, 0.7], [70, 0.4]]
+    sex: { F: 1.8 }
+    risks: { alcohol_heavy: 1.3 }
+    case_id: null
+  - id: depression
+    label: Depression
+    base: 3
+    age_curve: [[18, 1.2], [35, 1.1], [55, 0.9], [75, 0.7]]
+    sex: { F: 1.7 }
+    risks: { alcohol_heavy: 1.5, sedentary: 1.2 }
+    case_id: null
+  - id: infectious_mononucleosis
+    label: Infectious mononucleosis
+    aliases: [glandular fever, mononucleosis, ebv]
+    base: 0.8
+    age_curve: [[16, 2.0], [22, 1.5], [28, 0.4], [35, 0.05], [45, 0.0]]
+    risks: {}
+    case_id: null
+  - id: appendicitis
+    label: Acute appendicitis
+    base: 0.6
+    age_curve: [[15, 1.5], [25, 1.2], [40, 0.6], [60, 0.3], [80, 0.2]]
+    risks: {}
+    case_id: null
+  - id: ankle_sprain
+    label: Ankle sprain
+    base: 2
+    age_curve: [[18, 2.0], [30, 1.2], [45, 0.6], [65, 0.3]]
+    risks: { active: 2.5, sedentary: 0.5 }
+    case_id: null
+  - id: spontaneous_pneumothorax
+    label: Primary spontaneous pneumothorax
+    base: 0.15
+    age_curve: [[18, 2.0], [25, 1.5], [35, 0.4], [50, 0.1], [65, 0.3]]
+    sex: { M: 4 }
+    risks: { smoking_current: 9 }
+    case_id: null
+  - id: gastroenteritis
+    label: Acute gastroenteritis
+    base: 3
+    age_curve: [[18, 1.2], [40, 0.9], [70, 1.0]]
+    risks: {}
+    case_id: null
+  - id: tonsillitis
+    label: Tonsillitis / sore throat
+    base: 3
+    age_curve: [[18, 2.0], [30, 1.0], [50, 0.5], [70, 0.3]]
+    risks: { smoking_current: 1.3 }
+    case_id: null
+  - id: chlamydia
+    label: Chlamydia / STI
+    base: 1
+    age_curve: [[18, 2.5], [25, 1.5], [35, 0.4], [50, 0.05]]
+    risks: {}
+    case_id: null
+  - id: ibs
+    label: Irritable bowel syndrome
+    base: 1.5
+    age_curve: [[20, 1.0], [35, 1.2], [50, 0.8], [70, 0.4]]
+    sex: { F: 2 }
+    risks: {}
+    case_id: null

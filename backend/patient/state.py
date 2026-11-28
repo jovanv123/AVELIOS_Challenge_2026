@@ -1,0 +1,132 @@
+"""Per-session patient state: mood, openness rolls and improvised details.
+
+The static prompt can't do randomness or remember drift, so code does it and injects the
+result each turn as a short <patient_state> block appended to the student's message.
+That keeps the cached static prefix untouched.
+
+    state = SessionState(persona, case["patient_view"])
+    user_content = state.wrap_student_turn(student_text)   # send this as the user message
+    ...after the reply: state.add_improv("dog is called Bruno") / state.mark_disclosed("F_onset")
+"""
+
+from __future__ import annotations
+
+import random
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from .voice import turn_delivery
+
+JARGON = re.compile(
+    r"\b(angina|myocard\w*|infarct\w*|dyspno?e\w*|orthopn\w*|isch(a)?em\w*|syncop\w*|palpitat\w*|"
+    r"hypertens\w*|hyperlipid\w*|radiat\w*|diaphores\w*|exertion\w*|nitrat\w*|troponin|ecg|ekg|"
+    r"echocardiog\w*|comorbid\w*|a?etiolog\w*|prodrom\w*|paroxysm\w*|claudication|o?edema|"
+    r"tachycard\w*|bradycard\w*)\b",
+    re.IGNORECASE,
+)
+RUDE = re.compile(r"\b(hurry up|just answer|whatever|stupid|shut up|come on|obviously)\b", re.IGNORECASE)
+EMPATHY = re.compile(
+    r"(sorry to hear|that must be|i understand|take your time|don't worry|do not worry|"
+    r"that sounds (hard|difficult|worrying|scary|frightening)|thank you for)",
+    re.IGNORECASE,
+)
+SCARY = re.compile(r"\b(heart attack|serious|cancer|emergency|hospital|surgery|operation)\b", re.IGNORECASE)
+
+
+def _clamp(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+@dataclass
+class SessionState:
+    persona: dict[str, Any]
+    patient_view: dict[str, Any]
+    anxiety: float = field(init=False)
+    irritation: float = field(init=False)
+    disclosed: set[str] = field(default_factory=set)
+    volunteered: set[str] = field(default_factory=set)
+    improv_memory: list[str] = field(default_factory=list)
+    turn: int = 0
+
+    def __post_init__(self) -> None:
+        traits = self.persona["traits"]
+        self.anxiety = traits["anxiety"]
+        self.irritation = 0.4 if self.persona["voice"]["emotion_default"] == "annoyed" else 0.1
+        self.rng = random.Random(self.persona.get("seed", 0) * 7919 + 1)
+
+    # --- mood -------------------------------------------------------------
+    def update_from_student(self, text: str) -> None:
+        traits = self.persona["traits"]
+        triggered = False
+        if JARGON.search(text):
+            self.irritation += 0.15 * (1 - traits["health_literacy"])
+            triggered = True
+        if RUDE.search(text):
+            self.irritation += 0.25
+            self.anxiety += 0.05
+            triggered = True
+        if SCARY.search(text):
+            self.anxiety += 0.1 * (0.5 + traits["anxiety"])
+        if EMPATHY.search(text):
+            self.anxiety -= 0.1
+            self.irritation -= 0.1
+            triggered = True
+        if not triggered:
+            self.irritation -= 0.03  # cools off slowly when nothing provokes it
+        self.anxiety, self.irritation = _clamp(self.anxiety), _clamp(self.irritation)
+
+    def mood_text(self) -> str:
+        if self.anxiety < 0.35:
+            parts = ["relaxed"]
+        elif self.anxiety < 0.65:
+            parts = ["a little uneasy"]
+        else:
+            parts = ["anxious and looking for reassurance"]
+        if self.irritation >= 0.5:
+            parts.append("irritated")
+        elif self.irritation >= 0.25:
+            parts.append("a bit impatient")
+        return ", ".join(parts)
+
+    def tts_emotion(self) -> str:
+        if self.irritation >= 0.5:
+            return "annoyed"
+        if self.anxiety >= 0.65:
+            return "worried"
+        return self.persona["voice"]["emotion_default"]
+
+    # --- disclosure -------------------------------------------------------
+    def mark_disclosed(self, fact_id: str) -> None:
+        self.disclosed.add(fact_id)
+
+    def _volunteer_cue(self) -> str | None:
+        """Openness roll. Only on_question facts can be volunteered, never on_specific_probe."""
+        if self.turn < 2 or self.rng.random() >= self.persona["traits"]["openness"]:
+            return None
+        for fact in self.patient_view.get("facts", []):
+            if fact.get("disclosure") == "on_question" and fact["id"] not in self.disclosed | self.volunteered:
+                self.volunteered.add(fact["id"])
+                return fact.get("first_answer") or fact["lay_text"]
+        return None
+
+    # --- improvisation ----------------------------------------------------
+    def add_improv(self, note: str) -> None:
+        if note not in self.improv_memory:
+            self.improv_memory.append(note)
+
+    # --- per-turn output --------------------------------------------------
+    def next_turn(self, student_text: str) -> str:
+        """Update state from the student's words and return the dynamic suffix."""
+        self.turn += 1
+        self.update_from_student(student_text)
+        lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
+        cue = self._volunteer_cue()
+        if cue:
+            lines.append(f"If it fits naturally, you could also mention: {cue}")
+        if self.improv_memory:
+            lines.append("Things you've already said (stay consistent): " + "; ".join(self.improv_memory) + ".")
+        return "\n".join(lines)
+
+    def wrap_student_turn(self, student_text: str) -> str:
+        return f"{student_text}\n\n<patient_state>\n{self.next_turn(student_text)}\n</patient_state>"
