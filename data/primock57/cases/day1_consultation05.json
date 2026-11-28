@@ -3,49 +3,53 @@
  "age": null,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Lower abdominal/suprapubic pain with feeling hot and sweaty",
+  "chief_complaint": "Lower abdominal pain for 2 days with feeling hot and sweaty",
   "hpi": {
    "onset": "About 2 days ago",
-   "character": "Gradual onset, burning, constant, progressively worsening",
-   "location": "Lower abdomen, below the belly button/suprapubic area",
-   "radiation": "None",
-   "duration": "Persistent over 2 days",
+   "character": "Burning, constant, gradual onset, worsening; sore when pressed",
+   "location": "Lower abdomen, below the umbilicus",
+   "radiation": "No radiation",
+   "duration": "2 days",
    "frequency": "Constant",
-   "severity": "Not severe enough to stop walking or moving, but worsening",
+   "severity": "Moderate; still able to move and function",
    "triggers": [],
    "relief": [],
    "associated": [
-    "Hot and sweaty",
-    "Pink urine",
-    "Urinary frequency",
+    "Feeling hot and sweaty (temperature not measured)",
+    "Pink urine, possibly blood",
+    "Urinary frequency (also drinking more fluids)",
     "Mild nausea",
-    "Recent constipation now improved"
+    "Constipation last week, now resolved"
    ]
   },
   "negatives": [
-   "No diarrhea or loose stools",
+   "No diarrhea",
    "No dysuria",
    "No vomiting",
-   "No chest pain",
    "No shortness of breath",
+   "No cough",
    "No palpitations",
    "No headaches",
    "No visual symptoms",
-   "No cough"
+   "No previous similar episodes",
+   "No previous surgery",
+   "No other medications",
+   "No relevant family history",
+   "No smoking"
   ],
   "pmh": [],
   "medications": [
-   "Implanon"
+   "Implanon implant (inserted about 1 year ago)"
   ],
   "allergies": [],
   "family_history": [],
   "social": {
    "smoking": "No smoking",
-   "alcohol": "Social alcohol use",
+   "alcohol": "Social drinking",
    "drugs": null,
    "occupation": "Accountant",
    "living": "Shares house with two flatmates",
-   "other": "Currently sexually active with same partner; last sexual activity 4 days ago; no barrier contraception; last STI screen normal about 6 months ago; LMP about 2 weeks ago"
+   "other": "Sexually active with one regular partner, last intercourse 4 days ago, no barrier contraception; last STI screen normal 6 months ago; LMP about 2 weeks ago"
   }
  },
  "exam": {
@@ -53,20 +57,22 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "?UTI; pregnancy to be excluded",
+ "diagnosis": "Suspected urinary tract infection (pregnancy to be excluded)",
  "diagnosis_source": "doctor_note",
  "evidence": {
-  "age": [],
   "sex": [
-   2
+   35,
+   37
   ],
   "patient.chief_complaint": [
-   3
+   3,
+   5
   ],
   "patient.hpi.onset": [
    5
   ],
   "patient.hpi.character": [
+   7,
    9,
    11,
    15
@@ -74,14 +80,14 @@
   "patient.hpi.location": [
    3,
    7,
-   11
+   11,
+   13
   ],
   "patient.hpi.radiation": [
    11
   ],
   "patient.hpi.duration": [
-   5,
-   15
+   5
   ],
   "patient.hpi.frequency": [
    15
@@ -93,17 +99,20 @@
    3,
    17,
    21,
+   23,
    25,
    27,
-   29,
-   31,
-   37,
-   39
+   29
   ],
   "patient.negatives": [
    19,
+   21,
    25,
    27,
+   47,
+   49,
+   51,
+   59,
    65,
    67,
    69
@@ -126,14 +135,8 @@
   ],
   "patient.social.other": [
    31,
-   35,
    39,
    41
-  ],
-  "diagnosis": [
-   70,
-   72,
-   78
   ]
  },
  "source": {
@@ -141,6 +144,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation05",
   "conversation_file": "data/primock57/conversations/day1_consultation05.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed undiscussed \"no chest pain\", added tenderness and several patient denials, cleaned diagnosis string, fixed evidence"
  }
 }

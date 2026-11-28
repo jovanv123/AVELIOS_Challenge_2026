@@ -3,57 +3,57 @@
  "age": 48,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Diarrhoea with central abdominal pain and vomiting for 3 days",
+  "chief_complaint": "Diarrhoea for 3 days with abdominal pain and vomiting",
   "hpi": {
-   "onset": "3 days",
-   "character": "Frequent watery diarrhoea with cramping central abdominal pain and nausea/vomiting; sensation of incomplete evacuation and gas",
+   "onset": "3 days ago",
+   "character": "Diarrhoea with feeling of needing to go again after finishing; trapped-gas type abdominal pain",
    "location": "Central abdomen, below the umbilicus",
-   "radiation": "None",
-   "duration": "Persistent over 3 days",
-   "frequency": "Diarrhoea 5-6 times per day, needing the toilet every few minutes",
-   "severity": "Causing inability to work and poor oral intake",
+   "radiation": null,
+   "duration": "3 days, neither better nor worse",
+   "frequency": "Needs the toilet about every 10 minutes; has to stay close to a toilet",
+   "severity": "Unable to go to work",
    "triggers": [
-    "Eating"
+    "Eating (avoids eating as it makes him go to the toilet)"
    ],
    "relief": [
-    "Going to the toilet"
+    "Going to the toilet eases the pain"
    ],
    "associated": [
+    "Abdominal pain",
+    "Vomiting this morning after breakfast",
     "Nausea",
-    "Vomiting",
-    "Bloating/gas",
-    "Reduced oral intake",
-    "Possible dehydration",
-    "Sweating"
+    "Audible stomach noises/trapped gas",
+    "Abdominal tenderness on pressing",
+    "Mild sweating for the last 4 days",
+    "Reduced food and fluid intake"
    ]
   },
   "negatives": [
    "No blood in stool",
+   "No blood in vomit",
+   "No radiation of abdominal pain",
    "No chest pain",
-   "No significant breathing problems beyond baseline asthma",
-   "No headache",
-   "No clear fever",
-   "No blood in vomit"
+   "No breathing problems beyond usual asthma",
+   "No definite fever",
+   "No known drug allergies"
   ],
   "pmh": [
    "Asthma"
   ],
   "medications": [
-   "Inhaler"
+   "Asthma inhaler (recently changed to a new brand)"
   ],
-  "allergies": [
-   "NKDA"
-  ],
+  "allergies": [],
   "family_history": [
-   "Father died of bowel cancer"
+   "Father died of bowel cancer about 10 years ago"
   ],
   "social": {
    "smoking": null,
    "alcohol": null,
    "drugs": null,
-   "occupation": "Unable to go to work due to frequent bowel movements",
+   "occupation": null,
    "living": null,
-   "other": "Concerned new inhaler brand may be related; recent reduced drinking and difficulty tolerating fluids/solids"
+   "other": "Unable to work, staying at home; had fruit (strawberries) for breakfast; recently bought a new brand of inhaler abroad and uses it when anxious; worried about father's bowel cancer"
   }
  },
  "exam": {
@@ -65,44 +65,27 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   6,
-   8,
-   9
+   8
   ],
   "sex": [
-   6,
-   9
+   6
   ],
   "patient.chief_complaint": [
    12,
-   14,
-   23
+   14
   ],
   "patient.hpi.onset": [
-   12,
-   20,
-   23
+   12
   ],
   "patient.hpi.character": [
-   12,
-   14,
-   26,
-   38,
-   42,
-   48
+   28,
+   42
   ],
   "patient.hpi.location": [
-   38,
-   41
-  ],
-  "patient.hpi.radiation": [
-   38,
-   41
+   38
   ],
   "patient.hpi.duration": [
    12,
-   20,
-   23,
    26
   ],
   "patient.hpi.frequency": [
@@ -111,14 +94,10 @@
    40
   ],
   "patient.hpi.severity": [
-   28,
-   40,
-   74
+   28
   ],
   "patient.hpi.triggers": [
-   40,
-   52,
-   54
+   40
   ],
   "patient.hpi.relief": [
    42
@@ -128,42 +107,37 @@
    34,
    38,
    40,
+   42,
    44,
    48,
-   56,
-   60,
    62,
    72
   ],
   "patient.negatives": [
+   18,
    36,
+   42,
    50,
    56,
-   58
+   58,
+   72
   ],
   "patient.pmh": [
    16
   ],
   "patient.medications": [
    16,
-   18,
    52
   ],
-  "patient.allergies": [
-   18
-  ],
   "patient.family_history": [
-   20,
-   76
-  ],
-  "patient.social.occupation": [
-   28
+   20
   ],
   "patient.social.other": [
+   28,
+   46,
    52,
    54,
    60,
-   74,
    76
   ]
  },
@@ -172,6 +146,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day4_consultation05",
   "conversation_file": "data/primock57/conversations/day4_consultation05.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed note-only headache negative, 5-6/day frequency and 'dehydration'; NKDA moved to negatives; radiation denial to negatives; occupation null (not stated); added tenderness, gas."
  }
 }

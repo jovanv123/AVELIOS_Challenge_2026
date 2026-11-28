@@ -3,41 +3,42 @@
  "age": 45,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Shortness of breath with right-sided pleuritic back pain, fever, haemoptysis, and palpitations.",
+  "chief_complaint": "Shortness of breath with right-sided back pain on deep breathing",
   "hpi": {
-   "onset": "Shortness of breath and pleuritic pain started today; fatigue for a couple of weeks beforehand.",
-   "character": "Breathlessness with pain that catches on deep inspiration; feels heart beating more noticeably; slight fever; coughed up blood twice.",
-   "location": "Right side of the back.",
+   "onset": "Today; tiredness for a couple of weeks beforehand",
+   "character": "Breathlessness; pain catches on deep breathing",
+   "location": "Right side of back",
    "radiation": null,
-   "duration": "One day for the acute symptoms; a couple of weeks for fatigue.",
-   "frequency": "Two episodes of haemoptysis; ongoing breathlessness since today.",
-   "severity": "Very breathless recently; daily activities and exercise have been harder than usual.",
+   "duration": "1 day; tiredness a couple of weeks",
+   "frequency": null,
+   "severity": "Very breathless",
    "triggers": [
     "Deep breathing"
    ],
    "relief": [],
    "associated": [
-    "Slight fever/warmth",
-    "Haemoptysis",
-    "Palpitations",
-    "Fatigue",
-    "Reduced exercise tolerance",
-    "Difficulty with daily activities"
+    "Slight fever (felt warm, not measured)",
+    "Haemoptysis on two occasions",
+    "Awareness of heartbeat",
+    "Tiredness",
+    "Exercise and daily activities harder than usual"
    ]
   },
   "negatives": [
-   "No smoking",
+   "No other illnesses",
+   "No medication allergies",
+   "No other allergies",
+   "No antibiotic allergies",
+   "no known allergies",
    "No recent long-haul flights",
-   "No personal history of blood clots",
-   "No family history of blood clots",
-   "No allergies",
-   "No other medical diagnoses reported"
+   "No previous blood clots",
+   "No family history of blood clots"
   ],
   "pmh": [
    "SLE"
   ],
   "medications": [
-   "Methotrexate"
+   "Methotrexate (last dose this morning)"
   ],
   "allergies": [],
   "family_history": [],
@@ -71,22 +72,14 @@
    95
   ],
   "patient.chief_complaint": [
-   10,
-   11,
-   15,
-   19,
-   21
+   11
   ],
   "patient.hpi.onset": [
    13,
    25
   ],
   "patient.hpi.character": [
-   11,
-   15,
-   19,
-   21,
-   23
+   11
   ],
   "patient.hpi.location": [
    11
@@ -95,12 +88,8 @@
    13,
    25
   ],
-  "patient.hpi.frequency": [
-   15
-  ],
   "patient.hpi.severity": [
-   11,
-   23
+   11
   ],
   "patient.hpi.triggers": [
    11
@@ -109,16 +98,17 @@
    15,
    19,
    21,
-   23
+   23,
+   27
   ],
   "patient.negatives": [
-   29,
    43,
    45,
    47,
    81,
    83,
-   85
+   85,
+   87
   ],
   "patient.pmh": [
    41
@@ -126,14 +116,6 @@
   "patient.medications": [
    39,
    49
-  ],
-  "patient.allergies": [
-   45,
-   47,
-   87
-  ],
-  "patient.family_history": [
-   85
   ],
   "patient.social.smoking": [
    29
@@ -149,27 +131,14 @@
    37
   ],
   "exam.vitals.pulse": [
-   52,
-   53,
-   54,
-   55,
-   56,
-   57,
-   58,
    59,
    60
   ],
   "exam.findings": [
+   60,
    61,
-   69,
-   73,
-   78,
-   80
-  ],
-  "diagnosis": [
-   78,
-   80,
-   96
+   68,
+   73
   ]
  },
  "source": {
@@ -177,6 +146,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation04",
   "conversation_file": "data/primock57/conversations/day2_consultation04.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "split associated symptoms out of character/CC/frequency; removed smoking dup from negatives, added antibiotic allergy denial; fixed evidence (removed allergies key on empty list, diagnosis)"
  }
 }

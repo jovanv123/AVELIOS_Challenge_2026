@@ -3,55 +3,52 @@
  "age": 19,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Dysuria for a few days",
+  "chief_complaint": "Pain on passing urine for a few days",
   "hpi": {
-   "onset": "A few days ago; 3 days",
-   "character": "Stinging/burning pain on urination with mild lower abdominal cramping",
-   "location": "On passing urine; lower tummy/suprapubic area",
-   "radiation": "None",
-   "duration": "Several days",
-   "frequency": "With urination",
-   "severity": "Not too bad, bothersome",
+   "onset": "A few days ago",
+   "character": "Stinging pain on urination; mild cramping lower abdominal pain",
+   "location": "Lower abdomen",
+   "radiation": "No radiation to back or flank",
+   "duration": "A few days",
+   "frequency": "With each urination",
+   "severity": "Not too bad but bothersome",
    "triggers": [
     "Urinating"
    ],
    "relief": [],
    "associated": [
-    "Brief haematuria earlier today, now resolved",
-    "Foul-smelling urine"
+    "Small amount of blood in urine earlier today",
+    "Urine smells unusual"
    ]
   },
   "negatives": [
    "No urinary frequency",
-   "No nausea",
-   "No vomiting",
+   "No nausea or vomiting",
    "No fever",
-   "No back pain",
-   "No flank pain",
    "No diarrhoea",
-   "No loose stools",
    "No vaginal discharge",
-   "No known chance of pregnancy"
+   "No back or flank pain",
+   "Does not think she could be pregnant",
+   "No regular medications",
+   "No relevant family history"
   ],
   "pmh": [
    "Irritable bowel syndrome"
   ],
   "medications": [
-   "Occasional over-the-counter bicarbonate"
+   "OTC bicarbonate tried for pain, no help"
   ],
   "allergies": [
-   "Clindamycin causing swelling"
+   "Clindamycin (swelling)"
   ],
-  "family_history": [
-   "No known family history of kidney, bladder, bowel, or gut problems"
-  ],
+  "family_history": [],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Social alcohol use on weekends",
+   "alcohol": "Drinks at weekends",
    "drugs": null,
    "occupation": "Student studying biology",
    "living": "Lives in a flat near college with friends",
-   "other": "Currently sexually active with boyfriend/regular partner; uses condoms; no previous STI screen; advised to avoid sex while symptoms settle"
+   "other": "Sexually active with boyfriend of a couple of months, uses condoms; never had STI screen; LMP a couple of weeks ago"
   }
  },
  "exam": {
@@ -59,40 +56,38 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "UTI/cystitis",
+ "diagnosis": "UTI / cystitis",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    2
   ],
   "sex": [
-   2
+   3,
+   28,
+   36
   ],
   "patient.chief_complaint": [
    4
   ],
   "patient.hpi.onset": [
-   4,
-   71
+   4
   ],
   "patient.hpi.character": [
    6,
    8
   ],
   "patient.hpi.location": [
-   6,
-   71
+   6
   ],
   "patient.hpi.radiation": [
    14
   ],
   "patient.hpi.duration": [
-   4,
-   71
+   4
   ],
   "patient.hpi.frequency": [
-   6,
-   10
+   6
   ],
   "patient.hpi.severity": [
    6
@@ -111,9 +106,8 @@
    20,
    24,
    30,
-   32,
    40,
-   46,
+   48,
    54
   ],
   "patient.pmh": [
@@ -125,9 +119,6 @@
   "patient.allergies": [
    50,
    52
-  ],
-  "patient.family_history": [
-   54
   ],
   "patient.social.smoking": [
    68
@@ -147,8 +138,7 @@
    28,
    32,
    34,
-   36,
-   83
+   36
   ]
  },
  "source": {
@@ -156,6 +146,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation09",
   "conversation_file": "data/primock57/conversations/day1_consultation09.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed \"burning\"/\"foul\"/\"resolved\" embellishments, FH denial moved to negatives, removed doctor advice from social, fixed evidence"
  }
 }

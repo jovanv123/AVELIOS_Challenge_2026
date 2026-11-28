@@ -3,40 +3,38 @@
  "age": 32,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Episodes of right hand numbness and pins and needles with transient right arm/leg weakness and gait disturbance",
+  "chief_complaint": "Episodes of right hand numbness and pins and needles with right arm and leg weakness",
   "hpi": {
    "onset": "About 1.5 to 2 months ago",
-   "character": "Intermittent episodes of right hand numbness and pins and needles with transient weakness affecting the right arm and right leg, associated with gait disturbance",
+   "character": "Episodic numbness and pins and needles in right hand, with weakness of right arm and leg",
    "location": "Right hand, right arm, right leg",
    "radiation": null,
-   "duration": "Episodes last a few days",
+   "duration": "Episodes last 3-4 days",
    "frequency": "Initially about once a week or once a month, now a couple of times a day",
    "severity": null,
    "triggers": [],
    "relief": [],
    "associated": [
-    "Fatigue",
-    "Weakness",
-    "Nausea",
-    "Reduced grip strength",
-    "Difficulty drinking coffee",
-    "Slightly altered gait",
-    "Throat sensation during episodes"
+    "Tiredness",
+    "General weakness",
+    "Occasional nausea",
+    "Altered gait during episodes (noticed by colleague)",
+    "Difficulty holding and drinking cup of coffee during episodes",
+    "Sensation of something in throat during episodes"
    ]
   },
   "negatives": [
-   "No symptoms currently",
-   "No dysphasia",
-   "No persistent gait abnormality outside episodes",
-   "No known prior TIA or stroke",
-   "No visual symptoms",
+   "No gait abnormality outside episodes",
+   "No current difficulty swallowing",
    "No difficulty speaking",
-   "No current dysphagia",
-   "No other illnesses"
+   "No visual problems",
+   "No previous TIA or stroke",
+   "No other illnesses",
+   "No symptoms at present"
   ],
   "pmh": [],
   "medications": [
-   "Aspirin 75 mg daily"
+   "Aspirin 75 mg once daily (self-started)"
   ],
   "allergies": [
    "Penicillin"
@@ -50,7 +48,7 @@
    "drugs": null,
    "occupation": "Medical doctor, plastic surgeon",
    "living": "Lives with wife",
-   "other": "Has had normal blood tests for diabetes, blood pressure, and cholesterol checked previously; started aspirin on own accord because of family history"
+   "other": "Previous blood tests for diabetes, blood pressure and cholesterol normal"
   }
  },
  "exam": {
@@ -66,31 +64,22 @@
    5
   ],
   "sex": [
-   3,
-   5
+   83
   ],
   "patient.chief_complaint": [
-   13,
    17,
    21,
    27,
-   29,
-   37,
-   41,
-   43
+   37
   ],
   "patient.hpi.onset": [
-   13,
-   30,
    43
   ],
   "patient.hpi.character": [
    17,
-   19,
    21,
    27,
-   37,
-   45
+   37
   ],
   "patient.hpi.location": [
    21,
@@ -99,19 +88,17 @@
   ],
   "patient.hpi.duration": [
    27,
-   29,
-   43
+   29
   ],
   "patient.hpi.frequency": [
    41
   ],
   "patient.hpi.associated": [
    15,
-   27,
    29,
    33,
-   37,
    45,
+   47,
    51
   ],
   "patient.negatives": [
@@ -119,11 +106,13 @@
    49,
    53,
    55,
-   58,
-   63
+   59,
+   63,
+   91
   ],
   "patient.medications": [
-   65
+   65,
+   69
   ],
   "patient.allergies": [
    81
@@ -135,9 +124,7 @@
    85
   ],
   "patient.social.occupation": [
-   73,
    75,
-   77,
    79
   ],
   "patient.social.living": [
@@ -145,13 +132,7 @@
   ],
   "patient.social.other": [
    59,
-   61,
-   65,
-   69
-  ],
-  "diagnosis": [
-   88,
-   94
+   61
   ]
  },
  "source": {
@@ -159,6 +140,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation05",
   "conversation_file": "data/primock57/conversations/day2_consultation05.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "removed duplicate negative; fixed duration/onset; aspirin noted self-started; fixed evidence turns, removed diagnosis evidence"
  }
 }

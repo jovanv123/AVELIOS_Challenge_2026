@@ -3,10 +3,10 @@
  "age": 48,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Diarrhoea",
+  "chief_complaint": "Diarrhoea for 3 days",
   "hpi": {
    "onset": "3 days ago",
-   "character": "Very frequent watery loose diarrhoea after initial vomiting",
+   "character": "Watery, loose stools; started after nausea and vomiting",
    "location": null,
    "radiation": null,
    "duration": "3 days",
@@ -15,12 +15,11 @@
    "triggers": [],
    "relief": [],
    "associated": [
-    "Vomiting at onset, now resolved",
-    "Reduced oral intake",
-    "Dehydrated feeling",
-    "Reduced appetite",
-    "Weakness",
-    "Feels warm"
+    "Nausea and vomiting a couple of times at onset, now resolved",
+    "Felt warm, possible temperature at onset",
+    "Unable to drink enough, feels dehydrated",
+    "Reduced appetite, eating little",
+    "Marked weakness"
    ]
   },
   "negatives": [
@@ -28,32 +27,30 @@
    "No abdominal pain",
    "No headaches",
    "No muscle pains",
-   "No known triggers",
-   "No unwell contacts",
-   "No known medication allergies"
+   "No takeaway or restaurant food",
+   "No known unwell contacts",
+   "No other medications",
+   "No known allergies",
+   "No smoking"
   ],
   "pmh": [
    "Asthma"
   ],
   "medications": [
-   "Blue inhaler as needed",
-   "Salbutamol inhaler PRN"
+   "Blue reliever inhaler as needed"
   ],
-  "allergies": [
-   "No known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [
-   "Father had hypertension",
-   "Father died of bowel cancer",
-   "Mother has type 2 diabetes"
+   "Father: high blood pressure, died of bowel cancer 10 years ago",
+   "Mother: type 2 diabetes"
   ],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Social/infrequent alcohol",
+   "alcohol": "Infrequent, social",
    "drugs": null,
    "occupation": "Software engineer",
    "living": "Lives alone",
-   "other": "Symptoms started while at home working on computer; took last 3 days off work"
+   "other": "Symptoms began while working at home on computer; off work for past 3 days"
   }
  },
  "exam": {
@@ -65,20 +62,23 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   2,
    7
+  ],
+  "sex": [
+   10,
+   62
   ],
   "patient.chief_complaint": [
    11
   ],
   "patient.hpi.onset": [
-   15,
-   11
+   11,
+   15
   ],
   "patient.hpi.character": [
-   13,
+   17,
    21,
-   17
+   39
   ],
   "patient.hpi.duration": [
    11,
@@ -93,28 +93,29 @@
   "patient.hpi.associated": [
    17,
    25,
+   27,
    29,
+   31,
    33,
-   35
+   35,
+   39
   ],
   "patient.negatives": [
    23,
-   24,
+   25,
    37,
    41,
    43,
-   53
+   51,
+   53,
+   71
   ],
   "patient.pmh": [
    47
   ],
   "patient.medications": [
    47,
-   50,
    51
-  ],
-  "patient.allergies": [
-   53
   ],
   "patient.family_history": [
    55,
@@ -137,9 +138,6 @@
    39,
    65,
    69
-  ],
-  "diagnosis": [
-   72
   ]
  },
  "source": {
@@ -147,6 +145,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation12",
   "conversation_file": "data/primock57/conversations/day1_consultation12.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed note-only salbutamol name/duplicate med, NKDA to negatives, added nausea and food/contact denials, fixed evidence"
  }
 }

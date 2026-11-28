@@ -3,56 +3,53 @@
  "age": 45,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Sore, cracked skin on hands with dryness and itchiness",
+  "chief_complaint": "Sore, cracked skin on hands for 3-4 months",
   "hpi": {
    "onset": "3-4 months ago",
-   "character": "Soreness, cracked/dry skin, itchy at times, can bleed when scratched",
-   "location": "Hands, mainly palms/fingers",
+   "character": "Sore, cracked, dry skin; itchy at times; bleeds when scratched",
+   "location": "Hands, mainly palms",
    "radiation": null,
-   "duration": "Persistent over months",
-   "frequency": "Intermittent itchiness; ongoing daily symptoms",
-   "severity": "Severe enough to hurt and interfere with work",
-   "triggers": [
-    "Cleaning work",
-    "Not always wearing gloves"
-   ],
+   "duration": "3-4 months",
+   "frequency": "Itching intermittent",
+   "severity": "Painful; unable to work for past 3 days",
+   "triggers": [],
    "relief": [],
    "associated": [
-    "Dry skin",
-    "Occasional itching",
-    "Bleeding when scratched"
+    "Mild longstanding dry skin on legs"
    ]
   },
   "negatives": [
-   "No pain initially reported",
+   "No spontaneous bleeding",
    "No fever",
    "No nausea or vomiting",
-   "No bowel symptoms",
-   "No urinary symptoms",
-   "No known eczema or dermatitis diagnosis",
-   "No allergies"
+   "No bowel problems",
+   "No urinary problems",
+   "Appetite normal",
+   "No other medical conditions",
+   "No previous skin problems or eczema/dermatitis diagnosis",
+   "No known allergies",
+   "No family history of skin problems, asthma or bowel problems",
+   "No smoking"
   ],
   "pmh": [
    "Type 2 diabetes"
   ],
   "medications": [
    "Metformin",
-   "E45 cream tried",
-   "Antihistamine tried"
+   "E45 cream tried, no effect",
+   "Antihistamine tried, no effect"
   ],
-  "allergies": [
-   "No known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [
    "Diabetes"
   ],
   "social": {
-   "smoking": "Nil",
-   "alcohol": "Minimal, a couple of pints a week",
+   "smoking": "Non-smoker",
+   "alcohol": "A couple of pints a week",
    "drugs": null,
-   "occupation": "Housekeeper/cleaner at a hotel",
+   "occupation": "Hotel housekeeper (bedrooms, bathrooms, corridors)",
    "living": null,
-   "other": "Recently changed jobs about 4 months ago; cleaning products exposure; not always wearing gloves; missed work for 3 days بسبب symptoms"
+   "other": "Uses cleaning products, often without gloves (gloves mainly for bathrooms); changed jobs 4 months ago"
   }
  },
  "exam": {
@@ -67,10 +64,11 @@
    5
   ],
   "sex": [
-   5
+   90
   ],
   "patient.chief_complaint": [
-   7
+   7,
+   9
   ],
   "patient.hpi.onset": [
    9
@@ -87,8 +85,7 @@
    17
   ],
   "patient.hpi.duration": [
-   9,
-   15
+   9
   ],
   "patient.hpi.frequency": [
    19
@@ -97,30 +94,25 @@
    15,
    77
   ],
-  "patient.hpi.triggers": [
-   27,
-   29,
-   31,
-   73,
-   75
-  ],
   "patient.hpi.associated": [
    11,
-   19,
-   23,
-   25
+   35
   ],
   "patient.negatives": [
+   21,
+   23,
    41,
    43,
    45,
    47,
+   49,
    55,
    57,
    59,
    63,
    67,
-   69
+   69,
+   79
   ],
   "patient.pmh": [
    51,
@@ -129,34 +121,28 @@
   "patient.medications": [
    61,
    85,
+   87,
    89
   ],
-  "patient.allergies": [
-   63
-  ],
   "patient.family_history": [
-   65,
-   67,
-   69
+   65
   ],
   "patient.social.smoking": [
-   78,
    79
   ],
   "patient.social.alcohol": [
-   80,
    81,
-   83,
-   84
+   83
   ],
   "patient.social.occupation": [
    27,
-   31,
-   73
+   73,
+   75
   ],
   "patient.social.other": [
    29,
-   77
+   31,
+   75
   ]
  },
  "source": {
@@ -164,6 +150,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation15",
   "conversation_file": "data/primock57/conversations/day1_consultation15.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed invented \"no pain\" and stray Arabic word, glove/cleaning exposure moved from triggers to social.other, NKDA to negatives, fixed evidence"
  }
 }

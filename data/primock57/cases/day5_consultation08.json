@@ -1,50 +1,46 @@
 {
  "case_id": "day5_consultation08",
- "age": 29,
- "sex": "M",
+ "age": 30,
+ "sex": null,
  "patient": {
   "chief_complaint": "Wheeze and shortness of breath",
   "hpi": {
-   "onset": "2-3 days",
-   "character": "Wheezy with shortness of breath; difficulty completing sentences at times",
+   "onset": "2-3 days ago",
+   "character": "Wheeze with shortness of breath; sometimes unable to finish sentences",
    "location": null,
    "radiation": null,
-   "duration": "Recent episode over 2-3 days",
-   "frequency": "Intermittent, mainly with walking/exertion",
-   "severity": "No shortness of breath at rest; can still climb stairs; sometimes cannot finish sentences",
+   "duration": "2-3 days",
+   "frequency": "On walking/exertion, not at rest",
+   "severity": "Sometimes cannot complete sentences; no breathlessness at rest; can manage stairs",
    "triggers": [
-    "Walking to work",
+    "Walking (e.g. to work)",
     "Exercise"
    ],
    "relief": [],
    "associated": [
     "Cough",
-    "Reported fever",
-    "Cold symptoms",
-    "Missed work",
-    "History of asthma",
-    "Hay fever",
-    "Eczema"
+    "Reported fever (self-measured 37)"
    ]
   },
   "negatives": [
-   "No sputum",
+   "No phlegm",
    "No haemoptysis",
    "No chest pain",
    "No night-time waking",
    "No shortness of breath at rest",
-   "No problems walking upstairs",
-   "No peak flow meter at home",
-   "No medication allergies",
-   "Non-smoker"
+   "No problems with stairs",
+   "No other medications",
+   "No known drug allergies",
+   "Never needed intensive care for asthma"
   ],
   "pmh": [
-   "Asthma",
+   "Childhood asthma, quite bad: inhalers, occasional hospital visits, missed school; stopped regular treatment 3-4 years ago",
+   "Previous similar episode as an adult",
    "Hay fever",
    "Eczema"
   ],
   "medications": [
-   "Salbutamol"
+   "Salbutamol inhaler, every few weeks and with exercise"
   ],
   "allergies": [],
   "family_history": [],
@@ -54,17 +50,22 @@
    "drugs": null,
    "occupation": "Engineer",
    "living": "Lives with partner",
-   "other": "Usually walks to work; currently working from home or taking sick leave because of symptoms"
+   "other": "Usually walks to work; currently working from home or on sick leave; no peak flow meter or spacer at home"
   }
  },
  "exam": {
-  "vitals": {},
+  "vitals": {
+   "temperature": "37 C (self-measured)"
+  },
   "findings": []
  },
  "tests": {},
  "diagnosis": "Exacerbation of asthma",
  "diagnosis_source": "doctor_note",
  "evidence": {
+  "age": [
+   2
+  ],
   "patient.chief_complaint": [
    6
   ],
@@ -81,9 +82,7 @@
   ],
   "patient.hpi.frequency": [
    34,
-   42,
-   44,
-   60
+   92
   ],
   "patient.hpi.severity": [
    34,
@@ -93,46 +92,44 @@
   ],
   "patient.hpi.triggers": [
    34,
-   61,
+   44,
    62,
-   90,
    92
   ],
   "patient.hpi.associated": [
-   18,
-   20,
-   30,
    34,
-   68,
    102,
+   104,
    106
   ],
   "patient.negatives": [
+   28,
    36,
    38,
    40,
    42,
-   44,
-   48,
    66,
    72,
-   74
+   92,
+   94
   ],
   "patient.pmh": [
+   10,
+   12,
    18,
+   20,
+   22,
+   26,
+   28,
+   30,
+   32,
    68
   ],
   "patient.medications": [
-   50,
-   52,
    56,
    58,
    60,
-   62,
-   66
-  ],
-  "patient.allergies": [
-   72
+   62
   ],
   "patient.social.smoking": [
    74
@@ -149,7 +146,10 @@
    86
   ],
   "patient.social.other": [
-   90
+   34,
+   48,
+   90,
+   112
   ]
  },
  "source": {
@@ -157,6 +157,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation08",
   "conversation_file": "data/primock57/conversations/day5_consultation08.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 29->30 (DOB 1990), sex M unsupported -> null; removed PMH/'missed work'/'cold symptoms' from associated; expanded asthma history; temp to exam; evidence fixed"
  }
 }

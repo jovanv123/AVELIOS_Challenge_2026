@@ -3,40 +3,42 @@
  "age": 40,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Left-sided hearing loss with left facial numbness.",
+  "chief_complaint": "Left-sided hearing loss and left facial numbness",
   "hpi": {
    "onset": "About 3 weeks ago",
    "character": "Reduced hearing on the left with numbness of the left face/jawline; intermittent ringing in the ear; occasional dizziness when tinnitus occurs",
    "location": "Left ear and left side of face/jawline",
    "radiation": null,
-   "duration": "Persistent over several weeks",
+   "duration": "About 3 weeks",
    "frequency": "Numbness present quite often/all the time; tinnitus occasional",
    "severity": null,
    "triggers": [],
    "relief": [],
    "associated": [
-    "intermittent tinnitus",
-    "occasional dizziness"
+    "Occasional tinnitus",
+    "Dizziness when tinnitus occurs"
    ]
   },
   "negatives": [
-   "no weakness or numbness elsewhere in the body",
-   "no dysphagia",
-   "no dysarthria",
-   "no visual disturbance",
-   "no ear discharge",
-   "no ear pain",
-   "no fever",
-   "no cotton bud use"
+   "No weakness or numbness elsewhere in body",
+   "No dysphagia",
+   "No dysarthria",
+   "No visual disturbance",
+   "No ear discharge",
+   "No ear pain",
+   "No fever",
+   "No cotton bud use",
+   "No other regular medication",
+   "No pets"
   ],
   "pmh": [
-   "labyrinthitis",
-   "nasal polyps",
-   "heartburn"
+   "Nasal polyps",
+   "Labyrinthitis in the past",
+   "Heartburn"
   ],
   "medications": [
-   "Rennies PRN OTC",
-   "nasal spray PRN"
+   "Rennie PRN (OTC)",
+   "Nasal spray PRN for polyps (prescribed, name unknown)"
   ],
   "allergies": [
    "latex"
@@ -50,7 +52,7 @@
    "drugs": null,
    "occupation": "Jockey",
    "living": "Lives with partner",
-   "other": "Symptoms affecting work/training; no pets"
+   "other": "Has had to reduce training due to symptoms"
   }
  },
  "exam": {
@@ -62,7 +64,7 @@
   ]
  },
  "tests": {},
- "diagnosis": "? Bell's palsy",
+ "diagnosis": "Possible Bell's palsy",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -80,17 +82,15 @@
   ],
   "patient.hpi.character": [
    10,
-   20,
-   60,
-   66
+   16,
+   32
   ],
   "patient.hpi.location": [
    14,
    16
   ],
   "patient.hpi.duration": [
-   12,
-   32
+   12
   ],
   "patient.hpi.frequency": [
    20,
@@ -110,7 +110,9 @@
    34,
    36,
    38,
-   42
+   42,
+   54,
+   64
   ],
   "patient.pmh": [
    44,
@@ -120,8 +122,7 @@
    44,
    48,
    50,
-   52,
-   54
+   52
   ],
   "patient.allergies": [
    56
@@ -136,15 +137,7 @@
    62
   ],
   "patient.social.other": [
-   60,
-   64,
-   68
-  ],
-  "exam.findings": [
-   79
-  ],
-  "diagnosis": [
-   75
+   60
   ]
  },
  "source": {
@@ -152,6 +145,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation03",
   "conversation_file": "data/primock57/conversations/day2_consultation03.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "moved \"no pets\" denial to negatives; added no other meds; removed wrong exam/diagnosis evidence; cleaned diagnosis/meds"
  }
 }

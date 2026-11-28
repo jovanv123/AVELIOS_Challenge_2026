@@ -1,35 +1,33 @@
 {
  "case_id": "day2_consultation09",
- "age": 66,
+ "age": 63,
  "sex": "M",
  "patient": {
   "chief_complaint": "Sudden inability to move left arm on waking",
   "hpi": {
-   "onset": "Woke up this morning, about 1 hour before call",
-   "character": "Painless left arm weakness with tingling on left side of face; speech feels harder/slower; difficulty swallowing water",
-   "location": "Left arm and left side of face",
+   "onset": "On waking this morning, about 1 hour ago",
+   "character": "Painless inability to move left arm",
+   "location": "Left arm",
    "radiation": null,
-   "duration": "About 1 hour at time of call",
-   "frequency": "Constant since onset",
+   "duration": "About 1 hour, ongoing",
+   "frequency": null,
    "severity": "Cannot move left arm",
-   "triggers": [
-    "On waking"
-   ],
+   "triggers": [],
    "relief": [],
    "associated": [
-    "Left facial tingling",
-    "Difficulty swallowing water",
-    "Speech difficulty/slowness"
+    "Tingling left side of face",
+    "Difficulty swallowing, dribbled water",
+    "Speech harder and slower, getting worse"
    ]
   },
   "negatives": [
    "No pain",
    "No previous similar episodes",
-   "Slept normally last night",
-   "No discoloration in hand",
-   "Hand/arm not cold",
+   "No unusual sleeping position",
+   "No discolouration of hand",
+   "No coldness of hand/arm",
    "No left leg symptoms",
-   "No noticed facial asymmetry"
+   "No facial asymmetry noticed"
   ],
   "pmh": [
    "Type 2 diabetes",
@@ -48,11 +46,11 @@
   ],
   "social": {
    "smoking": "Ex-smoker",
-   "alcohol": "Mild to moderate alcohol intake; beers/pints, a few drinks on weekends and a couple during the week",
+   "alcohol": "A few pints at weekends, a couple more during the week",
    "drugs": null,
    "occupation": null,
    "living": "Lives alone",
-   "other": "No-one at home; emergency ambulance arranged for suspected stroke"
+   "other": "No one at home with him"
   }
  },
  "exam": {
@@ -68,43 +66,34 @@
   ],
   "sex": [
    1,
-   5,
-   7
+   5
   ],
   "patient.chief_complaint": [
    13
   ],
   "patient.hpi.onset": [
    13,
-   29
+   17
   ],
   "patient.hpi.character": [
-   15,
-   27,
-   31,
-   35,
-   67
+   13,
+   15
   ],
   "patient.hpi.location": [
-   13,
-   27
+   13
   ],
   "patient.hpi.duration": [
    13,
-   29
-  ],
-  "patient.hpi.frequency": [
+   29,
    67
   ],
   "patient.hpi.severity": [
    15,
    67
   ],
-  "patient.hpi.triggers": [
-   13
-  ],
   "patient.hpi.associated": [
    27,
+   29,
    31,
    33,
    35,
@@ -116,8 +105,8 @@
    21,
    23,
    25,
-   26,
-   30
+   27,
+   31
   ],
   "patient.pmh": [
    49
@@ -142,11 +131,7 @@
    59
   ],
   "patient.social.other": [
-   37,
-   44,
-   68,
-   70,
-   73
+   37
   ]
  },
  "source": {
@@ -154,6 +139,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation09",
   "conversation_file": "data/primock57/conversations/day2_consultation09.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "age 66->63 from DOB 1958; removed non-trigger \"on waking\" and invented \"constant\"; split associated out of character; fixed negatives evidence (doctor turns) and social.other"
  }
 }

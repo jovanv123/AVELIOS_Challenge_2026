@@ -43,5 +43,8 @@
 - Gotcha: source `presenting_complaint` field is wrong for many → ignored.
 - Many cases repeat with different actors (e.g. gastroenteritis ×6) → same disease, different people.
 
+- All 57 cases hand-reviewed vs transcripts (no API): ~130 invented/note-only facts removed, ~90 misplaced items moved, ~150 missing facts added, ages fixed (~22), evidence turns fixed everywhere.
+- Rule: team OpenAI key is NOT for data work.
+
 ## Next
-- Spot-check extracted cases.
+- Hand to Jovan: `data/primock57/primock_cases.json` (cases) + `conversations/` (gold standard).

@@ -1,49 +1,45 @@
 {
  "case_id": "day3_consultation10",
- "age": 43,
+ "age": 38,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Diarrhoea for 3 days",
+  "chief_complaint": "Diarrhoea for about 3 days",
   "hpi": {
    "onset": "About 3 days ago",
-   "character": "Watery diarrhoea with mild abdominal pain; vomited once",
-   "location": "Abdominal",
+   "character": "Loose to watery stools, consistency varies through the day",
+   "location": null,
    "radiation": null,
-   "duration": "3 days",
+   "duration": "About 3 days",
    "frequency": "4-5 times per day",
-   "severity": "Not severe; patient not very worried",
-   "triggers": [
-    "Certain foods in the past",
-    "Certain travels in the past"
-   ],
+   "severity": "Mild, not very worrying to patient",
+   "triggers": [],
    "relief": [],
    "associated": [
-    "Abdominal pain",
-    "Vomiting once",
-    "Loss of appetite",
-    "Still drinking plenty",
-    "Still eating"
+    "Mild abdominal pain",
+    "Vomited once",
+    "Possible mild fever",
+    "Reduced appetite"
    ]
   },
   "negatives": [
+   "No recent travel",
+   "No unusual food eaten",
    "No blood in stool",
    "No mucus in stool",
-   "No recent travel",
-   "No suspicious food exposure",
-   "No dehydration",
-   "No medications taken yet for diarrhoea or abdominal pain",
-   "No allergies"
+   "No medication taken for diarrhoea or abdominal pain",
+   "No known allergies"
   ],
   "pmh": [
-   "Asthma"
+   "Asthma",
+   "Previous episodes of diarrhoea after certain foods or travel"
   ],
   "medications": [
-   "Yellow inhaler (name unclear, reported as Laxepro/Lapriso)"
+   "Yellow inhaler, name unclear (reported as Lexapro)"
   ],
   "allergies": [],
   "family_history": [
-   "Father had hypertension",
-   "Father died of bowel cancer at age 62"
+   "Father with hypertension",
+   "Father died of bowel cancer aged 62, ten years ago"
   ],
   "social": {
    "smoking": null,
@@ -51,7 +47,7 @@
    "drugs": null,
    "occupation": null,
    "living": null,
-   "other": "No foreign travel recently; did not eat out"
+   "other": "Drinking plenty of fluids"
   }
  },
  "exam": {
@@ -65,76 +61,57 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   4,
-   5,
    6
   ],
   "sex": [
-   4,
-   5,
-   6
+   4
   ],
   "patient.chief_complaint": [
-   11,
    12
   ],
   "patient.hpi.onset": [
    12
   ],
   "patient.hpi.character": [
-   16,
-   18,
-   22,
    26
   ],
-  "patient.hpi.location": [
-   16
-  ],
   "patient.hpi.duration": [
-   12,
-   16,
-   22
+   12
   ],
   "patient.hpi.frequency": [
    22
   ],
   "patient.hpi.severity": [
-   16,
+   20,
+   36,
    38
-  ],
-  "patient.hpi.triggers": [
-   14
   ],
   "patient.hpi.associated": [
    16,
    18,
-   38,
-   40
+   34,
+   38
   ],
   "patient.negatives": [
    14,
-   15,
+   16,
    28,
    32,
-   34,
    44,
    46,
    68
   ],
   "patient.pmh": [
+   14,
    48,
    50
   ],
   "patient.medications": [
-   57,
    58,
    60,
    62,
    64,
    66
-  ],
-  "patient.allergies": [
-   68
   ],
   "patient.family_history": [
    52,
@@ -142,7 +119,7 @@
    56
   ],
   "patient.social.other": [
-   14
+   40
   ]
  },
  "source": {
@@ -150,6 +127,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation10",
   "conversation_file": "data/primock57/conversations/day3_consultation10.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 43->38 (DOB 1983); past food/travel triggers moved to pmh; removed non-symptoms from associated and exam finding from negatives; added possible fever; evidence fixed"
  }
 }

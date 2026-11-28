@@ -3,57 +3,55 @@
  "age": 35,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Headaches with feeling hot, reduced appetite, tingling in both arms, palpitations, and shortness of breath",
+  "chief_complaint": "Intermittent headaches, reduced appetite, tingling in arms and palpitations",
   "hpi": {
-   "onset": "Since starting a new job",
-   "character": "Severe intermittent frontal headaches with nausea, feeling hot, reduced appetite, paresthesias in both arms, palpitations, and intermittent shortness of breath",
-   "location": "Frontal head; tingling in both arms",
-   "radiation": "No radiation",
-   "duration": "Ongoing since job change",
-   "frequency": "At random times, sometimes once daily, mainly at work",
-   "severity": "Severe headaches",
+   "onset": "Started around the time of changing jobs",
+   "character": null,
+   "location": "Frontal",
+   "radiation": null,
+   "duration": "Since changing jobs",
+   "frequency": "Comes and goes at random times, symptoms usually one at a time; palpitations about once a day or more",
+   "severity": "Affecting work",
    "triggers": [
-    "At work",
-    "In meetings",
-    "While on laptop/computer",
-    "Morning elevator commute"
+    "At work, in meetings or on laptop",
+    "In the elevator in the morning"
    ],
    "relief": [],
    "associated": [
-    "Nausea",
+    "Mild nausea",
     "Reduced appetite",
     "Unintentional 5 lb weight loss",
-    "Feeling hot",
+    "Tingling (pins and needles) in both arms",
     "Palpitations",
-    "Shortness of breath",
+    "Shortness of breath at rest/at desk",
     "Loss of libido"
    ]
   },
   "negatives": [
-   "No prior history of headaches",
-   "No vomiting",
-   "No symptoms in the legs",
-   "No loss of motor or sensory function",
-   "No shortness of breath with exercise",
-   "No smoking",
-   "No recreational drug use",
-   "No cocaine or marijuana use"
+   "No radiation of headache",
+   "No previous headaches",
+   "No tingling in legs",
+   "No shortness of breath on exercise",
+   "Clothes not looser",
+   "No one has commented on weight loss",
+   "Non-smoker",
+   "No recreational drugs (no cocaine or marijuana)"
   ],
   "pmh": [
-   "Thyroid disorder"
+   "Hyperthyroidism (patient-reported)"
   ],
   "medications": [
-   "Thyroxine"
+   "Thyroxine (taking regularly)"
   ],
   "allergies": [],
   "family_history": [],
   "social": {
-   "smoking": "Never smoker",
-   "alcohol": "Drinks wine once weekly, a couple of glasses",
-   "drugs": "Denies recreational drug use",
+   "smoking": "Non-smoker",
+   "alcohol": "A couple of glasses of wine once a week",
+   "drugs": "Denies recreational drugs",
    "occupation": "Lawyer",
    "living": null,
-   "other": "High-stress law firm job; works in London; spends time in meetings and at a computer"
+   "other": "Works at a law firm in London; half meetings, half computer work with lots of reading; stress level 7-8/10"
   }
  },
  "exam": {
@@ -61,66 +59,44 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Hyperthyroidism",
- "diagnosis_source": "doctor_note",
+ "diagnosis": "Hyperthyroidism (possible thyroxine over-replacement)",
+ "diagnosis_source": "inferred",
  "evidence": {
   "age": [
    7
   ],
   "sex": [
-   5,
-   7
+   5
   ],
   "patient.chief_complaint": [
-   12,
    13,
-   17,
-   87,
-   97
+   17
   ],
   "patient.hpi.onset": [
    43,
    99
   ],
-  "patient.hpi.character": [
-   13,
-   17,
-   31,
-   33,
-   87,
-   97
-  ],
   "patient.hpi.location": [
-   26,
-   31,
-   79
-  ],
-  "patient.hpi.radiation": [
-   31,
-   79
+   31
   ],
   "patient.hpi.duration": [
    43,
    99
   ],
   "patient.hpi.frequency": [
+   13,
    19,
    21,
-   49,
-   55,
    97
   ],
   "patient.hpi.severity": [
-   12,
    13
   ],
   "patient.hpi.triggers": [
    15,
    23,
    25,
-   49,
-   55,
-   97
+   55
   ],
   "patient.hpi.associated": [
    13,
@@ -128,14 +104,15 @@
    33,
    67,
    69,
-   87,
+   71,
+   79,
+   83,
    91,
    97
   ],
   "patient.negatives": [
-   37,
+   31,
    39,
-   71,
    73,
    75,
    81,
@@ -148,10 +125,8 @@
    101
   ],
   "patient.medications": [
-   103
-  ],
-  "patient.allergies": [
-   117
+   103,
+   105
   ],
   "patient.social.smoking": [
    111
@@ -161,7 +136,6 @@
    109
   ],
   "patient.social.drugs": [
-   112,
    113,
    115
   ],
@@ -169,16 +143,11 @@
    45
   ],
   "patient.social.other": [
-   46,
    47,
    51,
    53,
+   61,
    63
-  ],
-  "diagnosis": [
-   101,
-   103,
-   126
   ]
  },
  "source": {
@@ -186,6 +155,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day4_consultation02",
   "conversation_file": "data/primock57/conversations/day4_consultation02.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed unconfirmed 'feeling hot', invented no-vomiting/motor-sensory negatives; moved radiation denial to negatives; added tingling, stress; diagnosis inferred (note DDx '?hypothyroid' inconsistent)."
  }
 }

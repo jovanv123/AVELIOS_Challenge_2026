@@ -6,48 +6,45 @@
   "chief_complaint": "Left elbow swelling",
   "hpi": {
    "onset": "About 1 week ago",
-   "character": "Spontaneous swelling, slightly warm, fluid-like swelling",
-   "location": "Left elbow, around the tip/olecranon area",
+   "character": "Painless swelling, slightly warm, feels like fluid inside",
+   "location": "Left elbow, next to the tip",
    "radiation": null,
-   "duration": "Present for about 1 week",
-   "frequency": "Constant",
+   "duration": "About 1 week",
+   "frequency": null,
    "severity": "Not painful",
    "triggers": [],
-   "relief": [
-    "Feels a bit better now"
-   ],
+   "relief": [],
    "associated": [
     "Slight warmth",
-    "Minimal tenderness/odd sensation around the swelling",
-    "Able to move elbow normally"
+    "Odd sensation on pressing swelling"
    ]
   },
   "negatives": [
+   "No pain",
    "No trauma",
    "No previous similar episode",
-   "No family history of rheumatological disease known",
-   "No eczema",
-   "No other significant medical problems",
+   "No known family history of rheumatological disease",
+   "No other illnesses",
+   "No known medication allergies",
    "No regular medication",
-   "No medication allergies known"
+   "No dry skin elsewhere",
+   "No eczema"
   ],
   "pmh": [
-   "Osteoarthritis previously diagnosed by GP"
+   "Osteoarthritis diagnosed by GP a few years ago, occasional joint pain"
   ],
   "medications": [],
   "allergies": [
    "Peanuts"
   ],
-  "family_history": [
-   "No known family history of rheumatological disease"
-  ],
+  "family_history": [],
   "social": {
    "smoking": null,
    "alcohol": null,
    "drugs": null,
    "occupation": "Desk job",
    "living": null,
-   "other": "Exercises regularly; runs 2-3 times a week; active"
+   "other": "Runs 2-3 times a week, active"
   }
  },
  "exam": {
@@ -75,22 +72,21 @@
    29
   ],
   "sex": [
-   5,
-   29
+   5
   ],
   "patient.chief_complaint": [
-   8,
    9
   ],
   "patient.hpi.onset": [
    9
   ],
   "patient.hpi.character": [
-   9
+   9,
+   41
   ],
   "patient.hpi.location": [
    13,
-   9
+   43
   ],
   "patient.hpi.duration": [
    9
@@ -98,35 +94,30 @@
   "patient.hpi.severity": [
    9
   ],
-  "patient.hpi.relief": [
-   75
-  ],
   "patient.hpi.associated": [
    9,
-   15,
-   37
+   41,
+   43
   ],
   "patient.negatives": [
-   14,
-   18,
-   20,
+   9,
+   15,
+   19,
+   21,
    23,
    31,
    33,
    35,
+   45,
    47
   ],
   "patient.pmh": [
+   21,
    25,
    27
   ],
   "patient.allergies": [
    31
-  ],
-  "patient.family_history": [
-   20,
-   21,
-   23
   ],
   "patient.social.occupation": [
    17
@@ -136,8 +127,6 @@
   ],
   "exam.findings": [
    40,
-   41,
-   43,
    44
   ]
  },
@@ -146,6 +135,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation02",
   "conversation_file": "data/primock57/conversations/day2_consultation02.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "removed non-relief \"feels better\", non-symptom from associated, invented frequency; moved FH denial to negatives; added no pain/dry skin negatives; fixed evidence"
  }
 }

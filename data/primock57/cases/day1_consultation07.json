@@ -3,63 +3,54 @@
  "age": 50,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Feeling unwell with cough and cold symptoms",
+  "chief_complaint": "Feeling unwell with cough and cold for 5 days",
   "hpi": {
-   "onset": "About 4-5 days ago",
-   "character": "Mainly dry cough, run-down, cold symptoms",
+   "onset": "About 5 days ago (Saturday)",
+   "character": "Mostly dry cough, a little phlegm, worse in the mornings; run-down",
    "location": null,
    "radiation": null,
-   "duration": "Persistent over several days",
-   "frequency": "Ongoing daily",
+   "duration": "5 days",
+   "frequency": null,
    "severity": null,
-   "triggers": [
-    "Worse in the morning",
-    "Shouting"
-   ],
+   "triggers": [],
    "relief": [],
    "associated": [
     "Runny nose",
-    "Sore throat",
-    "Blocked ears",
+    "Sore throat and hoarseness (shouting at football)",
+    "Slightly blocked ears",
     "Shortness of breath",
-    "Feeling hot and cold",
-    "Sweaty",
-    "Myalgia",
-    "Arthralgia",
-    "Joint stiffness",
-    "Slight diarrhea on first day"
+    "Hot and cold sweats at night (temperature not measured)",
+    "Stiffness in elbows and knees",
+    "Mild diarrhea on first day, now resolved"
    ]
   },
   "negatives": [
    "No chest pain",
-   "No measured fever",
-   "No nausea",
-   "No vomiting",
-   "No abdominal pain",
-   "No bowel symptoms",
-   "No unwell contacts"
+   "No nausea, vomiting or abdominal pain",
+   "No appetite loss",
+   "No known trigger",
+   "No other medications",
+   "No known allergies"
   ],
   "pmh": [
-   "Obesity",
+   "Overweight",
    "Type 2 diabetes",
-   "Hypertension"
+   "High blood pressure"
   ],
   "medications": [
    "Metformin",
    "Lisinopril",
    "Aspirin occasionally"
   ],
-  "allergies": [
-   "No known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [],
   "social": {
-   "smoking": "Social smoking; cutting down with vape",
-   "alcohol": ">14 units/week",
+   "smoking": "Occasional cigarettes, cutting down using a vape",
+   "alcohol": "About 9 pints per week; previously told drinking too much",
    "drugs": null,
-   "occupation": "Factory/manufacturing work",
-   "living": "Lives with wife",
-   "other": "Recently out for wife's promotion celebration; no children at home"
+   "occupation": "Factory worker manufacturing steel parts",
+   "living": "Lives with wife; children have left home",
+   "other": "Dinner out celebrating wife's promotion on day of onset; shouting at football matches"
   }
  },
  "exam": {
@@ -67,13 +58,11 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Viral URTI/? LRTI",
+ "diagnosis": "Viral URTI / possible LRTI",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   29,
-   71,
-   73
+   29
   ],
   "sex": [
    4
@@ -84,40 +73,40 @@
    9
   ],
   "patient.hpi.onset": [
-   7,
    59,
+   61,
    63
   ],
   "patient.hpi.character": [
    9,
-   13
+   13,
+   15
   ],
   "patient.hpi.duration": [
-   7,
-   59,
    63
   ],
-  "patient.hpi.triggers": [
-   13,
-   23
-  ],
   "patient.hpi.associated": [
-   13,
    17,
    19,
+   23,
    29,
    39,
+   41,
    43,
+   45,
    47,
-   51,
+   49,
    53,
    57
   ],
   "patient.negatives": [
    41,
-   45,
    49,
-   65
+   51,
+   65,
+   81,
+   83,
+   85
   ],
   "patient.pmh": [
    71,
@@ -129,12 +118,7 @@
    79,
    81
   ],
-  "patient.allergies": [
-   83,
-   85
-  ],
   "patient.social.smoking": [
-   94,
    101,
    103
   ],
@@ -147,13 +131,13 @@
    91
   ],
   "patient.social.living": [
-   86,
    87
   ],
   "patient.social.other": [
+   19,
+   23,
    61,
-   67,
-   69
+   67
   ]
  },
  "source": {
@@ -161,6 +145,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation07",
   "conversation_file": "data/primock57/conversations/day1_consultation07.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Moved timing/shouting out of triggers, removed invented myalgia and \"no unwell contacts\"/\"no bowel sx\" (had diarrhea), NKDA to negatives, alcohol from note to patient words, fixed evidence"
  }
 }

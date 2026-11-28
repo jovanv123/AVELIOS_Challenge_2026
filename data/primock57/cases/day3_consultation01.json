@@ -1,26 +1,25 @@
 {
  "case_id": "day3_consultation01",
- "age": 26,
+ "age": 22,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Lip swelling after eating prawn soup with throat tightness and breathing difficulty",
+  "chief_complaint": "Progressive lip swelling after eating prawn soup with difficulty breathing",
   "hpi": {
-   "onset": "Started about 30 minutes after eating prawn soup",
-   "character": "Progressive lip swelling, weird tingling feeling around lips, throat closing sensation, chest tightness, difficulty breathing, dizziness",
-   "location": "Lips, throat, chest",
+   "onset": "About 30 minutes after eating prawn soup around 7pm",
+   "character": "Swelling of upper lip, throbbing, preceded by odd sensation at left corner of lips",
+   "location": "Upper lip, starting at left corner of lips",
    "radiation": null,
-   "duration": "About 1 hour at presentation",
-   "frequency": "Acute episode; similar episode once before about a year ago",
-   "severity": "Worsening; feels like it is getting bigger and worse",
+   "duration": null,
+   "frequency": "Similar episode once before, about a year ago",
+   "severity": "Worsening, swelling getting bigger",
    "triggers": [
     "Prawn soup"
    ],
    "relief": [],
    "associated": [
-    "Weird feeling around lips",
-    "Throat closing sensation",
+    "Odd sensation at corner of lips",
     "Difficulty breathing",
-    "Chest tightness",
+    "Possible chest tightness",
     "Dizziness"
    ]
   },
@@ -28,22 +27,24 @@
   "pmh": [
    "Asthma",
    "Peanut allergy",
-   "Possible prior allergic reaction with swelling and breathing difficulty as a child"
+   "Severe allergic reaction as a child around age 6, possibly needing injection",
+   "Previous episode of swelling and breathing difficulty after Chinese takeaway a year ago"
   ],
   "medications": [
-   "Salbutamol inhaler"
+   "Salbutamol inhaler, regular",
+   "Antihistamine occasionally, name unknown"
   ],
   "allergies": [
-   "Peanut allergy"
+   "Peanut"
   ],
   "family_history": [],
   "social": {
    "smoking": null,
-   "alcohol": "Had been drinking when a similar episode occurred about a year ago",
+   "alcohol": "Was drunk during previous episode a year ago",
    "drugs": null,
-   "occupation": "Finished work earlier before symptom onset",
-   "living": "Lives with mother; was initially alone at home during episode",
-   "other": "Ate prawn soup at a restaurant with friends; mother present during call"
+   "occupation": "Works, occupation not stated",
+   "living": null,
+   "other": "Ate prawn soup at restaurant with friends; alone at start of call, mother then arrived; no antihistamines on hand"
   }
  },
  "exam": {
@@ -61,39 +62,26 @@
    9
   ],
   "sex": [
-   1,
-   7
+   1
   ],
   "patient.chief_complaint": [
-   5,
-   15,
-   21,
+   19,
    25,
-   35,
-   37
+   35
   ],
   "patient.hpi.onset": [
-   21,
+   27,
    29,
    31
   ],
   "patient.hpi.character": [
    21,
    25,
-   33,
-   35,
-   37,
-   59
+   33
   ],
   "patient.hpi.location": [
    21,
-   25,
-   35,
-   37
-  ],
-  "patient.hpi.duration": [
-   27,
-   29
+   25
   ],
   "patient.hpi.frequency": [
    39,
@@ -102,21 +90,19 @@
   "patient.hpi.severity": [
    25,
    33,
-   57,
-   59
+   57
   ],
   "patient.hpi.triggers": [
-   15,
    19
   ],
   "patient.hpi.associated": [
    21,
-   25,
    35,
    37,
    59
   ],
   "patient.pmh": [
+   43,
    45,
    47,
    51,
@@ -125,28 +111,27 @@
   ],
   "patient.medications": [
    45,
-   47
-  ],
-  "patient.allergies": [
+   47,
+   49,
    51,
    53
   ],
+  "patient.allergies": [
+   51
+  ],
   "patient.social.alcohol": [
-   41,
-   43
+   41
   ],
   "patient.social.occupation": [
    27
   ],
-  "patient.social.living": [
-   65,
-   67
-  ],
   "patient.social.other": [
    15,
    19,
-   69,
-   71
+   61,
+   65,
+   67,
+   69
   ],
   "exam.findings": [
    64
@@ -157,6 +142,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation01",
   "conversation_file": "data/primock57/conversations/day3_consultation01.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age corrected 26->22 (DOB 1999); removed doctor-only throat closing/duration/living-with-mother; added childhood reaction, prior episode, antihistamine use; fixed evidence turns"
  }
 }

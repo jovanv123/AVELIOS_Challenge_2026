@@ -3,36 +3,39 @@
  "age": 27,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Difficulty breathing, lip swelling, and localized rash after insect sting/bite.",
+  "chief_complaint": "Difficulty breathing and possible lip swelling after wasp/bee sting",
   "hpi": {
-   "onset": "A few minutes after a wasp/bee sting or bite.",
-   "character": "Difficulty breathing with concern for lip swelling; localized itchy-looking rash/redness and mild soreness at sting site; felt anxious/panicked.",
-   "location": "Right arm sting site; right side of lips.",
+   "onset": "A few minutes ago, after wasp/bee sting",
+   "character": "Difficulty breathing, not particularly acute; possible lip swelling, tongue feels weird",
+   "location": "Lips (right side); sting site on arm",
    "radiation": null,
-   "duration": "Started a few minutes before the consultation and was ongoing at the time of the call.",
-   "frequency": "Single acute episode.",
-   "severity": "Mild to moderate concern; breathing difficulty felt not particularly acute.",
+   "duration": "A few minutes, ongoing",
+   "frequency": null,
+   "severity": "Not particularly acute",
    "triggers": [
-    "Bee/wasp sting or bite"
+    "Wasp/bee sting"
    ],
    "relief": [],
    "associated": [
-    "Slightly red blotchy rash at sting site",
-    "Mild lip soreness/swelling concern",
-    "Tongue felt weird",
-    "Anxiety/panic"
+    "Slightly red blotchy rash at sting site on arm with puncture mark",
+    "Soreness right side of lips",
+    "Tongue feels weird",
+    "Anxiety"
    ]
   },
   "negatives": [
    "No known history of anaphylaxis",
-   "No prior EpiPen use",
-   "No significant swelling seen by doctor at the time",
-   "No rash elsewhere",
-   "No known food allergies"
+   "Never given EpiPen",
+   "No swelling at sting site",
+   "No antihistamines taken yet",
+   "No relevant family history",
+   "No known pet allergies",
+   "No food allergies",
+   "Never on medication for anxiety"
   ],
   "pmh": [
    "Eczema",
-   "Occasional anxiety/panic"
+   "Occasional anxiety/panic attacks"
   ],
   "medications": [],
   "allergies": [
@@ -51,14 +54,15 @@
  "exam": {
   "vitals": {},
   "findings": [
-   "Breathing appeared normal during consultation",
+   "Breathing appeared normal",
    "No lip swelling seen",
+   "Speaking normally",
    "No airway compromise",
-   "Localized rash on arm; no concerning swelling seen"
+   "No rash seen on arm"
   ]
  },
  "tests": {},
- "diagnosis": "Localized inflammatory/allergic reaction to insect bite; no evidence of acute anaphylaxis or cellulitis.",
+ "diagnosis": "Localised inflammatory reaction to insect bite/sting",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -71,24 +75,19 @@
    9
   ],
   "patient.hpi.onset": [
+   9,
    11
   ],
   "patient.hpi.character": [
    9,
-   13,
-   19,
-   31,
-   33,
-   49
+   19
   ],
   "patient.hpi.location": [
-   27,
-   13
+   9,
+   13,
+   27
   ],
   "patient.hpi.duration": [
-   11
-  ],
-  "patient.hpi.frequency": [
    11
   ],
   "patient.hpi.severity": [
@@ -101,14 +100,18 @@
   "patient.hpi.associated": [
    9,
    13,
-   19,
    31,
-   49
+   33
   ],
   "patient.negatives": [
    21,
    23,
-   47
+   33,
+   35,
+   43,
+   45,
+   47,
+   51
   ],
   "patient.pmh": [
    37,
@@ -116,9 +119,6 @@
   ],
   "patient.allergies": [
    41
-  ],
-  "patient.family_history": [
-   43
   ],
   "patient.social.occupation": [
    57
@@ -131,12 +131,7 @@
   ],
   "exam.findings": [
    16,
-   30,
    68
-  ],
-  "diagnosis": [
-   68,
-   80
   ]
  },
  "source": {
@@ -144,6 +139,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation06",
   "conversation_file": "data/primock57/conversations/day2_consultation06.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "removed invented frequency/\"rash elsewhere\"/doctor-observed negative; added denials (antihistamines, pet allergy, FH, anxiety meds); exam aligned with note; fixed location/evidence"
  }
 }

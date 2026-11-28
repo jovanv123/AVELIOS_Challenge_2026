@@ -1,50 +1,48 @@
 {
  "case_id": "day3_consultation04",
- "age": 27,
- "sex": "M",
+ "age": 25,
+ "sex": null,
  "patient": {
-  "chief_complaint": "Shortness of breath with wheeze and cough",
+  "chief_complaint": "Shortness of breath with wheeze and cough for 2-3 days",
   "hpi": {
-   "onset": "2-4 days ago",
-   "character": "Exertional shortness of breath with wheeze and dry cough; blue inhaler not helping",
+   "onset": "2-3 days ago while running",
+   "character": "Exertional breathlessness with wheeze and cough",
    "location": null,
    "radiation": null,
-   "duration": "Persistent over the last 2-4 days",
-   "frequency": "Daily",
-   "severity": "Mild to moderate; worse with brisk walking/running",
+   "duration": "2-3 days",
+   "frequency": null,
+   "severity": "Unable to talk while running; breathless on brisk walking",
    "triggers": [
     "Running",
     "Brisk walking"
    ],
    "relief": [],
    "associated": [
-    "Wheezing",
-    "Cough",
-    "Shortness of breath",
-    "Chest tightness"
+    "Wheeze",
+    "Cough"
    ]
   },
   "negatives": [
+   "No relief with salbutamol inhaler",
    "No sputum",
    "No previous hospital admission for asthma",
-   "No oral steroids for previous asthma attacks",
-   "No known medication allergy"
+   "No previous oral steroids or antibiotics for asthma",
+   "No medication allergies"
   ],
   "pmh": [
-   "Asthma since childhood",
-   "Eczema",
+   "Asthma, well controlled until now",
+   "Last asthma attack 3-4 years ago",
+   "Last asthma review about 2 years ago",
+   "Possible eczema",
    "Hay fever"
   ],
   "medications": [
-   "Salbutamol inhaler as needed",
-   "Clenil inhaler 2 puffs twice daily",
-   "Hydrocortisone for eczema",
-   "Cetraben for eczema"
+   "Salbutamol inhaler as needed, now using daily morning and evening",
+   "Clenil inhaler twice daily",
+   "Hydrocortisone",
+   "Cetraben"
   ],
-  "allergies": [
-   "Hay fever",
-   "No medication allergies"
-  ],
+  "allergies": [],
   "family_history": [
    "Brother with asthma",
    "Sister with eczema"
@@ -55,7 +53,7 @@
    "drugs": null,
    "occupation": null,
    "living": null,
-   "other": "Symptoms noticed while running with a friend; peak flow normally 380"
+   "other": "Symptoms began while running with a friend; checks peak flow occasionally, normal about 380"
   }
  },
  "exam": {
@@ -64,13 +62,14 @@
  },
  "tests": {},
  "diagnosis": "Mild asthma exacerbation",
- "diagnosis_source": "doctor_note",
+ "diagnosis_source": "inferred",
  "evidence": {
   "age": [
    4
   ],
-  "sex": [
-   4
+  "patient.chief_complaint": [
+   10,
+   12
   ],
   "patient.hpi.onset": [
    10,
@@ -84,15 +83,8 @@
    10,
    44
   ],
-  "patient.hpi.frequency": [
-   14,
-   16,
-   28,
-   30
-  ],
   "patient.hpi.severity": [
-   10,
-   12
+   10
   ],
   "patient.hpi.triggers": [
    10
@@ -101,6 +93,7 @@
    12
   ],
   "patient.negatives": [
+   10,
    26,
    32,
    38,
@@ -108,31 +101,27 @@
    58
   ],
   "patient.pmh": [
-   21,
    24,
    34,
    42,
-   54,
+   44,
    56
   ],
   "patient.medications": [
+   14,
    16,
    18,
    20,
    28,
    30
   ],
-  "patient.allergies": [
-   54,
-   56,
-   58
-  ],
   "patient.family_history": [
    24
   ],
   "patient.social.other": [
    10,
-   49
+   46,
+   50
   ]
  },
  "source": {
@@ -140,6 +129,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation04",
   "conversation_file": "data/primock57/conversations/day3_consultation04.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 27->25 (DOB 1996); sex set null (not stated); removed unstated chest tightness and childhood onset; hay fever moved from allergies to pmh; added asthma history; diagnosis marked inferred; evidence fixed"
  }
 }

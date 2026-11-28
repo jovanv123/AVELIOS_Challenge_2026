@@ -6,46 +6,44 @@
   "chief_complaint": "Watery diarrhea for 3 days",
   "hpi": {
    "onset": "About 3 days ago",
-   "character": "Watery stools, frequent loose bowel motions, crampy abdominal pain, nausea, occasional vomiting",
+   "character": "Watery loose stools; intermittent crampy abdominal pain before each bowel movement",
    "location": "Central lower abdomen",
    "radiation": null,
-   "duration": "Symptoms present for 3 days",
-   "frequency": "Opening bowels almost every hour when awake",
-   "severity": "Abdominal pain 6/10",
-   "triggers": [
-    "Milk worsens nausea/vomiting"
-   ],
+   "duration": "3 days",
+   "frequency": "Almost every hour while awake",
+   "severity": "Abdominal pain about 6-7/10",
+   "triggers": [],
    "relief": [],
    "associated": [
     "Nausea",
-    "Occasional vomiting",
-    "Feeling feverish/hot",
-    "Passing urine less frequently",
-    "Brother with similar illness"
+    "Vomiting, mainly after milk",
+    "Feeling hot, thinks feverish (not measured)",
+    "Passing urine less often",
+    "Fluids and food going straight through"
    ]
   },
   "negatives": [
    "No blood in stool",
-   "No weight loss",
-   "No urinary symptoms other than passing less urine"
+   "No past medical history",
+   "No regular medications",
+   "No known allergies",
+   "No known trigger"
   ],
   "pmh": [],
   "medications": [
-   "Paracetamol"
+   "Paracetamol recently, not regular"
   ],
-  "allergies": [
-   "No known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [
-   "Father with colon cancer"
+   "Father: colon cancer, stage 3"
   ],
   "social": {
-   "smoking": "Social smoker",
-   "alcohol": "Social alcohol use",
+   "smoking": "Occasional social cigarette",
+   "alcohol": "A beer on weekdays, more on Fridays; heavy drinking with friends once or twice a month",
    "drugs": null,
-   "occupation": "Office work in government",
+   "occupation": "Government office worker",
    "living": "Lives with mum and sister",
-   "other": "Brother had similar gastrointestinal symptoms and is improving"
+   "other": "Brother (lives separately) has had similar symptoms for 5 days, possibly improving; still going to work"
   }
  },
  "exam": {
@@ -60,10 +58,12 @@
    9
   ],
   "sex": [
-   9
+   9,
+   10
   ],
   "patient.chief_complaint": [
-   11
+   11,
+   13
   ],
   "patient.hpi.onset": [
    13
@@ -71,7 +71,7 @@
   "patient.hpi.character": [
    11,
    21,
-   33
+   27
   ],
   "patient.hpi.location": [
    23,
@@ -81,33 +81,33 @@
    13
   ],
   "patient.hpi.frequency": [
-   15
+   15,
+   21
   ],
   "patient.hpi.severity": [
    31
   ],
-  "patient.hpi.triggers": [
-   33
-  ],
   "patient.hpi.associated": [
    33,
+   39,
    41,
    43,
-   45,
-   47
+   49,
+   51
   ],
   "patient.negatives": [
    19,
-   53
+   45,
+   53,
+   55,
+   57
   ],
   "patient.medications": [
    55
   ],
-  "patient.allergies": [
-   57
-  ],
   "patient.family_history": [
-   61
+   61,
+   63
   ],
   "patient.social.smoking": [
    75
@@ -124,7 +124,9 @@
   ],
   "patient.social.other": [
    45,
-   47
+   47,
+   67,
+   71
   ]
  },
  "source": {
@@ -132,6 +134,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation11",
   "conversation_file": "data/primock57/conversations/day1_consultation11.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed note-only \"no weight loss\", NKDA to negatives, brother contact out of associated, milk moved from triggers, cleaned character, fixed evidence"
  }
 }

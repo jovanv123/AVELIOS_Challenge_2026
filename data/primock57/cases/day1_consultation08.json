@@ -3,58 +3,55 @@
  "age": 26,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Dry itchy skin rash, mainly on the hands and arms",
+  "chief_complaint": "Dry itchy skin on arms and hands for a few days",
   "hpi": {
    "onset": "A few days ago",
-   "character": "Dry, itchy, red rash",
-   "location": "Mainly hands and arms",
+   "character": "Dry, itchy, red skin",
+   "location": "Arms and hands",
    "radiation": null,
-   "duration": "3/7 history",
+   "duration": "A few days",
    "frequency": null,
    "severity": null,
-   "triggers": [
-    "Swimming"
-   ],
-   "relief": [
-    "Coconut butter did not help"
-   ],
+   "triggers": [],
+   "relief": [],
    "associated": [
-    "Red skin",
     "Tiredness"
    ]
   },
   "negatives": [
-   "No spread elsewhere",
-   "No bleeding or discharge",
-   "No cracked skin",
+   "No previous skin problems",
    "No spots",
    "No fever",
-   "No vomiting",
-   "No nausea",
-   "No loose stools",
-   "No urinary symptoms",
-   "No previous skin problems"
+   "No sweating",
+   "No bleeding or discharge from skin",
+   "No vomiting or loose stools",
+   "Appetite normal",
+   "No bowel or urinary problems",
+   "No other medications",
+   "No family history of skin problems",
+   "No smoking",
+   "No alcohol",
+   "No recreational drugs"
   ],
   "pmh": [
-   "Lactose intolerance"
+   "Possible lactose intolerance"
   ],
   "medications": [
-   "Microgynon"
+   "Microgynon (contraceptive pill)",
+   "Coconut butter on skin for past few days, no help"
   ],
-  "allergies": [
-   "Lactose intolerance"
-  ],
+  "allergies": [],
   "family_history": [
    "Father with asthma",
    "Mother with hayfever"
   ],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Does not drink alcohol",
-   "drugs": "No recreational drug use",
+   "alcohol": "No alcohol",
+   "drugs": "No recreational drugs",
    "occupation": "Primary school teacher",
    "living": "Lives alone",
-   "other": "Recent work stress; long hours; annoyed by children; symptoms started after swimming"
+   "other": "Went swimming a few days ago, symptoms started afterwards; stressful work with long hours; thinks weather may be the cause"
   }
  },
  "exam": {
@@ -68,16 +65,21 @@
   "age": [
    4
   ],
+  "sex": [
+   48,
+   50,
+   56
+  ],
   "patient.chief_complaint": [
    6,
-   8
+   8,
+   12
   ],
   "patient.hpi.onset": [
    12
   ],
   "patient.hpi.character": [
    6,
-   8,
    16
   ],
   "patient.hpi.location": [
@@ -86,27 +88,18 @@
   "patient.hpi.duration": [
    12
   ],
-  "patient.hpi.triggers": [
-   28,
-   32
-  ],
-  "patient.hpi.relief": [
-   16,
-   20
-  ],
   "patient.hpi.associated": [
-   16,
    38
   ],
   "patient.negatives": [
    10,
-   14,
    18,
    34,
+   40,
    42,
    44,
    46,
-   60,
+   58,
    72,
    78,
    80,
@@ -117,28 +110,23 @@
    68
   ],
   "patient.medications": [
+   16,
+   20,
    48,
    50,
    56,
    58
   ],
-  "patient.allergies": [
-   68
-  ],
   "patient.family_history": [
-   70,
-   72
+   70
   ],
   "patient.social.smoking": [
-   77,
    78
   ],
   "patient.social.alcohol": [
-   79,
    80
   ],
   "patient.social.drugs": [
-   81,
    82
   ],
   "patient.social.occupation": [
@@ -146,7 +134,6 @@
    84
   ],
   "patient.social.living": [
-   73,
    74,
    76
   ],
@@ -156,6 +143,8 @@
    26,
    28,
    32,
+   60,
+   62,
    86
   ]
  },
@@ -164,6 +153,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation08",
   "conversation_file": "data/primock57/conversations/day1_consultation08.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed unsaid denials (cracked skin, spread, nausea), lactose intolerance out of allergies, swimming to social.other, coconut butter to medications, fixed evidence"
  }
 }

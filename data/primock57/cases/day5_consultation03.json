@@ -1,62 +1,58 @@
 {
  "case_id": "day5_consultation03",
- "age": 26,
+ "age": 27,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Anxiety symptoms with insomnia and palpitations",
+  "chief_complaint": "Anxiety",
   "hpi": {
-   "onset": "About 2 months ago",
-   "character": "Persistent anxiety, nervousness, dread of work, stress, low mood, anhedonia, insomnia, palpitations",
+   "onset": "About 2 months ago, coinciding with starting a new job",
+   "character": "Constant anxiety and nervousness; dreads going to work",
    "location": null,
    "radiation": null,
-   "duration": "Symptoms ongoing for months; palpitations last a few minutes to about 10 minutes",
-   "frequency": "Daily, especially mornings and around work",
-   "severity": "Significant; affecting sleep and daily functioning",
+   "duration": "About 2 months",
+   "frequency": "Every morning; constant",
+   "severity": "Worsening over 2 months; affecting sleep and daily life",
    "triggers": [
-    "Starting new job",
-    "Work stress",
-    "Morning routine/going to work",
+    "New job / work stress (difficult boss)",
+    "Mornings before work",
     "Public transport"
    ],
    "relief": [],
    "associated": [
-    "Initial insomnia",
-    "Early waking",
-    "Reduced sleep to 3-4 hours",
-    "Daytime tiredness",
-    "Low energy",
-    "Low mood",
+    "Difficulty getting to sleep",
+    "Early waking with racing heart",
+    "Shallow sleep, 3-4 hours/night",
+    "Daytime tiredness, low energy",
     "Anhedonia",
-    "Avoiding social activities",
-    "More chocolate than usual",
-    "Palpitations",
-    "Irregular rapid heartbeat",
-    "Chest discomfort with palpitations"
+    "Avoiding friends and hobbies (running, tennis)",
+    "Low mood",
+    "Eating more chocolate",
+    "Palpitations: rapid, irregular, lasting a few minutes up to ~10 minutes",
+    "Chest discomfort with palpitations",
+    "Feeling on edge"
    ]
   },
   "negatives": [
-   "No panic attacks",
+   "No significant change in appetite",
    "Has not missed work",
-   "No suicidal ideation",
-   "No illicit drug use",
-   "No previous similar episode"
+   "No panic attacks",
+   "No previous similar episodes",
+   "No suicidal thoughts",
+   "No illicit drugs"
   ],
-  "pmh": [
-   "No past medical history",
-   "No significant past psychiatric history"
-  ],
+  "pmh": [],
   "medications": [],
   "allergies": [],
   "family_history": [
-   "Mother with depression"
+   "Mother: depression"
   ],
   "social": {
    "smoking": "Occasional smoker",
-   "alcohol": "Drinks on Fridays and Saturdays, sometimes overdoes it; occasional alcohol during the week",
-   "drugs": "No illicit drugs",
-   "occupation": "Works in head office for a fashion retailer in a new sector",
+   "alcohol": "Quite a lot on Fridays/Saturdays (over limit); occasional glass of wine during the week",
+   "drugs": "None",
+   "occupation": "Head office of a fashion retailer (new job, new sector)",
    "living": "Lives with parents",
-   "other": "Supportive family; work-related stress; new job; public transport is stressful; talks to mother about symptoms"
+   "other": "Good family support; has talked to mother; no previous counselling/therapy"
   }
  },
  "exam": {
@@ -64,7 +60,7 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Work related anxiety and insomnia",
+ "diagnosis": "Work-related anxiety; insomnia",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -82,45 +78,38 @@
   "patient.hpi.character": [
    9,
    13,
-   15,
-   21,
-   25,
-   29,
-   39,
-   55
+   39
   ],
   "patient.hpi.duration": [
    11,
-   23,
-   33
+   49
   ],
   "patient.hpi.frequency": [
    9,
-   21,
-   29,
+   47,
    55
   ],
   "patient.hpi.severity": [
-   9,
    13,
-   15,
-   39
+   49
   ],
   "patient.hpi.triggers": [
+   9,
    11,
    13,
-   21,
    29,
    51
   ],
   "patient.hpi.associated": [
    15,
+   19,
    21,
    23,
    25,
    29,
    31,
    33,
+   35,
    37,
    39,
    43,
@@ -128,15 +117,12 @@
    55
   ],
   "patient.negatives": [
+   25,
    47,
    49,
    53,
    59,
    69
-  ],
-  "patient.pmh": [
-   53,
-   71
   ],
   "patient.family_history": [
    71
@@ -158,7 +144,7 @@
    63
   ],
   "patient.social.other": [
-   51,
+   59,
    71,
    73,
    75
@@ -169,6 +155,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation03",
   "conversation_file": "data/primock57/conversations/day5_consultation03.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 26->27 (DOB 1993); PMH not asked -> []; split symptom list; palpitation duration moved to associated; evidence fixed"
  }
 }

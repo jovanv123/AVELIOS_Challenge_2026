@@ -3,59 +3,59 @@
  "age": 29,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Fever for one week with sweating and generalized aches after recent travel to Vietnam.",
+  "chief_complaint": "Fever for one week with sweats and muscle aches after recent travel to Vietnam",
   "hpi": {
    "onset": "About 7 days ago",
-   "character": "Persistent fever with hot and cold episodes, marked sweating, generalized myalgias, nausea, fatigue, and reduced appetite",
-   "location": "Generalized",
+   "character": "Feels hot and sweaty all the time, alternating hot and cold",
+   "location": null,
    "radiation": null,
-   "duration": "One week",
-   "frequency": "Ongoing daily symptoms",
-   "severity": "Significant enough to feel unwell and struggle at work",
+   "duration": "About 1 week",
+   "frequency": "Hot and cold episodes interchangeable, no pattern",
+   "severity": "Feels very unwell; struggling at work due to tiredness",
    "triggers": [],
    "relief": [
-    "Ibuprofen and paracetamol slightly reduce temperature / take the edge off"
+    "Ibuprofen and paracetamol bring temperature down slightly"
    ],
    "associated": [
-    "Sweating",
-    "Night sweats",
-    "Body aches",
-    "Muscle aches",
+    "Muscle aches all over",
     "Nausea",
-    "Fatigue",
-    "Reduced oral intake",
+    "Reduced appetite",
     "Drinking less than normal",
-    "Hot/cold episodes"
+    "Tiredness",
+    "Night sweats",
+    "Feeling cold"
    ]
   },
   "negatives": [
    "No cough",
+   "No cold symptoms",
    "No sore throat",
-   "No runny nose",
    "No ear pain",
-   "No diarrhea",
+   "No diarrhoea",
    "No neck stiffness",
    "No headache more than usual",
    "No rash",
-   "No joint swelling",
+   "No joint swelling or pain apart from back",
+   "No urinary symptoms",
    "No dysuria",
-   "No urinary frequency"
+   "No urinary frequency",
+   "No medication allergies"
   ],
   "pmh": [
-   "Back pain under physiotherapy",
+   "Chronic back pain under physiotherapy (posture-related)",
+   "Long-standing headaches/migraines related to screen use and weather",
    "Hay fever"
   ],
   "medications": [
-   "Cerazette",
-   "Ibuprofen OTC",
-   "Paracetamol OTC",
-   "Recent malaria prophylaxis during travel (name not recalled)"
+   "Seroxat (doctor note records Cerazette)",
+   "Ibuprofen OTC regular dose",
+   "Paracetamol OTC regular dose"
   ],
   "allergies": [
-   "Pollen allergy"
+   "Pollen (hay fever)"
   ],
   "family_history": [
-   "Father had myocardial infarction at age 68"
+   "Father died of heart attack aged about 68"
   ],
   "social": {
    "smoking": "Non-smoker",
@@ -63,7 +63,7 @@
    "drugs": null,
    "occupation": "Nurse",
    "living": null,
-   "other": "Recent travel to Vietnam, returned 4 weeks ago; traveled for a few weeks in rural and urban areas, including trekking and cycling; took daily malaria prevention but cannot recall the medication; up to date with vaccinations including hepatitis B; moderate physical exercise a few times per week"
+   "other": "Returned from several weeks in Vietnam 4 weeks ago; rural and urban areas, trekking and cycling through farmland; took daily malaria prophylaxis (two tablets, name not recalled); vaccinations up to date incl. hepatitis B; moderate exercise a few times a week"
   }
  },
  "exam": {
@@ -82,28 +82,24 @@
   ],
   "patient.chief_complaint": [
    9,
-   103
+   11,
+   49
   ],
   "patient.hpi.onset": [
    9
   ],
   "patient.hpi.character": [
    9,
-   11,
-   13,
-   21
-  ],
-  "patient.hpi.location": [
-   21
+   13
   ],
   "patient.hpi.duration": [
-   9,
-   49
+   9
   ],
   "patient.hpi.frequency": [
    13
   ],
   "patient.hpi.severity": [
+   9,
    87
   ],
   "patient.hpi.relief": [
@@ -112,7 +108,8 @@
   ],
   "patient.hpi.associated": [
    11,
-   21
+   21,
+   87
   ],
   "patient.negatives": [
    19,
@@ -124,9 +121,12 @@
    37,
    41,
    43,
-   45
+   45,
+   77
   ],
   "patient.pmh": [
+   33,
+   37,
    65,
    67,
    69,
@@ -134,10 +134,7 @@
    79
   ],
   "patient.medications": [
-   51,
-   53,
-   55,
-   57,
+   15,
    75
   ],
   "patient.allergies": [
@@ -149,15 +146,12 @@
    73
   ],
   "patient.social.smoking": [
-   88,
    89
   ],
   "patient.social.alcohol": [
-   90,
    91
   ],
   "patient.social.occupation": [
-   80,
    83
   ],
   "patient.social.other": [
@@ -170,12 +164,6 @@
    63,
    85,
    93
-  ],
-  "diagnosis": [
-   96,
-   98,
-   100,
-   102
   ]
  },
  "source": {
@@ -183,6 +171,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation08",
   "conversation_file": "data/primock57/conversations/day2_consultation08.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "moved past malaria prophylaxis out of meds; patient said Seroxat (note Cerazette) flagged; added chronic headaches, medication-allergy denial; removed invented location; fixed evidence turns"
  }
 }

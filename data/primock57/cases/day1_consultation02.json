@@ -3,49 +3,53 @@
  "age": 31,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Itchy sore red skin rash",
+  "chief_complaint": "Itchy, sore, red skin for 4 days",
   "hpi": {
-   "onset": "4 days",
-   "character": "Dry, itchy, sore, red skin; cracked in places",
-   "location": "Chest, hands, arms, inside elbows; previously mainly arms",
+   "onset": "4 days ago",
+   "character": "Itchy, sore, red skin; cracked in places",
+   "location": "Chest, hands, inside elbows",
    "radiation": null,
-   "duration": "Persistent over 4 days",
-   "frequency": "All the time",
-   "severity": "Severe; interfering with sleep and concentration",
+   "duration": "4 days",
+   "frequency": "Itching constant",
+   "severity": "Severe itching; unable to sleep, cannot focus at work, unable to go hiking",
    "triggers": [],
-   "relief": [],
+   "relief": [
+    "Daily showers ease itching"
+   ],
    "associated": [
-    "Cracked skin",
-    "Unable to sleep due to itching",
-    "Difficulty concentrating at work"
+    "Sleep disturbance due to itching",
+    "Skin painful"
    ]
   },
   "negatives": [
-   "No bleeding",
-   "No discharge",
+   "No bleeding or discharge",
    "No pus",
-   "No spread to face",
+   "No rash on face",
    "No fever",
-   "No cough",
-   "No breathing difficulties",
+   "No cough or breathing difficulty",
    "No bowel symptoms",
+   "No known trigger (no change in shower gel or clothing)",
    "No regular medications",
-   "No allergies"
+   "No known allergies",
+   "No smoking"
   ],
   "pmh": [
-   "Eczema",
-   "Asthma"
+   "Eczema (previously arms only, treated with cream and shower emollient)",
+   "Asthma in the past, resolved"
   ],
-  "medications": [],
+  "medications": [
+   "OTC steroid cream since last night, no effect",
+   "Antihistamines tried recently, no effect"
+  ],
   "allergies": [],
   "family_history": [],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Social alcohol use; a few beers per week",
+   "alcohol": "A few beers per week; drank more when younger",
    "drugs": null,
-   "occupation": "Works at a pharmaceutical company as a project manager",
+   "occupation": "Project manager at a pharmaceutical company",
    "living": "Lives with flatmates",
-   "other": "No known trigger; used OTC steroid cream last night with minimal effect; has tried antihistamines"
+   "other": "Enjoys hiking"
   }
  },
  "exam": {
@@ -60,24 +64,20 @@
    61
   ],
   "sex": [
-   4,
-   61
+   4
   ],
   "patient.chief_complaint": [
-   5
+   5,
+   29
   ],
   "patient.hpi.onset": [
    5,
-   28,
-   29,
-   32
+   29
   ],
   "patient.hpi.character": [
    5,
-   7,
-   17,
-   25,
-   33
+   23,
+   25
   ],
   "patient.hpi.location": [
    7,
@@ -85,9 +85,7 @@
    33
   ],
   "patient.hpi.duration": [
-   5,
-   28,
-   32
+   29
   ],
   "patient.hpi.frequency": [
    7
@@ -96,31 +94,36 @@
    7,
    21
   ],
+  "patient.hpi.relief": [
+   21
+  ],
   "patient.hpi.associated": [
    7,
    21,
-   25
+   23
   ],
   "patient.negatives": [
-   24,
-   26,
+   25,
    27,
+   31,
    37,
    39,
-   40,
    41,
    53,
-   59
+   59,
+   65
   ],
   "patient.pmh": [
    9,
+   11,
+   13,
    51
   ],
   "patient.medications": [
-   53
-  ],
-  "patient.allergies": [
-   59
+   13,
+   15,
+   81,
+   83
   ],
   "patient.social.smoking": [
    65
@@ -135,16 +138,8 @@
    61
   ],
   "patient.social.other": [
-   13,
    19,
-   31,
-   47,
-   67,
-   81,
-   83
-  ],
-  "diagnosis": [
-   68
+   21
   ]
  },
  "source": {
@@ -152,6 +147,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation02",
   "conversation_file": "data/primock57/conversations/day1_consultation02.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed unstated \"dry\", moved tried creams/antihistamines to medications, added shower relief, PMH detail, cleaned negatives, fixed evidence"
  }
 }

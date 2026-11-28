@@ -1,62 +1,64 @@
 {
  "case_id": "day3_consultation09",
- "age": 39,
+ "age": 45,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Left arm numbness with tingling and mild weakness",
+  "chief_complaint": "Left arm numbness and tingling for at least 2 weeks",
   "hpi": {
-   "onset": "At least 2 weeks ago",
-   "character": "Numbness with tingling in the left arm and fingertips, with mild weakness",
-   "location": "Left arm, elbow, hand, second to fourth fingers, sometimes shoulder",
+   "onset": "At least 2 weeks ago, tingling first then numbness",
+   "character": "Numbness and tingling, progressively worse",
+   "location": "Left elbow, arm and hand; palm side of second to fourth fingers; sometimes shoulder",
    "radiation": null,
-   "duration": "Persistent for about 2 weeks; visual episode lasted about 20 minutes",
-   "frequency": "Ongoing",
-   "severity": "Mild weakness; worsening numbness",
+   "duration": "At least 2 weeks",
+   "frequency": "Constant, present at rest",
+   "severity": "Worsening",
    "triggers": [
-    "Started after beginning boxing lessons",
-    "Worse with boxing movements"
+    "Boxing movements (shoulder discomfort)"
    ],
    "relief": [],
    "associated": [
     "Tingling in fingertips",
-    "Difficulty holding things",
-    "Difficulty playing piano",
-    "Left peripheral visual disturbance lasting about 20 minutes",
+    "Difficulty playing piano notes with left hand",
+    "Episode of left peripheral visual field loss lasting about 20 minutes a few weeks ago",
+    "Occasional headaches",
     "Fatigue",
-    "Headaches",
-    "Recent vomiting illness"
+    "Jaw pain"
    ]
   },
   "negatives": [
+   "No relief with massage or warm baths",
+   "No pain in the numb arm",
    "No neck pain",
-   "No fits",
-   "No weakness elsewhere",
-   "Gait normal",
    "No glasses or contact lenses",
-   "No seizure history"
+   "No seizures",
+   "No leg weakness, walking normal",
+   "No significant past medical problems"
   ],
-  "pmh": [],
+  "pmh": [
+   "Flu-like illness about a month ago, unwell for about 2 weeks",
+   "Right knuckle pain from boxing"
+  ],
   "medications": [
-   "Ibuprofen",
+   "Ibuprofen occasionally",
    "Vitamin D",
-   "Iron supplements",
-   "Melatonin"
+   "Iron supplements, often forgets",
+   "Melatonin occasionally for sleep"
   ],
   "allergies": [],
   "family_history": [
    "Father with hypothyroidism",
-   "Father with autoimmune problems",
+   "Father with autoimmune disease",
    "Mother with type 2 diabetes",
    "Mother with hypertension",
-   "Mother with hypercholesterolemia"
+   "Mother with high cholesterol"
   ],
   "social": {
    "smoking": null,
-   "alcohol": "Drinks socially; had heavy drinking at a party recently",
+   "alcohol": "Heavy drinking at a work party about a month ago, uncharacteristic",
    "drugs": null,
-   "occupation": "Works a lot; exercises",
+   "occupation": "Works long hours, occupation not stated",
    "living": null,
-   "other": "Recently started boxing lessons; had an illness with vomiting for about 2 weeks after a party about a month ago"
+   "other": "Started boxing classes a few weeks ago; plays piano; works out regularly; right-handed"
   }
  },
  "exam": {
@@ -64,7 +66,7 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Multiple sclerosis",
+ "diagnosis": "Suspected multiple sclerosis",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -74,16 +76,17 @@
    2
   ],
   "patient.chief_complaint": [
-   8
+   8,
+   12
   ],
   "patient.hpi.onset": [
-   12
+   12,
+   14
   ],
   "patient.hpi.character": [
    8,
    12,
-   14,
-   26
+   14
   ],
   "patient.hpi.location": [
    14,
@@ -92,35 +95,39 @@
    30
   ],
   "patient.hpi.duration": [
-   12,
-   44,
-   60
+   12
   ],
   "patient.hpi.frequency": [
-   16,
    26
   ],
   "patient.hpi.severity": [
    12,
-   24,
-   32,
-   36
+   14
   ],
   "patient.hpi.triggers": [
-   10,
    26
   ],
-  "patient.associated": [
+  "patient.hpi.associated": [
+   8,
    32,
    44,
    50,
-   42
+   60
   ],
   "patient.negatives": [
+   16,
+   22,
+   36,
    38,
+   48,
+   52,
    56,
-   58,
-   52
+   58
+  ],
+  "patient.pmh": [
+   20,
+   40,
+   42
   ],
   "patient.medications": [
    18,
@@ -134,20 +141,17 @@
    70
   ],
   "patient.social.alcohol": [
-   42,
-   70
+   42
   ],
   "patient.social.occupation": [
-   48,
+   42,
    50
   ],
   "patient.social.other": [
    10,
-   42
-  ],
-  "diagnosis": [
-   77,
-   79
+   32,
+   34,
+   48
   ]
  },
  "source": {
@@ -155,6 +159,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation09",
   "conversation_file": "data/primock57/conversations/day3_consultation09.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 39->45 (DOB 1976); recent illness moved from associated to pmh; boxing onset moved to social; added jaw pain, failed massage/baths, knuckle pain; fixed evidence key and turns"
  }
 }
