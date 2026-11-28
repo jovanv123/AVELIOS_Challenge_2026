@@ -8,8 +8,8 @@
     <title>VIP · Virtual Interview Patient</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/styles.css?v=32" />
-    <script src="/static/app.js?v=32" defer></script>
+    <link rel="stylesheet" href="/static/styles.css?v=37" />
+    <script src="/static/app.js?v=37" defer></script>
   </head>
   <body data-phase="idle">
     <header class="topbar">
@@ -31,7 +31,7 @@
       </button>
       <span id="cost" hidden>0 points used</span>
       <span id="streak-display" class="streak-display" aria-live="polite"></span>
-      <button id="end-session" class="pill-button" disabled>Finish</button>
+      <button id="end-session" class="finish-button" disabled>Finish</button>
     </header>
 
     <div class="layout">
@@ -62,6 +62,7 @@
         <div class="orb" aria-hidden="true">
           <div class="ring2">
             <div id="avatar" class="core">
+              <div class="core-cross" aria-hidden="true"><i class="arm-v"></i><i class="arm-h"></i></div>
               <div id="bars" class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>

@@ -332,14 +332,8 @@ function renderResultScreen(result, answer, patientName, finishedSession) {
     <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
     <p class="result-sub">${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
     <div class="answer">${escapeHtml(result.diagnosis)}</div>
-    <div class="scores">
-      <div class="score-card"><span>Clinical</span><b>${result.score}<small> / 100</small></b>
-        <p>${result.history_points} history${result.correct ? " + 40 diagnosis" : ""}${result.spent ? ` − ${result.spent} tests` : ""}</p></div>
-      <div class="score-card"><span>Communication</span><b>${result.communication ? result.communication.overall : "–"}<small> / 100</small></b>
-        <p>${result.communication ? "how you talked with " + escapeHtml(patientName) : escapeHtml(result.communication_error ?? "nothing to assess")}</p></div>
-    </div>
+    ${scoreBreakdown(result, patientName)}
     ${communicationFeedback(result.communication, patientName)}
-    ${scoreBreakdown(result)}
     <div class="modal-actions">
       <button class="pill-button" id="review">Review conversation</button>
       <button class="pill-button" id="daily-statistics">Daily statistics</button>
@@ -376,14 +370,13 @@ function scoreEmojiRow(value) {
 
 function resultShareText(result) {
   const date = dailyStatus?.challenge_date;
-  const communication = result.communication?.overall;
+  const points = scorePoints(result);
   return [
     "🏥 VIP · Daily",
     date ? `📅 ${date}` : null,
     `🎯 ${result.correct ? "✅ Diagnosis correct" : "❌ Diagnosis missed"}`,
-    `🩺 Clinical ${result.score}/100 ${scoreEmojiRow(result.score)}`,
-    communication === undefined ? null
-      : `💬 Communication ${communication}/100 ${scoreEmojiRow(communication)}`,
+    `🏆 Score ${result.score}/100 ${scoreEmojiRow(result.score)}`,
+    `🩺 History ${points.history} · 🎯 Diagnosis ${points.diagnosis} · 💬 Talk ${points.communication}${points.exams ? ` · 🧪 Tests ${points.exams}` : ""}`,
   ].filter(Boolean).join("\n");
 }
 
@@ -464,23 +457,44 @@ function renderStatisticsScreen(statistics, result, answer, patientName, finishe
 }
 
 // How each part of the consultation added to (or took from) the clinical score out of 100.
-function scoreBreakdown(result) {
+// One total out of 100 and the parts that make it up (they add up exactly, see game.finish()).
+function scorePoints(result) {
+  return result.points ?? {  // results from before the parts were sent
+    history: result.history_points ?? 0, diagnosis: result.correct ? 30 : 0, communication: 0, exams: -(result.spent ?? 0),
+  };
+}
+
+function scoreBreakdown(result, patientName) {
+  const points = scorePoints(result);
+  const max = result.points_max ?? { history: 45, diagnosis: 30, communication: 25 };
   const rows = [
-    { label: "History taking", detail: `${result.clues_found} of ${result.clues_total} key clues · ${result.questions} ${result.questions === 1 ? "question" : "questions"}`,
-      value: result.history_points, max: 60 },
-    { label: "Diagnosis", detail: result.correct ? "correct" : "missed", value: result.correct ? 40 : 0, max: 40 },
-    { label: "Exams & tests", detail: `${result.exams} done`, value: -result.spent },
+    { key: "history", label: "History taking", value: points.history, max: max.history,
+      detail: `${result.clues_found} of ${result.clues_total} key clues · ${result.questions} ${result.questions === 1 ? "question" : "questions"}` },
+    { key: "diagnosis", label: "Diagnosis", value: points.diagnosis, max: max.diagnosis, detail: result.correct ? "correct" : "missed" },
+    { key: "communication", label: "Communication", value: points.communication, max: max.communication,
+      detail: result.communication ? `how you talked with ${patientName}` : (result.communication_error ?? "nothing to assess") },
+    { key: "exams", label: "Exams & tests", value: points.exams,
+      detail: `${result.exams} done${result.spent ? `, ${result.spent} ${result.spent === 1 ? "point" : "points"}` : ""}` },
   ];
   const sign = (value) => (value < 0 ? `−${-value}` : `+${value}`);
+  const gained = rows.filter((r) => r.value > 0);
   return `
-    <div class="breakdown">
-      ${rows.map((row) => `
-        <div class="bd-row${row.value < 0 ? " bd-minus" : ""}">
-          <div class="bd-label"><span>${row.label}</span><small>${escapeHtml(row.detail)}</small></div>
-          <b>${sign(row.value)}${row.max ? `<small> / ${row.max}</small>` : ""}</b>
-        </div>`).join("")}
-      <div class="bd-row bd-total"><span>Total score</span><b>${result.score}<small> / 100</small></b></div>
-    </div>`;
+    <section class="total-score" aria-label="Total score ${result.score} out of 100">
+      <p class="total-label">Total score</p>
+      <p class="total-value"><b>${result.score}</b><small>/ 100</small></p>
+      <div class="total-bar" aria-hidden="true">${gained.map((r) => `<i class="tb-${r.key}" style="width:${r.value}%"></i>`).join("")}${
+        // the exam cost is taken off the end of what was earned, so the solid part ends at the total
+        points.exams < 0 ? `<i class="tb-cost" style="left:${result.score}%;width:${Math.min(-points.exams, gained.reduce((a, r) => a + r.value, 0) - result.score)}%"></i>` : ""}</div>
+      <div class="breakdown">
+        ${rows.map((row) => `
+          <div class="bd-row${row.value < 0 ? " bd-minus" : ""}">
+            <i class="bd-dot tb-${row.key}" aria-hidden="true"></i>
+            <div class="bd-label"><span>${row.label}</span><small>${escapeHtml(row.detail)}</small></div>
+            <b>${sign(row.value)}${row.max ? `<small> / ${row.max}</small>` : ""}</b>
+          </div>`).join("")}
+        <div class="bd-row bd-total"><span>Total</span><b>${result.score}<small> / 100</small></b></div>
+      </div>
+    </section>`;
 }
 
 function communicationFeedback(feedback, patientName) {
@@ -504,7 +518,7 @@ function communicationFeedback(feedback, patientName) {
       <blockquote>${escapeHtml(feedback.patient_perspective)}</blockquote>
       <p>— ${escapeHtml(patientName)}</p>
     </figure>` : ""}
-    <p class="fb-section">Your consultation</p>`;
+`;
 }
 
 function showStartScreen() {

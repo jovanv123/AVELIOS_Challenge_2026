@@ -163,7 +163,9 @@ def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
     assert result["clues_found"] == 3 and result["clues_total"] > 3  # golden clues only
     session = game.get(body["session_id"])
     assert "F_allergies" in session.clues  # still counted for coverage and consistency
-    assert 40 < result["score"] < 100 and result["history_points"] > 0
+    points = result["points"]
+    assert points["history"] > 0 and points["diagnosis"] == 30 and points["exams"] == 0
+    assert result["score"] == sum(points.values())          # the total is exactly its parts
     assert "Onset" in result["missed_topics"] and "Radiation" not in result["missed_topics"]
 
 
@@ -544,3 +546,15 @@ def test_practice_flag_before_the_daily_game_still_plays_the_daily_game(monkeypa
     result = client.post("/api/game/finish", headers=ORIGIN,
                          json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
     assert "practice" not in result and result["streak"] == 1
+
+
+def test_the_total_score_is_history_diagnosis_communication_minus_exams():
+    session = game.start("stable_angina_01", seed=1)
+    session.spent = 7
+    result = dict(game.finish(session, "stable angina"))
+    assert result["points_max"] == {"history": 45, "diagnosis": 30, "communication": 25}
+    assert result["score"] == result["points"]["history"] + 30 - 7
+    game.add_communication(result, 80)                      # 80/100 communication -> 20 of 25
+    assert result["points"]["communication"] == 20
+    assert result["score"] == sum(result["points"].values())
+    assert game.add_communication(dict(result), 100)["score"] <= 100

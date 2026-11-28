@@ -698,6 +698,8 @@ async def build_turn_result(
         session,
     )
     patient_llm_ms = round((time.perf_counter() - patient_started) * 1000)
+    if session:
+        patient_response = session.state.tune_delivery(patient_response)  # emotion follows the mood
     tts_started = time.perf_counter()
     audio_bytes, voice_used = await synthesize_patient_response(client, patient_response, session)
     tts_ms = round((time.perf_counter() - tts_started) * 1000)
@@ -856,6 +858,7 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
         try:
             async with shared_openai(api_key) as client:
                 result["communication"] = await feedback.communication_feedback(client, session)
+                game.add_communication(result, result["communication"]["overall"])
         except (APIError, ValueError, json.JSONDecodeError):
             logger.exception("Communication feedback failed")
             result["communication_error"] = "Feedback on your communication couldn't be generated this time."

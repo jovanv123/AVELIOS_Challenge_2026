@@ -192,3 +192,25 @@ def test_every_archetype_is_wired_everywhere():
         assert any(name in o.get("archetype", names) for o in d["openers"]), name
     used = {a for o in d["openers"] for a in o.get("archetype", [])}
     assert used <= names
+
+
+def test_a_flat_voice_follows_the_patients_mood():
+    from vip.backend.cases import load_cases
+    from vip.backend.patient import SessionState, sample_persona
+    case = load_cases()["stable_angina_01"]
+    persona = sample_persona(case, 3)
+    state = SessionState(persona, case["patient_view"])
+    flat = {"text": "Fine.", "emotion": "neutral", "voice_style": "calm"}
+
+    state.anxiety, state.irritation = 0.5, 0.0                      # a little uneasy
+    assert state.tune_delivery(flat) | {} == {**flat, "emotion": "concerned", "voice_style": "hesitant"}
+    state.anxiety, state.irritation = 0.2, 0.6                      # irritated
+    assert state.tune_delivery(flat)["emotion"] == "irritated"
+    assert state.tune_delivery(flat)["voice_style"] == "frustrated"
+    # a deliberate choice by the model is kept as it is
+    sad = {"text": "Oh.", "emotion": "sad", "voice_style": "soft"}
+    assert state.tune_delivery(sad) == sad
+    # relaxed: the personality's own resting voice, not always "calm"
+    state.anxiety, state.irritation = 0.1, 0.0
+    persona["archetype"] = "chatty"
+    assert state.tune_delivery(flat)["voice_style"] == "upbeat"

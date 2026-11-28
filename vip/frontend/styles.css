@@ -68,6 +68,15 @@ h1, h2, p { margin-top: 0; }
 .streak-display { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; padding: 0.42em 0.8em;
   font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
 .streak-display:empty { display: none; }
+/* Finish: same pill as the streak, in the page's green; only shown during an interview. */
+.finish-button { display: inline-flex; align-items: center; white-space: nowrap; padding: 0.42em 0.9em; font: inherit;
+  font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); line-height: inherit; border-radius: var(--r-chip);
+  border: 1px solid var(--accent); background: var(--ring-1); color: var(--accent); cursor: pointer;
+  transition: background 0.15s, color 0.15s; }
+.finish-button:hover:not(:disabled), .finish-button:focus-visible { background: var(--accent); color: var(--accent-ink); }
+.finish-button:disabled { opacity: 0.5; cursor: default; }
+body:not(:has(#consult:not([hidden]))) .finish-button { display: none; }
+.streak-display, .clue-count, .finish-button { line-height: 1.25; }  /* the three pills line up at one height */
 .streak-display svg, .clue-count svg { width: 1.1em; height: 1.1em; flex: none; }
 .streak-display svg path:last-child { display: none; }
 .streak-display.lit { border-color: #f6a04d; background: #fff1e2; color: #e5641b; }
@@ -121,7 +130,7 @@ h1, h2, p { margin-top: 0; }
 .orb { --orb: clamp(220px, 30vh, 340px); position: relative; flex: none; width: var(--orb); height: var(--orb); border-radius: 50%; background: var(--ring-1); display: flex; align-items: center; justify-content: center; margin: calc(var(--orb) * 0.1 + 6px) 0 calc(var(--orb) * 0.1 + 6px); transition: transform 0.4s; }
 /* A slowly turning dashed dial around the orb, with one marker dot. */
 .orb::before { content: ""; position: absolute; inset: calc(var(--orb) * -0.07); border-radius: 50%; border: 1.5px dashed var(--ring-2); animation: spin 90s linear infinite; }
-.orb::after { content: ""; position: absolute; top: calc(var(--orb) * -0.07 - 4px); left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform-origin: 4px calc(var(--orb) * 0.57 + 4px); animation: spin 24s linear infinite; }
+.orb::after { content: ""; position: absolute; top: calc(var(--orb) * -0.07 - 4px); left: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform-origin: 4px calc(var(--orb) * 0.57 + 4px); animation: spin 8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .ring2 { width: 73%; height: 73%; border-radius: 50%; background: var(--ring-2); display: flex; align-items: center; justify-content: center; }
 .core { width: 65%; height: 65%; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
@@ -291,9 +300,23 @@ body.docked .scrim { display: none !important; }
 .orb { --lvl: 0; }
 .ring2 { transform: scale(calc(1 + var(--lvl) * 0.10)); transition: transform 0.08s linear; }
 .core { transform: scale(calc(1 + var(--lvl) * 0.12)); transition: transform 0.08s linear; }
-.bars { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 6%; }
+/* Quiet: a white medical cross in the core. Sound (student or patient): the cross morphs into the
+   voice bars, its horizontal arm folding into the middle and the vertical arm thinning into the
+   centre bar while the bars spread out; when it goes quiet they gather back into the cross. */
+.core-cross { position: absolute; inset: 0; pointer-events: none; }
+.core-cross i { position: absolute; left: 50%; top: 50%; background: #ffffff; border-radius: 3px;
+  transform: translate(-50%, -50%); transition: transform 0.32s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.22s ease; }
+.core-cross .arm-v { width: 15%; height: 50%; }
+.core-cross .arm-h { width: 50%; height: 15%; }
+body[data-audio="on"] .core-cross .arm-h { transform: translate(-50%, -50%) scaleX(0.12); opacity: 0; }
+body[data-audio="on"] .core-cross .arm-v { transform: translate(-50%, -50%) scale(0.4, 0.9); opacity: 0; transition-delay: 0.06s; }
+body[data-phase="thinking"] .core-cross { animation: cross-think 1.2s ease-in-out infinite; }
+@keyframes cross-think { 50% { transform: rotate(90deg) scale(0.86); } }
+.bars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6%;
+  opacity: 0; transform: scaleX(0.2); transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.3, 0.7, 0.3, 1); }
 .bars i { display: block; width: 6%; height: 46%; border-radius: 99px; background: #ffffff; transform: scaleY(0.15); transition: transform 0.07s linear; }
-body[data-audio="on"] .bars { display: flex; }
+body[data-audio="on"] .bars { opacity: 1; transform: none; transition-delay: 0.08s; }
+@media (prefers-reduced-motion: reduce) { .core-cross, .core-cross i, .bars { animation: none !important; transition: none !important; } }
 
 /* ---------- message stack (LIFO): newest big at the bottom, older pushed up and fading ---------- */
 .stack { list-style: none; margin: 0 0 18px; padding: 0; width: 100%; min-height: clamp(150px, 22vh, 260px);
@@ -333,12 +356,6 @@ body[data-audio="on"] .bars { display: flex; }
 .modal.wide > h2, .modal.wide > .verdict, .modal.wide > .result-sub, .modal.wide > .answer { text-align: center; }
 .loading { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0; }
 .spinner { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--ring-2); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
-.scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 6px 0 16px; }
-.score-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
-.score-card span { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.score-card b { font-size: 42px; line-height: 1.05; font-weight: 700; }
-.score-card b small { font-size: 15px; color: var(--muted); font-weight: 500; }
-.score-card p { margin: 0 !important; font-size: 13px; }
 .fb-section { margin: 24px 0 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 .dims { display: flex; flex-direction: column; gap: 12px; }
 .dim { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px 14px; }
@@ -356,9 +373,24 @@ body[data-audio="on"] .bars { display: flex; }
 .fb-card li { margin: 0 0 6px; }
 .fb-card li:last-child { margin-bottom: 0; }
 .fb-card > p:not(.fb-card-title) { margin: 0 !important; }
-.breakdown { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 4px 18px; margin-bottom: 22px; text-align: left; }
+/* Result: one total out of 100, a bar of its parts, then the parts as rows that add up to it. */
+.total-score { margin: 18px 0 8px; text-align: center; }
+.total-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.total-value { margin: 2px 0 10px; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+.total-value b { font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.total-value small { font-size: 20px; color: var(--muted); }
+.total-bar { display: flex; height: 10px; border-radius: var(--r-chip); overflow: hidden; background: var(--ring-1); margin: 0 auto 14px; max-width: 520px; }
+.total-bar { position: relative; }
+.total-bar i { display: block; height: 100%; }
+.total-bar .tb-cost { position: absolute; top: 0; background: repeating-linear-gradient(135deg, var(--cost) 0 3px, var(--cost-bg) 3px 6px); }
+.tb-history { background: var(--accent); }
+.tb-diagnosis { background: #5b8fc0; }
+.tb-communication { background: var(--gold); }
+.tb-exams { background: var(--cost); }
+.bd-dot { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.breakdown { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 4px 18px; margin-bottom: 6px; text-align: left; }
 .bd-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.bd-label { display: flex; flex-direction: column; gap: 2px; }
+.bd-label { display: flex; flex-direction: column; gap: 2px; margin-right: auto; }
 .bd-label span { font-weight: 600; font-size: 15px; }
 .bd-label small { font-size: 13px; color: var(--muted); }
 .bd-row b { font-size: 18px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -375,7 +407,7 @@ body[data-audio="on"] .bars { display: flex; }
 .patient-felt blockquote::before { content: "“"; display: block; font-size: 44px; line-height: 0.6; margin-bottom: 4px; color: var(--accent); font-style: normal; }
 .patient-felt p { margin: 10px 0 0 !important; font-size: 14px; color: var(--muted) !important; }
 .modal.wide .modal-actions { justify-content: center; text-align: center; }
-@media (max-width: 560px) { .scores, .fb-lists { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .fb-lists { grid-template-columns: 1fr; } }
 .statistics-intro { text-align: center; margin: 8px 0 16px !important; }
 .statistics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .statistics-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
