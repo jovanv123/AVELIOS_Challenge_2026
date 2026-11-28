@@ -3,7 +3,9 @@
 import json
 
 from vip.backend import game
-from vip.backend.tests.test_main import LOCAL_ORIGIN, client, install_openai_mocks, make_analysis, make_wav
+from vip.backend.tests.test_main import (
+    LOCAL_ORIGIN, client, install_openai_mocks, make_analysis, make_wav, voice_turn_lines,
+)
 
 ORIGIN = {"origin": LOCAL_ORIGIN}
 
@@ -69,6 +71,7 @@ def test_voice_turn_in_a_game_feeds_speech_analysis_into_mood(monkeypatch):
         "session_id": body["session_id"], "turn": 1, "t_start_ms": 1000, "t_end_ms": 1800, "history_json": "[]",
     }, files={"audio": ("turn.wav", make_wav(), "audio/wav")})
     assert response.status_code == 200
+    assert [line["type"] for line in voice_turn_lines(response)] == ["transcript", "result"]
     assert any(call["model"] == "gpt-audio-1.5" for call in calls)
     patient_call = next(call for call in calls if call["model"] != "gpt-audio-1.5")
     assert session.persona["name"] in patient_call["messages"][0]["content"]

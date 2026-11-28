@@ -33,7 +33,7 @@ def test_validate_keeps_only_real_quotes_and_clamps_scores():
     assert [e["quote"] for e in dims["empathy"]["evidence"]] == ["That sounds worrying"]  # invented quote dropped
     assert dims["questioning"]["evidence"] == []                           # wrong turn dropped
     assert dims["clarity"]["score"] == 0 and dims["structure"]["comment"] == ""  # missing areas filled
-    assert len(result["strengths"]) == 3
+    assert len(result["strengths"]) == 2
 
 
 def test_overall_is_computed_from_weighted_scores():

@@ -66,6 +66,11 @@ def make_patient_response() -> dict:
     }
 
 
+def voice_turn_lines(response) -> list[dict]:
+    """The NDJSON lines of a voice turn: transcript first, then the result (or an error)."""
+    return [json.loads(line) for line in response.text.splitlines() if line.strip()]
+
+
 def assert_all_object_properties_required(schema: dict | list) -> None:
     if isinstance(schema, list):
         for item in schema:
@@ -228,7 +233,11 @@ def test_voice_turn_analyzes_patient_and_speaks_with_returned_style(monkeypatch)
     )
 
     assert response.status_code == 200
-    result = response.json()
+    transcript, final = voice_turn_lines(response)
+    assert transcript == {"type": "transcript", "text": STUDENT_TEXT,
+                          "latency_ms": {"transcription": transcript["latency_ms"]["transcription"]}}
+    assert final["type"] == "result"
+    result = final["result"]
     assert result["student"]["text"] == STUDENT_TEXT
     assert result["student"]["speech_analysis"]["audio_observations"]["pace"] == "moderate"
     assert result["student"]["speech_analysis"]["language_observations"]["directness"]["rating"] == 4
