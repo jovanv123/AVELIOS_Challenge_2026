@@ -1,0 +1,9075 @@
+{
+ "_about": "Cases extracted from PriMock57 (CC BY 4.0) by gpt-5.4-mini",
+ "cases": [
+  {
+   "case_id": "day1_consultation01",
+   "age": null,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Diarrhea for 3 days",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Loose, watery stools; crampy intermittent lower abdominal pain; vomiting at onset; weakness and lethargy",
+     "location": "Lower abdomen, left side",
+     "radiation": "No radiation",
+     "duration": "3 days",
+     "frequency": "6-7 times per day",
+     "severity": "Affecting day-to-day activities and needing to stay near toilet",
+     "triggers": [
+      "Takeaway meal / Chinese restaurant 4 days ago"
+     ],
+     "relief": [
+      "Able to hold down fluids"
+     ],
+     "associated": [
+      "Fever at symptom onset",
+      "Vomiting at start of symptoms",
+      "Loss of appetite",
+      "Weak and shaky"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No blood in vomit",
+     "No current fever",
+     "No vomiting now",
+     "No other family members with same symptoms",
+     "No other bowel problems",
+     "No smoking",
+     "No alcohol use"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Inhaler"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Never smoker",
+     "alcohol": "Does not drink alcohol",
+     "drugs": null,
+     "occupation": "Accountant",
+     "living": "Lives with wife and two children",
+     "other": "Ate takeaway at a Chinese restaurant 4 days ago; wife and one child had vomiting"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     1
+    ],
+    "patient.hpi.onset": [
+     1,
+     5
+    ],
+    "patient.hpi.character": [
+     3,
+     13,
+     23,
+     27
+    ],
+    "patient.hpi.location": [
+     3,
+     9,
+     11
+    ],
+    "patient.hpi.radiation": [
+     17
+    ],
+    "patient.hpi.duration": [
+     1
+    ],
+    "patient.hpi.frequency": [
+     5
+    ],
+    "patient.hpi.severity": [
+     1,
+     45
+    ],
+    "patient.hpi.triggers": [
+     31,
+     33
+    ],
+    "patient.hpi.relief": [
+     27
+    ],
+    "patient.hpi.associated": [
+     13,
+     19,
+     23,
+     27
+    ],
+    "patient.negatives": [
+     7,
+     25,
+     19,
+     23,
+     35,
+     41,
+     53,
+     55
+    ],
+    "patient.pmh": [
+     37,
+     39
+    ],
+    "patient.medications": [
+     37,
+     39,
+     43
+    ],
+    "patient.social.smoking": [
+     53
+    ],
+    "patient.social.alcohol": [
+     55
+    ],
+    "patient.social.occupation": [
+     47
+    ],
+    "patient.social.living": [
+     51
+    ],
+    "patient.social.other": [
+     31,
+     33,
+     35
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation01",
+    "conversation_file": "data/primock57/conversations/day1_consultation01.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation02",
+   "age": 31,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Itchy sore red skin rash",
+    "hpi": {
+     "onset": "4 days",
+     "character": "Dry, itchy, sore, red skin; cracked in places",
+     "location": "Chest, hands, arms, inside elbows; previously mainly arms",
+     "radiation": null,
+     "duration": "Persistent over 4 days",
+     "frequency": "All the time",
+     "severity": "Severe; interfering with sleep and concentration",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Cracked skin",
+      "Unable to sleep due to itching",
+      "Difficulty concentrating at work"
+     ]
+    },
+    "negatives": [
+     "No bleeding",
+     "No discharge",
+     "No pus",
+     "No spread to face",
+     "No fever",
+     "No cough",
+     "No breathing difficulties",
+     "No bowel symptoms",
+     "No regular medications",
+     "No allergies"
+    ],
+    "pmh": [
+     "Eczema",
+     "Asthma"
+    ],
+    "medications": [],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Social alcohol use; a few beers per week",
+     "drugs": null,
+     "occupation": "Works at a pharmaceutical company as a project manager",
+     "living": "Lives with flatmates",
+     "other": "No known trigger; used OTC steroid cream last night with minimal effect; has tried antihistamines"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Flare-up of eczema",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     61
+    ],
+    "sex": [
+     4,
+     61
+    ],
+    "patient.chief_complaint": [
+     5
+    ],
+    "patient.hpi.onset": [
+     5,
+     28,
+     29,
+     32
+    ],
+    "patient.hpi.character": [
+     5,
+     7,
+     17,
+     25,
+     33
+    ],
+    "patient.hpi.location": [
+     7,
+     17,
+     33
+    ],
+    "patient.hpi.duration": [
+     5,
+     28,
+     32
+    ],
+    "patient.hpi.frequency": [
+     7
+    ],
+    "patient.hpi.severity": [
+     7,
+     21
+    ],
+    "patient.hpi.associated": [
+     7,
+     21,
+     25
+    ],
+    "patient.negatives": [
+     24,
+     26,
+     27,
+     37,
+     39,
+     40,
+     41,
+     53,
+     59
+    ],
+    "patient.pmh": [
+     9,
+     51
+    ],
+    "patient.medications": [
+     53
+    ],
+    "patient.allergies": [
+     59
+    ],
+    "patient.social.smoking": [
+     65
+    ],
+    "patient.social.alcohol": [
+     67
+    ],
+    "patient.social.occupation": [
+     63
+    ],
+    "patient.social.living": [
+     61
+    ],
+    "patient.social.other": [
+     13,
+     19,
+     31,
+     47,
+     67,
+     81,
+     83
+    ],
+    "diagnosis": [
+     68
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation02",
+    "conversation_file": "data/primock57/conversations/day1_consultation02.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation03",
+   "age": null,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Left-sided headache",
+    "hpi": {
+     "onset": "Since mid-day, a few hours before consultation",
+     "character": "Throbbing",
+     "location": "Left side of head",
+     "radiation": "Nil",
+     "duration": "A few hours",
+     "frequency": "Second similar episode within a month",
+     "severity": "Severe",
+     "triggers": [
+      "Movement of head/neck",
+      "Leaning forward"
+     ],
+     "relief": [
+      "Painkillers",
+      "Bed rest"
+     ],
+     "associated": [
+      "Visual aura with zigzag lines",
+      "Blurred vision",
+      "Photophobia",
+      "Nausea",
+      "Vomiting twice",
+      "Neck pain"
+     ]
+    },
+    "negatives": [
+     "No speech disturbance",
+     "No limb weakness",
+     "No limb numbness",
+     "No coordination problems",
+     "No balance problems",
+     "No recent head injury",
+     "No fever",
+     "No rash",
+     "No neck stiffness",
+     "No prior migraine diagnosis"
+    ],
+    "pmh": [],
+    "medications": [
+     "Microgynon"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Mother with migraines",
+     "Mother with underactive thyroid"
+    ],
+    "social": {
+     "smoking": "No",
+     "alcohol": "No",
+     "drugs": null,
+     "occupation": "Works in fashion industry",
+     "living": "Lives alone",
+     "other": "Work is very stressful; pressure from managers; no exercise"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     3
+    ],
+    "patient.hpi.onset": [
+     3,
+     10,
+     13
+    ],
+    "patient.hpi.character": [
+     15
+    ],
+    "patient.hpi.location": [
+     3,
+     10,
+     15
+    ],
+    "patient.hpi.radiation": [
+     16
+    ],
+    "patient.hpi.duration": [
+     3,
+     10,
+     43
+    ],
+    "patient.hpi.frequency": [
+     39,
+     96
+    ],
+    "patient.hpi.severity": [
+     3,
+     7,
+     21,
+     49
+    ],
+    "patient.hpi.triggers": [
+     17,
+     19
+    ],
+    "patient.hpi.relief": [
+     45
+    ],
+    "patient.hpi.associated": [
+     5,
+     7,
+     31,
+     33,
+     35,
+     39
+    ],
+    "patient.negatives": [
+     53,
+     55,
+     57,
+     59,
+     61,
+     63,
+     65,
+     71,
+     93
+    ],
+    "patient.pmh": [
+     61,
+     63
+    ],
+    "patient.medications": [
+     73,
+     75,
+     77
+    ],
+    "patient.allergies": [],
+    "patient.family_history": [
+     65,
+     69
+    ],
+    "patient.social.smoking": [
+     93
+    ],
+    "patient.social.alcohol": [
+     93
+    ],
+    "patient.social.drugs": [],
+    "patient.social.occupation": [
+     47,
+     73,
+     78
+    ],
+    "patient.social.living": [
+     89
+    ],
+    "patient.social.other": [
+     79,
+     81,
+     83,
+     85,
+     87
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation03",
+    "conversation_file": "data/primock57/conversations/day1_consultation03.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation04",
+   "age": null,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Feeling under the weather for 4 days with sore throat, runny nose and cough",
+    "hpi": {
+     "onset": "4 days ago",
+     "character": "Sore throat improving; runny nose with congestion; dry constant cough; fatigue; myalgia and joint pain; night sweats; initial fever now improving with paracetamol/ibuprofen; exertional dyspnea; generalized intermittent headaches",
+     "location": "Throat; nose/sinuses; generalized headache; generalized muscles/joints",
+     "radiation": null,
+     "duration": "Symptoms ongoing for 4 days; cough since yesterday; night sweats for 3-4 days",
+     "frequency": "Constant cough; intermittent headaches; symptoms present daily",
+     "severity": null,
+     "triggers": [
+      "Exertion"
+     ],
+     "relief": [
+      "Paracetamol",
+      "Ibuprofen",
+      "Rest"
+     ],
+     "associated": [
+      "Fatigue",
+      "Night sweats",
+      "Fever at onset",
+      "Shortness of breath on exertion",
+      "Reduced appetite",
+      "Drinking fluids",
+      "Generalized muscle aches",
+      "Generalized joint pain"
+     ]
+    },
+    "negatives": [
+     "Chest pain",
+     "Visual symptoms",
+     "Photophobia",
+     "Nausea",
+     "Vomiting",
+     "Bowel symptoms",
+     "Urinary symptoms",
+     "Rash",
+     "Ear pain",
+     "Ear discharge",
+     "Ear blockage",
+     "Mood symptoms"
+    ],
+    "pmh": [],
+    "medications": [
+     "Paracetamol",
+     "Ibuprofen"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Grandmother with type 2 diabetes",
+     "Great-grandfather with eczema"
+    ],
+    "social": {
+     "smoking": "Occasional smoker",
+     "alcohol": "Occasional alcohol use",
+     "drugs": null,
+     "occupation": "Accountant",
+     "living": "Lives alone",
+     "other": "Colleague exposure to sneezing/sick contacts; work stress"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral upper respiratory tract infection / influenza",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     3,
+     5,
+     7
+    ],
+    "patient.hpi.onset": [
+     3,
+     27,
+     30
+    ],
+    "patient.hpi.character": [
+     5,
+     7,
+     11,
+     17,
+     19,
+     21,
+     27,
+     29,
+     33,
+     35,
+     43,
+     45,
+     63
+    ],
+    "patient.hpi.location": [
+     5,
+     43,
+     45,
+     63
+    ],
+    "patient.hpi.duration": [
+     3,
+     21,
+     27,
+     30,
+     31
+    ],
+    "patient.hpi.frequency": [
+     21,
+     27,
+     45
+    ],
+    "patient.hpi.triggers": [
+     35,
+     36
+    ],
+    "patient.hpi.relief": [
+     33,
+     94
+    ],
+    "patient.hpi.associated": [
+     7,
+     27,
+     29,
+     33,
+     35,
+     37,
+     57,
+     59,
+     63
+    ],
+    "patient.negatives": [
+     35,
+     39,
+     41,
+     47,
+     49,
+     51,
+     53,
+     55,
+     60,
+     61,
+     68,
+     75,
+     84
+    ],
+    "patient.pmh": [
+     65
+    ],
+    "patient.medications": [
+     33,
+     65
+    ],
+    "patient.allergies": [
+     69
+    ],
+    "patient.family_history": [
+     71,
+     73,
+     75
+    ],
+    "patient.social.smoking": [
+     89
+    ],
+    "patient.social.alcohol": [
+     91,
+     93
+    ],
+    "patient.social.occupation": [
+     81
+    ],
+    "patient.social.living": [
+     77
+    ],
+    "patient.social.other": [
+     9,
+     83,
+     85,
+     87,
+     89,
+     91
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation04",
+    "conversation_file": "data/primock57/conversations/day1_consultation04.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation05",
+   "age": null,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Lower abdominal/suprapubic pain with feeling hot and sweaty",
+    "hpi": {
+     "onset": "About 2 days ago",
+     "character": "Gradual onset, burning, constant, progressively worsening",
+     "location": "Lower abdomen, below the belly button/suprapubic area",
+     "radiation": "None",
+     "duration": "Persistent over 2 days",
+     "frequency": "Constant",
+     "severity": "Not severe enough to stop walking or moving, but worsening",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Hot and sweaty",
+      "Pink urine",
+      "Urinary frequency",
+      "Mild nausea",
+      "Recent constipation now improved"
+     ]
+    },
+    "negatives": [
+     "No diarrhea or loose stools",
+     "No dysuria",
+     "No vomiting",
+     "No chest pain",
+     "No shortness of breath",
+     "No palpitations",
+     "No headaches",
+     "No visual symptoms",
+     "No cough"
+    ],
+    "pmh": [],
+    "medications": [
+     "Implanon"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "No smoking",
+     "alcohol": "Social alcohol use",
+     "drugs": null,
+     "occupation": "Accountant",
+     "living": "Shares house with two flatmates",
+     "other": "Currently sexually active with same partner; last sexual activity 4 days ago; no barrier contraception; last STI screen normal about 6 months ago; LMP about 2 weeks ago"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "?UTI; pregnancy to be excluded",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [],
+    "sex": [
+     2
+    ],
+    "patient.chief_complaint": [
+     3
+    ],
+    "patient.hpi.onset": [
+     5
+    ],
+    "patient.hpi.character": [
+     9,
+     11,
+     15
+    ],
+    "patient.hpi.location": [
+     3,
+     7,
+     11
+    ],
+    "patient.hpi.radiation": [
+     11
+    ],
+    "patient.hpi.duration": [
+     5,
+     15
+    ],
+    "patient.hpi.frequency": [
+     15
+    ],
+    "patient.hpi.severity": [
+     15
+    ],
+    "patient.hpi.associated": [
+     3,
+     17,
+     21,
+     25,
+     27,
+     29,
+     31,
+     37,
+     39
+    ],
+    "patient.negatives": [
+     19,
+     25,
+     27,
+     65,
+     67,
+     69
+    ],
+    "patient.medications": [
+     35,
+     47
+    ],
+    "patient.social.smoking": [
+     59
+    ],
+    "patient.social.alcohol": [
+     61
+    ],
+    "patient.social.occupation": [
+     57
+    ],
+    "patient.social.living": [
+     53
+    ],
+    "patient.social.other": [
+     31,
+     35,
+     39,
+     41
+    ],
+    "diagnosis": [
+     70,
+     72,
+     78
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation05",
+    "conversation_file": "data/primock57/conversations/day1_consultation05.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation06",
+   "age": null,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Shortness of breath",
+    "hpi": {
+     "onset": "Slowly worsening over the last couple of weeks, worse over the last few days",
+     "character": "Progressive dyspnea",
+     "location": null,
+     "radiation": null,
+     "duration": "Couple of weeks",
+     "frequency": "Present most days, now with minimal exertion and around the house",
+     "severity": "Troublesome; breathless walking to the shops and around the house",
+     "triggers": [
+      "Minimal exertion",
+      "Walking to the shops",
+      "Activity around the house"
+     ],
+     "relief": [],
+     "associated": [
+      "Dry cough",
+      "Bilateral ankle swelling",
+      "Feeling run-down",
+      "Polyuria"
+     ]
+    },
+    "negatives": [
+     "Chest pain",
+     "Palpitations",
+     "Fevers",
+     "SOB at rest"
+    ],
+    "pmh": [
+     "Heart failure",
+     "Possible previous myocardial infarction / \"small heart attack\""
+    ],
+    "medications": [
+     "Furosemide",
+     "Aspirin",
+     "Bisoprolol"
+    ],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Father died of myocardial infarction in early 60s",
+     "Mother has osteoporosis"
+    ],
+    "social": {
+     "smoking": "Ex-smoker; previously about 1 pack/day for 25 years",
+     "alcohol": "No alcohol",
+     "drugs": null,
+     "occupation": "Part-time lorry driver",
+     "living": "Lives alone",
+     "other": "Has two cats; works daytime shifts only"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Exacerbation of heart failure",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     5
+    ],
+    "patient.hpi.onset": [
+     7
+    ],
+    "patient.hpi.character": [
+     7
+    ],
+    "patient.hpi.duration": [
+     7
+    ],
+    "patient.hpi.frequency": [
+     7,
+     9,
+     99
+    ],
+    "patient.hpi.severity": [
+     7,
+     9
+    ],
+    "patient.hpi.triggers": [
+     7,
+     99
+    ],
+    "patient.hpi.associated": [
+     17,
+     19,
+     21,
+     37
+    ],
+    "patient.negatives": [
+     15,
+     31,
+     33,
+     35
+    ],
+    "patient.pmh": [
+     11,
+     13,
+     39,
+     45
+    ],
+    "patient.medications": [
+     53,
+     57,
+     59,
+     61
+    ],
+    "patient.allergies": [
+     65
+    ],
+    "patient.family_history": [
+     67,
+     69,
+     71
+    ],
+    "patient.social.smoking": [
+     89,
+     91,
+     93,
+     95
+    ],
+    "patient.social.alcohol": [
+     97
+    ],
+    "patient.social.occupation": [
+     79
+    ],
+    "patient.social.living": [
+     75
+    ],
+    "patient.social.other": [
+     75,
+     77,
+     87
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation06",
+    "conversation_file": "data/primock57/conversations/day1_consultation06.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation07",
+   "age": 50,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Feeling unwell with cough and cold symptoms",
+    "hpi": {
+     "onset": "About 4-5 days ago",
+     "character": "Mainly dry cough, run-down, cold symptoms",
+     "location": null,
+     "radiation": null,
+     "duration": "Persistent over several days",
+     "frequency": "Ongoing daily",
+     "severity": null,
+     "triggers": [
+      "Worse in the morning",
+      "Shouting"
+     ],
+     "relief": [],
+     "associated": [
+      "Runny nose",
+      "Sore throat",
+      "Blocked ears",
+      "Shortness of breath",
+      "Feeling hot and cold",
+      "Sweaty",
+      "Myalgia",
+      "Arthralgia",
+      "Joint stiffness",
+      "Slight diarrhea on first day"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No measured fever",
+     "No nausea",
+     "No vomiting",
+     "No abdominal pain",
+     "No bowel symptoms",
+     "No unwell contacts"
+    ],
+    "pmh": [
+     "Obesity",
+     "Type 2 diabetes",
+     "Hypertension"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril",
+     "Aspirin occasionally"
+    ],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": "Social smoking; cutting down with vape",
+     "alcohol": ">14 units/week",
+     "drugs": null,
+     "occupation": "Factory/manufacturing work",
+     "living": "Lives with wife",
+     "other": "Recently out for wife's promotion celebration; no children at home"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral URTI/? LRTI",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     29,
+     71,
+     73
+    ],
+    "sex": [
+     4
+    ],
+    "patient.chief_complaint": [
+     5,
+     7,
+     9
+    ],
+    "patient.hpi.onset": [
+     7,
+     59,
+     63
+    ],
+    "patient.hpi.character": [
+     9,
+     13
+    ],
+    "patient.hpi.duration": [
+     7,
+     59,
+     63
+    ],
+    "patient.hpi.triggers": [
+     13,
+     23
+    ],
+    "patient.hpi.associated": [
+     13,
+     17,
+     19,
+     29,
+     39,
+     43,
+     47,
+     51,
+     53,
+     57
+    ],
+    "patient.negatives": [
+     41,
+     45,
+     49,
+     65
+    ],
+    "patient.pmh": [
+     71,
+     73,
+     75
+    ],
+    "patient.medications": [
+     77,
+     79,
+     81
+    ],
+    "patient.allergies": [
+     83,
+     85
+    ],
+    "patient.social.smoking": [
+     94,
+     101,
+     103
+    ],
+    "patient.social.alcohol": [
+     95,
+     99
+    ],
+    "patient.social.occupation": [
+     89,
+     91
+    ],
+    "patient.social.living": [
+     86,
+     87
+    ],
+    "patient.social.other": [
+     61,
+     67,
+     69
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation07",
+    "conversation_file": "data/primock57/conversations/day1_consultation07.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation08",
+   "age": 26,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dry itchy skin rash, mainly on the hands and arms",
+    "hpi": {
+     "onset": "A few days ago",
+     "character": "Dry, itchy, red rash",
+     "location": "Mainly hands and arms",
+     "radiation": null,
+     "duration": "3/7 history",
+     "frequency": null,
+     "severity": null,
+     "triggers": [
+      "Swimming"
+     ],
+     "relief": [
+      "Coconut butter did not help"
+     ],
+     "associated": [
+      "Red skin",
+      "Tiredness"
+     ]
+    },
+    "negatives": [
+     "No spread elsewhere",
+     "No bleeding or discharge",
+     "No cracked skin",
+     "No spots",
+     "No fever",
+     "No vomiting",
+     "No nausea",
+     "No loose stools",
+     "No urinary symptoms",
+     "No previous skin problems"
+    ],
+    "pmh": [
+     "Lactose intolerance"
+    ],
+    "medications": [
+     "Microgynon"
+    ],
+    "allergies": [
+     "Lactose intolerance"
+    ],
+    "family_history": [
+     "Father with asthma",
+     "Mother with hayfever"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Does not drink alcohol",
+     "drugs": "No recreational drug use",
+     "occupation": "Primary school teacher",
+     "living": "Lives alone",
+     "other": "Recent work stress; long hours; annoyed by children; symptoms started after swimming"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Dermatitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4
+    ],
+    "patient.chief_complaint": [
+     6,
+     8
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     6,
+     8,
+     16
+    ],
+    "patient.hpi.location": [
+     8
+    ],
+    "patient.hpi.duration": [
+     12
+    ],
+    "patient.hpi.triggers": [
+     28,
+     32
+    ],
+    "patient.hpi.relief": [
+     16,
+     20
+    ],
+    "patient.hpi.associated": [
+     16,
+     38
+    ],
+    "patient.negatives": [
+     10,
+     14,
+     18,
+     34,
+     42,
+     44,
+     46,
+     60,
+     72,
+     78,
+     80,
+     82,
+     88
+    ],
+    "patient.pmh": [
+     68
+    ],
+    "patient.medications": [
+     48,
+     50,
+     56,
+     58
+    ],
+    "patient.allergies": [
+     68
+    ],
+    "patient.family_history": [
+     70,
+     72
+    ],
+    "patient.social.smoking": [
+     77,
+     78
+    ],
+    "patient.social.alcohol": [
+     79,
+     80
+    ],
+    "patient.social.drugs": [
+     81,
+     82
+    ],
+    "patient.social.occupation": [
+     22,
+     84
+    ],
+    "patient.social.living": [
+     73,
+     74,
+     76
+    ],
+    "patient.social.other": [
+     6,
+     24,
+     26,
+     28,
+     32,
+     86
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation08",
+    "conversation_file": "data/primock57/conversations/day1_consultation08.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation09",
+   "age": 19,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dysuria for a few days",
+    "hpi": {
+     "onset": "A few days ago; 3 days",
+     "character": "Stinging/burning pain on urination with mild lower abdominal cramping",
+     "location": "On passing urine; lower tummy/suprapubic area",
+     "radiation": "None",
+     "duration": "Several days",
+     "frequency": "With urination",
+     "severity": "Not too bad, bothersome",
+     "triggers": [
+      "Urinating"
+     ],
+     "relief": [],
+     "associated": [
+      "Brief haematuria earlier today, now resolved",
+      "Foul-smelling urine"
+     ]
+    },
+    "negatives": [
+     "No urinary frequency",
+     "No nausea",
+     "No vomiting",
+     "No fever",
+     "No back pain",
+     "No flank pain",
+     "No diarrhoea",
+     "No loose stools",
+     "No vaginal discharge",
+     "No known chance of pregnancy"
+    ],
+    "pmh": [
+     "Irritable bowel syndrome"
+    ],
+    "medications": [
+     "Occasional over-the-counter bicarbonate"
+    ],
+    "allergies": [
+     "Clindamycin causing swelling"
+    ],
+    "family_history": [
+     "No known family history of kidney, bladder, bowel, or gut problems"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Social alcohol use on weekends",
+     "drugs": null,
+     "occupation": "Student studying biology",
+     "living": "Lives in a flat near college with friends",
+     "other": "Currently sexually active with boyfriend/regular partner; uses condoms; no previous STI screen; advised to avoid sex while symptoms settle"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "UTI/cystitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     2
+    ],
+    "sex": [
+     2
+    ],
+    "patient.chief_complaint": [
+     4
+    ],
+    "patient.hpi.onset": [
+     4,
+     71
+    ],
+    "patient.hpi.character": [
+     6,
+     8
+    ],
+    "patient.hpi.location": [
+     6,
+     71
+    ],
+    "patient.hpi.radiation": [
+     14
+    ],
+    "patient.hpi.duration": [
+     4,
+     71
+    ],
+    "patient.hpi.frequency": [
+     6,
+     10
+    ],
+    "patient.hpi.severity": [
+     6
+    ],
+    "patient.hpi.triggers": [
+     4,
+     6
+    ],
+    "patient.hpi.associated": [
+     12
+    ],
+    "patient.negatives": [
+     10,
+     14,
+     16,
+     20,
+     24,
+     30,
+     32,
+     40,
+     46,
+     54
+    ],
+    "patient.pmh": [
+     46
+    ],
+    "patient.medications": [
+     48
+    ],
+    "patient.allergies": [
+     50,
+     52
+    ],
+    "patient.family_history": [
+     54
+    ],
+    "patient.social.smoking": [
+     68
+    ],
+    "patient.social.alcohol": [
+     68
+    ],
+    "patient.social.occupation": [
+     60,
+     62
+    ],
+    "patient.social.living": [
+     56
+    ],
+    "patient.social.other": [
+     26,
+     28,
+     32,
+     34,
+     36,
+     83
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation09",
+    "conversation_file": "data/primock57/conversations/day1_consultation09.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation10",
+   "age": 19,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dysuria with urinary frequency and suprapubic pain.",
+    "hpi": {
+     "onset": "About just under a week",
+     "character": "Burning/stinging dysuria; suprapubic aching pain",
+     "location": "Bottom of tummy/suprapubic area",
+     "radiation": "None",
+     "duration": "Persistent over several days",
+     "frequency": "Urinary frequency, going to the toilet a lot more",
+     "severity": "Interfering with university attendance",
+     "triggers": [
+      "Worse when passing urine",
+      "Worse when going to the loo"
+     ],
+     "relief": [],
+     "associated": [
+      "Pink urine today",
+      "No nausea or vomiting",
+      "No fevers",
+      "No new bowel symptoms",
+      "Sexually active with long-term boyfriend",
+      "No vaginal discharge",
+      "LMP two weeks ago",
+      "Eating and drinking well"
+     ]
+    },
+    "negatives": [
+     "No back pain",
+     "No flank or side pain",
+     "No frank haematuria",
+     "No nausea",
+     "No vomiting",
+     "No fevers",
+     "No new bowel symptoms",
+     "No vaginal discharge"
+    ],
+    "pmh": [
+     "IBS"
+    ],
+    "medications": [
+     "Combined oral contraceptive pill",
+     "Mebeverine"
+    ],
+    "allergies": [
+     "Clindamycin"
+    ],
+    "family_history": [
+     "No family history of bladder or kidney problems"
+    ],
+    "social": {
+     "smoking": "Does not smoke; tried weed once about a week and a half ago",
+     "alcohol": "Occasional social alcohol use",
+     "drugs": "Tried cannabis once; does not use regularly",
+     "occupation": "University student studying English",
+     "living": "Lives in student halls with a flatmate",
+     "other": "Has a long-term boyfriend; does not usually use condoms; last unprotected sex about 1-2 weeks ago; from outside London with family nearby"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Urinary tract infection / cystitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3
+    ],
+    "sex": [
+     3
+    ],
+    "patient.chief_complaint": [
+     5,
+     7,
+     9
+    ],
+    "patient.hpi.onset": [
+     11,
+     13
+    ],
+    "patient.hpi.character": [
+     5,
+     15,
+     23
+    ],
+    "patient.hpi.location": [
+     9,
+     21,
+     23
+    ],
+    "patient.hpi.radiation": [
+     25
+    ],
+    "patient.hpi.duration": [
+     5,
+     11,
+     13
+    ],
+    "patient.hpi.frequency": [
+     7,
+     10
+    ],
+    "patient.hpi.severity": [
+     7
+    ],
+    "patient.hpi.triggers": [
+     21
+    ],
+    "patient.hpi.associated": [
+     17,
+     27,
+     29,
+     31,
+     39,
+     41,
+     51,
+     53
+    ],
+    "patient.negatives": [
+     19,
+     25,
+     27,
+     29,
+     36,
+     41
+    ],
+    "patient.pmh": [
+     33,
+     60
+    ],
+    "patient.medications": [
+     43,
+     45,
+     63,
+     65
+    ],
+    "patient.allergies": [
+     69,
+     71
+    ],
+    "patient.family_history": [
+     73
+    ],
+    "patient.social.smoking": [
+     55,
+     83
+    ],
+    "patient.social.alcohol": [
+     83,
+     85,
+     87
+    ],
+    "patient.social.drugs": [
+     55,
+     83,
+     85,
+     87
+    ],
+    "patient.social.occupation": [
+     79,
+     81
+    ],
+    "patient.social.living": [
+     75
+    ],
+    "patient.social.other": [
+     39,
+     47,
+     49,
+     51,
+     77
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation10",
+    "conversation_file": "data/primock57/conversations/day1_consultation10.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation11",
+   "age": 27,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Watery diarrhea for 3 days",
+    "hpi": {
+     "onset": "About 3 days ago",
+     "character": "Watery stools, frequent loose bowel motions, crampy abdominal pain, nausea, occasional vomiting",
+     "location": "Central lower abdomen",
+     "radiation": null,
+     "duration": "Symptoms present for 3 days",
+     "frequency": "Opening bowels almost every hour when awake",
+     "severity": "Abdominal pain 6/10",
+     "triggers": [
+      "Milk worsens nausea/vomiting"
+     ],
+     "relief": [],
+     "associated": [
+      "Nausea",
+      "Occasional vomiting",
+      "Feeling feverish/hot",
+      "Passing urine less frequently",
+      "Brother with similar illness"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No weight loss",
+     "No urinary symptoms other than passing less urine"
+    ],
+    "pmh": [],
+    "medications": [
+     "Paracetamol"
+    ],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Father with colon cancer"
+    ],
+    "social": {
+     "smoking": "Social smoker",
+     "alcohol": "Social alcohol use",
+     "drugs": null,
+     "occupation": "Office work in government",
+     "living": "Lives with mum and sister",
+     "other": "Brother had similar gastrointestinal symptoms and is improving"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     9
+    ],
+    "sex": [
+     9
+    ],
+    "patient.chief_complaint": [
+     11
+    ],
+    "patient.hpi.onset": [
+     13
+    ],
+    "patient.hpi.character": [
+     11,
+     21,
+     33
+    ],
+    "patient.hpi.location": [
+     23,
+     25
+    ],
+    "patient.hpi.duration": [
+     13
+    ],
+    "patient.hpi.frequency": [
+     15
+    ],
+    "patient.hpi.severity": [
+     31
+    ],
+    "patient.hpi.triggers": [
+     33
+    ],
+    "patient.hpi.associated": [
+     33,
+     41,
+     43,
+     45,
+     47
+    ],
+    "patient.negatives": [
+     19,
+     53
+    ],
+    "patient.medications": [
+     55
+    ],
+    "patient.allergies": [
+     57
+    ],
+    "patient.family_history": [
+     61
+    ],
+    "patient.social.smoking": [
+     75
+    ],
+    "patient.social.alcohol": [
+     79,
+     83
+    ],
+    "patient.social.occupation": [
+     73
+    ],
+    "patient.social.living": [
+     67
+    ],
+    "patient.social.other": [
+     45,
+     47
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation11",
+    "conversation_file": "data/primock57/conversations/day1_consultation11.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation12",
+   "age": 48,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Diarrhoea",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Very frequent watery loose diarrhoea after initial vomiting",
+     "location": null,
+     "radiation": null,
+     "duration": "3 days",
+     "frequency": "5-6 times per day",
+     "severity": "Very bad",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Vomiting at onset, now resolved",
+      "Reduced oral intake",
+      "Dehydrated feeling",
+      "Reduced appetite",
+      "Weakness",
+      "Feels warm"
+     ]
+    },
+    "negatives": [
+     "No blood in stools",
+     "No abdominal pain",
+     "No headaches",
+     "No muscle pains",
+     "No known triggers",
+     "No unwell contacts",
+     "No known medication allergies"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Blue inhaler as needed",
+     "Salbutamol inhaler PRN"
+    ],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Father had hypertension",
+     "Father died of bowel cancer",
+     "Mother has type 2 diabetes"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Social/infrequent alcohol",
+     "drugs": null,
+     "occupation": "Software engineer",
+     "living": "Lives alone",
+     "other": "Symptoms started while at home working on computer; took last 3 days off work"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     2,
+     7
+    ],
+    "patient.chief_complaint": [
+     11
+    ],
+    "patient.hpi.onset": [
+     15,
+     11
+    ],
+    "patient.hpi.character": [
+     13,
+     21,
+     17
+    ],
+    "patient.hpi.duration": [
+     11,
+     15
+    ],
+    "patient.hpi.frequency": [
+     19
+    ],
+    "patient.hpi.severity": [
+     13
+    ],
+    "patient.hpi.associated": [
+     17,
+     25,
+     29,
+     33,
+     35
+    ],
+    "patient.negatives": [
+     23,
+     24,
+     37,
+     41,
+     43,
+     53
+    ],
+    "patient.pmh": [
+     47
+    ],
+    "patient.medications": [
+     47,
+     50,
+     51
+    ],
+    "patient.allergies": [
+     53
+    ],
+    "patient.family_history": [
+     55,
+     57,
+     59
+    ],
+    "patient.social.smoking": [
+     71
+    ],
+    "patient.social.alcohol": [
+     71
+    ],
+    "patient.social.occupation": [
+     67
+    ],
+    "patient.social.living": [
+     63
+    ],
+    "patient.social.other": [
+     39,
+     65,
+     69
+    ],
+    "diagnosis": [
+     72
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation12",
+    "conversation_file": "data/primock57/conversations/day1_consultation12.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation13",
+   "age": 26,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Headache for 3 days",
+    "hpi": {
+     "onset": "Around 3 days ago, gradual onset",
+     "character": "Dull ache with intermittent sharper pain; progressive worsening",
+     "location": "All over head, mainly around right eye",
+     "radiation": null,
+     "duration": "Constant over 3 days, with some fluctuation in intensity",
+     "frequency": "Continuous daily headache",
+     "severity": "8/10",
+     "triggers": [],
+     "relief": [
+      "Ibuprofen with limited relief"
+     ],
+     "associated": [
+      "Visual aura/shooting lights",
+      "Photophobia",
+      "Nausea",
+      "Difficulty focusing"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No visual loss or blurry vision",
+     "No neck pain or stiffness",
+     "No speech disturbance",
+     "No arm or leg weakness",
+     "No head injury",
+     "No fever",
+     "No rash",
+     "No personal history of migraine"
+    ],
+    "pmh": [],
+    "medications": [],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Mother with migraines",
+     "Sister with migraines"
+    ],
+    "social": {
+     "smoking": "Social smoker",
+     "alcohol": "Drinks socially",
+     "drugs": null,
+     "occupation": "Works in IT",
+     "living": "Lives with three housemates",
+     "other": "Wears glasses; some work stress with new project; wonders about stress/dehydration as possible trigger"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3
+    ],
+    "sex": [
+     3
+    ],
+    "patient.chief_complaint": [
+     5
+    ],
+    "patient.hpi.onset": [
+     7,
+     15
+    ],
+    "patient.hpi.character": [
+     15
+    ],
+    "patient.hpi.location": [
+     9
+    ],
+    "patient.hpi.duration": [
+     11,
+     17
+    ],
+    "patient.hpi.frequency": [
+     11
+    ],
+    "patient.hpi.severity": [
+     13
+    ],
+    "patient.hpi.relief": [
+     21,
+     23
+    ],
+    "patient.hpi.associated": [
+     27,
+     29,
+     33,
+     39
+    ],
+    "patient.negatives": [
+     31,
+     33,
+     35,
+     37,
+     41,
+     47,
+     49,
+     55
+    ],
+    "patient.pmh": [
+     53
+    ],
+    "patient.medications": [
+     57
+    ],
+    "patient.allergies": [
+     59
+    ],
+    "patient.family_history": [
+     55
+    ],
+    "patient.social.smoking": [
+     77
+    ],
+    "patient.social.alcohol": [
+     77
+    ],
+    "patient.social.occupation": [
+     69
+    ],
+    "patient.social.living": [
+     67
+    ],
+    "patient.social.other": [
+     69,
+     73,
+     75,
+     79,
+     81,
+     83
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation13",
+    "conversation_file": "data/primock57/conversations/day1_consultation13.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation14",
+   "age": 50,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dry cough and runny nose for about 5 to 6 days",
+    "hpi": {
+     "onset": "5 to 6 days ago",
+     "character": "continuous dry cough with runny nose",
+     "location": null,
+     "radiation": null,
+     "duration": "about 5 to 6 days",
+     "frequency": "all day, worse at night",
+     "severity": "annoying; keeps her up at night",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "tiredness",
+      "weakness",
+      "myalgia",
+      "shivering",
+      "feeling hot/cold",
+      "possible fever",
+      "initial diarrhea now resolved"
+     ]
+    },
+    "negatives": [
+     "no sputum",
+     "no ear pain",
+     "no significant sore throat",
+     "no shortness of breath",
+     "no chest pain",
+     "no nausea",
+     "no vomiting",
+     "no urinary symptoms",
+     "no rash",
+     "no blocked ears",
+     "no ear discharge"
+    ],
+    "pmh": [
+     "type 2 diabetes",
+     "hypertension"
+    ],
+    "medications": [
+     "metformin",
+     "lisinopril"
+    ],
+    "allergies": [
+     "no known drug allergies"
+    ],
+    "family_history": [
+     "father with type 2 diabetes"
+    ],
+    "social": {
+     "smoking": "ex-smoker; stopped about 6 months ago",
+     "alcohol": "wine, about 2 to 3 glasses on about 3 evenings per week",
+     "drugs": null,
+     "occupation": "works in IT; developer",
+     "living": "lives with partner",
+     "other": "denies stress; partner currently well; concerned about passing illness to partner"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "viral URTI",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     2
+    ],
+    "sex": [
+     2
+    ],
+    "patient.chief_complaint": [
+     4,
+     6,
+     10
+    ],
+    "patient.hpi.onset": [
+     6
+    ],
+    "patient.hpi.character": [
+     4,
+     10
+    ],
+    "patient.hpi.duration": [
+     6
+    ],
+    "patient.hpi.frequency": [
+     10
+    ],
+    "patient.hpi.severity": [
+     10
+    ],
+    "patient.hpi.associated": [
+     18,
+     24,
+     26,
+     30,
+     32,
+     40,
+     44
+    ],
+    "patient.negatives": [
+     11,
+     14,
+     16,
+     22,
+     28,
+     36,
+     39
+    ],
+    "patient.pmh": [
+     48
+    ],
+    "patient.medications": [
+     50
+    ],
+    "patient.allergies": [
+     52
+    ],
+    "patient.family_history": [
+     54
+    ],
+    "patient.social.smoking": [
+     72
+    ],
+    "patient.social.alcohol": [
+     74,
+     76,
+     78
+    ],
+    "patient.social.occupation": [
+     64,
+     66
+    ],
+    "patient.social.living": [
+     58
+    ],
+    "patient.social.other": [
+     68,
+     70,
+     60
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation14",
+    "conversation_file": "data/primock57/conversations/day1_consultation14.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day1_consultation15",
+   "age": 45,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Sore, cracked skin on hands with dryness and itchiness",
+    "hpi": {
+     "onset": "3-4 months ago",
+     "character": "Soreness, cracked/dry skin, itchy at times, can bleed when scratched",
+     "location": "Hands, mainly palms/fingers",
+     "radiation": null,
+     "duration": "Persistent over months",
+     "frequency": "Intermittent itchiness; ongoing daily symptoms",
+     "severity": "Severe enough to hurt and interfere with work",
+     "triggers": [
+      "Cleaning work",
+      "Not always wearing gloves"
+     ],
+     "relief": [],
+     "associated": [
+      "Dry skin",
+      "Occasional itching",
+      "Bleeding when scratched"
+     ]
+    },
+    "negatives": [
+     "No pain initially reported",
+     "No fever",
+     "No nausea or vomiting",
+     "No bowel symptoms",
+     "No urinary symptoms",
+     "No known eczema or dermatitis diagnosis",
+     "No allergies"
+    ],
+    "pmh": [
+     "Type 2 diabetes"
+    ],
+    "medications": [
+     "Metformin",
+     "E45 cream tried",
+     "Antihistamine tried"
+    ],
+    "allergies": [
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Diabetes"
+    ],
+    "social": {
+     "smoking": "Nil",
+     "alcohol": "Minimal, a couple of pints a week",
+     "drugs": null,
+     "occupation": "Housekeeper/cleaner at a hotel",
+     "living": null,
+     "other": "Recently changed jobs about 4 months ago; cleaning products exposure; not always wearing gloves; missed work for 3 days بسبب symptoms"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Contact dermatitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     7
+    ],
+    "patient.hpi.onset": [
+     9
+    ],
+    "patient.hpi.character": [
+     7,
+     13,
+     19,
+     23,
+     25
+    ],
+    "patient.hpi.location": [
+     7,
+     17
+    ],
+    "patient.hpi.duration": [
+     9,
+     15
+    ],
+    "patient.hpi.frequency": [
+     19
+    ],
+    "patient.hpi.severity": [
+     15,
+     77
+    ],
+    "patient.hpi.triggers": [
+     27,
+     29,
+     31,
+     73,
+     75
+    ],
+    "patient.hpi.associated": [
+     11,
+     19,
+     23,
+     25
+    ],
+    "patient.negatives": [
+     41,
+     43,
+     45,
+     47,
+     55,
+     57,
+     59,
+     63,
+     67,
+     69
+    ],
+    "patient.pmh": [
+     51,
+     53
+    ],
+    "patient.medications": [
+     61,
+     85,
+     89
+    ],
+    "patient.allergies": [
+     63
+    ],
+    "patient.family_history": [
+     65,
+     67,
+     69
+    ],
+    "patient.social.smoking": [
+     78,
+     79
+    ],
+    "patient.social.alcohol": [
+     80,
+     81,
+     83,
+     84
+    ],
+    "patient.social.occupation": [
+     27,
+     31,
+     73
+    ],
+    "patient.social.other": [
+     29,
+     77
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day1_consultation15",
+    "conversation_file": "data/primock57/conversations/day1_consultation15.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation01",
+   "age": 29,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Difficulty hearing in the left ear with intermittent tinnitus for 6 weeks",
+    "hpi": {
+     "onset": "About 6 weeks ago",
+     "character": "Reduced hearing in the left ear with intermittent ringing; mild off-balance sensation and occasional mild nausea/sickness",
+     "location": "Left ear",
+     "radiation": null,
+     "duration": "6 weeks",
+     "frequency": "On and off",
+     "severity": "Not major; mild",
+     "triggers": [
+      "Watching TV",
+      "Listening to music"
+     ],
+     "relief": [],
+     "associated": [
+      "Tinnitus",
+      "Slight nausea",
+      "Dizziness",
+      "Off-balance sensation"
+     ]
+    },
+    "negatives": [
+     "No ear pain",
+     "No ear discharge",
+     "No fever",
+     "No chest pain",
+     "No palpitations",
+     "No room-spinning vertigo",
+     "No itchiness"
+    ],
+    "pmh": [
+     "Previous similar episode about 1 year ago, lasted a couple of days and resolved spontaneously"
+    ],
+    "medications": [],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "Does not use cotton wool buds in ears"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible impacted ear wax causing unilateral hearing loss and tinnitus; needs face-to-face ear examination to exclude wax blockage",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     7
+    ],
+    "patient.chief_complaint": [
+     10,
+     11,
+     18,
+     19,
+     22
+    ],
+    "patient.hpi.onset": [
+     13
+    ],
+    "patient.hpi.character": [
+     11,
+     17,
+     37
+    ],
+    "patient.hpi.location": [
+     17,
+     19
+    ],
+    "patient.hpi.duration": [
+     13
+    ],
+    "patient.hpi.frequency": [
+     25
+    ],
+    "patient.hpi.severity": [
+     37
+    ],
+    "patient.hpi.triggers": [
+     25
+    ],
+    "patient.hpi.associated": [
+     17,
+     37
+    ],
+    "patient.negatives": [
+     27,
+     28,
+     30,
+     39,
+     40
+    ],
+    "patient.pmh": [
+     15
+    ],
+    "patient.social.other": [
+     33
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation01",
+    "conversation_file": "data/primock57/conversations/day2_consultation01.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation02",
+   "age": 53,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Left elbow swelling",
+    "hpi": {
+     "onset": "About 1 week ago",
+     "character": "Spontaneous swelling, slightly warm, fluid-like swelling",
+     "location": "Left elbow, around the tip/olecranon area",
+     "radiation": null,
+     "duration": "Present for about 1 week",
+     "frequency": "Constant",
+     "severity": "Not painful",
+     "triggers": [],
+     "relief": [
+      "Feels a bit better now"
+     ],
+     "associated": [
+      "Slight warmth",
+      "Minimal tenderness/odd sensation around the swelling",
+      "Able to move elbow normally"
+     ]
+    },
+    "negatives": [
+     "No trauma",
+     "No previous similar episode",
+     "No family history of rheumatological disease known",
+     "No eczema",
+     "No other significant medical problems",
+     "No regular medication",
+     "No medication allergies known"
+    ],
+    "pmh": [
+     "Osteoarthritis previously diagnosed by GP"
+    ],
+    "medications": [],
+    "allergies": [
+     "Peanuts"
+    ],
+    "family_history": [
+     "No known family history of rheumatological disease"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Desk job",
+     "living": null,
+     "other": "Exercises regularly; runs 2-3 times a week; active"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Looks well",
+     "Not in pain",
+     "Mild erythema and minimal swelling around left olecranon process",
+     "Skin dry over tip of elbow"
+    ]
+   },
+   "tests": {
+    "planned": [
+     "ESR",
+     "CRP",
+     "FBC",
+     "Rheumatoid factor",
+     "Urate"
+    ]
+   },
+   "diagnosis": "Possible bursitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     29
+    ],
+    "sex": [
+     5,
+     29
+    ],
+    "patient.chief_complaint": [
+     8,
+     9
+    ],
+    "patient.hpi.onset": [
+     9
+    ],
+    "patient.hpi.character": [
+     9
+    ],
+    "patient.hpi.location": [
+     13,
+     9
+    ],
+    "patient.hpi.duration": [
+     9
+    ],
+    "patient.hpi.severity": [
+     9
+    ],
+    "patient.hpi.relief": [
+     75
+    ],
+    "patient.hpi.associated": [
+     9,
+     15,
+     37
+    ],
+    "patient.negatives": [
+     14,
+     18,
+     20,
+     23,
+     31,
+     33,
+     35,
+     47
+    ],
+    "patient.pmh": [
+     25,
+     27
+    ],
+    "patient.allergies": [
+     31
+    ],
+    "patient.family_history": [
+     20,
+     21,
+     23
+    ],
+    "patient.social.occupation": [
+     17
+    ],
+    "patient.social.other": [
+     37
+    ],
+    "exam.findings": [
+     40,
+     41,
+     43,
+     44
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation02",
+    "conversation_file": "data/primock57/conversations/day2_consultation02.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation03",
+   "age": 40,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Left-sided hearing loss with left facial numbness.",
+    "hpi": {
+     "onset": "About 3 weeks ago",
+     "character": "Reduced hearing on the left with numbness of the left face/jawline; intermittent ringing in the ear; occasional dizziness when tinnitus occurs",
+     "location": "Left ear and left side of face/jawline",
+     "radiation": null,
+     "duration": "Persistent over several weeks",
+     "frequency": "Numbness present quite often/all the time; tinnitus occasional",
+     "severity": null,
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "intermittent tinnitus",
+      "occasional dizziness"
+     ]
+    },
+    "negatives": [
+     "no weakness or numbness elsewhere in the body",
+     "no dysphagia",
+     "no dysarthria",
+     "no visual disturbance",
+     "no ear discharge",
+     "no ear pain",
+     "no fever",
+     "no cotton bud use"
+    ],
+    "pmh": [
+     "labyrinthitis",
+     "nasal polyps",
+     "heartburn"
+    ],
+    "medications": [
+     "Rennies PRN OTC",
+     "nasal spray PRN"
+    ],
+    "allergies": [
+     "latex"
+    ],
+    "family_history": [
+     "brother with neurofibromatosis"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Jockey",
+     "living": "Lives with partner",
+     "other": "Symptoms affecting work/training; no pets"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "No facial asymmetry",
+     "Looks well",
+     "Normal facial expressions and movements"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "? Bell's palsy",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4,
+     5
+    ],
+    "sex": [
+     4
+    ],
+    "patient.chief_complaint": [
+     10
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     10,
+     20,
+     60,
+     66
+    ],
+    "patient.hpi.location": [
+     14,
+     16
+    ],
+    "patient.hpi.duration": [
+     12,
+     32
+    ],
+    "patient.hpi.frequency": [
+     20,
+     32,
+     66
+    ],
+    "patient.hpi.associated": [
+     20,
+     60,
+     66
+    ],
+    "patient.negatives": [
+     24,
+     26,
+     28,
+     30,
+     34,
+     36,
+     38,
+     42
+    ],
+    "patient.pmh": [
+     44,
+     46
+    ],
+    "patient.medications": [
+     44,
+     48,
+     50,
+     52,
+     54
+    ],
+    "patient.allergies": [
+     56
+    ],
+    "patient.family_history": [
+     58
+    ],
+    "patient.social.occupation": [
+     60
+    ],
+    "patient.social.living": [
+     62
+    ],
+    "patient.social.other": [
+     60,
+     64,
+     68
+    ],
+    "exam.findings": [
+     79
+    ],
+    "diagnosis": [
+     75
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation03",
+    "conversation_file": "data/primock57/conversations/day2_consultation03.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation04",
+   "age": 45,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Shortness of breath with right-sided pleuritic back pain, fever, haemoptysis, and palpitations.",
+    "hpi": {
+     "onset": "Shortness of breath and pleuritic pain started today; fatigue for a couple of weeks beforehand.",
+     "character": "Breathlessness with pain that catches on deep inspiration; feels heart beating more noticeably; slight fever; coughed up blood twice.",
+     "location": "Right side of the back.",
+     "radiation": null,
+     "duration": "One day for the acute symptoms; a couple of weeks for fatigue.",
+     "frequency": "Two episodes of haemoptysis; ongoing breathlessness since today.",
+     "severity": "Very breathless recently; daily activities and exercise have been harder than usual.",
+     "triggers": [
+      "Deep breathing"
+     ],
+     "relief": [],
+     "associated": [
+      "Slight fever/warmth",
+      "Haemoptysis",
+      "Palpitations",
+      "Fatigue",
+      "Reduced exercise tolerance",
+      "Difficulty with daily activities"
+     ]
+    },
+    "negatives": [
+     "No smoking",
+     "No recent long-haul flights",
+     "No personal history of blood clots",
+     "No family history of blood clots",
+     "No allergies",
+     "No other medical diagnoses reported"
+    ],
+    "pmh": [
+     "SLE"
+    ],
+    "medications": [
+     "Methotrexate"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Office desk job",
+     "living": "Lives alone in a flat",
+     "other": "Has a cat"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "pulse": "66-74 bpm (patient-measured during consultation)"
+    },
+    "findings": [
+     "Normal capillary refill/circulation by self-check",
+     "Throat inspection normal",
+     "No enlarged neck glands felt by patient",
+     "Not acutely short of breath during consultation",
+     "Appeared well"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5,
+     95
+    ],
+    "patient.chief_complaint": [
+     10,
+     11,
+     15,
+     19,
+     21
+    ],
+    "patient.hpi.onset": [
+     13,
+     25
+    ],
+    "patient.hpi.character": [
+     11,
+     15,
+     19,
+     21,
+     23
+    ],
+    "patient.hpi.location": [
+     11
+    ],
+    "patient.hpi.duration": [
+     13,
+     25
+    ],
+    "patient.hpi.frequency": [
+     15
+    ],
+    "patient.hpi.severity": [
+     11,
+     23
+    ],
+    "patient.hpi.triggers": [
+     11
+    ],
+    "patient.hpi.associated": [
+     15,
+     19,
+     21,
+     23
+    ],
+    "patient.negatives": [
+     29,
+     43,
+     45,
+     47,
+     81,
+     83,
+     85
+    ],
+    "patient.pmh": [
+     41
+    ],
+    "patient.medications": [
+     39,
+     49
+    ],
+    "patient.allergies": [
+     45,
+     47,
+     87
+    ],
+    "patient.family_history": [
+     85
+    ],
+    "patient.social.smoking": [
+     29
+    ],
+    "patient.social.occupation": [
+     31
+    ],
+    "patient.social.living": [
+     33,
+     35
+    ],
+    "patient.social.other": [
+     37
+    ],
+    "exam.vitals.pulse": [
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ],
+    "exam.findings": [
+     61,
+     69,
+     73,
+     78,
+     80
+    ],
+    "diagnosis": [
+     78,
+     80,
+     96
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation04",
+    "conversation_file": "data/primock57/conversations/day2_consultation04.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation05",
+   "age": 32,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Episodes of right hand numbness and pins and needles with transient right arm/leg weakness and gait disturbance",
+    "hpi": {
+     "onset": "About 1.5 to 2 months ago",
+     "character": "Intermittent episodes of right hand numbness and pins and needles with transient weakness affecting the right arm and right leg, associated with gait disturbance",
+     "location": "Right hand, right arm, right leg",
+     "radiation": null,
+     "duration": "Episodes last a few days",
+     "frequency": "Initially about once a week or once a month, now a couple of times a day",
+     "severity": null,
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Fatigue",
+      "Weakness",
+      "Nausea",
+      "Reduced grip strength",
+      "Difficulty drinking coffee",
+      "Slightly altered gait",
+      "Throat sensation during episodes"
+     ]
+    },
+    "negatives": [
+     "No symptoms currently",
+     "No dysphasia",
+     "No persistent gait abnormality outside episodes",
+     "No known prior TIA or stroke",
+     "No visual symptoms",
+     "No difficulty speaking",
+     "No current dysphagia",
+     "No other illnesses"
+    ],
+    "pmh": [],
+    "medications": [
+     "Aspirin 75 mg daily"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [
+     "Father had carotid operation for stroke prevention"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Medical doctor, plastic surgeon",
+     "living": "Lives with wife",
+     "other": "Has had normal blood tests for diabetes, blood pressure, and cholesterol checked previously; started aspirin on own accord because of family history"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Transient ischemic attacks (TIAs)",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3,
+     5
+    ],
+    "sex": [
+     3,
+     5
+    ],
+    "patient.chief_complaint": [
+     13,
+     17,
+     21,
+     27,
+     29,
+     37,
+     41,
+     43
+    ],
+    "patient.hpi.onset": [
+     13,
+     30,
+     43
+    ],
+    "patient.hpi.character": [
+     17,
+     19,
+     21,
+     27,
+     37,
+     45
+    ],
+    "patient.hpi.location": [
+     21,
+     27,
+     37
+    ],
+    "patient.hpi.duration": [
+     27,
+     29,
+     43
+    ],
+    "patient.hpi.frequency": [
+     41
+    ],
+    "patient.hpi.associated": [
+     15,
+     27,
+     29,
+     33,
+     37,
+     45,
+     51
+    ],
+    "patient.negatives": [
+     39,
+     49,
+     53,
+     55,
+     58,
+     63
+    ],
+    "patient.medications": [
+     65
+    ],
+    "patient.allergies": [
+     81
+    ],
+    "patient.family_history": [
+     57
+    ],
+    "patient.social.smoking": [
+     85
+    ],
+    "patient.social.occupation": [
+     73,
+     75,
+     77,
+     79
+    ],
+    "patient.social.living": [
+     83
+    ],
+    "patient.social.other": [
+     59,
+     61,
+     65,
+     69
+    ],
+    "diagnosis": [
+     88,
+     94
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation05",
+    "conversation_file": "data/primock57/conversations/day2_consultation05.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation06",
+   "age": 27,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Difficulty breathing, lip swelling, and localized rash after insect sting/bite.",
+    "hpi": {
+     "onset": "A few minutes after a wasp/bee sting or bite.",
+     "character": "Difficulty breathing with concern for lip swelling; localized itchy-looking rash/redness and mild soreness at sting site; felt anxious/panicked.",
+     "location": "Right arm sting site; right side of lips.",
+     "radiation": null,
+     "duration": "Started a few minutes before the consultation and was ongoing at the time of the call.",
+     "frequency": "Single acute episode.",
+     "severity": "Mild to moderate concern; breathing difficulty felt not particularly acute.",
+     "triggers": [
+      "Bee/wasp sting or bite"
+     ],
+     "relief": [],
+     "associated": [
+      "Slightly red blotchy rash at sting site",
+      "Mild lip soreness/swelling concern",
+      "Tongue felt weird",
+      "Anxiety/panic"
+     ]
+    },
+    "negatives": [
+     "No known history of anaphylaxis",
+     "No prior EpiPen use",
+     "No significant swelling seen by doctor at the time",
+     "No rash elsewhere",
+     "No known food allergies"
+    ],
+    "pmh": [
+     "Eczema",
+     "Occasional anxiety/panic"
+    ],
+    "medications": [],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Computer scientist",
+     "living": "Lives alone",
+     "other": "Has a cat at home"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Breathing appeared normal during consultation",
+     "No lip swelling seen",
+     "No airway compromise",
+     "Localized rash on arm; no concerning swelling seen"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Localized inflammatory/allergic reaction to insect bite; no evidence of acute anaphylaxis or cellulitis.",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     11
+    ],
+    "patient.hpi.character": [
+     9,
+     13,
+     19,
+     31,
+     33,
+     49
+    ],
+    "patient.hpi.location": [
+     27,
+     13
+    ],
+    "patient.hpi.duration": [
+     11
+    ],
+    "patient.hpi.frequency": [
+     11
+    ],
+    "patient.hpi.severity": [
+     19
+    ],
+    "patient.hpi.triggers": [
+     9,
+     25
+    ],
+    "patient.hpi.associated": [
+     9,
+     13,
+     19,
+     31,
+     49
+    ],
+    "patient.negatives": [
+     21,
+     23,
+     47
+    ],
+    "patient.pmh": [
+     37,
+     49
+    ],
+    "patient.allergies": [
+     41
+    ],
+    "patient.family_history": [
+     43
+    ],
+    "patient.social.occupation": [
+     57
+    ],
+    "patient.social.living": [
+     59
+    ],
+    "patient.social.other": [
+     61
+    ],
+    "exam.findings": [
+     16,
+     30,
+     68
+    ],
+    "diagnosis": [
+     68,
+     80
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation06",
+    "conversation_file": "data/primock57/conversations/day2_consultation06.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation07",
+   "age": 58,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Chest discomfort",
+    "hpi": {
+     "onset": "Earlier today, a couple of hours before the call",
+     "character": "Central chest pressure/tightness, like someone sitting on chest; diffuse pain",
+     "location": "Middle of chest",
+     "radiation": "Left arm, shoulder, neck",
+     "duration": "Persistent since onset",
+     "frequency": "Constant",
+     "severity": null,
+     "triggers": [
+      "Gardening",
+      "Mild physical exertion"
+     ],
+     "relief": [],
+     "associated": [
+      "Nausea",
+      "Sweating",
+      "Palpitations",
+      "Shortness of breath"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No previous similar episodes",
+     "No diabetes"
+    ],
+    "pmh": [
+     "Hypertension",
+     "Overweight"
+    ],
+    "medications": [],
+    "allergies": [
+     "Aspirin allergy",
+     "Mild allergic reaction with swelling"
+    ],
+    "family_history": [
+     "Father died of heart attack around age 60",
+     "Mother had heart problems"
+    ],
+    "social": {
+     "smoking": "Smokes about 10 cigarettes/day for 15 years",
+     "alcohol": "About 7-8 pints/week",
+     "drugs": null,
+     "occupation": "Restaurant owner; owns a sushi shop",
+     "living": "Lives alone",
+     "other": "Front door open; was gardening when symptoms started"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Haemodynamically stable",
+     "At rest, seated",
+     "Well perfused",
+     "Not short of breath on video inspection"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Acute cardiac event, concern for myocardial infarction",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5,
+     9
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     13
+    ],
+    "patient.hpi.onset": [
+     13,
+     27
+    ],
+    "patient.hpi.character": [
+     13,
+     23
+    ],
+    "patient.hpi.location": [
+     23
+    ],
+    "patient.hpi.radiation": [
+     25
+    ],
+    "patient.hpi.duration": [
+     13,
+     15,
+     17
+    ],
+    "patient.hpi.frequency": [
+     15,
+     17,
+     33
+    ],
+    "patient.hpi.triggers": [
+     13,
+     27
+    ],
+    "patient.hpi.associated": [
+     13,
+     33
+    ],
+    "patient.negatives": [
+     13,
+     31,
+     45
+    ],
+    "patient.pmh": [
+     45,
+     59
+    ],
+    "patient.allergies": [
+     77,
+     81
+    ],
+    "patient.family_history": [
+     49,
+     51,
+     53
+    ],
+    "patient.social.smoking": [
+     41,
+     43
+    ],
+    "patient.social.alcohol": [
+     55,
+     57
+    ],
+    "patient.social.occupation": [
+     63,
+     65
+    ],
+    "patient.social.living": [
+     61
+    ],
+    "patient.social.other": [
+     37,
+     39,
+     61
+    ],
+    "exam.findings": [
+     18
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation07",
+    "conversation_file": "data/primock57/conversations/day2_consultation07.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation08",
+   "age": 29,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Fever for one week with sweating and generalized aches after recent travel to Vietnam.",
+    "hpi": {
+     "onset": "About 7 days ago",
+     "character": "Persistent fever with hot and cold episodes, marked sweating, generalized myalgias, nausea, fatigue, and reduced appetite",
+     "location": "Generalized",
+     "radiation": null,
+     "duration": "One week",
+     "frequency": "Ongoing daily symptoms",
+     "severity": "Significant enough to feel unwell and struggle at work",
+     "triggers": [],
+     "relief": [
+      "Ibuprofen and paracetamol slightly reduce temperature / take the edge off"
+     ],
+     "associated": [
+      "Sweating",
+      "Night sweats",
+      "Body aches",
+      "Muscle aches",
+      "Nausea",
+      "Fatigue",
+      "Reduced oral intake",
+      "Drinking less than normal",
+      "Hot/cold episodes"
+     ]
+    },
+    "negatives": [
+     "No cough",
+     "No sore throat",
+     "No runny nose",
+     "No ear pain",
+     "No diarrhea",
+     "No neck stiffness",
+     "No headache more than usual",
+     "No rash",
+     "No joint swelling",
+     "No dysuria",
+     "No urinary frequency"
+    ],
+    "pmh": [
+     "Back pain under physiotherapy",
+     "Hay fever"
+    ],
+    "medications": [
+     "Cerazette",
+     "Ibuprofen OTC",
+     "Paracetamol OTC",
+     "Recent malaria prophylaxis during travel (name not recalled)"
+    ],
+    "allergies": [
+     "Pollen allergy"
+    ],
+    "family_history": [
+     "Father had myocardial infarction at age 68"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Moderate alcohol intake",
+     "drugs": null,
+     "occupation": "Nurse",
+     "living": null,
+     "other": "Recent travel to Vietnam, returned 4 weeks ago; traveled for a few weeks in rural and urban areas, including trekking and cycling; took daily malaria prevention but cannot recall the medication; up to date with vaccinations including hepatitis B; moderate physical exercise a few times per week"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Pyrexia of unknown origin; malaria to be excluded",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     9,
+     103
+    ],
+    "patient.hpi.onset": [
+     9
+    ],
+    "patient.hpi.character": [
+     9,
+     11,
+     13,
+     21
+    ],
+    "patient.hpi.location": [
+     21
+    ],
+    "patient.hpi.duration": [
+     9,
+     49
+    ],
+    "patient.hpi.frequency": [
+     13
+    ],
+    "patient.hpi.severity": [
+     87
+    ],
+    "patient.hpi.relief": [
+     15,
+     17
+    ],
+    "patient.hpi.associated": [
+     11,
+     21
+    ],
+    "patient.negatives": [
+     19,
+     23,
+     25,
+     27,
+     29,
+     35,
+     37,
+     41,
+     43,
+     45
+    ],
+    "patient.pmh": [
+     65,
+     67,
+     69,
+     77,
+     79
+    ],
+    "patient.medications": [
+     51,
+     53,
+     55,
+     57,
+     75
+    ],
+    "patient.allergies": [
+     77,
+     79
+    ],
+    "patient.family_history": [
+     71,
+     73
+    ],
+    "patient.social.smoking": [
+     88,
+     89
+    ],
+    "patient.social.alcohol": [
+     90,
+     91
+    ],
+    "patient.social.occupation": [
+     80,
+     83
+    ],
+    "patient.social.other": [
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     63,
+     85,
+     93
+    ],
+    "diagnosis": [
+     96,
+     98,
+     100,
+     102
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation08",
+    "conversation_file": "data/primock57/conversations/day2_consultation08.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation09",
+   "age": 66,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Sudden inability to move left arm on waking",
+    "hpi": {
+     "onset": "Woke up this morning, about 1 hour before call",
+     "character": "Painless left arm weakness with tingling on left side of face; speech feels harder/slower; difficulty swallowing water",
+     "location": "Left arm and left side of face",
+     "radiation": null,
+     "duration": "About 1 hour at time of call",
+     "frequency": "Constant since onset",
+     "severity": "Cannot move left arm",
+     "triggers": [
+      "On waking"
+     ],
+     "relief": [],
+     "associated": [
+      "Left facial tingling",
+      "Difficulty swallowing water",
+      "Speech difficulty/slowness"
+     ]
+    },
+    "negatives": [
+     "No pain",
+     "No previous similar episodes",
+     "Slept normally last night",
+     "No discoloration in hand",
+     "Hand/arm not cold",
+     "No left leg symptoms",
+     "No noticed facial asymmetry"
+    ],
+    "pmh": [
+     "Type 2 diabetes",
+     "Hypertension"
+    ],
+    "medications": [
+     "Metformin",
+     "Losartan",
+     "Amlodipine"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [
+     "Father with heart disease"
+    ],
+    "social": {
+     "smoking": "Ex-smoker",
+     "alcohol": "Mild to moderate alcohol intake; beers/pints, a few drinks on weekends and a couple during the week",
+     "drugs": null,
+     "occupation": null,
+     "living": "Lives alone",
+     "other": "No-one at home; emergency ambulance arranged for suspected stroke"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible acute stroke (CVA)",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     1,
+     5,
+     7
+    ],
+    "patient.chief_complaint": [
+     13
+    ],
+    "patient.hpi.onset": [
+     13,
+     29
+    ],
+    "patient.hpi.character": [
+     15,
+     27,
+     31,
+     35,
+     67
+    ],
+    "patient.hpi.location": [
+     13,
+     27
+    ],
+    "patient.hpi.duration": [
+     13,
+     29
+    ],
+    "patient.hpi.frequency": [
+     67
+    ],
+    "patient.hpi.severity": [
+     15,
+     67
+    ],
+    "patient.hpi.triggers": [
+     13
+    ],
+    "patient.hpi.associated": [
+     27,
+     31,
+     33,
+     35,
+     67
+    ],
+    "patient.negatives": [
+     15,
+     19,
+     21,
+     23,
+     25,
+     26,
+     30
+    ],
+    "patient.pmh": [
+     49
+    ],
+    "patient.medications": [
+     51
+    ],
+    "patient.allergies": [
+     53
+    ],
+    "patient.family_history": [
+     55
+    ],
+    "patient.social.smoking": [
+     61
+    ],
+    "patient.social.alcohol": [
+     63,
+     65
+    ],
+    "patient.social.living": [
+     59
+    ],
+    "patient.social.other": [
+     37,
+     44,
+     68,
+     70,
+     73
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation09",
+    "conversation_file": "data/primock57/conversations/day2_consultation09.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day2_consultation10",
+   "age": 40,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Left-sided headache",
+    "hpi": {
+     "onset": "Woke with headache this morning",
+     "character": "Really horrible headachy pain",
+     "location": "Left side of head",
+     "radiation": null,
+     "duration": "Since around 5:30am this morning, ongoing at time of consultation",
+     "frequency": "Acute episode; history of previous headaches",
+     "severity": "Severe, worse than prior headaches",
+     "triggers": [],
+     "relief": [
+      "Lying down"
+     ],
+     "associated": [
+      "Mild photophobia",
+      "Dizziness this morning, now resolved"
+     ]
+    },
+    "negatives": [
+     "No neck stiffness",
+     "No fever",
+     "No nausea",
+     "No self-harm thoughts",
+     "No family history of migraines",
+     "No hypertension diagnosis",
+     "No medication allergies"
+    ],
+    "pmh": [
+     "Anxiety for about 2 years",
+     "History of headaches"
+    ],
+    "medications": [
+     "Sertraline",
+     "Paracetamol"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Mother has anxiety"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Work is stressful with late nights",
+     "living": "Lives with partner",
+     "other": "Has a cat; runs at least 3 times a week; diet reasonable"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Tension-type headache +/- migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     9,
+     11,
+     13
+    ],
+    "patient.hpi.character": [
+     9
+    ],
+    "patient.hpi.location": [
+     9,
+     21
+    ],
+    "patient.hpi.duration": [
+     11,
+     13,
+     16,
+     17
+    ],
+    "patient.hpi.frequency": [
+     19,
+     21
+    ],
+    "patient.hpi.severity": [
+     19
+    ],
+    "patient.hpi.relief": [
+     48,
+     49,
+     51
+    ],
+    "patient.hpi.associated": [
+     27,
+     29
+    ],
+    "patient.negatives": [
+     23,
+     25,
+     28,
+     31,
+     47,
+     61,
+     69
+    ],
+    "patient.pmh": [
+     19,
+     39
+    ],
+    "patient.medications": [
+     39,
+     41,
+     53,
+     67
+    ],
+    "patient.family_history": [
+     31,
+     65
+    ],
+    "patient.social.smoking": [
+     73
+    ],
+    "patient.social.occupation": [
+     33,
+     35
+    ],
+    "patient.social.living": [
+     71
+    ],
+    "patient.social.other": [
+     75,
+     77,
+     79,
+     81
+    ],
+    "diagnosis": [
+     82,
+     86
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day2_consultation10",
+    "conversation_file": "data/primock57/conversations/day2_consultation10.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation01",
+   "age": 26,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Lip swelling after eating prawn soup with throat tightness and breathing difficulty",
+    "hpi": {
+     "onset": "Started about 30 minutes after eating prawn soup",
+     "character": "Progressive lip swelling, weird tingling feeling around lips, throat closing sensation, chest tightness, difficulty breathing, dizziness",
+     "location": "Lips, throat, chest",
+     "radiation": null,
+     "duration": "About 1 hour at presentation",
+     "frequency": "Acute episode; similar episode once before about a year ago",
+     "severity": "Worsening; feels like it is getting bigger and worse",
+     "triggers": [
+      "Prawn soup"
+     ],
+     "relief": [],
+     "associated": [
+      "Weird feeling around lips",
+      "Throat closing sensation",
+      "Difficulty breathing",
+      "Chest tightness",
+      "Dizziness"
+     ]
+    },
+    "negatives": [],
+    "pmh": [
+     "Asthma",
+     "Peanut allergy",
+     "Possible prior allergic reaction with swelling and breathing difficulty as a child"
+    ],
+    "medications": [
+     "Salbutamol inhaler"
+    ],
+    "allergies": [
+     "Peanut allergy"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": "Had been drinking when a similar episode occurred about a year ago",
+     "drugs": null,
+     "occupation": "Finished work earlier before symptom onset",
+     "living": "Lives with mother; was initially alone at home during episode",
+     "other": "Ate prawn soup at a restaurant with friends; mother present during call"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Appeared to have breathing difficulty",
+     "Lips appeared to be increasingly swelling"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Anaphylactic reaction",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     9
+    ],
+    "sex": [
+     1,
+     7
+    ],
+    "patient.chief_complaint": [
+     5,
+     15,
+     21,
+     25,
+     35,
+     37
+    ],
+    "patient.hpi.onset": [
+     21,
+     29,
+     31
+    ],
+    "patient.hpi.character": [
+     21,
+     25,
+     33,
+     35,
+     37,
+     59
+    ],
+    "patient.hpi.location": [
+     21,
+     25,
+     35,
+     37
+    ],
+    "patient.hpi.duration": [
+     27,
+     29
+    ],
+    "patient.hpi.frequency": [
+     39,
+     43
+    ],
+    "patient.hpi.severity": [
+     25,
+     33,
+     57,
+     59
+    ],
+    "patient.hpi.triggers": [
+     15,
+     19
+    ],
+    "patient.hpi.associated": [
+     21,
+     25,
+     35,
+     37,
+     59
+    ],
+    "patient.pmh": [
+     45,
+     47,
+     51,
+     55,
+     57
+    ],
+    "patient.medications": [
+     45,
+     47
+    ],
+    "patient.allergies": [
+     51,
+     53
+    ],
+    "patient.social.alcohol": [
+     41,
+     43
+    ],
+    "patient.social.occupation": [
+     27
+    ],
+    "patient.social.living": [
+     65,
+     67
+    ],
+    "patient.social.other": [
+     15,
+     19,
+     69,
+     71
+    ],
+    "exam.findings": [
+     64
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation01",
+    "conversation_file": "data/primock57/conversations/day3_consultation01.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation02",
+   "age": 35,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Severe headache for 4 days with fever and rash after recent travel.",
+    "hpi": {
+     "onset": "4 days ago",
+     "character": "very bad, severe headache; rash red, itchy, blanching",
+     "location": "headache not otherwise localised; rash all over body",
+     "radiation": null,
+     "duration": "persistent over 4 days",
+     "frequency": null,
+     "severity": "severe",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "fever/feels hot",
+      "generalized muscle aches",
+      "itchy rash",
+      "mosquito bites",
+      "recent travel to Thailand",
+      "sick contact/travel companion unwell"
+     ]
+    },
+    "negatives": [
+     "no relief with paracetamol or ibuprofen",
+     "no photophobia",
+     "no neck pain",
+     "no vomiting",
+     "no cough",
+     "no cold",
+     "no ear pain",
+     "no pins and needles",
+     "no weakness",
+     "no bleeding spots on skin"
+    ],
+    "pmh": [
+     "no past medical history",
+     "no surgical history"
+    ],
+    "medications": [
+     "paracetamol",
+     "ibuprofen"
+    ],
+    "allergies": [
+     "no known allergies"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "secure location for consultation",
+     "other": "Returned from Thailand about a week ago; had mosquito bites; friend also unwell"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible viral illness with need to rule out dengue and meningitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4,
+     5
+    ],
+    "sex": [
+     5
+    ],
+    "patient.chief_complaint": [
+     10,
+     11
+    ],
+    "patient.hpi.onset": [
+     11,
+     15
+    ],
+    "patient.hpi.character": [
+     11,
+     51,
+     53,
+     55
+    ],
+    "patient.hpi.location": [
+     51
+    ],
+    "patient.hpi.duration": [
+     11
+    ],
+    "patient.hpi.severity": [
+     11
+    ],
+    "patient.hpi.associated": [
+     11,
+     13,
+     21,
+     39,
+     41,
+     49,
+     51,
+     53,
+     55
+    ],
+    "patient.negatives": [
+     17,
+     19,
+     20,
+     23,
+     25,
+     27,
+     29,
+     31,
+     35,
+     45,
+     48,
+     49
+    ],
+    "patient.pmh": [
+     37,
+     38
+    ],
+    "patient.medications": [
+     17,
+     43
+    ],
+    "patient.allergies": [
+     45
+    ],
+    "patient.social.living": [
+     9
+    ],
+    "patient.social.other": [
+     39
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation02",
+    "conversation_file": "data/primock57/conversations/day3_consultation02.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation03",
+   "age": 35,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Lack of energy and poor appetite",
+    "hpi": {
+     "onset": "About 3 to 3.5 months ago for low energy and appetite loss; weight loss over about 6 months",
+     "character": "Low energy, low motivation, feeling down, shortness of breath with palpitations in some situations, nausea, reduced appetite, weight loss",
+     "location": null,
+     "radiation": null,
+     "duration": "Persistent for months",
+     "frequency": "Nausea every now and again; palpitations/shortness of breath intermittently",
+     "severity": "Not quantified; affecting daily wellbeing and activity",
+     "triggers": [
+      "Being in the lift",
+      "Possibly reduced activity/inactivity"
+     ],
+     "relief": [],
+     "associated": [
+      "Loss of appetite",
+      "Low motivation",
+      "Shortness of breath",
+      "Palpitations",
+      "Nausea",
+      "Weight loss",
+      "Headaches"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No vomiting",
+     "No diarrhoea",
+     "No blood in stool",
+     "No mucus in stool",
+     "No acid reflux",
+     "No cough",
+     "No pain on bowel movements"
+    ],
+    "pmh": [
+     "Underactive thyroid"
+    ],
+    "medications": [
+     "Thyroxine previously, not taking for a while"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Lawyer",
+     "living": "Lives with wife",
+     "other": "Changed to a new law firm / changed practice; reports reduced walking lately"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Symptoms possibly related to undertreated hypothyroidism; blood tests planned",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     3,
+     5
+    ],
+    "patient.chief_complaint": [
+     12,
+     13,
+     25
+    ],
+    "patient.hpi.onset": [
+     13,
+     29,
+     31,
+     37
+    ],
+    "patient.hpi.character": [
+     13,
+     15,
+     17,
+     21,
+     41,
+     59,
+     69
+    ],
+    "patient.hpi.duration": [
+     13,
+     27,
+     31,
+     37
+    ],
+    "patient.hpi.frequency": [
+     41,
+     59,
+     61
+    ],
+    "patient.hpi.triggers": [
+     59,
+     61,
+     101,
+     103
+    ],
+    "patient.hpi.associated": [
+     13,
+     17,
+     21,
+     25,
+     27,
+     41,
+     59,
+     69
+    ],
+    "patient.negatives": [
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     73,
+     75
+    ],
+    "patient.pmh": [
+     77,
+     79,
+     80
+    ],
+    "patient.medications": [
+     81,
+     83,
+     85
+    ],
+    "patient.social.occupation": [
+     21,
+     23
+    ],
+    "patient.social.living": [
+     13
+    ],
+    "patient.social.other": [
+     29,
+     31,
+     101,
+     103
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation03",
+    "conversation_file": "data/primock57/conversations/day3_consultation03.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation04",
+   "age": 27,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Shortness of breath with wheeze and cough",
+    "hpi": {
+     "onset": "2-4 days ago",
+     "character": "Exertional shortness of breath with wheeze and dry cough; blue inhaler not helping",
+     "location": null,
+     "radiation": null,
+     "duration": "Persistent over the last 2-4 days",
+     "frequency": "Daily",
+     "severity": "Mild to moderate; worse with brisk walking/running",
+     "triggers": [
+      "Running",
+      "Brisk walking"
+     ],
+     "relief": [],
+     "associated": [
+      "Wheezing",
+      "Cough",
+      "Shortness of breath",
+      "Chest tightness"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No previous hospital admission for asthma",
+     "No oral steroids for previous asthma attacks",
+     "No known medication allergy"
+    ],
+    "pmh": [
+     "Asthma since childhood",
+     "Eczema",
+     "Hay fever"
+    ],
+    "medications": [
+     "Salbutamol inhaler as needed",
+     "Clenil inhaler 2 puffs twice daily",
+     "Hydrocortisone for eczema",
+     "Cetraben for eczema"
+    ],
+    "allergies": [
+     "Hay fever",
+     "No medication allergies"
+    ],
+    "family_history": [
+     "Brother with asthma",
+     "Sister with eczema"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "Symptoms noticed while running with a friend; peak flow normally 380"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Mild asthma exacerbation",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4
+    ],
+    "sex": [
+     4
+    ],
+    "patient.hpi.onset": [
+     10,
+     44
+    ],
+    "patient.hpi.character": [
+     10,
+     12
+    ],
+    "patient.hpi.duration": [
+     10,
+     44
+    ],
+    "patient.hpi.frequency": [
+     14,
+     16,
+     28,
+     30
+    ],
+    "patient.hpi.severity": [
+     10,
+     12
+    ],
+    "patient.hpi.triggers": [
+     10
+    ],
+    "patient.hpi.associated": [
+     12
+    ],
+    "patient.negatives": [
+     26,
+     32,
+     38,
+     40,
+     58
+    ],
+    "patient.pmh": [
+     21,
+     24,
+     34,
+     42,
+     54,
+     56
+    ],
+    "patient.medications": [
+     16,
+     18,
+     20,
+     28,
+     30
+    ],
+    "patient.allergies": [
+     54,
+     56,
+     58
+    ],
+    "patient.family_history": [
+     24
+    ],
+    "patient.social.other": [
+     10,
+     49
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation04",
+    "conversation_file": "data/primock57/conversations/day3_consultation04.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation05",
+   "age": 40,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dizziness with spinning sensation and ear buzzing",
+    "hpi": {
+     "onset": "Started about 2 hours before the consultation; similar brief episode about a month earlier",
+     "character": "Room spinning, feels like being in a boat, fuzzy, shaky, unsteady",
+     "location": "Head/inner ear sensation",
+     "radiation": null,
+     "duration": "Continuous for about 2 hours; prior episode lasted 5-10 minutes",
+     "frequency": "Current episode ongoing continuously; previous similar episode once about a month ago",
+     "severity": null,
+     "triggers": [
+      "Started while making breakfast"
+     ],
+     "relief": [],
+     "associated": [
+      "Nausea",
+      "Buzzing in ears",
+      "Unsteady walking",
+      "Feeling very sick"
+     ]
+    },
+    "negatives": [
+     "No recent viral illness",
+     "No ear pain",
+     "No ear discharge",
+     "No hearing problems",
+     "No weakness of arms or legs",
+     "No vomiting"
+    ],
+    "pmh": [
+     "Premature ovarian failure"
+    ],
+    "medications": [
+     "HRT"
+    ],
+    "allergies": [
+     "No known allergies"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "Lives with husband",
+     "other": "Was making husband breakfast when symptoms started"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Labyrinthitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4,
+     6
+    ],
+    "sex": [
+     4
+    ],
+    "patient.chief_complaint": [
+     2,
+     11,
+     12,
+     14
+    ],
+    "patient.hpi.onset": [
+     16,
+     18
+    ],
+    "patient.hpi.character": [
+     12,
+     14,
+     20,
+     34,
+     36
+    ],
+    "patient.hpi.duration": [
+     16,
+     22,
+     24,
+     40
+    ],
+    "patient.hpi.frequency": [
+     16,
+     39,
+     40
+    ],
+    "patient.hpi.triggers": [
+     18
+    ],
+    "patient.hpi.associated": [
+     12,
+     14,
+     36,
+     42,
+     44
+    ],
+    "patient.negatives": [
+     26,
+     30,
+     38,
+     42,
+     44,
+     50
+    ],
+    "patient.pmh": [
+     46
+    ],
+    "patient.medications": [
+     46,
+     48
+    ],
+    "patient.allergies": [
+     49,
+     50
+    ],
+    "patient.social.living": [
+     18
+    ],
+    "patient.social.other": [
+     18
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation05",
+    "conversation_file": "data/primock57/conversations/day3_consultation05.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation06",
+   "age": 40,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Breathing difficulty after wasp sting",
+    "hpi": {
+     "onset": "About 15 minutes before call",
+     "character": "Shallow breathing with chest tightness and lip tingling",
+     "location": "Lips and chest",
+     "radiation": null,
+     "duration": "Ongoing for about 15-20 minutes",
+     "frequency": "Single acute episode",
+     "severity": "Concerning enough to seek advice about hospital attendance",
+     "triggers": [
+      "Was gardening and wasp sting"
+     ],
+     "relief": [],
+     "associated": [
+      "Blotching rash",
+      "No throat tightness",
+      "Lip tingling",
+      "Chest tightness"
+     ]
+    },
+    "negatives": [
+     "No previous similar episodes",
+     "No throat closing feeling",
+     "No swelling of the lips"
+    ],
+    "pmh": [
+     "Eczema",
+     "Penicillin allergy",
+     "Aerosinusitis"
+    ],
+    "medications": [],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "Lives with wife",
+     "other": "Wasp sting while gardening; wife available at home and can call ambulance"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible anaphylactic reaction / urticaria after wasp sting",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     3
+    ],
+    "patient.chief_complaint": [
+     11,
+     13
+    ],
+    "patient.hpi.onset": [
+     11
+    ],
+    "patient.hpi.character": [
+     13,
+     25
+    ],
+    "patient.hpi.location": [
+     17,
+     25
+    ],
+    "patient.hpi.duration": [
+     11,
+     13
+    ],
+    "patient.hpi.frequency": [
+     11
+    ],
+    "patient.hpi.severity": [
+     21
+    ],
+    "patient.hpi.triggers": [
+     11
+    ],
+    "patient.hpi.relief": [],
+    "patient.hpi.associated": [
+     13,
+     17,
+     19,
+     25,
+     31
+    ],
+    "patient.negatives": [
+     23,
+     17,
+     20
+    ],
+    "patient.pmh": [
+     27,
+     35
+    ],
+    "patient.medications": [],
+    "patient.allergies": [
+     27
+    ],
+    "patient.social.living": [
+     37
+    ],
+    "patient.social.other": [
+     11,
+     37,
+     39,
+     41
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation06",
+    "conversation_file": "data/primock57/conversations/day3_consultation06.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation07",
+   "age": 34,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Red, sore, itchy rash",
+    "hpi": {
+     "onset": "Past few days",
+     "character": "Sore, red, dry, very itchy rash; worsening eczema",
+     "location": "Chest, hands, arms, especially inside of the elbows",
+     "radiation": null,
+     "duration": "Few days",
+     "frequency": "Persistent over the past few days",
+     "severity": "Way worse; worst in the inside of the elbows",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Dry skin",
+      "Cracked areas"
+     ]
+    },
+    "negatives": [
+     "No fever",
+     "No joint pains",
+     "No weeping",
+     "No scratch marks",
+     "No thickened skin",
+     "No medication allergies"
+    ],
+    "pmh": [
+     "Asthma",
+     "Eczema"
+    ],
+    "medications": [
+     "Diprobase",
+     "Dermol",
+     "Hydrocortisone",
+     "Salbutamol",
+     "Cetirizine tried but not helping"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Hypothyroidism in mother",
+     "Migraine in mother"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "Lives in London",
+     "other": "Uses Boots pharmacy; rash not linked to any change in emollients or other routine skin care"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Extensive eczema",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     6
+    ],
+    "sex": [
+     1
+    ],
+    "patient.chief_complaint": [
+     12
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     12,
+     20,
+     24
+    ],
+    "patient.hpi.location": [
+     14,
+     16,
+     18
+    ],
+    "patient.hpi.duration": [
+     12,
+     24
+    ],
+    "patient.hpi.severity": [
+     18,
+     24
+    ],
+    "patient.hpi.associated": [
+     20,
+     28
+    ],
+    "patient.negatives": [
+     26,
+     30,
+     32,
+     53,
+     58
+    ],
+    "patient.pmh": [
+     60,
+     68,
+     70
+    ],
+    "patient.medications": [
+     34,
+     36,
+     44,
+     50,
+     54,
+     56,
+     68
+    ],
+    "patient.family_history": [
+     60,
+     62,
+     64
+    ],
+    "patient.social.living": [
+     10
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation07",
+    "conversation_file": "data/primock57/conversations/day3_consultation07.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation08",
+   "age": 40,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Cough and cold",
+    "hpi": {
+     "onset": "About 5 days ago",
+     "character": "Dry hacking cough with runny nose, myalgias, headache, chills",
+     "location": null,
+     "radiation": null,
+     "duration": "5 days",
+     "frequency": "Persistent over several days",
+     "severity": null,
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Runny nose",
+      "Muscle aches",
+      "Occasional headache",
+      "Chills"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No blood in sputum",
+     "No shortness of breath",
+     "No wheeze",
+     "No rattling in chest"
+    ],
+    "pmh": [
+     "Diabetes mellitus",
+     "Hypertension"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril",
+     "Paracetamol"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "Symptoms started with the weekend"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "blood_pressure": "Normal today"
+    },
+    "findings": [
+     "Mild redness at the back of the throat",
+     "No enlarged tonsils",
+     "No neck glands"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Upper respiratory tract infection",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     5,
+     7
+    ],
+    "patient.chief_complaint": [
+     12,
+     13
+    ],
+    "patient.hpi.onset": [
+     15
+    ],
+    "patient.hpi.character": [
+     13,
+     17,
+     19
+    ],
+    "patient.hpi.duration": [
+     15
+    ],
+    "patient.hpi.frequency": [
+     13,
+     15
+    ],
+    "patient.hpi.associated": [
+     13,
+     17
+    ],
+    "patient.negatives": [
+     19,
+     21,
+     23,
+     25
+    ],
+    "patient.pmh": [
+     33,
+     35,
+     37
+    ],
+    "patient.medications": [
+     27,
+     30,
+     33
+    ],
+    "patient.social.other": [
+     15
+    ],
+    "exam.vitals.blood_pressure": [
+     43,
+     45
+    ],
+    "exam.findings": [
+     50,
+     51
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation08",
+    "conversation_file": "data/primock57/conversations/day3_consultation08.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation09",
+   "age": 39,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Left arm numbness with tingling and mild weakness",
+    "hpi": {
+     "onset": "At least 2 weeks ago",
+     "character": "Numbness with tingling in the left arm and fingertips, with mild weakness",
+     "location": "Left arm, elbow, hand, second to fourth fingers, sometimes shoulder",
+     "radiation": null,
+     "duration": "Persistent for about 2 weeks; visual episode lasted about 20 minutes",
+     "frequency": "Ongoing",
+     "severity": "Mild weakness; worsening numbness",
+     "triggers": [
+      "Started after beginning boxing lessons",
+      "Worse with boxing movements"
+     ],
+     "relief": [],
+     "associated": [
+      "Tingling in fingertips",
+      "Difficulty holding things",
+      "Difficulty playing piano",
+      "Left peripheral visual disturbance lasting about 20 minutes",
+      "Fatigue",
+      "Headaches",
+      "Recent vomiting illness"
+     ]
+    },
+    "negatives": [
+     "No neck pain",
+     "No fits",
+     "No weakness elsewhere",
+     "Gait normal",
+     "No glasses or contact lenses",
+     "No seizure history"
+    ],
+    "pmh": [],
+    "medications": [
+     "Ibuprofen",
+     "Vitamin D",
+     "Iron supplements",
+     "Melatonin"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Father with hypothyroidism",
+     "Father with autoimmune problems",
+     "Mother with type 2 diabetes",
+     "Mother with hypertension",
+     "Mother with hypercholesterolemia"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": "Drinks socially; had heavy drinking at a party recently",
+     "drugs": null,
+     "occupation": "Works a lot; exercises",
+     "living": null,
+     "other": "Recently started boxing lessons; had an illness with vomiting for about 2 weeks after a party about a month ago"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Multiple sclerosis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     2
+    ],
+    "sex": [
+     2
+    ],
+    "patient.chief_complaint": [
+     8
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     8,
+     12,
+     14,
+     26
+    ],
+    "patient.hpi.location": [
+     14,
+     26,
+     28,
+     30
+    ],
+    "patient.hpi.duration": [
+     12,
+     44,
+     60
+    ],
+    "patient.hpi.frequency": [
+     16,
+     26
+    ],
+    "patient.hpi.severity": [
+     12,
+     24,
+     32,
+     36
+    ],
+    "patient.hpi.triggers": [
+     10,
+     26
+    ],
+    "patient.associated": [
+     32,
+     44,
+     50,
+     42
+    ],
+    "patient.negatives": [
+     38,
+     56,
+     58,
+     52
+    ],
+    "patient.medications": [
+     18,
+     20,
+     62,
+     64
+    ],
+    "patient.family_history": [
+     66,
+     68,
+     70
+    ],
+    "patient.social.alcohol": [
+     42,
+     70
+    ],
+    "patient.social.occupation": [
+     48,
+     50
+    ],
+    "patient.social.other": [
+     10,
+     42
+    ],
+    "diagnosis": [
+     77,
+     79
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation09",
+    "conversation_file": "data/primock57/conversations/day3_consultation09.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day3_consultation10",
+   "age": 43,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Diarrhoea for 3 days",
+    "hpi": {
+     "onset": "About 3 days ago",
+     "character": "Watery diarrhoea with mild abdominal pain; vomited once",
+     "location": "Abdominal",
+     "radiation": null,
+     "duration": "3 days",
+     "frequency": "4-5 times per day",
+     "severity": "Not severe; patient not very worried",
+     "triggers": [
+      "Certain foods in the past",
+      "Certain travels in the past"
+     ],
+     "relief": [],
+     "associated": [
+      "Abdominal pain",
+      "Vomiting once",
+      "Loss of appetite",
+      "Still drinking plenty",
+      "Still eating"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No mucus in stool",
+     "No recent travel",
+     "No suspicious food exposure",
+     "No dehydration",
+     "No medications taken yet for diarrhoea or abdominal pain",
+     "No allergies"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Yellow inhaler (name unclear, reported as Laxepro/Lapriso)"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Father had hypertension",
+     "Father died of bowel cancer at age 62"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "No foreign travel recently; did not eat out"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "No dehydration on examination"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4,
+     5,
+     6
+    ],
+    "sex": [
+     4,
+     5,
+     6
+    ],
+    "patient.chief_complaint": [
+     11,
+     12
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     16,
+     18,
+     22,
+     26
+    ],
+    "patient.hpi.location": [
+     16
+    ],
+    "patient.hpi.duration": [
+     12,
+     16,
+     22
+    ],
+    "patient.hpi.frequency": [
+     22
+    ],
+    "patient.hpi.severity": [
+     16,
+     38
+    ],
+    "patient.hpi.triggers": [
+     14
+    ],
+    "patient.hpi.associated": [
+     16,
+     18,
+     38,
+     40
+    ],
+    "patient.negatives": [
+     14,
+     15,
+     28,
+     32,
+     34,
+     44,
+     46,
+     68
+    ],
+    "patient.pmh": [
+     48,
+     50
+    ],
+    "patient.medications": [
+     57,
+     58,
+     60,
+     62,
+     64,
+     66
+    ],
+    "patient.allergies": [
+     68
+    ],
+    "patient.family_history": [
+     52,
+     54,
+     56
+    ],
+    "patient.social.other": [
+     14
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day3_consultation10",
+    "conversation_file": "data/primock57/conversations/day3_consultation10.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation01",
+   "age": 53,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Acute chest discomfort/pressure",
+    "hpi": {
+     "onset": "Sudden onset a couple of hours before the call while gardening",
+     "character": "Central chest pressure/discomfort, like someone sitting on the chest",
+     "location": "Middle of the chest",
+     "radiation": "To the left shoulder and left arm",
+     "duration": "Ongoing for 1-2 hours",
+     "frequency": "Constant since onset",
+     "severity": "7/10",
+     "triggers": [
+      "Gardening",
+      "Walking uphill",
+      "Climbing stairs"
+     ],
+     "relief": [],
+     "associated": [
+      "Shortness of breath",
+      "Light-headedness",
+      "Nausea",
+      "Reduced ability to perform daily activities",
+      "Calf pain",
+      "Leg swellings"
+     ]
+    },
+    "negatives": [
+     "No radiation to the head",
+     "No back pain",
+     "No problems swallowing",
+     "No problems drinking water",
+     "No problems going to the loo",
+     "No vomiting"
+    ],
+    "pmh": [
+     "High cholesterol",
+     "Hypertension"
+    ],
+    "medications": [],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Smoker",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "Lives at home with wife",
+     "other": "Gardens fortnightly; usually able to garden and do stairs until recently; limiting activity to moving around the house"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible myocardial infarction",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     9,
+     10,
+     11
+    ],
+    "sex": [
+     9
+    ],
+    "patient.chief_complaint": [
+     13
+    ],
+    "patient.hpi.onset": [
+     15,
+     26
+    ],
+    "patient.hpi.character": [
+     15,
+     42
+    ],
+    "patient.hpi.location": [
+     15
+    ],
+    "patient.hpi.radiation": [
+     71
+    ],
+    "patient.hpi.duration": [
+     15,
+     21,
+     25,
+     40
+    ],
+    "patient.hpi.severity": [
+     20,
+     21,
+     23
+    ],
+    "patient.hpi.triggers": [
+     15,
+     30,
+     31,
+     47,
+     79
+    ],
+    "patient.hpi.associated": [
+     45,
+     47,
+     49,
+     61,
+     65,
+     79
+    ],
+    "patient.negatives": [
+     69,
+     73,
+     75,
+     77,
+     61
+    ],
+    "patient.pmh": [
+     35
+    ],
+    "patient.medications": [
+     37,
+     86
+    ],
+    "patient.allergies": [
+     39
+    ],
+    "patient.social.smoking": [
+     19
+    ],
+    "patient.social.living": [
+     80,
+     81
+    ],
+    "patient.social.other": [
+     29,
+     31,
+     33,
+     47,
+     79
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation01",
+    "conversation_file": "data/primock57/conversations/day4_consultation01.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation02",
+   "age": 35,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Headaches with feeling hot, reduced appetite, tingling in both arms, palpitations, and shortness of breath",
+    "hpi": {
+     "onset": "Since starting a new job",
+     "character": "Severe intermittent frontal headaches with nausea, feeling hot, reduced appetite, paresthesias in both arms, palpitations, and intermittent shortness of breath",
+     "location": "Frontal head; tingling in both arms",
+     "radiation": "No radiation",
+     "duration": "Ongoing since job change",
+     "frequency": "At random times, sometimes once daily, mainly at work",
+     "severity": "Severe headaches",
+     "triggers": [
+      "At work",
+      "In meetings",
+      "While on laptop/computer",
+      "Morning elevator commute"
+     ],
+     "relief": [],
+     "associated": [
+      "Nausea",
+      "Reduced appetite",
+      "Unintentional 5 lb weight loss",
+      "Feeling hot",
+      "Palpitations",
+      "Shortness of breath",
+      "Loss of libido"
+     ]
+    },
+    "negatives": [
+     "No prior history of headaches",
+     "No vomiting",
+     "No symptoms in the legs",
+     "No loss of motor or sensory function",
+     "No shortness of breath with exercise",
+     "No smoking",
+     "No recreational drug use",
+     "No cocaine or marijuana use"
+    ],
+    "pmh": [
+     "Thyroid disorder"
+    ],
+    "medications": [
+     "Thyroxine"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Never smoker",
+     "alcohol": "Drinks wine once weekly, a couple of glasses",
+     "drugs": "Denies recreational drug use",
+     "occupation": "Lawyer",
+     "living": null,
+     "other": "High-stress law firm job; works in London; spends time in meetings and at a computer"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Hyperthyroidism",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     5,
+     7
+    ],
+    "patient.chief_complaint": [
+     12,
+     13,
+     17,
+     87,
+     97
+    ],
+    "patient.hpi.onset": [
+     43,
+     99
+    ],
+    "patient.hpi.character": [
+     13,
+     17,
+     31,
+     33,
+     87,
+     97
+    ],
+    "patient.hpi.location": [
+     26,
+     31,
+     79
+    ],
+    "patient.hpi.radiation": [
+     31,
+     79
+    ],
+    "patient.hpi.duration": [
+     43,
+     99
+    ],
+    "patient.hpi.frequency": [
+     19,
+     21,
+     49,
+     55,
+     97
+    ],
+    "patient.hpi.severity": [
+     12,
+     13
+    ],
+    "patient.hpi.triggers": [
+     15,
+     23,
+     25,
+     49,
+     55,
+     97
+    ],
+    "patient.hpi.associated": [
+     13,
+     17,
+     33,
+     67,
+     69,
+     87,
+     91,
+     97
+    ],
+    "patient.negatives": [
+     37,
+     39,
+     71,
+     73,
+     75,
+     81,
+     93,
+     111,
+     113,
+     115
+    ],
+    "patient.pmh": [
+     101
+    ],
+    "patient.medications": [
+     103
+    ],
+    "patient.allergies": [
+     117
+    ],
+    "patient.social.smoking": [
+     111
+    ],
+    "patient.social.alcohol": [
+     107,
+     109
+    ],
+    "patient.social.drugs": [
+     112,
+     113,
+     115
+    ],
+    "patient.social.occupation": [
+     45
+    ],
+    "patient.social.other": [
+     46,
+     47,
+     51,
+     53,
+     63
+    ],
+    "diagnosis": [
+     101,
+     103,
+     126
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation02",
+    "conversation_file": "data/primock57/conversations/day4_consultation02.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation03",
+   "age": 43,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Shortness of breath",
+    "hpi": {
+     "onset": "Acute onset over the last hour",
+     "character": "Shortness of breath with associated palpitations and cough",
+     "location": "Chest",
+     "radiation": null,
+     "duration": "About 1 hour",
+     "frequency": "Constant since onset",
+     "severity": null,
+     "triggers": [
+      "While sitting watching TV"
+     ],
+     "relief": [],
+     "associated": [
+      "Dry cough since yesterday",
+      "Palpitations",
+      "Chest soreness/tenderness with deep breath"
+     ]
+    },
+    "negatives": [
+     "No previous similar episode",
+     "No cough or cold in baby",
+     "No sputum",
+     "No chest pain",
+     "No fever",
+     "No chills",
+     "No positional component",
+     "No recent use of codeine for about a week",
+     "No other medical problems"
+    ],
+    "pmh": [
+     "C-section 4 weeks ago"
+    ],
+    "medications": [
+     "Codeine (post-C-section, now stopped for about a week)"
+    ],
+    "allergies": [
+     "Ibuprofen"
+    ],
+    "family_history": [
+     "Mother had leg clots"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "At home with baby; partner at work",
+     "other": "Postpartum 4 weeks after C-section; taking care of baby"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "heart_rate": "About 120 bpm by telephone estimate; patient counted 30 beats during brief count"
+    },
+    "findings": [
+     "Tachycardic",
+     "Regular rhythm by telephone assessment"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Pulmonary embolism",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     7
+    ],
+    "patient.chief_complaint": [
+     12,
+     13
+    ],
+    "patient.hpi.onset": [
+     15,
+     21,
+     25
+    ],
+    "patient.hpi.character": [
+     15,
+     43,
+     49
+    ],
+    "patient.hpi.location": [
+     49
+    ],
+    "patient.hpi.duration": [
+     15,
+     74
+    ],
+    "patient.hpi.frequency": [
+     15
+    ],
+    "patient.hpi.triggers": [
+     15,
+     17
+    ],
+    "patient.hpi.associated": [
+     21,
+     43,
+     47,
+     49
+    ],
+    "patient.negatives": [
+     19,
+     31,
+     39,
+     41,
+     47,
+     57,
+     59,
+     65,
+     85
+    ],
+    "patient.pmh": [
+     23,
+     25,
+     56,
+     57
+    ],
+    "patient.medications": [
+     51,
+     53,
+     55,
+     82
+    ],
+    "patient.allergies": [
+     59
+    ],
+    "patient.family_history": [
+     95
+    ],
+    "patient.social.living": [
+     27,
+     85
+    ],
+    "patient.social.other": [
+     23,
+     25,
+     27
+    ],
+    "exam.vitals.heart_rate": [
+     63,
+     71,
+     72
+    ],
+    "exam.findings": [
+     72
+    ],
+    "diagnosis": [
+     88
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation03",
+    "conversation_file": "data/primock57/conversations/day4_consultation03.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation04",
+   "age": 40,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Wheezing and shortness of breath",
+    "hpi": {
+     "onset": "About 2 days ago, after cleaning the house and exposure to dust",
+     "character": "Wheezing with shortness of breath",
+     "location": null,
+     "radiation": null,
+     "duration": "Persistent over 2 days",
+     "frequency": null,
+     "severity": "Sometimes unable to complete sentences",
+     "triggers": [
+      "Cleaning the house",
+      "Dust exposure",
+      "Worse at night",
+      "Long periods of running"
+     ],
+     "relief": [],
+     "associated": [
+      "Problems speaking in full sentences",
+      "History of childhood asthma",
+      "History of hay fever"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No dizziness",
+     "No nausea",
+     "No vomiting",
+     "No problems eating and drinking",
+     "No known allergies",
+     "No regular medications"
+    ],
+    "pmh": [
+     "Childhood asthma",
+     "Hay fever"
+    ],
+    "medications": [
+     "Asthma inhaler",
+     "Past steroid treatment for asthma"
+    ],
+    "allergies": [
+     "No known allergies"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "Cleaning house exposed her to dust; lives close to a doctor's surgery"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     7
+    ],
+    "sex": [
+     7
+    ],
+    "patient.chief_complaint": [
+     3,
+     10,
+     11
+    ],
+    "patient.hpi.onset": [
+     13,
+     14,
+     15,
+     17
+    ],
+    "patient.hpi.character": [
+     3,
+     10,
+     11,
+     23
+    ],
+    "patient.hpi.duration": [
+     13,
+     15
+    ],
+    "patient.hpi.severity": [
+     25,
+     27
+    ],
+    "patient.hpi.triggers": [
+     13,
+     15,
+     17,
+     19,
+     39
+    ],
+    "patient.hpi.associated": [
+     25,
+     35,
+     39
+    ],
+    "patient.negatives": [
+     21,
+     29,
+     31,
+     33,
+     47
+    ],
+    "patient.pmh": [
+     35
+    ],
+    "patient.medications": [
+     39,
+     41,
+     69
+    ],
+    "patient.allergies": [
+     47
+    ],
+    "patient.social.other": [
+     51
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation04",
+    "conversation_file": "data/primock57/conversations/day4_consultation04.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation05",
+   "age": 48,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Diarrhoea with central abdominal pain and vomiting for 3 days",
+    "hpi": {
+     "onset": "3 days",
+     "character": "Frequent watery diarrhoea with cramping central abdominal pain and nausea/vomiting; sensation of incomplete evacuation and gas",
+     "location": "Central abdomen, below the umbilicus",
+     "radiation": "None",
+     "duration": "Persistent over 3 days",
+     "frequency": "Diarrhoea 5-6 times per day, needing the toilet every few minutes",
+     "severity": "Causing inability to work and poor oral intake",
+     "triggers": [
+      "Eating"
+     ],
+     "relief": [
+      "Going to the toilet"
+     ],
+     "associated": [
+      "Nausea",
+      "Vomiting",
+      "Bloating/gas",
+      "Reduced oral intake",
+      "Possible dehydration",
+      "Sweating"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No chest pain",
+     "No significant breathing problems beyond baseline asthma",
+     "No headache",
+     "No clear fever",
+     "No blood in vomit"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Inhaler"
+    ],
+    "allergies": [
+     "NKDA"
+    ],
+    "family_history": [
+     "Father died of bowel cancer"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Unable to go to work due to frequent bowel movements",
+     "living": null,
+     "other": "Concerned new inhaler brand may be related; recent reduced drinking and difficulty tolerating fluids/solids"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     6,
+     8,
+     9
+    ],
+    "sex": [
+     6,
+     9
+    ],
+    "patient.chief_complaint": [
+     12,
+     14,
+     23
+    ],
+    "patient.hpi.onset": [
+     12,
+     20,
+     23
+    ],
+    "patient.hpi.character": [
+     12,
+     14,
+     26,
+     38,
+     42,
+     48
+    ],
+    "patient.hpi.location": [
+     38,
+     41
+    ],
+    "patient.hpi.radiation": [
+     38,
+     41
+    ],
+    "patient.hpi.duration": [
+     12,
+     20,
+     23,
+     26
+    ],
+    "patient.hpi.frequency": [
+     28,
+     30,
+     40
+    ],
+    "patient.hpi.severity": [
+     28,
+     40,
+     74
+    ],
+    "patient.hpi.triggers": [
+     40,
+     52,
+     54
+    ],
+    "patient.hpi.relief": [
+     42
+    ],
+    "patient.hpi.associated": [
+     14,
+     34,
+     38,
+     40,
+     44,
+     48,
+     56,
+     60,
+     62,
+     72
+    ],
+    "patient.negatives": [
+     36,
+     50,
+     56,
+     58
+    ],
+    "patient.pmh": [
+     16
+    ],
+    "patient.medications": [
+     16,
+     18,
+     52
+    ],
+    "patient.allergies": [
+     18
+    ],
+    "patient.family_history": [
+     20,
+     76
+    ],
+    "patient.social.occupation": [
+     28
+    ],
+    "patient.social.other": [
+     52,
+     54,
+     60,
+     74,
+     76
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation05",
+    "conversation_file": "data/primock57/conversations/day4_consultation05.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation06",
+   "age": 35,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Severe new headache with blurred vision",
+    "hpi": {
+     "onset": "This morning",
+     "character": "Severe, sudden-onset headache with blurred vision and zigzag/funny lines",
+     "location": "Left side of head, behind the eye",
+     "radiation": null,
+     "duration": "About 4 hours at time of call",
+     "frequency": "First episode",
+     "severity": "6/10",
+     "triggers": [
+      "Screens",
+      "Movement"
+     ],
+     "relief": [
+      "Paracetamol: no relief",
+      "Keeping head still"
+     ],
+     "associated": [
+      "Dizziness",
+      "Blurred vision",
+      "Zigzag/funny lines in vision",
+      "Nausea",
+      "Vomiting x2"
+     ]
+    },
+    "negatives": [
+     "No previous similar headache",
+     "No arm or leg weakness",
+     "No abnormal gait",
+     "No neurological symptoms",
+     "No medication allergies",
+     "Unlikely pregnant"
+    ],
+    "pmh": [
+     "Renal stones"
+    ],
+    "medications": [
+     "No regular medications"
+    ],
+    "allergies": [
+     "NKDA"
+    ],
+    "family_history": [
+     "Mother with migraines",
+     "Hypothyroidism in family"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": null,
+     "other": "Concerned about possible brain tumour or stroke; wondered if needed A&E"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3,
+     9
+    ],
+    "sex": [
+     3,
+     9
+    ],
+    "patient.chief_complaint": [
+     11
+    ],
+    "patient.hpi.onset": [
+     11,
+     13,
+     15
+    ],
+    "patient.hpi.character": [
+     11,
+     29,
+     37,
+     39
+    ],
+    "patient.hpi.location": [
+     27,
+     69
+    ],
+    "patient.hpi.duration": [
+     35
+    ],
+    "patient.hpi.frequency": [
+     23,
+     25
+    ],
+    "patient.hpi.severity": [
+     17
+    ],
+    "patient.hpi.triggers": [
+     37,
+     11
+    ],
+    "patient.hpi.relief": [
+     33,
+     37
+    ],
+    "patient.hpi.associated": [
+     11,
+     29,
+     37,
+     39,
+     41
+    ],
+    "patient.negatives": [
+     23,
+     57,
+     59,
+     63,
+     65,
+     75,
+     79
+    ],
+    "patient.pmh": [
+     17,
+     42
+    ],
+    "patient.medications": [
+     55
+    ],
+    "patient.allergies": [
+     57
+    ],
+    "patient.family_history": [
+     45,
+     49,
+     51,
+     53
+    ],
+    "patient.social.other": [
+     61
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation06",
+    "conversation_file": "data/primock57/conversations/day4_consultation06.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation07",
+   "age": 0,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Cough and sore throat",
+    "hpi": {
+     "onset": "About 8 days ago",
+     "character": "Started as sore throat, then dry non-productive cough",
+     "location": "Throat",
+     "radiation": null,
+     "duration": "Persistent over about a week",
+     "frequency": "Ongoing daily",
+     "severity": "Mild to moderate; not preventing activity",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Shortness of breath on exertion",
+      "Wheeze",
+      "Chest pain",
+      "Mild feverishness early in illness",
+      "Headache",
+      "Reduced appetite"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No blood in sputum",
+     "No shortness of breath at rest",
+     "No asthma",
+     "No significant past medical history",
+     "No chest pain at rest",
+     "No weight loss",
+     "No rash",
+     "No neck lumps",
+     "No recent significant travel",
+     "No sinus congestion",
+     "No medication allergies",
+     "No current medications"
+    ],
+    "pmh": [
+     "No past medical history",
+     "No asthma"
+    ],
+    "medications": [
+     "None"
+    ],
+    "allergies": [
+     "Peanuts"
+    ],
+    "family_history": [
+     "Mother with lung cancer"
+    ],
+    "social": {
+     "smoking": "Non-smoker; very occasional past smoking",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Working; needed time off work",
+     "living": null,
+     "other": "No asbestos exposure; born in US and moved to UK 12 years ago; recent travel only to Europe"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Looks well"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Viral upper respiratory tract infection",
+   "diagnosis_source": "inferred",
+   "evidence": {
+    "patient.chief_complaint": [
+     11
+    ],
+    "patient.hpi.onset": [
+     11,
+     13,
+     29
+    ],
+    "patient.hpi.character": [
+     13,
+     15,
+     44
+    ],
+    "patient.hpi.location": [
+     11,
+     13,
+     51
+    ],
+    "patient.hpi.duration": [
+     11,
+     29,
+     59
+    ],
+    "patient.hpi.frequency": [
+     31,
+     59
+    ],
+    "patient.hpi.severity": [
+     19,
+     33,
+     59
+    ],
+    "patient.hpi.associated": [
+     23,
+     25,
+     27,
+     55,
+     57,
+     61
+    ],
+    "patient.negatives": [
+     15,
+     23,
+     25,
+     35,
+     37,
+     41,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     54,
+     61,
+     65,
+     67,
+     71
+    ],
+    "patient.pmh": [
+     35,
+     37
+    ],
+    "patient.medications": [
+     45
+    ],
+    "patient.allergies": [
+     47
+    ],
+    "patient.family_history": [
+     39,
+     49
+    ],
+    "patient.social.smoking": [
+     41,
+     43
+    ],
+    "patient.social.occupation": [
+     11,
+     19,
+     59
+    ],
+    "patient.social.other": [
+     43,
+     53
+    ],
+    "exam.findings": [
+     74
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation07",
+    "conversation_file": "data/primock57/conversations/day4_consultation07.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation08",
+   "age": 39,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Fatigue with difficulty getting up in the morning and low energy",
+    "hpi": {
+     "onset": "Over the last few weeks, likely about 2 months",
+     "character": "Marked fatigue, difficulty getting up in the morning, low energy, reduced appetite, difficulty sleeping, distractibility, low mood, reduced sex drive, and shortness of breath with sport",
+     "location": null,
+     "radiation": null,
+     "duration": "About 2 months",
+     "frequency": "Persistent daily symptoms",
+     "severity": "Significant enough to make ordinary activities difficult",
+     "triggers": [
+      "New job"
+     ],
+     "relief": [],
+     "associated": [
+      "Reduced appetite",
+      "Difficulty sleeping",
+      "Difficulty focusing",
+      "Low mood",
+      "Decreased sex drive",
+      "Shortness of breath on exertion"
+     ]
+    },
+    "negatives": [
+     "No suicidal ideation",
+     "No self-harm thoughts",
+     "No homicidal thoughts",
+     "No medication allergies",
+     "No vision change"
+    ],
+    "pmh": [
+     "Hypothyroidism"
+    ],
+    "medications": [
+     "Thyroxine"
+    ],
+    "allergies": [
+     "NKDA"
+    ],
+    "family_history": [
+     "Father died by suicide",
+     "Mother well",
+     "No siblings"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "Started new job 2 months ago",
+     "living": "Married",
+     "other": "Symptoms may have coincided with starting a new job"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Depression; hypothyroidism",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     9
+    ],
+    "sex": [
+     5
+    ],
+    "patient.hpi.onset": [
+     15,
+     21,
+     25
+    ],
+    "patient.hpi.character": [
+     15,
+     19,
+     33,
+     37,
+     39,
+     53,
+     93
+    ],
+    "patient.hpi.duration": [
+     21,
+     24,
+     25
+    ],
+    "patient.hpi.frequency": [
+     15,
+     19,
+     33
+    ],
+    "patient.hpi.severity": [
+     15,
+     19,
+     27
+    ],
+    "patient.hpi.triggers": [
+     21,
+     22,
+     23
+    ],
+    "patient.hpi.associated": [
+     19,
+     33,
+     37,
+     39,
+     53,
+     93
+    ],
+    "patient.negatives": [
+     41,
+     47,
+     79,
+     87,
+     89,
+     91
+    ],
+    "patient.pmh": [
+     57,
+     59,
+     65
+    ],
+    "patient.medications": [
+     71,
+     75,
+     77
+    ],
+    "patient.allergies": [
+     79
+    ],
+    "patient.family_history": [
+     69,
+     81,
+     85
+    ],
+    "patient.social.occupation": [
+     21,
+     22,
+     23
+    ],
+    "patient.social.living": [
+     51
+    ],
+    "patient.social.other": [
+     21,
+     27
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation08",
+    "conversation_file": "data/primock57/conversations/day4_consultation08.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation09",
+   "age": 26,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Tight chest",
+    "hpi": {
+     "onset": "About 3 hours before consultation",
+     "character": "Chest tightness with mild shortness of breath, wheeze, and cough; non-productive; cough worse at night",
+     "location": "Chest",
+     "radiation": null,
+     "duration": "3 hours",
+     "frequency": "Persistent since onset",
+     "severity": "Mild shortness of breath; chest tightness not described as pain",
+     "triggers": [
+      "Worse with stairs",
+      "Recent cold/upper respiratory symptoms"
+     ],
+     "relief": [],
+     "associated": [
+      "Slight shortness of breath",
+      "Wheeze",
+      "Slight cough",
+      "Recent cold symptoms",
+      "Sore throat",
+      "Runny nose"
+     ]
+    },
+    "negatives": [
+     "No productive cough",
+     "No chest pain",
+     "No shortness of breath at rest",
+     "No drug allergies"
+    ],
+    "pmh": [
+     "Asthma",
+     "Hayfever",
+     "Dust allergy",
+     "Eczema in childhood",
+     "Milk protein allergy in childhood",
+     "Previous severe asthma exacerbation in high school with intubation/hospital admission"
+    ],
+    "medications": [
+     "Ventolin (salbutamol)",
+     "Clenil inhaler (Clenil Modulite)"
+    ],
+    "allergies": [
+     "Dust",
+     "Milk protein allergy in childhood",
+     "No known drug allergies"
+    ],
+    "family_history": [
+     "Mother with eczema",
+     "Father with asthma"
+    ],
+    "social": {
+     "smoking": null,
+     "alcohol": null,
+     "drugs": null,
+     "occupation": "University student",
+     "living": null,
+     "other": "Recently away at university and ran out of inhalers about a week ago"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Asthma exacerbation",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     6,
+     13
+    ],
+    "sex": [
+     4,
+     6,
+     13
+    ],
+    "patient.chief_complaint": [
+     10
+    ],
+    "patient.hpi.onset": [
+     12
+    ],
+    "patient.hpi.character": [
+     14,
+     16,
+     22,
+     48,
+     50
+    ],
+    "patient.hpi.location": [
+     10,
+     49,
+     50
+    ],
+    "patient.hpi.duration": [
+     12
+    ],
+    "patient.hpi.frequency": [
+     20,
+     22,
+     48
+    ],
+    "patient.hpi.severity": [
+     14,
+     64,
+     66
+    ],
+    "patient.hpi.triggers": [
+     64,
+     18
+    ],
+    "patient.hpi.associated": [
+     14,
+     16,
+     18,
+     22
+    ],
+    "patient.negatives": [
+     24,
+     42,
+     50,
+     66
+    ],
+    "patient.pmh": [
+     26,
+     44,
+     52,
+     54,
+     60
+    ],
+    "patient.medications": [
+     28,
+     30
+    ],
+    "patient.allergies": [
+     42,
+     44
+    ],
+    "patient.family_history": [
+     44
+    ],
+    "patient.social.occupation": [
+     34
+    ],
+    "patient.social.other": [
+     34,
+     36,
+     38
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation09",
+    "conversation_file": "data/primock57/conversations/day4_consultation09.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day4_consultation10",
+   "age": 30,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Lower abdominal ache with nausea for 2 days",
+    "hpi": {
+     "onset": "2 days",
+     "character": "Aching, dull lower abdominal pain with nausea; hot and sweaty",
+     "location": "Lower tummy, below belly button",
+     "radiation": null,
+     "duration": "Constant over the last 2 days",
+     "frequency": "Constant",
+     "severity": "Uncomfortable",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Nausea",
+      "Hot and sweaty",
+      "Increased urinary frequency",
+      "Constipation last week",
+      "Spotting"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No dysuria",
+     "No urinary urgency",
+     "No discharge",
+     "No light-headedness or fainting"
+    ],
+    "pmh": [],
+    "medications": [
+     "Implanon"
+    ],
+    "allergies": [
+     "Amoxicillin"
+    ],
+    "family_history": [
+     "Brother with type 1 diabetes"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": null,
+     "drugs": null,
+     "occupation": null,
+     "living": "With boyfriend",
+     "other": "Sexually active; regular boyfriend; uses contraceptive implant; LMP around 3.5 weeks ago"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Simple constipation",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     4
+    ],
+    "sex": [
+     37,
+     38,
+     46
+    ],
+    "patient.chief_complaint": [
+     8,
+     10,
+     12
+    ],
+    "patient.hpi.onset": [
+     8,
+     12,
+     54
+    ],
+    "patient.hpi.character": [
+     10,
+     30,
+     78
+    ],
+    "patient.hpi.location": [
+     8,
+     30
+    ],
+    "patient.hpi.duration": [
+     8,
+     12,
+     32,
+     54
+    ],
+    "patient.hpi.frequency": [
+     32
+    ],
+    "patient.hpi.severity": [
+     8,
+     82
+    ],
+    "patient.hpi.associated": [
+     8,
+     14,
+     16,
+     20,
+     40,
+     58,
+     76
+    ],
+    "patient.negatives": [
+     12,
+     22,
+     24,
+     26,
+     28,
+     90,
+     96
+    ],
+    "patient.medications": [
+     46,
+     70
+    ],
+    "patient.allergies": [
+     64,
+     68
+    ],
+    "patient.family_history": [
+     76
+    ],
+    "patient.social.smoking": [
+     72
+    ],
+    "patient.social.living": [
+     74
+    ],
+    "patient.social.other": [
+     38,
+     44,
+     46,
+     48,
+     58,
+     60,
+     70
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day4_consultation10",
+    "conversation_file": "data/primock57/conversations/day4_consultation10.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation01",
+   "age": 36,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Bad headache",
+    "hpi": {
+     "onset": "Since yesterday morning",
+     "character": "Throbbing, intermittent, quite intense",
+     "location": "Left side of head",
+     "radiation": null,
+     "duration": "About 1 day",
+     "frequency": "Intermittent",
+     "severity": "Quite bad / quite painful",
+     "triggers": [
+      "Light/sunlight"
+     ],
+     "relief": [
+      "Lying down",
+      "Paracetamol"
+     ],
+     "associated": [
+      "Photophobia",
+      "No appetite change not reported",
+      "Feeling better staying at home"
+     ]
+    },
+    "negatives": [
+     "No vision changes",
+     "No altered smell or taste",
+     "No nausea",
+     "No vomiting",
+     "No feverish feeling",
+     "No cold symptoms",
+     "No sore ears",
+     "No weakness",
+     "No tingling",
+     "No numbness",
+     "No rash",
+     "No cough",
+     "No positional worsening",
+     "No menstrual association identified",
+     "No prodromal illness",
+     "No history of headaches"
+    ],
+    "pmh": [
+     "No significant past medical history"
+    ],
+    "medications": [
+     "Microgynon",
+     "Paracetamol"
+    ],
+    "allergies": [
+     "Aspirin allergy causes nausea"
+    ],
+    "family_history": [
+     "Mother with hypertension",
+     "Mother with migraines"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A few glasses of wine at weekends",
+     "drugs": "No illicit drug use",
+     "occupation": "Work stress recently",
+     "living": "Lives with housemates/friends",
+     "other": "Possible trigger: stress at work"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Tension headache/first episode migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5
+    ],
+    "sex": [
+     57,
+     64
+    ],
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     11
+    ],
+    "patient.hpi.character": [
+     11,
+     15,
+     17,
+     33
+    ],
+    "patient.hpi.location": [
+     13
+    ],
+    "patient.hpi.duration": [
+     9,
+     11
+    ],
+    "patient.hpi.frequency": [
+     17
+    ],
+    "patient.hpi.severity": [
+     9,
+     15,
+     33
+    ],
+    "patient.hpi.triggers": [
+     41,
+     87
+    ],
+    "patient.hpi.relief": [
+     43,
+     75
+    ],
+    "patient.hpi.associated": [
+     15,
+     41
+    ],
+    "patient.negatives": [
+     19,
+     21,
+     23,
+     27,
+     29,
+     31,
+     35,
+     37,
+     39,
+     45,
+     47,
+     55,
+     57,
+     69,
+     71,
+     75,
+     79,
+     81
+    ],
+    "patient.pmh": [
+     46,
+     47
+    ],
+    "patient.medications": [
+     49,
+     51,
+     75
+    ],
+    "patient.allergies": [
+     75,
+     77
+    ],
+    "patient.family_history": [
+     57
+    ],
+    "patient.social.smoking": [
+     69
+    ],
+    "patient.social.alcohol": [
+     67
+    ],
+    "patient.social.drugs": [
+     71
+    ],
+    "patient.social.occupation": [
+     87
+    ],
+    "patient.social.living": [
+     65
+    ],
+    "patient.social.other": [
+     87
+    ],
+    "diagnosis": [
+     86
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation01",
+    "conversation_file": "data/primock57/conversations/day5_consultation01.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation02",
+   "age": 40,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Dysuria",
+    "hpi": {
+     "onset": "6 days",
+     "character": "burning/stinging pain on urination with strong unpleasant odour; intermittent lower abdominal pain; spots of blood in urine",
+     "location": "when passing urine; lower central abdomen",
+     "radiation": null,
+     "duration": "persistent over 6 days",
+     "frequency": "ongoing; lower abdominal pain comes and goes",
+     "severity": "lower abdominal pain 7/10",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "lower abdominal pain",
+      "strong odour",
+      "blood in urine"
+     ]
+    },
+    "negatives": [
+     "no difficulty passing urine",
+     "no fever",
+     "no back pain",
+     "no loin pain",
+     "no vaginal discharge",
+     "no previous similar symptoms",
+     "no urinary infections",
+     "no dehydration",
+     "no frequent sexual intercourse",
+     "no change in bowel habit",
+     "no blood in stool",
+     "no weight loss"
+    ],
+    "pmh": [
+     "IBS"
+    ],
+    "medications": [
+     "Mebeverine 200 mg three times daily"
+    ],
+    "allergies": [
+     "clindamycin"
+    ],
+    "family_history": [
+     "nil"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "1 glass of wine per week",
+     "drugs": null,
+     "occupation": "support worker",
+     "living": "lives with friends",
+     "other": "requested pharmacy: Knightsbridge Practice"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Likely UTI",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     1,
+     3
+    ],
+    "sex": [
+     1,
+     3,
+     43,
+     64,
+     66
+    ],
+    "patient.chief_complaint": [
+     7
+    ],
+    "patient.hpi.onset": [
+     11
+    ],
+    "patient.hpi.character": [
+     7,
+     13,
+     25
+    ],
+    "patient.hpi.location": [
+     17,
+     19
+    ],
+    "patient.hpi.duration": [
+     11,
+     27
+    ],
+    "patient.hpi.frequency": [
+     23
+    ],
+    "patient.hpi.severity": [
+     21
+    ],
+    "patient.hpi.associated": [
+     13,
+     15,
+     25
+    ],
+    "patient.negatives": [
+     24,
+     29,
+     31,
+     33,
+     35,
+     39,
+     41,
+     45,
+     47,
+     49,
+     51
+    ],
+    "patient.pmh": [
+     47
+    ],
+    "patient.medications": [
+     55,
+     57,
+     59,
+     61
+    ],
+    "patient.allergies": [
+     63
+    ],
+    "patient.family_history": [
+     65
+    ],
+    "patient.social.smoking": [
+     75
+    ],
+    "patient.social.alcohol": [
+     71,
+     73
+    ],
+    "patient.social.occupation": [
+     69
+    ],
+    "patient.social.living": [
+     67
+    ],
+    "patient.social.other": [
+     105
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation02",
+    "conversation_file": "data/primock57/conversations/day5_consultation02.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation03",
+   "age": 26,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Anxiety symptoms with insomnia and palpitations",
+    "hpi": {
+     "onset": "About 2 months ago",
+     "character": "Persistent anxiety, nervousness, dread of work, stress, low mood, anhedonia, insomnia, palpitations",
+     "location": null,
+     "radiation": null,
+     "duration": "Symptoms ongoing for months; palpitations last a few minutes to about 10 minutes",
+     "frequency": "Daily, especially mornings and around work",
+     "severity": "Significant; affecting sleep and daily functioning",
+     "triggers": [
+      "Starting new job",
+      "Work stress",
+      "Morning routine/going to work",
+      "Public transport"
+     ],
+     "relief": [],
+     "associated": [
+      "Initial insomnia",
+      "Early waking",
+      "Reduced sleep to 3-4 hours",
+      "Daytime tiredness",
+      "Low energy",
+      "Low mood",
+      "Anhedonia",
+      "Avoiding social activities",
+      "More chocolate than usual",
+      "Palpitations",
+      "Irregular rapid heartbeat",
+      "Chest discomfort with palpitations"
+     ]
+    },
+    "negatives": [
+     "No panic attacks",
+     "Has not missed work",
+     "No suicidal ideation",
+     "No illicit drug use",
+     "No previous similar episode"
+    ],
+    "pmh": [
+     "No past medical history",
+     "No significant past psychiatric history"
+    ],
+    "medications": [],
+    "allergies": [],
+    "family_history": [
+     "Mother with depression"
+    ],
+    "social": {
+     "smoking": "Occasional smoker",
+     "alcohol": "Drinks on Fridays and Saturdays, sometimes overdoes it; occasional alcohol during the week",
+     "drugs": "No illicit drugs",
+     "occupation": "Works in head office for a fashion retailer in a new sector",
+     "living": "Lives with parents",
+     "other": "Supportive family; work-related stress; new job; public transport is stressful; talks to mother about symptoms"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Work related anxiety and insomnia",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3
+    ],
+    "sex": [
+     3
+    ],
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     11
+    ],
+    "patient.hpi.character": [
+     9,
+     13,
+     15,
+     21,
+     25,
+     29,
+     39,
+     55
+    ],
+    "patient.hpi.duration": [
+     11,
+     23,
+     33
+    ],
+    "patient.hpi.frequency": [
+     9,
+     21,
+     29,
+     55
+    ],
+    "patient.hpi.severity": [
+     9,
+     13,
+     15,
+     39
+    ],
+    "patient.hpi.triggers": [
+     11,
+     13,
+     21,
+     29,
+     51
+    ],
+    "patient.hpi.associated": [
+     15,
+     21,
+     23,
+     25,
+     29,
+     31,
+     33,
+     37,
+     39,
+     43,
+     45,
+     55
+    ],
+    "patient.negatives": [
+     47,
+     49,
+     53,
+     59,
+     69
+    ],
+    "patient.pmh": [
+     53,
+     71
+    ],
+    "patient.family_history": [
+     71
+    ],
+    "patient.social.smoking": [
+     69
+    ],
+    "patient.social.alcohol": [
+     65,
+     67
+    ],
+    "patient.social.drugs": [
+     69
+    ],
+    "patient.social.occupation": [
+     13
+    ],
+    "patient.social.living": [
+     63
+    ],
+    "patient.social.other": [
+     51,
+     71,
+     73,
+     75
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation03",
+    "conversation_file": "data/primock57/conversations/day5_consultation03.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation04",
+   "age": 23,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Abdominal pain",
+    "hpi": {
+     "onset": "Few days ago",
+     "character": "Constant, worsening lower abdominal pain; cramping-type tummy ache",
+     "location": "Lower abdomen, midline, below the umbilicus",
+     "radiation": null,
+     "duration": "Constant over the last few days",
+     "frequency": "Constant",
+     "severity": "8/10",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Light pink vaginal bleeding",
+      "Nausea",
+      "Constipation last week",
+      "Difficulty passing urine"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No diarrhoea",
+     "No fever",
+     "No feeling faint",
+     "No shortness of breath",
+     "No shoulder tip pain",
+     "No dysuria",
+     "No urinary frequency",
+     "No abnormal heavy vaginal discharge",
+     "No blood in stool",
+     "No blood in urine"
+    ],
+    "pmh": [
+     "Nil significant"
+    ],
+    "medications": [
+     "Implanon inserted 1 year ago"
+    ],
+    "allergies": [
+     "Amoxicillin"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": "No",
+     "alcohol": "No",
+     "drugs": "No",
+     "occupation": "Teacher",
+     "living": "Lives with husband and husband's family",
+     "other": "Able to work as usual; last foreign travel about 1 year ago"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Abdominal pain ? cause",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     5,
+     7
+    ],
+    "patient.chief_complaint": [
+     15
+    ],
+    "patient.hpi.onset": [
+     17
+    ],
+    "patient.hpi.character": [
+     15,
+     17,
+     69
+    ],
+    "patient.hpi.location": [
+     15,
+     19,
+     21,
+     23
+    ],
+    "patient.hpi.duration": [
+     17,
+     25
+    ],
+    "patient.hpi.frequency": [
+     25
+    ],
+    "patient.hpi.severity": [
+     27
+    ],
+    "patient.hpi.associated": [
+     29,
+     41,
+     47,
+     49,
+     59
+    ],
+    "patient.negatives": [
+     41,
+     61,
+     63,
+     65,
+     93,
+     95,
+     96
+    ],
+    "patient.pmh": [
+     73
+    ],
+    "patient.medications": [
+     35,
+     105
+    ],
+    "patient.allergies": [
+     71
+    ],
+    "patient.social.smoking": [
+     83
+    ],
+    "patient.social.alcohol": [
+     83
+    ],
+    "patient.social.drugs": [
+     85
+    ],
+    "patient.social.occupation": [
+     79
+    ],
+    "patient.social.living": [
+     81
+    ],
+    "patient.social.other": [
+     67,
+     77,
+     87,
+     95
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation04",
+    "conversation_file": "data/primock57/conversations/day5_consultation04.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation05",
+   "age": null,
+   "sex": null,
+   "patient": {
+    "chief_complaint": "Lower abdominal pain",
+    "hpi": {
+     "onset": "2 days",
+     "character": "Lower abdominal pain with hot/sweaty feeling; mild nausea",
+     "location": "Lower tummy, central",
+     "radiation": null,
+     "duration": "2 days",
+     "frequency": null,
+     "severity": null,
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "feels hot and sweaty",
+      "mild nausea",
+      "slightly increased urinary frequency",
+      "more thirsty than normal",
+      "pink urine",
+      "recent constipation, now resolved"
+     ]
+    },
+    "negatives": [
+     "no previous similar episode",
+     "no vomiting",
+     "no dysuria",
+     "no back pain",
+     "no diarrhea",
+     "no blood in stool",
+     "no fever measured, temperature around 37",
+     "no other discharge below",
+     "no recent travel",
+     "no strong smell to urine",
+     "no intermenstrual bleeding",
+     "no bleeding after intercourse"
+    ],
+    "pmh": [
+     "nothing significant"
+    ],
+    "medications": [
+     "no regular medications",
+     "no over-the-counter medications",
+     "previous contraceptive implant, no longer using"
+    ],
+    "allergies": [
+     "amoxicillin"
+    ],
+    "family_history": [
+     "mother had breast cancer"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "beer, about 4 times per week",
+     "drugs": "no drugs",
+     "occupation": null,
+     "living": "lives with parents",
+     "other": "Has Babylon pharmacy; had been drinking less recently"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible urinary tract infection",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     9
+    ],
+    "patient.hpi.character": [
+     9,
+     19,
+     67
+    ],
+    "patient.hpi.location": [
+     9,
+     15,
+     17
+    ],
+    "patient.hpi.duration": [
+     9
+    ],
+    "patient.hpi.associated": [
+     9,
+     19,
+     21,
+     29,
+     35,
+     37,
+     39,
+     61
+    ],
+    "patient.negatives": [
+     11,
+     19,
+     27,
+     31,
+     33,
+     43,
+     45,
+     47,
+     49,
+     51,
+     53,
+     55,
+     57,
+     59,
+     63,
+     69
+    ],
+    "patient.pmh": [
+     53
+    ],
+    "patient.medications": [
+     57,
+     59
+    ],
+    "patient.allergies": [
+     55
+    ],
+    "patient.family_history": [
+     71
+    ],
+    "patient.social.smoking": [
+     79
+    ],
+    "patient.social.alcohol": [
+     79,
+     81,
+     85
+    ],
+    "patient.social.drugs": [
+     79
+    ],
+    "patient.social.living": [
+     75
+    ],
+    "patient.social.other": [
+     59,
+     93
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation05",
+    "conversation_file": "data/primock57/conversations/day5_consultation05.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation06",
+   "age": 35,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Diarrhoea",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Initially watery diarrhoea, now very loose stools; associated vomiting and periumbilical cramping abdominal pain in waves",
+     "location": "Periumbilical/central navel area",
+     "radiation": null,
+     "duration": "Ongoing for 3 days",
+     "frequency": "At least 4 episodes today; usually once daily bowel movement at baseline",
+     "severity": "Severe enough to prevent work and keep down fluids",
+     "triggers": [
+      "Worse when needing to open bowels"
+     ],
+     "relief": [],
+     "associated": [
+      "Urgency",
+      "Vomiting",
+      "Feverish feeling",
+      "Unable to keep fluids down",
+      "Abdominal pain"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No rash",
+     "No foreign travel",
+     "No urinary blood",
+     "No regular sexual intercourse"
+    ],
+    "pmh": [],
+    "medications": [
+     "Vitamin D",
+     "Ibuprofen as needed for menstrual cramps",
+     "Oral rehydration solution"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Drinks a pint from time to time",
+     "drugs": "No recreational drugs",
+     "occupation": "Graphic designer",
+     "living": "Lives with mother and brother",
+     "other": "Brother has similar gastrointestinal symptoms; working from home due to illness"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis, likely viral vs food poisoning",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     8
+    ],
+    "sex": [
+     8
+    ],
+    "patient.chief_complaint": [
+     14
+    ],
+    "patient.hpi.onset": [
+     16
+    ],
+    "patient.hpi.character": [
+     18,
+     26,
+     56
+    ],
+    "patient.hpi.location": [
+     54
+    ],
+    "patient.hpi.duration": [
+     14,
+     16
+    ],
+    "patient.hpi.frequency": [
+     20,
+     40
+    ],
+    "patient.hpi.severity": [
+     26,
+     74,
+     84
+    ],
+    "patient.hpi.triggers": [
+     56
+    ],
+    "patient.hpi.associated": [
+     22,
+     26,
+     30,
+     52,
+     54,
+     56
+    ],
+    "patient.negatives": [
+     36,
+     44,
+     50,
+     67,
+     70
+    ],
+    "patient.medications": [
+     58,
+     64,
+     78,
+     80,
+     82
+    ],
+    "patient.social.smoking": [
+     62
+    ],
+    "patient.social.alcohol": [
+     62
+    ],
+    "patient.social.drugs": [
+     63,
+     64
+    ],
+    "patient.social.occupation": [
+     72
+    ],
+    "patient.social.living": [
+     76
+    ],
+    "patient.social.other": [
+     44,
+     74,
+     78,
+     82
+    ],
+    "diagnosis": [
+     85,
+     93
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation06",
+    "conversation_file": "data/primock57/conversations/day5_consultation06.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation07",
+   "age": 58,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Cough and runny nose",
+    "hpi": {
+     "onset": "About 5 days ago",
+     "character": "Dry cough with constant runny nose/nasal discharge",
+     "location": "Nose and chest",
+     "radiation": null,
+     "duration": "5 days",
+     "frequency": "Cough every 20-30 minutes",
+     "severity": "Quite bad",
+     "triggers": [],
+     "relief": [
+      "Lemsip",
+      "Lemsips 2-3 times daily",
+      "Soothes throat and helps at night"
+     ],
+     "associated": [
+      "Feeling hot/chilly",
+      "Aches and pains",
+      "Green nasal discharge",
+      "Previous diarrhoea at onset"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No haemoptysis",
+     "No chest pain",
+     "No shortness of breath",
+     "No inspiratory pain",
+     "No wheeze",
+     "No epistaxis",
+     "No sinus pain",
+     "No vomiting",
+     "No current diarrhoea",
+     "No rash",
+     "No headache",
+     "No vision change",
+     "No chest problems",
+     "No recurrent chest infections",
+     "No increased thirst",
+     "No urinary frequency",
+     "No medication allergies"
+    ],
+    "pmh": [
+     "Hypertension",
+     "Type 2 diabetes"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril",
+     "Lemsip"
+    ],
+    "allergies": [
+     "Hay fever"
+    ],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Odd sherry",
+     "drugs": null,
+     "occupation": "Office manager",
+     "living": "Lives with partner and dog",
+     "other": "Has not checked blood sugars at home; last diabetes blood test around 3 weeks ago and normal; last blood pressure check a while ago and cannot remember if stable"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral bronchitis",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     3
+    ],
+    "sex": [
+     3
+    ],
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     9,
+     13
+    ],
+    "patient.hpi.character": [
+     9,
+     15,
+     27
+    ],
+    "patient.hpi.location": [
+     9,
+     27
+    ],
+    "patient.hpi.duration": [
+     9,
+     13
+    ],
+    "patient.hpi.frequency": [
+     15
+    ],
+    "patient.hpi.severity": [
+     15
+    ],
+    "patient.hpi.relief": [
+     79,
+     81,
+     83
+    ],
+    "patient.hpi.associated": [
+     31,
+     35,
+     45
+    ],
+    "patient.negatives": [
+     17,
+     21,
+     23,
+     25,
+     29,
+     33,
+     37,
+     39,
+     41,
+     43,
+     45,
+     47,
+     49,
+     50,
+     65,
+     87
+    ],
+    "patient.pmh": [
+     11,
+     51,
+     53
+    ],
+    "patient.medications": [
+     55,
+     79,
+     81,
+     96
+    ],
+    "patient.allergies": [
+     85,
+     87
+    ],
+    "patient.social.smoking": [
+     70,
+     71
+    ],
+    "patient.social.alcohol": [
+     72,
+     73
+    ],
+    "patient.social.occupation": [
+     76,
+     77
+    ],
+    "patient.social.living": [
+     74,
+     75
+    ],
+    "patient.social.other": [
+     61,
+     63,
+     100,
+     101
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation07",
+    "conversation_file": "data/primock57/conversations/day5_consultation07.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation08",
+   "age": 29,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Wheeze and shortness of breath",
+    "hpi": {
+     "onset": "2-3 days",
+     "character": "Wheezy with shortness of breath; difficulty completing sentences at times",
+     "location": null,
+     "radiation": null,
+     "duration": "Recent episode over 2-3 days",
+     "frequency": "Intermittent, mainly with walking/exertion",
+     "severity": "No shortness of breath at rest; can still climb stairs; sometimes cannot finish sentences",
+     "triggers": [
+      "Walking to work",
+      "Exercise"
+     ],
+     "relief": [],
+     "associated": [
+      "Cough",
+      "Reported fever",
+      "Cold symptoms",
+      "Missed work",
+      "History of asthma",
+      "Hay fever",
+      "Eczema"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No haemoptysis",
+     "No chest pain",
+     "No night-time waking",
+     "No shortness of breath at rest",
+     "No problems walking upstairs",
+     "No peak flow meter at home",
+     "No medication allergies",
+     "Non-smoker"
+    ],
+    "pmh": [
+     "Asthma",
+     "Hay fever",
+     "Eczema"
+    ],
+    "medications": [
+     "Salbutamol"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "One glass of wine every 2-3 days",
+     "drugs": null,
+     "occupation": "Engineer",
+     "living": "Lives with partner",
+     "other": "Usually walks to work; currently working from home or taking sick leave because of symptoms"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Exacerbation of asthma",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     6
+    ],
+    "patient.hpi.onset": [
+     8
+    ],
+    "patient.hpi.character": [
+     6,
+     34,
+     96
+    ],
+    "patient.hpi.duration": [
+     8
+    ],
+    "patient.hpi.frequency": [
+     34,
+     42,
+     44,
+     60
+    ],
+    "patient.hpi.severity": [
+     34,
+     92,
+     94,
+     96
+    ],
+    "patient.hpi.triggers": [
+     34,
+     61,
+     62,
+     90,
+     92
+    ],
+    "patient.hpi.associated": [
+     18,
+     20,
+     30,
+     34,
+     68,
+     102,
+     106
+    ],
+    "patient.negatives": [
+     36,
+     38,
+     40,
+     42,
+     44,
+     48,
+     66,
+     72,
+     74
+    ],
+    "patient.pmh": [
+     18,
+     68
+    ],
+    "patient.medications": [
+     50,
+     52,
+     56,
+     58,
+     60,
+     62,
+     66
+    ],
+    "patient.allergies": [
+     72
+    ],
+    "patient.social.smoking": [
+     74
+    ],
+    "patient.social.alcohol": [
+     76,
+     78,
+     80
+    ],
+    "patient.social.occupation": [
+     88
+    ],
+    "patient.social.living": [
+     86
+    ],
+    "patient.social.other": [
+     90
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation08",
+    "conversation_file": "data/primock57/conversations/day5_consultation08.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation09",
+   "age": 34,
+   "sex": "M",
+   "patient": {
+    "chief_complaint": "Tired all the time",
+    "hpi": {
+     "onset": "About 6 weeks ago, possibly slightly longer; after returning from holiday in the United States",
+     "character": "Feeling tired, run down, aching all over",
+     "location": "Generalised aches; back of calf rash previously",
+     "radiation": null,
+     "duration": "Persistent for 6 weeks",
+     "frequency": "Ongoing daily",
+     "severity": null,
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Reduced energy",
+      "Reduced exercise tolerance",
+      "Mild loss of appetite",
+      "Generalised aches in shoulders, back, hips and knees",
+      "Prior red circular rash on back of calf that faded after a couple of weeks",
+      "Possible feverish feeling / sore throat when rash was present"
+     ]
+    },
+    "negatives": [
+     "No weight loss",
+     "No cough",
+     "No sputum",
+     "No shortness of breath",
+     "No chest pain",
+     "No current rash",
+     "No abdominal pain",
+     "No dyspepsia",
+     "No change in bowel habit",
+     "No diarrhoea",
+     "No vomiting",
+     "No blood in stool",
+     "No urinary symptoms",
+     "No blood in urine",
+     "No headache",
+     "No blurred vision",
+     "No tingling",
+     "No numbness",
+     "No weakness",
+     "No joint swelling",
+     "No significant mood symptoms"
+    ],
+    "pmh": [
+     "Asthma",
+     "Hay fever"
+    ],
+    "medications": [
+     "Preventer inhaler",
+     "Antihistamine"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Occasional alcohol",
+     "drugs": "No illicit drugs reported",
+     "occupation": "Works for a health technology company; works from home",
+     "living": "Lives with wife",
+     "other": "Recent holiday in the United States; did a lot of walking in shorts and boots in Yosemite; no noticed tick bite"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible Lyme disease causing fatigue after rash",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     7
+    ],
+    "patient.hpi.onset": [
+     7,
+     9,
+     11
+    ],
+    "patient.hpi.character": [
+     7,
+     49,
+     55
+    ],
+    "patient.hpi.location": [
+     33,
+     55
+    ],
+    "patient.hpi.duration": [
+     7,
+     35
+    ],
+    "patient.hpi.frequency": [
+     7
+    ],
+    "patient.hpi.associated": [
+     19,
+     21,
+     31,
+     35,
+     37,
+     49,
+     51,
+     55
+    ],
+    "patient.negatives": [
+     15,
+     17,
+     19,
+     23,
+     25,
+     27,
+     29,
+     37,
+     42,
+     55,
+     57,
+     59,
+     65
+    ],
+    "patient.pmh": [
+     63
+    ],
+    "patient.medications": [
+     67,
+     69,
+     71
+    ],
+    "patient.social.smoking": [
+     73
+    ],
+    "patient.social.alcohol": [
+     75
+    ],
+    "patient.social.drugs": [
+     74
+    ],
+    "patient.social.occupation": [
+     47
+    ],
+    "patient.social.living": [
+     77
+    ],
+    "patient.social.other": [
+     9,
+     13,
+     39,
+     80
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation09",
+    "conversation_file": "data/primock57/conversations/day5_consultation09.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation10",
+   "age": null,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Headache",
+    "hpi": {
+     "onset": "Sudden onset 3 days ago on waking",
+     "character": "Constant blinding headache with pressure and stabbing pains; partial relief with ibuprofen",
+     "location": "Generalized, worse over right eye; pressure between eyes",
+     "radiation": null,
+     "duration": "Persistent for 3 days",
+     "frequency": "Continuous",
+     "severity": "5-8/10",
+     "triggers": [
+      "Bright lights",
+      "Standing up quickly"
+     ],
+     "relief": [
+      "Ibuprofen eases slightly"
+     ],
+     "associated": [
+      "Photophobia",
+      "Flashing lights/visual disturbance",
+      "Mild nausea",
+      "Lack of energy"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No altered smell",
+     "No altered taste",
+     "No numbness",
+     "No tingling",
+     "No weakness",
+     "No fever",
+     "No coryzal symptoms",
+     "No rash",
+     "Not woken from sleep by headache",
+     "No weight loss",
+     "No visual loss",
+     "No cough",
+     "No sore throat",
+     "No sore ears",
+     "No sinus pain",
+     "No nosebleeds",
+     "No haemoptysis",
+     "No recent travel",
+     "No allergies",
+     "No side effects from pill",
+     "No increase in headache frequency since starting pill"
+    ],
+    "pmh": [
+     "Previous minor intermittent headaches",
+     "Unexplained pain when younger"
+    ],
+    "medications": [
+     "Combined oral contraceptive pill",
+     "Ibuprofen as needed"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Mother with migraines"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "About 3 beers/week",
+     "drugs": "No illicit drugs",
+     "occupation": "Works from home",
+     "living": "Lives by herself",
+     "other": ""
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Likely migraine",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "patient.chief_complaint": [
+     9
+    ],
+    "patient.hpi.onset": [
+     13
+    ],
+    "patient.hpi.character": [
+     9,
+     13,
+     15,
+     27,
+     35
+    ],
+    "patient.hpi.location": [
+     15,
+     25
+    ],
+    "patient.hpi.duration": [
+     9,
+     13,
+     27
+    ],
+    "patient.hpi.frequency": [
+     27
+    ],
+    "patient.hpi.severity": [
+     29
+    ],
+    "patient.hpi.triggers": [
+     17,
+     35
+    ],
+    "patient.hpi.relief": [
+     13,
+     27
+    ],
+    "patient.hpi.associated": [
+     17,
+     19,
+     43
+    ],
+    "patient.negatives": [
+     19,
+     21,
+     23,
+     31,
+     33,
+     37,
+     39,
+     41,
+     43,
+     49,
+     51,
+     59,
+     61,
+     63,
+     69
+    ],
+    "patient.pmh": [
+     11,
+     49
+    ],
+    "patient.medications": [
+     53,
+     81
+    ],
+    "patient.allergies": [
+     69
+    ],
+    "patient.family_history": [
+     93,
+     95
+    ],
+    "patient.social.smoking": [
+     75
+    ],
+    "patient.social.alcohol": [
+     77,
+     79
+    ],
+    "patient.social.drugs": [
+     81
+    ],
+    "patient.social.occupation": [
+     9,
+     45,
+     47
+    ],
+    "patient.social.living": [
+     73
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation10",
+    "conversation_file": "data/primock57/conversations/day5_consultation10.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation11",
+   "age": 40,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Right knee pain",
+    "hpi": {
+     "onset": "About 2 weeks ago",
+     "character": "Pain with clicking; worse with running and knee flexion/extension",
+     "location": "Right knee, mainly anterior with some right-sided pain",
+     "radiation": null,
+     "duration": "Intermittent over 2 weeks",
+     "frequency": "Occurs with exercise/running and sometimes gym exercises",
+     "severity": "Pain enough to stop running; getting worse",
+     "triggers": [
+      "Running",
+      "Flexing and extending the knee during abs exercises",
+      "Exercise"
+     ],
+     "relief": [
+      "Ice"
+     ],
+     "associated": [
+      "Clicking",
+      "Transient puffiness/swelling after exercise",
+      "Transient tingling in right toes/forefoot"
+     ]
+    },
+    "negatives": [
+     "No giving way",
+     "No locking",
+     "No problems going up or down stairs",
+     "No problems walking normally",
+     "No inability to fully flex or extend the knee",
+     "No left knee pain",
+     "No other joint pains",
+     "No fever or feeling unwell",
+     "No change in colour or temperature of the leg",
+     "No calf pain",
+     "No ongoing numbness or tingling",
+     "No foot arch or sole pain",
+     "No stomach problems",
+     "No asthma",
+     "No indigestion or acid reflux"
+    ],
+    "pmh": [
+     "LASIK surgery",
+     "Possible kidney stones",
+     "Remote ice hockey injury with bruising"
+    ],
+    "medications": [
+     "Ibuprofen",
+     "Vitamin D",
+     "Melatonin",
+     "Occasional Xanax",
+     "Aleve/naproxen"
+    ],
+    "allergies": [],
+    "family_history": [],
+    "social": {
+     "smoking": "Occasional cannabis joint",
+     "alcohol": null,
+     "drugs": "Occasional cannabis use",
+     "occupation": null,
+     "living": null,
+     "other": "Training for marathon; runs 7-8 miles a few times a week and goes to the gym a few times a week"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Right knee pain, likely overuse injury/patellofemoral or soft tissue strain",
+   "diagnosis_source": "inferred",
+   "evidence": {
+    "age": [
+     2
+    ],
+    "sex": [
+     2
+    ],
+    "patient.chief_complaint": [
+     8
+    ],
+    "patient.hpi.onset": [
+     10
+    ],
+    "patient.hpi.character": [
+     8,
+     24,
+     30
+    ],
+    "patient.hpi.location": [
+     34,
+     38
+    ],
+    "patient.hpi.duration": [
+     10
+    ],
+    "patient.hpi.frequency": [
+     24,
+     46
+    ],
+    "patient.hpi.severity": [
+     28
+    ],
+    "patient.hpi.triggers": [
+     14,
+     16,
+     18,
+     24,
+     30
+    ],
+    "patient.hpi.relief": [
+     44,
+     81
+    ],
+    "patient.hpi.associated": [
+     8,
+     30,
+     44,
+     60,
+     62
+    ],
+    "patient.negatives": [
+     22,
+     36,
+     48,
+     50,
+     52,
+     54,
+     56,
+     59,
+     66,
+     70,
+     72,
+     73,
+     74,
+     79,
+     80
+    ],
+    "patient.pmh": [
+     12,
+     76
+    ],
+    "patient.medications": [
+     58,
+     78
+    ],
+    "patient.social.smoking": [
+     58
+    ],
+    "patient.social.drugs": [
+     58
+    ],
+    "patient.social.other": [
+     14,
+     16,
+     18
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation11",
+    "conversation_file": "data/primock57/conversations/day5_consultation11.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  },
+  {
+   "case_id": "day5_consultation12",
+   "age": 28,
+   "sex": "F",
+   "patient": {
+    "chief_complaint": "Headache",
+    "hpi": {
+     "onset": "Started yesterday mid-morning",
+     "character": "Intense, throbbing, gradual build-up",
+     "location": "Left posterior head",
+     "radiation": null,
+     "duration": "Since yesterday",
+     "frequency": "Persistent, no time-of-day variation",
+     "severity": "8/10",
+     "triggers": [],
+     "relief": [],
+     "associated": [
+      "Difficulty concentrating",
+      "Reduced ability to do work and normal activities"
+     ]
+    },
+    "negatives": [
+     "No visual disturbance",
+     "No visual floaters",
+     "No tingling",
+     "No numbness",
+     "No weakness",
+     "No nausea",
+     "No vomiting",
+     "No fever",
+     "No neck stiffness",
+     "No blurred vision",
+     "No eye pain",
+     "No funny lights in vision",
+     "No photophobia",
+     "No worse with coughing, sneezing, or bending",
+     "Did not wake her from sleep",
+     "Sleeping ok",
+     "No past headaches",
+     "No stomach problems",
+     "No asthma"
+    ],
+    "pmh": [],
+    "medications": [
+     "Nurofen/ibuprofen taken yesterday"
+    ],
+    "allergies": [],
+    "family_history": [
+     "Mother has hypertension",
+     "Mother gets migraines"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Does not drink alcohol regularly",
+     "drugs": "No recreational drugs",
+     "occupation": "Designer",
+     "living": "Lives with partner",
+     "other": "No recent change in diet or lifestyle; no increased stress"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "New onset headache",
+   "diagnosis_source": "doctor_note",
+   "evidence": {
+    "age": [
+     6
+    ],
+    "sex": [
+     4
+    ],
+    "patient.chief_complaint": [
+     10
+    ],
+    "patient.hpi.onset": [
+     12,
+     18
+    ],
+    "patient.hpi.character": [
+     20
+    ],
+    "patient.hpi.location": [
+     14,
+     16
+    ],
+    "patient.hpi.duration": [
+     12
+    ],
+    "patient.hpi.frequency": [
+     46
+    ],
+    "patient.hpi.severity": [
+     38
+    ],
+    "patient.hpi.associated": [
+     68
+    ],
+    "patient.negatives": [
+     22,
+     24,
+     26,
+     30,
+     32,
+     34,
+     36,
+     48,
+     50,
+     52,
+     56
+    ],
+    "patient.medications": [
+     40,
+     54
+    ],
+    "patient.family_history": [
+     58
+    ],
+    "patient.social": [
+     64,
+     66,
+     70,
+     72,
+     74,
+     76
+    ]
+   },
+   "source": {
+    "dataset": "PriMock57",
+    "licence": "CC BY 4.0",
+    "consultation": "day5_consultation12",
+    "conversation_file": "data/primock57/conversations/day5_consultation12.json",
+    "extracted_by": "gpt-5.4-mini"
+   }
+  }
+ ]
+}

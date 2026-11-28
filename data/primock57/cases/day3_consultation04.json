@@ -1,0 +1,145 @@
+{
+ "case_id": "day3_consultation04",
+ "age": 27,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Shortness of breath with wheeze and cough",
+  "hpi": {
+   "onset": "2-4 days ago",
+   "character": "Exertional shortness of breath with wheeze and dry cough; blue inhaler not helping",
+   "location": null,
+   "radiation": null,
+   "duration": "Persistent over the last 2-4 days",
+   "frequency": "Daily",
+   "severity": "Mild to moderate; worse with brisk walking/running",
+   "triggers": [
+    "Running",
+    "Brisk walking"
+   ],
+   "relief": [],
+   "associated": [
+    "Wheezing",
+    "Cough",
+    "Shortness of breath",
+    "Chest tightness"
+   ]
+  },
+  "negatives": [
+   "No sputum",
+   "No previous hospital admission for asthma",
+   "No oral steroids for previous asthma attacks",
+   "No known medication allergy"
+  ],
+  "pmh": [
+   "Asthma since childhood",
+   "Eczema",
+   "Hay fever"
+  ],
+  "medications": [
+   "Salbutamol inhaler as needed",
+   "Clenil inhaler 2 puffs twice daily",
+   "Hydrocortisone for eczema",
+   "Cetraben for eczema"
+  ],
+  "allergies": [
+   "Hay fever",
+   "No medication allergies"
+  ],
+  "family_history": [
+   "Brother with asthma",
+   "Sister with eczema"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": null,
+   "other": "Symptoms noticed while running with a friend; peak flow normally 380"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Mild asthma exacerbation",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   4
+  ],
+  "sex": [
+   4
+  ],
+  "patient.hpi.onset": [
+   10,
+   44
+  ],
+  "patient.hpi.character": [
+   10,
+   12
+  ],
+  "patient.hpi.duration": [
+   10,
+   44
+  ],
+  "patient.hpi.frequency": [
+   14,
+   16,
+   28,
+   30
+  ],
+  "patient.hpi.severity": [
+   10,
+   12
+  ],
+  "patient.hpi.triggers": [
+   10
+  ],
+  "patient.hpi.associated": [
+   12
+  ],
+  "patient.negatives": [
+   26,
+   32,
+   38,
+   40,
+   58
+  ],
+  "patient.pmh": [
+   21,
+   24,
+   34,
+   42,
+   54,
+   56
+  ],
+  "patient.medications": [
+   16,
+   18,
+   20,
+   28,
+   30
+  ],
+  "patient.allergies": [
+   54,
+   56,
+   58
+  ],
+  "patient.family_history": [
+   24
+  ],
+  "patient.social.other": [
+   10,
+   49
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation04",
+  "conversation_file": "data/primock57/conversations/day3_consultation04.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

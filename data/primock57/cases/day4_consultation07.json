@@ -1,0 +1,170 @@
+{
+ "case_id": "day4_consultation07",
+ "age": 0,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Cough and sore throat",
+  "hpi": {
+   "onset": "About 8 days ago",
+   "character": "Started as sore throat, then dry non-productive cough",
+   "location": "Throat",
+   "radiation": null,
+   "duration": "Persistent over about a week",
+   "frequency": "Ongoing daily",
+   "severity": "Mild to moderate; not preventing activity",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Shortness of breath on exertion",
+    "Wheeze",
+    "Chest pain",
+    "Mild feverishness early in illness",
+    "Headache",
+    "Reduced appetite"
+   ]
+  },
+  "negatives": [
+   "No sputum",
+   "No blood in sputum",
+   "No shortness of breath at rest",
+   "No asthma",
+   "No significant past medical history",
+   "No chest pain at rest",
+   "No weight loss",
+   "No rash",
+   "No neck lumps",
+   "No recent significant travel",
+   "No sinus congestion",
+   "No medication allergies",
+   "No current medications"
+  ],
+  "pmh": [
+   "No past medical history",
+   "No asthma"
+  ],
+  "medications": [
+   "None"
+  ],
+  "allergies": [
+   "Peanuts"
+  ],
+  "family_history": [
+   "Mother with lung cancer"
+  ],
+  "social": {
+   "smoking": "Non-smoker; very occasional past smoking",
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Working; needed time off work",
+   "living": null,
+   "other": "No asbestos exposure; born in US and moved to UK 12 years ago; recent travel only to Europe"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": [
+   "Looks well"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Viral upper respiratory tract infection",
+ "diagnosis_source": "inferred",
+ "evidence": {
+  "patient.chief_complaint": [
+   11
+  ],
+  "patient.hpi.onset": [
+   11,
+   13,
+   29
+  ],
+  "patient.hpi.character": [
+   13,
+   15,
+   44
+  ],
+  "patient.hpi.location": [
+   11,
+   13,
+   51
+  ],
+  "patient.hpi.duration": [
+   11,
+   29,
+   59
+  ],
+  "patient.hpi.frequency": [
+   31,
+   59
+  ],
+  "patient.hpi.severity": [
+   19,
+   33,
+   59
+  ],
+  "patient.hpi.associated": [
+   23,
+   25,
+   27,
+   55,
+   57,
+   61
+  ],
+  "patient.negatives": [
+   15,
+   23,
+   25,
+   35,
+   37,
+   41,
+   43,
+   45,
+   47,
+   49,
+   51,
+   53,
+   54,
+   61,
+   65,
+   67,
+   71
+  ],
+  "patient.pmh": [
+   35,
+   37
+  ],
+  "patient.medications": [
+   45
+  ],
+  "patient.allergies": [
+   47
+  ],
+  "patient.family_history": [
+   39,
+   49
+  ],
+  "patient.social.smoking": [
+   41,
+   43
+  ],
+  "patient.social.occupation": [
+   11,
+   19,
+   59
+  ],
+  "patient.social.other": [
+   43,
+   53
+  ],
+  "exam.findings": [
+   74
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation07",
+  "conversation_file": "data/primock57/conversations/day4_consultation07.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "case_id": "day1_consultation07",
+ "age": 50,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Feeling unwell with cough and cold symptoms",
+  "hpi": {
+   "onset": "About 4-5 days ago",
+   "character": "Mainly dry cough, run-down, cold symptoms",
+   "location": null,
+   "radiation": null,
+   "duration": "Persistent over several days",
+   "frequency": "Ongoing daily",
+   "severity": null,
+   "triggers": [
+    "Worse in the morning",
+    "Shouting"
+   ],
+   "relief": [],
+   "associated": [
+    "Runny nose",
+    "Sore throat",
+    "Blocked ears",
+    "Shortness of breath",
+    "Feeling hot and cold",
+    "Sweaty",
+    "Myalgia",
+    "Arthralgia",
+    "Joint stiffness",
+    "Slight diarrhea on first day"
+   ]
+  },
+  "negatives": [
+   "No chest pain",
+   "No measured fever",
+   "No nausea",
+   "No vomiting",
+   "No abdominal pain",
+   "No bowel symptoms",
+   "No unwell contacts"
+  ],
+  "pmh": [
+   "Obesity",
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "medications": [
+   "Metformin",
+   "Lisinopril",
+   "Aspirin occasionally"
+  ],
+  "allergies": [
+   "No known drug allergies"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": "Social smoking; cutting down with vape",
+   "alcohol": ">14 units/week",
+   "drugs": null,
+   "occupation": "Factory/manufacturing work",
+   "living": "Lives with wife",
+   "other": "Recently out for wife's promotion celebration; no children at home"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Viral URTI/? LRTI",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   29,
+   71,
+   73
+  ],
+  "sex": [
+   4
+  ],
+  "patient.chief_complaint": [
+   5,
+   7,
+   9
+  ],
+  "patient.hpi.onset": [
+   7,
+   59,
+   63
+  ],
+  "patient.hpi.character": [
+   9,
+   13
+  ],
+  "patient.hpi.duration": [
+   7,
+   59,
+   63
+  ],
+  "patient.hpi.triggers": [
+   13,
+   23
+  ],
+  "patient.hpi.associated": [
+   13,
+   17,
+   19,
+   29,
+   39,
+   43,
+   47,
+   51,
+   53,
+   57
+  ],
+  "patient.negatives": [
+   41,
+   45,
+   49,
+   65
+  ],
+  "patient.pmh": [
+   71,
+   73,
+   75
+  ],
+  "patient.medications": [
+   77,
+   79,
+   81
+  ],
+  "patient.allergies": [
+   83,
+   85
+  ],
+  "patient.social.smoking": [
+   94,
+   101,
+   103
+  ],
+  "patient.social.alcohol": [
+   95,
+   99
+  ],
+  "patient.social.occupation": [
+   89,
+   91
+  ],
+  "patient.social.living": [
+   86,
+   87
+  ],
+  "patient.social.other": [
+   61,
+   67,
+   69
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation07",
+  "conversation_file": "data/primock57/conversations/day1_consultation07.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

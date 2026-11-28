@@ -1,0 +1,147 @@
+{
+ "case_id": "day3_consultation02",
+ "age": 35,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Severe headache for 4 days with fever and rash after recent travel.",
+  "hpi": {
+   "onset": "4 days ago",
+   "character": "very bad, severe headache; rash red, itchy, blanching",
+   "location": "headache not otherwise localised; rash all over body",
+   "radiation": null,
+   "duration": "persistent over 4 days",
+   "frequency": null,
+   "severity": "severe",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "fever/feels hot",
+    "generalized muscle aches",
+    "itchy rash",
+    "mosquito bites",
+    "recent travel to Thailand",
+    "sick contact/travel companion unwell"
+   ]
+  },
+  "negatives": [
+   "no relief with paracetamol or ibuprofen",
+   "no photophobia",
+   "no neck pain",
+   "no vomiting",
+   "no cough",
+   "no cold",
+   "no ear pain",
+   "no pins and needles",
+   "no weakness",
+   "no bleeding spots on skin"
+  ],
+  "pmh": [
+   "no past medical history",
+   "no surgical history"
+  ],
+  "medications": [
+   "paracetamol",
+   "ibuprofen"
+  ],
+  "allergies": [
+   "no known allergies"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "secure location for consultation",
+   "other": "Returned from Thailand about a week ago; had mosquito bites; friend also unwell"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible viral illness with need to rule out dengue and meningitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   4,
+   5
+  ],
+  "sex": [
+   5
+  ],
+  "patient.chief_complaint": [
+   10,
+   11
+  ],
+  "patient.hpi.onset": [
+   11,
+   15
+  ],
+  "patient.hpi.character": [
+   11,
+   51,
+   53,
+   55
+  ],
+  "patient.hpi.location": [
+   51
+  ],
+  "patient.hpi.duration": [
+   11
+  ],
+  "patient.hpi.severity": [
+   11
+  ],
+  "patient.hpi.associated": [
+   11,
+   13,
+   21,
+   39,
+   41,
+   49,
+   51,
+   53,
+   55
+  ],
+  "patient.negatives": [
+   17,
+   19,
+   20,
+   23,
+   25,
+   27,
+   29,
+   31,
+   35,
+   45,
+   48,
+   49
+  ],
+  "patient.pmh": [
+   37,
+   38
+  ],
+  "patient.medications": [
+   17,
+   43
+  ],
+  "patient.allergies": [
+   45
+  ],
+  "patient.social.living": [
+   9
+  ],
+  "patient.social.other": [
+   39
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation02",
+  "conversation_file": "data/primock57/conversations/day3_consultation02.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

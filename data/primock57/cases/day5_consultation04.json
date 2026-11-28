@@ -1,0 +1,150 @@
+{
+ "case_id": "day5_consultation04",
+ "age": 23,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Abdominal pain",
+  "hpi": {
+   "onset": "Few days ago",
+   "character": "Constant, worsening lower abdominal pain; cramping-type tummy ache",
+   "location": "Lower abdomen, midline, below the umbilicus",
+   "radiation": null,
+   "duration": "Constant over the last few days",
+   "frequency": "Constant",
+   "severity": "8/10",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Light pink vaginal bleeding",
+    "Nausea",
+    "Constipation last week",
+    "Difficulty passing urine"
+   ]
+  },
+  "negatives": [
+   "No vomiting",
+   "No diarrhoea",
+   "No fever",
+   "No feeling faint",
+   "No shortness of breath",
+   "No shoulder tip pain",
+   "No dysuria",
+   "No urinary frequency",
+   "No abnormal heavy vaginal discharge",
+   "No blood in stool",
+   "No blood in urine"
+  ],
+  "pmh": [
+   "Nil significant"
+  ],
+  "medications": [
+   "Implanon inserted 1 year ago"
+  ],
+  "allergies": [
+   "Amoxicillin"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": "No",
+   "alcohol": "No",
+   "drugs": "No",
+   "occupation": "Teacher",
+   "living": "Lives with husband and husband's family",
+   "other": "Able to work as usual; last foreign travel about 1 year ago"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Abdominal pain ? cause",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5,
+   7
+  ],
+  "patient.chief_complaint": [
+   15
+  ],
+  "patient.hpi.onset": [
+   17
+  ],
+  "patient.hpi.character": [
+   15,
+   17,
+   69
+  ],
+  "patient.hpi.location": [
+   15,
+   19,
+   21,
+   23
+  ],
+  "patient.hpi.duration": [
+   17,
+   25
+  ],
+  "patient.hpi.frequency": [
+   25
+  ],
+  "patient.hpi.severity": [
+   27
+  ],
+  "patient.hpi.associated": [
+   29,
+   41,
+   47,
+   49,
+   59
+  ],
+  "patient.negatives": [
+   41,
+   61,
+   63,
+   65,
+   93,
+   95,
+   96
+  ],
+  "patient.pmh": [
+   73
+  ],
+  "patient.medications": [
+   35,
+   105
+  ],
+  "patient.allergies": [
+   71
+  ],
+  "patient.social.smoking": [
+   83
+  ],
+  "patient.social.alcohol": [
+   83
+  ],
+  "patient.social.drugs": [
+   85
+  ],
+  "patient.social.occupation": [
+   79
+  ],
+  "patient.social.living": [
+   81
+  ],
+  "patient.social.other": [
+   67,
+   77,
+   87,
+   95
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation04",
+  "conversation_file": "data/primock57/conversations/day5_consultation04.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

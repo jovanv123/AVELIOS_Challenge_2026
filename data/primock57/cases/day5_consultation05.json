@@ -1,0 +1,157 @@
+{
+ "case_id": "day5_consultation05",
+ "age": null,
+ "sex": null,
+ "patient": {
+  "chief_complaint": "Lower abdominal pain",
+  "hpi": {
+   "onset": "2 days",
+   "character": "Lower abdominal pain with hot/sweaty feeling; mild nausea",
+   "location": "Lower tummy, central",
+   "radiation": null,
+   "duration": "2 days",
+   "frequency": null,
+   "severity": null,
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "feels hot and sweaty",
+    "mild nausea",
+    "slightly increased urinary frequency",
+    "more thirsty than normal",
+    "pink urine",
+    "recent constipation, now resolved"
+   ]
+  },
+  "negatives": [
+   "no previous similar episode",
+   "no vomiting",
+   "no dysuria",
+   "no back pain",
+   "no diarrhea",
+   "no blood in stool",
+   "no fever measured, temperature around 37",
+   "no other discharge below",
+   "no recent travel",
+   "no strong smell to urine",
+   "no intermenstrual bleeding",
+   "no bleeding after intercourse"
+  ],
+  "pmh": [
+   "nothing significant"
+  ],
+  "medications": [
+   "no regular medications",
+   "no over-the-counter medications",
+   "previous contraceptive implant, no longer using"
+  ],
+  "allergies": [
+   "amoxicillin"
+  ],
+  "family_history": [
+   "mother had breast cancer"
+  ],
+  "social": {
+   "smoking": "non-smoker",
+   "alcohol": "beer, about 4 times per week",
+   "drugs": "no drugs",
+   "occupation": null,
+   "living": "lives with parents",
+   "other": "Has Babylon pharmacy; had been drinking less recently"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible urinary tract infection",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   9
+  ],
+  "patient.hpi.character": [
+   9,
+   19,
+   67
+  ],
+  "patient.hpi.location": [
+   9,
+   15,
+   17
+  ],
+  "patient.hpi.duration": [
+   9
+  ],
+  "patient.hpi.associated": [
+   9,
+   19,
+   21,
+   29,
+   35,
+   37,
+   39,
+   61
+  ],
+  "patient.negatives": [
+   11,
+   19,
+   27,
+   31,
+   33,
+   43,
+   45,
+   47,
+   49,
+   51,
+   53,
+   55,
+   57,
+   59,
+   63,
+   69
+  ],
+  "patient.pmh": [
+   53
+  ],
+  "patient.medications": [
+   57,
+   59
+  ],
+  "patient.allergies": [
+   55
+  ],
+  "patient.family_history": [
+   71
+  ],
+  "patient.social.smoking": [
+   79
+  ],
+  "patient.social.alcohol": [
+   79,
+   81,
+   85
+  ],
+  "patient.social.drugs": [
+   79
+  ],
+  "patient.social.living": [
+   75
+  ],
+  "patient.social.other": [
+   59,
+   93
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation05",
+  "conversation_file": "data/primock57/conversations/day5_consultation05.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

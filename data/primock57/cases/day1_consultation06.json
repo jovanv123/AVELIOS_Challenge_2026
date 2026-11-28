@@ -1,0 +1,152 @@
+{
+ "case_id": "day1_consultation06",
+ "age": null,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Shortness of breath",
+  "hpi": {
+   "onset": "Slowly worsening over the last couple of weeks, worse over the last few days",
+   "character": "Progressive dyspnea",
+   "location": null,
+   "radiation": null,
+   "duration": "Couple of weeks",
+   "frequency": "Present most days, now with minimal exertion and around the house",
+   "severity": "Troublesome; breathless walking to the shops and around the house",
+   "triggers": [
+    "Minimal exertion",
+    "Walking to the shops",
+    "Activity around the house"
+   ],
+   "relief": [],
+   "associated": [
+    "Dry cough",
+    "Bilateral ankle swelling",
+    "Feeling run-down",
+    "Polyuria"
+   ]
+  },
+  "negatives": [
+   "Chest pain",
+   "Palpitations",
+   "Fevers",
+   "SOB at rest"
+  ],
+  "pmh": [
+   "Heart failure",
+   "Possible previous myocardial infarction / \"small heart attack\""
+  ],
+  "medications": [
+   "Furosemide",
+   "Aspirin",
+   "Bisoprolol"
+  ],
+  "allergies": [
+   "No known drug allergies"
+  ],
+  "family_history": [
+   "Father died of myocardial infarction in early 60s",
+   "Mother has osteoporosis"
+  ],
+  "social": {
+   "smoking": "Ex-smoker; previously about 1 pack/day for 25 years",
+   "alcohol": "No alcohol",
+   "drugs": null,
+   "occupation": "Part-time lorry driver",
+   "living": "Lives alone",
+   "other": "Has two cats; works daytime shifts only"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Exacerbation of heart failure",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   5
+  ],
+  "patient.hpi.onset": [
+   7
+  ],
+  "patient.hpi.character": [
+   7
+  ],
+  "patient.hpi.duration": [
+   7
+  ],
+  "patient.hpi.frequency": [
+   7,
+   9,
+   99
+  ],
+  "patient.hpi.severity": [
+   7,
+   9
+  ],
+  "patient.hpi.triggers": [
+   7,
+   99
+  ],
+  "patient.hpi.associated": [
+   17,
+   19,
+   21,
+   37
+  ],
+  "patient.negatives": [
+   15,
+   31,
+   33,
+   35
+  ],
+  "patient.pmh": [
+   11,
+   13,
+   39,
+   45
+  ],
+  "patient.medications": [
+   53,
+   57,
+   59,
+   61
+  ],
+  "patient.allergies": [
+   65
+  ],
+  "patient.family_history": [
+   67,
+   69,
+   71
+  ],
+  "patient.social.smoking": [
+   89,
+   91,
+   93,
+   95
+  ],
+  "patient.social.alcohol": [
+   97
+  ],
+  "patient.social.occupation": [
+   79
+  ],
+  "patient.social.living": [
+   75
+  ],
+  "patient.social.other": [
+   75,
+   77,
+   87
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation06",
+  "conversation_file": "data/primock57/conversations/day1_consultation06.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "case_id": "day5_consultation01",
+ "age": 36,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Bad headache",
+  "hpi": {
+   "onset": "Since yesterday morning",
+   "character": "Throbbing, intermittent, quite intense",
+   "location": "Left side of head",
+   "radiation": null,
+   "duration": "About 1 day",
+   "frequency": "Intermittent",
+   "severity": "Quite bad / quite painful",
+   "triggers": [
+    "Light/sunlight"
+   ],
+   "relief": [
+    "Lying down",
+    "Paracetamol"
+   ],
+   "associated": [
+    "Photophobia",
+    "No appetite change not reported",
+    "Feeling better staying at home"
+   ]
+  },
+  "negatives": [
+   "No vision changes",
+   "No altered smell or taste",
+   "No nausea",
+   "No vomiting",
+   "No feverish feeling",
+   "No cold symptoms",
+   "No sore ears",
+   "No weakness",
+   "No tingling",
+   "No numbness",
+   "No rash",
+   "No cough",
+   "No positional worsening",
+   "No menstrual association identified",
+   "No prodromal illness",
+   "No history of headaches"
+  ],
+  "pmh": [
+   "No significant past medical history"
+  ],
+  "medications": [
+   "Microgynon",
+   "Paracetamol"
+  ],
+  "allergies": [
+   "Aspirin allergy causes nausea"
+  ],
+  "family_history": [
+   "Mother with hypertension",
+   "Mother with migraines"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "A few glasses of wine at weekends",
+   "drugs": "No illicit drug use",
+   "occupation": "Work stress recently",
+   "living": "Lives with housemates/friends",
+   "other": "Possible trigger: stress at work"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Tension headache/first episode migraine",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5
+  ],
+  "sex": [
+   57,
+   64
+  ],
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   11
+  ],
+  "patient.hpi.character": [
+   11,
+   15,
+   17,
+   33
+  ],
+  "patient.hpi.location": [
+   13
+  ],
+  "patient.hpi.duration": [
+   9,
+   11
+  ],
+  "patient.hpi.frequency": [
+   17
+  ],
+  "patient.hpi.severity": [
+   9,
+   15,
+   33
+  ],
+  "patient.hpi.triggers": [
+   41,
+   87
+  ],
+  "patient.hpi.relief": [
+   43,
+   75
+  ],
+  "patient.hpi.associated": [
+   15,
+   41
+  ],
+  "patient.negatives": [
+   19,
+   21,
+   23,
+   27,
+   29,
+   31,
+   35,
+   37,
+   39,
+   45,
+   47,
+   55,
+   57,
+   69,
+   71,
+   75,
+   79,
+   81
+  ],
+  "patient.pmh": [
+   46,
+   47
+  ],
+  "patient.medications": [
+   49,
+   51,
+   75
+  ],
+  "patient.allergies": [
+   75,
+   77
+  ],
+  "patient.family_history": [
+   57
+  ],
+  "patient.social.smoking": [
+   69
+  ],
+  "patient.social.alcohol": [
+   67
+  ],
+  "patient.social.drugs": [
+   71
+  ],
+  "patient.social.occupation": [
+   87
+  ],
+  "patient.social.living": [
+   65
+  ],
+  "patient.social.other": [
+   87
+  ],
+  "diagnosis": [
+   86
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation01",
+  "conversation_file": "data/primock57/conversations/day5_consultation01.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

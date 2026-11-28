@@ -1,0 +1,121 @@
+{
+ "case_id": "day2_consultation01",
+ "age": 29,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Difficulty hearing in the left ear with intermittent tinnitus for 6 weeks",
+  "hpi": {
+   "onset": "About 6 weeks ago",
+   "character": "Reduced hearing in the left ear with intermittent ringing; mild off-balance sensation and occasional mild nausea/sickness",
+   "location": "Left ear",
+   "radiation": null,
+   "duration": "6 weeks",
+   "frequency": "On and off",
+   "severity": "Not major; mild",
+   "triggers": [
+    "Watching TV",
+    "Listening to music"
+   ],
+   "relief": [],
+   "associated": [
+    "Tinnitus",
+    "Slight nausea",
+    "Dizziness",
+    "Off-balance sensation"
+   ]
+  },
+  "negatives": [
+   "No ear pain",
+   "No ear discharge",
+   "No fever",
+   "No chest pain",
+   "No palpitations",
+   "No room-spinning vertigo",
+   "No itchiness"
+  ],
+  "pmh": [
+   "Previous similar episode about 1 year ago, lasted a couple of days and resolved spontaneously"
+  ],
+  "medications": [],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": null,
+   "other": "Does not use cotton wool buds in ears"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible impacted ear wax causing unilateral hearing loss and tinnitus; needs face-to-face ear examination to exclude wax blockage",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   7
+  ],
+  "sex": [
+   7
+  ],
+  "patient.chief_complaint": [
+   10,
+   11,
+   18,
+   19,
+   22
+  ],
+  "patient.hpi.onset": [
+   13
+  ],
+  "patient.hpi.character": [
+   11,
+   17,
+   37
+  ],
+  "patient.hpi.location": [
+   17,
+   19
+  ],
+  "patient.hpi.duration": [
+   13
+  ],
+  "patient.hpi.frequency": [
+   25
+  ],
+  "patient.hpi.severity": [
+   37
+  ],
+  "patient.hpi.triggers": [
+   25
+  ],
+  "patient.hpi.associated": [
+   17,
+   37
+  ],
+  "patient.negatives": [
+   27,
+   28,
+   30,
+   39,
+   40
+  ],
+  "patient.pmh": [
+   15
+  ],
+  "patient.social.other": [
+   33
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation01",
+  "conversation_file": "data/primock57/conversations/day2_consultation01.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

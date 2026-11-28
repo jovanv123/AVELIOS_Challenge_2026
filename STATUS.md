@@ -26,6 +26,22 @@
 - `data/simple_cases.json`: 10 simulated common cases as simple medical-record JSON — angina, pneumonia, GERD, migraine, cystitis, new T2DM, asthma, appendicitis, iron-deficiency anaemia, low back pain.
 - Layers: `patient` → patient model · `exam` / `tests` / `diagnosis` → examiner only.
 
+## Dataset 2 — gold-standard conversations (checked)
+- ✅ PriMock57 — CC BY 4.0, 57 primary-care mock consults (actors), audio + transcripts + notes. Best fit.
+- ✅ ACI-Bench — CC BY 4.0, ~200 role-played visits, text.
+- ✅ MTS-Dialog — CC BY 4.0, 1.7k short dialogue snippets, text.
+- ❓ Fareez 2022 (OSCE respiratory, audio) — paper CC BY, data download not found yet.
+- ❌ MedDialog — copyright belongs to source sites, would need scraping.
+- ❌ NoteChat — LLM-generated, useless as gold standard.
+- ❌ MIMIC — credentialing, no conversations. ❌ YouTube OSCE videos — copyright.
+
+## PriMock57 — done
+- Downloaded all (incl. 1.9 GB audio, separate doctor/patient tracks) to `../external/primock57`.
+- Case cards not published → rebuilt cases from transcript + doctor's note.
+- `data/primock57/conversations/` — 57 merged conversations (~9 min each, timestamped). Gold standard.
+- `data/primock57/primock_cases.json` — 57 cases in simple_cases format, extracted by `gpt-5.4-mini`, with evidence turns.
+- Gotcha: source `presenting_complaint` field is wrong for many → ignored.
+- Many cases repeat with different actors (e.g. gastroenteritis ×6) → same disease, different people.
+
 ## Next
-- Find quality data for Dataset 1 (common presentations).
-- Dataset 2: check MTS-Dialog, ACI-Bench (licence + fit).
+- Spot-check extracted cases.

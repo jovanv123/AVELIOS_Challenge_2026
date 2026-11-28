@@ -1,0 +1,174 @@
+{
+ "case_id": "day5_consultation03",
+ "age": 26,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Anxiety symptoms with insomnia and palpitations",
+  "hpi": {
+   "onset": "About 2 months ago",
+   "character": "Persistent anxiety, nervousness, dread of work, stress, low mood, anhedonia, insomnia, palpitations",
+   "location": null,
+   "radiation": null,
+   "duration": "Symptoms ongoing for months; palpitations last a few minutes to about 10 minutes",
+   "frequency": "Daily, especially mornings and around work",
+   "severity": "Significant; affecting sleep and daily functioning",
+   "triggers": [
+    "Starting new job",
+    "Work stress",
+    "Morning routine/going to work",
+    "Public transport"
+   ],
+   "relief": [],
+   "associated": [
+    "Initial insomnia",
+    "Early waking",
+    "Reduced sleep to 3-4 hours",
+    "Daytime tiredness",
+    "Low energy",
+    "Low mood",
+    "Anhedonia",
+    "Avoiding social activities",
+    "More chocolate than usual",
+    "Palpitations",
+    "Irregular rapid heartbeat",
+    "Chest discomfort with palpitations"
+   ]
+  },
+  "negatives": [
+   "No panic attacks",
+   "Has not missed work",
+   "No suicidal ideation",
+   "No illicit drug use",
+   "No previous similar episode"
+  ],
+  "pmh": [
+   "No past medical history",
+   "No significant past psychiatric history"
+  ],
+  "medications": [],
+  "allergies": [],
+  "family_history": [
+   "Mother with depression"
+  ],
+  "social": {
+   "smoking": "Occasional smoker",
+   "alcohol": "Drinks on Fridays and Saturdays, sometimes overdoes it; occasional alcohol during the week",
+   "drugs": "No illicit drugs",
+   "occupation": "Works in head office for a fashion retailer in a new sector",
+   "living": "Lives with parents",
+   "other": "Supportive family; work-related stress; new job; public transport is stressful; talks to mother about symptoms"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Work related anxiety and insomnia",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   3
+  ],
+  "sex": [
+   3
+  ],
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   11
+  ],
+  "patient.hpi.character": [
+   9,
+   13,
+   15,
+   21,
+   25,
+   29,
+   39,
+   55
+  ],
+  "patient.hpi.duration": [
+   11,
+   23,
+   33
+  ],
+  "patient.hpi.frequency": [
+   9,
+   21,
+   29,
+   55
+  ],
+  "patient.hpi.severity": [
+   9,
+   13,
+   15,
+   39
+  ],
+  "patient.hpi.triggers": [
+   11,
+   13,
+   21,
+   29,
+   51
+  ],
+  "patient.hpi.associated": [
+   15,
+   21,
+   23,
+   25,
+   29,
+   31,
+   33,
+   37,
+   39,
+   43,
+   45,
+   55
+  ],
+  "patient.negatives": [
+   47,
+   49,
+   53,
+   59,
+   69
+  ],
+  "patient.pmh": [
+   53,
+   71
+  ],
+  "patient.family_history": [
+   71
+  ],
+  "patient.social.smoking": [
+   69
+  ],
+  "patient.social.alcohol": [
+   65,
+   67
+  ],
+  "patient.social.drugs": [
+   69
+  ],
+  "patient.social.occupation": [
+   13
+  ],
+  "patient.social.living": [
+   63
+  ],
+  "patient.social.other": [
+   51,
+   71,
+   73,
+   75
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation03",
+  "conversation_file": "data/primock57/conversations/day5_consultation03.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

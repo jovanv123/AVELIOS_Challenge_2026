@@ -1,0 +1,191 @@
+{
+ "case_id": "day4_consultation02",
+ "age": 35,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Headaches with feeling hot, reduced appetite, tingling in both arms, palpitations, and shortness of breath",
+  "hpi": {
+   "onset": "Since starting a new job",
+   "character": "Severe intermittent frontal headaches with nausea, feeling hot, reduced appetite, paresthesias in both arms, palpitations, and intermittent shortness of breath",
+   "location": "Frontal head; tingling in both arms",
+   "radiation": "No radiation",
+   "duration": "Ongoing since job change",
+   "frequency": "At random times, sometimes once daily, mainly at work",
+   "severity": "Severe headaches",
+   "triggers": [
+    "At work",
+    "In meetings",
+    "While on laptop/computer",
+    "Morning elevator commute"
+   ],
+   "relief": [],
+   "associated": [
+    "Nausea",
+    "Reduced appetite",
+    "Unintentional 5 lb weight loss",
+    "Feeling hot",
+    "Palpitations",
+    "Shortness of breath",
+    "Loss of libido"
+   ]
+  },
+  "negatives": [
+   "No prior history of headaches",
+   "No vomiting",
+   "No symptoms in the legs",
+   "No loss of motor or sensory function",
+   "No shortness of breath with exercise",
+   "No smoking",
+   "No recreational drug use",
+   "No cocaine or marijuana use"
+  ],
+  "pmh": [
+   "Thyroid disorder"
+  ],
+  "medications": [
+   "Thyroxine"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Never smoker",
+   "alcohol": "Drinks wine once weekly, a couple of glasses",
+   "drugs": "Denies recreational drug use",
+   "occupation": "Lawyer",
+   "living": null,
+   "other": "High-stress law firm job; works in London; spends time in meetings and at a computer"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Hyperthyroidism",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   7
+  ],
+  "sex": [
+   5,
+   7
+  ],
+  "patient.chief_complaint": [
+   12,
+   13,
+   17,
+   87,
+   97
+  ],
+  "patient.hpi.onset": [
+   43,
+   99
+  ],
+  "patient.hpi.character": [
+   13,
+   17,
+   31,
+   33,
+   87,
+   97
+  ],
+  "patient.hpi.location": [
+   26,
+   31,
+   79
+  ],
+  "patient.hpi.radiation": [
+   31,
+   79
+  ],
+  "patient.hpi.duration": [
+   43,
+   99
+  ],
+  "patient.hpi.frequency": [
+   19,
+   21,
+   49,
+   55,
+   97
+  ],
+  "patient.hpi.severity": [
+   12,
+   13
+  ],
+  "patient.hpi.triggers": [
+   15,
+   23,
+   25,
+   49,
+   55,
+   97
+  ],
+  "patient.hpi.associated": [
+   13,
+   17,
+   33,
+   67,
+   69,
+   87,
+   91,
+   97
+  ],
+  "patient.negatives": [
+   37,
+   39,
+   71,
+   73,
+   75,
+   81,
+   93,
+   111,
+   113,
+   115
+  ],
+  "patient.pmh": [
+   101
+  ],
+  "patient.medications": [
+   103
+  ],
+  "patient.allergies": [
+   117
+  ],
+  "patient.social.smoking": [
+   111
+  ],
+  "patient.social.alcohol": [
+   107,
+   109
+  ],
+  "patient.social.drugs": [
+   112,
+   113,
+   115
+  ],
+  "patient.social.occupation": [
+   45
+  ],
+  "patient.social.other": [
+   46,
+   47,
+   51,
+   53,
+   63
+  ],
+  "diagnosis": [
+   101,
+   103,
+   126
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation02",
+  "conversation_file": "data/primock57/conversations/day4_consultation02.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

@@ -1,0 +1,740 @@
+{
+ "consultation_id": "day4_consultation06",
+ "presenting_complaint": "my chest hurts and it's been hard to breathe",
+ "doctor_note": "Name and DOB confirmed\nPC: presenting with headache - significant \nSx. started this morning\nAssociated symptoms - dizzy / blurry vision - sudden onset headache - severity score - 6/10\nNew headache\nHeadache over left side of head \nVision blurry - funny lines\nHas tried paracetamol 3 hours ago- no improvement\nStill having visual problems - some improvement\nLooking at screens making sx. Worse\nWhen moving sx. Worse\nHas felt nauseous - and vomited x2\nNo neurological symptoms\n\nUnlikely to be pregnant\n\nWorried re: brain cancer or a stroke - wondering if needs to go to a&e\n\nPmh: renal stones\n\nDhx: nil regular,\nNKDA\n\nFhx: mother - migraines, Hypothyroidism\n\nVideo assessment - appeared well - in a brightly lit environment - does not appear photophobic\n\nPlan - 1) ibuprofen + sugary drink + anti sickness to try until appointment\nLikely migraine however need to consider more serious differentials\nFor review face to face as 1st onset of headache - to be seen today at earliest - earliest appointment available - will need neurological assessment - also to assess for neck stiffness and fever and rash \n",
+ "audio": {
+  "doctor": "audio/day4_consultation06_doctor.wav",
+  "patient": "audio/day4_consultation06_patient.wav"
+ },
+ "duration_s": 604.97,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Ah. Hello.",
+   "t_start": 0.0,
+   "t_end": 4.24,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 7.95,
+   "t_end": 8.78,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, uh, my name is Doctor Kumar. I'm one of the GPs here. Can I just get you to confirm your name and date of birth for me, please?",
+   "t_start": 8.92,
+   "t_end": 17.44,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, I'm Maria.",
+   "t_start": 18.33,
+   "t_end": 20.12,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 19.44,
+   "t_end": 20.28,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 21.19,
+   "t_end": 21.76,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Date of birth?",
+   "t_start": 22.35,
+   "t_end": 23.27,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 24.69,
+   "t_end": 25.39,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your date of birth?",
+   "t_start": 24.77,
+   "t_end": 26.78,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, twenty second uh, of March, of um, ninety.",
+   "t_start": 27.4,
+   "t_end": 33.38,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Again, how can I help today?",
+   "t_start": 27.53,
+   "t_end": 35.03,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so, I'm having like a really, really strong headache. I don't know what is happening. I'm, quite concerned. So, it started in the morning. Um, I feel like um, uh, dizzy. Uh, my vision is a little bit blurred. Um, like, it's, it's really painful, and I'm getting really concerned. Especially because I'm having like these, uh, changes in the vision.",
+   "t_start": 36.44,
+   "t_end": 62.64,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, it started this morning, was it a sudden onset headache, did it come on suddenly?",
+   "t_start": 64.07,
+   "t_end": 69.41,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, yeah.",
+   "t_start": 69.76,
+   "t_end": 70.99,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And did it come on really bad or did it start off, uh, like a slight headache and build up to a, a severe headache?",
+   "t_start": 71.22,
+   "t_end": 79.31,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it came like, kind of suddenly.",
+   "t_start": 79.73,
+   "t_end": 82.64,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "And if , if ten is the worst pain you've ever felt in your life, how bad would you say the pain was between one and ten?",
+   "t_start": 83.79,
+   "t_end": 89.96,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, I had the kidney stone, so let's say that that's ten. Um, I have now, , maybe five, well, six, six probably.",
+   "t_start": 90.91,
+   "t_end": 102.04,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's not ten. Great!",
+   "t_start": 101.97,
+   "t_end": 103.27,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "But, it's more about me being really concerned, because this is very weird.",
+   "t_start": 102.8,
+   "t_end": 106.93,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. No, that's fine. Have you ever had a headache before?",
+   "t_start": 108.41,
+   "t_end": 111.31,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 113.74,
+   "t_end": 114.51,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you ever had a headache like this in the past?",
+   "t_start": 114.22,
+   "t_end": 117.46,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well not, really.",
+   "t_start": 118.71,
+   "t_end": 121.65,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, it's a first .",
+   "t_start": 122.09,
+   "t_end": 123.99,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Like this, I, yeah, like this, no, definitely. It's something new.",
+   "t_start": 122.74,
+   "t_end": 127.92,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. If you had to say where uh, uh, across the head, uh, the headache is, is it across the front, around the back?",
+   "t_start": 128.06,
+   "t_end": 135.2,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "It's in uh, one side, uh, the left side, only.",
+   "t_start": 136.54,
+   "t_end": 140.76,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "And tell me what visual problems are you getting?",
+   "t_start": 140.91,
+   "t_end": 143.78,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "My vision is quite blurred. Um, it, it's, it's really weird, like some zigzag lines.",
+   "t_start": 144.56,
+   "t_end": 151.6,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 151.56,
+   "t_end": 152.27,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Kind of. I don't know how to describe it properly.",
+   "t_start": 152.1,
+   "t_end": 155.25,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, um, have you tried any painkillers for this already?",
+   "t_start": 155.3,
+   "t_end": 159.2,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I tried Paracetemol, but uh, didn't work. To be honest, I feel exactly the same.",
+   "t_start": 159.98,
+   "t_end": 165.44,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, OK. Um, what time did you take the paracetamol? How long ago was it you'd taken it?",
+   "t_start": 165.62,
+   "t_end": 172.1,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well, uh, the headache started like four year, four hours ago. So, I would say like, maybe three hours ago, because I couldn't stand it.",
+   "t_start": 172.77,
+   "t_end": 181.49,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and your visual problem is still ongoing now?",
+   "t_start": 181.51,
+   "t_end": 185.76,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, yeah. I feel a little bit, a little bit better. , I cannot stand screens. Um, but, yeah, definitely. And, when I move, like the thing is that if I, if I leave bed, I start to feel like, even worse if I move. So, I just want to have my hay, my head like really, uh, not moving.",
+   "t_start": 187.4,
+   "t_end": 207.82,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, Um, so, what about, , have you felt sort of nauseous or like you want to vomit?",
+   "t_start": 207.82,
+   "t_end": 214.03,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yeah. Ohh, I forgot to mention, definitely, I vomit twice. Actually, as soon as the, the headache started, I also vomited. So, initially, I thought it was something that I ate, but then the headache started to be really bad, and I still feel nausea.",
+   "t_start": 214.9,
+   "t_end": 229.97,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Still feel.",
+   "t_start": 229.95,
+   "t_end": 230.66,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "To be honest, I'm about to vomit, very soon, I think.",
+   "t_start": 229.97,
+   "t_end": 233.53,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right. OK. You've mentioned, in the past, you've had kidney stones, any other medical problems?",
+   "t_start": 233.4,
+   "t_end": 238.98,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 240.34,
+   "t_end": 241.18,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, you've mentioned that in the past, you've had kidney stones. Have you had any other medical problems in the past?",
+   "t_start": 241.18,
+   "t_end": 247.73,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. Uh, so, uh, uh, not actually. Uh, my mother has migraines. I'm not sure if that's relevant? And uh, also, I have hypothyroidism in the family. So, it might be. I don't know, uh, I've, I don't know.",
+   "t_start": 245.39,
+   "t_end": 264.79,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": ", what else do you have in the family?",
+   "t_start": 264.68,
+   "t_end": 266.64,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "I think we are losing connection. Sorry, I, I think we lost connection.",
+   "t_start": 269.16,
+   "t_end": 273.57,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh, can you still hear me? Ohh, it's gone. You can hear me. Um, you said, you mentioned your mother has migraines. What else do you have in the family?",
+   "t_start": 274.94,
+   "t_end": 282.66,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah, yeah. Hypothyroidism.",
+   "t_start": 276.79,
+   "t_end": 284.1,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hyperthyroid",
+   "t_start": 284.21,
+   "t_end": 285.22,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": ". She also has Hypothyroidism.",
+   "t_start": 284.58,
+   "t_end": 287.18,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Bye. OK. Um, and no other relevant family history?",
+   "t_start": 287.23,
+   "t_end": 292.52,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, not that I'm aware.",
+   "t_start": 292.98,
+   "t_end": 295.43,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "And do you take any regular medications?",
+   "t_start": 295.44,
+   "t_end": 298.23,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 299.15,
+   "t_end": 300.92,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you allergic to any medications?",
+   "t_start": 301.4,
+   "t_end": 303.63,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Not that I'm aware, uh. Yeah, not that I'm aware.",
+   "t_start": 304.28,
+   "t_end": 307.86,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is there any chance you could be pregnant?",
+   "t_start": 307.95,
+   "t_end": 310.17,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I really doubt it.",
+   "t_start": 311.15,
+   "t_end": 313.12,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "Fine. And so, you're not allergic to any medications. Fine from. And what, what were you thinking might be going on? I know you seemed quite worried about it. Was there anything in particular you were worried about?",
+   "t_start": 314.99,
+   "t_end": 326.08,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, I'm a little bit hypochondriac. So, I feel that this can be some kind of brain tumour, tumour or something? Because, I'm like this is, , really, the pain is so horrible that, or maybe a stroke. I don't know, it's, it's just like you know, you hear so many stories. That, you definitely start wonder, if i should go to A and E urgently, because , I might really have something serious.",
+   "t_start": 327.15,
+   "t_end": 349.6,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, fine. Um, now just, uh, another, uh, question, have you noticed any weakness in your arms or legs, anything like that?",
+   "t_start": 349.36,
+   "t_end": 358.96,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no , no, no.",
+   "t_start": 360.12,
+   "t_end": 362.24,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, and when you're walking, you're able to walk fine in a straight line or is your, your uh walk, are you walking a bit funny?",
+   "t_start": 362.09,
+   "t_end": 369.16,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not really.",
+   "t_start": 369.33,
+   "t_end": 370.93,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 371.18,
+   "t_end": 371.97,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "It's really about the head. That's why I find it very weird.",
+   "t_start": 372.39,
+   "t_end": 375.63,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, just, just to clarify what, what you said . This morning, uh, you woke up and then later on in the, in the morning, about four hours ago, you've developed a headache? Um, <INAUDIBLE_SPEECH/> on the left side of the head?",
+   "t_start": 375.41,
+   "t_end": 387.82,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Yeah.",
+   "t_start": 385.07,
+   "t_end": 388.79,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Left side of the head, is it behind the eye?",
+   "t_start": 388.56,
+   "t_end": 391.24,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Exactly. Sorry?",
+   "t_start": 389.46,
+   "t_end": 393.08,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is it behind the eye? Is that where the pain is?",
+   "t_start": 392.85,
+   "t_end": 395.79,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, no it's, ugh, I don't know how to describe it. But it's, just like, <INAUDIBLE_SPEECH/>, kind of.",
+   "t_start": 396.25,
+   "t_end": 405.46,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, you've <INAUDIBLE_SPEECH/>. OK. That's fine. You've noticed that your vision is blurry, there's funny lines, you feel a bit nauseous, you vomited twice. Um, and, uh, you feeling dizzy as well, but your, you've got no neurological symptoms. You're walking fine.",
+   "t_start": 402.56,
+   "t_end": 421.46,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 415.12,
+   "t_end": 415.99,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and, and you've taken paracetamol and it hasn't helped. Is that all? OK.",
+   "t_start": 421.46,
+   "t_end": 426.33,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 424.69,
+   "t_end": 425.52,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, it sounds like what you're suffering from is what's known as a migraine. Is that something you've heard of before?",
+   "t_start": 426.33,
+   "t_end": 432.68,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Uh. Uh, no, it's the first time.",
+   "t_start": 426.63,
+   "t_end": 435.96,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 435.98,
+   "t_end": 436.91,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "But, to be honest, I'm very familiar with the disease, because my mother has it, so. Uh, well, but I never had it, and I thought that the onset of migraine will be, you know, in much, uh, early ages. So, that's why I'm not sure, if migraine makes sense. .",
+   "t_start": 436.39,
+   "t_end": 452.78,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, um, usually with, with migraines they can present at different times in people's lives, so, sometimes they can present as a child, sometimes they can present when they're older. Um, and sometimes they can present, you know, even postmenopausally. So, there's different, there's different ways you can get migraines. Uh, and the reason why this sounds like migraines is because it's on one side of the head. typical of a migraine, you've got blurry vision, again which is very typical, with the nausea and vomiting, that's also typical of a migraine.",
+   "t_start": 451.82,
+   "t_end": 482.58,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 474.95,
+   "t_end": 475.77,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Now, um, uh, obviously, if the headache is really severe, and I'll suggest some medications you can try, if that doesn't work, we would want to see you, um, as soon as possible, to do like a full neurological exam as well. <INAUDIBLE_SPEECH/> to make sure that, you know, there's, you know, when we do a more specific examination that, um, everything all seems fine.",
+   "t_start": 482.58,
+   "t_end": 502.46,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, that's great.",
+   "t_start": 495.22,
+   "t_end": 496.61,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, I I would recommend in the time between now and when we can see you, uh, if you take some medications, maybe something like ibuprofen?",
+   "t_start": 502.46,
+   "t_end": 510.72,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah. OK. So, and, uh, you're, you're saying that if this is a migraine, and if I try that medication. This should go away, kind of, today?",
+   "t_start": 504.33,
+   "t_end": 520.03,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, yes, a migraine, yeah, no, you know, even sooner than that, we can look at maybe half an hour to forty minutes, depending on what your response to it is, for some people, Uh, whatever medications they take the migraine doesn't improve, um, and they can last from anywhere from four hours to seventy two hours, migraines can last. Um, but .",
+   "t_start": 519.97,
+   "t_end": 538.67,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Ugh. OK. That doesn't sound good.",
+   "t_start": 538.1,
+   "t_end": 541.0,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> No. So, what, there's lots of medication treatments so, there's, it can be ibuprofen with an anti-sickness, um, so and , which you can get from the pharmacy. Um, and you also to drink, uh, sugary and carbonated drinks, something like Coke.",
+   "t_start": 539.4,
+   "t_end": 555.24,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 555.6,
+   "t_end": 556.48,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "For the three of them is, uh, is a good sort of cocktail to start them, then we can go up the treatment ladder, you can get specific migraine relief medication. And that should be something to try between now and when we see you to do the, um, to do the assessment.",
+   "t_start": 556.2,
+   "t_end": 569.5,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK. Sounds.",
+   "t_start": 564.63,
+   "t_end": 571.29,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> assessment to where we can see you today at some point.",
+   "t_start": 570.45,
+   "t_end": 574.19,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 574.53,
+   "t_end": 575.42,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, but however, if you do take these medications and, you know, by the time your appointment time comes in and you feel much better in yourself, you can cancel it, um, you can give us a call and cancel it.",
+   "t_start": 575.48,
+   "t_end": 584.94,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, sounds good, yeah. Sounds, sounds a good plan.",
+   "t_start": 585.18,
+   "t_end": 588.73,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, any, any questions for me?",
+   "t_start": 586.68,
+   "t_end": 590.38,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, thank you very much. You were very helpful.",
+   "t_start": 590.5,
+   "t_end": 593.66,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right. OK. Um, any, any further problems between now and your appointment, please do let us know.",
+   "t_start": 593.49,
+   "t_end": 598.43,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, yeah. Thank you very much.",
+   "t_start": 599.3,
+   "t_end": 601.5,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Bye.",
+   "t_start": 601.32,
+   "t_end": 602.32,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Should I disconnect?",
+   "t_start": 602.46,
+   "t_end": 604.97,
+   "turn": 103
+  }
+ ]
+}

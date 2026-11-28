@@ -1,0 +1,684 @@
+{
+ "consultation_id": "day4_consultation09",
+ "presenting_complaint": "I have pain in my jaw",
+ "doctor_note": "Confirmed name\nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \nConfirmed name \nDOB\n\nTight chest. \n3 hours\nSlight SOB\nSlight wheezy. \nSlight cough. \nSlight cold last week. Still symotoms of cold and cough has stayed. \nNon productive. \nCough - worse at night. \n\n-\tWhen young - asthma exacerbation aged 16yrs. \n\nPMHx - Asthma. \nHayfever \nDust allergy. \n\nMedications \nVentolin - \nClenil modulate - \n\nNKDA\n\nFhx - Mother - Excema. \nFather Asthma\n\nICE - Inhalers \n\nImp- Asthma exacerbation. \n\nPlan \nFurther salbutamol, Clinil \nWith spacer. \nRead label - S/e warned. \n\nPred - 40mg 5 days. \nS/e warned mood changes, hyperglycemia, nausea, \n\nSafety netted - If worsening SOB or concerns seek further medical attention. \n",
+ "audio": {
+  "doctor": "audio/day4_consultation09_doctor.wav",
+  "patient": "audio/day4_consultation09_patient.wav"
+ },
+ "duration_s": 627.76,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 0.0,
+   "t_end": 0.54,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh hello. Hi, how you doing? Uh, my name's Joe. I'm one of the doctors here at Babylon. Can I just confirm your name please?",
+   "t_start": 1.1,
+   "t_end": 9.96,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 2.64,
+   "t_end": 3.32,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. Brian .",
+   "t_start": 9.96,
+   "t_end": 12.97,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, sure. My name's Daniel .",
+   "t_start": 10.22,
+   "t_end": 12.64,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi Daniel. And your date of birth? <INAUDIBLE_SPEECH/>.",
+   "t_start": 12.97,
+   "t_end": 17.3,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. May . Nineteen ninety two.",
+   "t_start": 15.81,
+   "t_end": 18.68,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ninety two. OK, Daniel. And uh, are you in a, a comfortable and confidential place to talk?",
+   "t_start": 18.71,
+   "t_end": 25.31,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Totally.",
+   "t_start": 25.7,
+   "t_end": 26.67,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": ", happy to go ahead. Great. How can I help?",
+   "t_start": 26.52,
+   "t_end": 29.41,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, I just, my chest has been feeling really tight.",
+   "t_start": 30.12,
+   "t_end": 33.83,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how long has this been going on for Daniel?",
+   "t_start": 35.1,
+   "t_end": 38.23,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, for about. Three hours now.",
+   "t_start": 38.62,
+   "t_end": 41.58,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, so, tight chest, three hours. Um, and, so you're born in ninety two, so that makes you twenty six? Um, and, you are, uh. Any shortness of breath at all, with that?",
+   "t_start": 42.84,
+   "t_end": 59.08,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "Twenty six, yeah. Yeah, like a little bit, um. Yeah, a little bit short of breath, not too bad.",
+   "t_start": 52.64,
+   "t_end": 66.07,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, any cough? Wheeze?",
+   "t_start": 66.41,
+   "t_end": 68.63,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I'm feeling a bit wheezy, as well. Kind of cough , coughing, yeah.",
+   "t_start": 69.76,
+   "t_end": 74.54,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "Slight cough, yeah. , sore throat? Runny nose? Sore ears?",
+   "t_start": 74.47,
+   "t_end": 79.46,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. You know I had a cold last week, and, it's not as bad as it was, but yeah, I had a sore throat, I had a runny nose. Uh, just feeling under the weather.",
+   "t_start": 76.28,
+   "t_end": 87.17,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm. Are you feeling better now, other than the tight chest?",
+   "t_start": 87.19,
+   "t_end": 90.94,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "I mean I feel worse, but the runny nose isn't as bad any more. <INAUDIBLE_SPEECH/>.",
+   "t_start": 91.02,
+   "t_end": 96.4,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. OK, OK, but you now, now you've got this, this um. So you've still got, still got uh, symptoms of a cold, essentially?",
+   "t_start": 95.59,
+   "t_end": 102.83,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, but the cough's kind of stuck around.",
+   "t_start": 102.86,
+   "t_end": 104.72,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, ooh, yeah, OK. And are you coughing up anything?",
+   "t_start": 105.11,
+   "t_end": 111.63,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 112.24,
+   "t_end": 113.07,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, um, do you have any other medical problems, like asthma?",
+   "t_start": 114.97,
+   "t_end": 119.43,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, I have asthma, I've had it for a while now, um. And then I have like, a hayfever, you know, and some allergies just to dust, stuff like that.",
+   "t_start": 119.85,
+   "t_end": 129.91,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>, OK. You have any, inhalers? Or any, any medications?",
+   "t_start": 128.53,
+   "t_end": 135.89,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, so, uh, you know the um, uh, Ventolin. It's called uh, Salbutamol.",
+   "t_start": 136.82,
+   "t_end": 143.05,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah.",
+   "t_start": 143.35,
+   "t_end": 144.32,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "I got that one, and then I have a steroid, a Clenil, Clenil inhaler.",
+   "t_start": 144.39,
+   "t_end": 148.87,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "Clenil, Clenil Modulite, yeah, OK.",
+   "t_start": 149.03,
+   "t_end": 151.66,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah.",
+   "t_start": 151.05,
+   "t_end": 152.24,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "And um, uh, have you been using Clenil and the Ventolin? And how often have you been using them?",
+   "t_start": 152.5,
+   "t_end": 159.73,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well to be honest, I was away at uni last week, and I forgot to bring it with me, so I haven't really in the past week. Uh.",
+   "t_start": 159.68,
+   "t_end": 169.37,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "Both of them?",
+   "t_start": 168.2,
+   "t_end": 169.8,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Because , because um, sorry, they ran out and I, I forgot to, go and grab the next one.",
+   "t_start": 170.97,
+   "t_end": 175.06,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, sure.",
+   "t_start": 174.79,
+   "t_end": 176.2,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "About a week ago. Yeah.",
+   "t_start": 175.76,
+   "t_end": 177.74,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. All right, all right. So, so, so you've, you haven't got any Clenil, or any Ventolin at the moment?",
+   "t_start": 177.09,
+   "t_end": 183.02,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Not with me right now, no, I ran out.",
+   "t_start": 183.38,
+   "t_end": 185.51,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. All right. Um, and , any drug allergies, that you know of?",
+   "t_start": 185.53,
+   "t_end": 191.96,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, not allergic to anything. Just like, just the, dust and stuff, but nothing, no drugs.",
+   "t_start": 192.22,
+   "t_end": 198.73,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. Now, uh, do you, anyone in your family have any medical problems, that you know of?",
+   "t_start": 198.78,
+   "t_end": 205.16,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, my mum has eczema, and my dad has asthma. , ohh, when I was young, I also had eczema. And I had a milk protein allergy, when I was young too.",
+   "t_start": 205.2,
+   "t_end": 216.23,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hmm. OK. Um. Right. So, just uh, , do you have any other, sort of concerns? Or ideas about what might be going on? Or, um, hopes for this consultation?",
+   "t_start": 216.35,
+   "t_end": 232.47,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Not really, like I feel like asthma's probably a part of it, and, probably getting my, inhalers would be helpful Um. It's just kinda scary, 'cause I haven't had, a time like this where I've been so, tight, uh, in a long time.",
+   "t_start": 232.06,
+   "t_end": 250.75,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, absolutely, I can, I can imagine. Um, well, it certainly sounds like uh, you've, you've had this cold, so you've got wheezy with a cough. Um, and it's non-productive cough, and you're short of breath. Uh, is the cough worse at night-time?",
+   "t_start": 251.22,
+   "t_end": 267.64,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "I mean, it gets a little bit worse at night but, basically, just pretty consistent, and it hasn't gone away.",
+   "t_start": 268.82,
+   "t_end": 274.36,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. OK. And you've got this tight, tight chest. But you, you wouldn't say you've got chest pains? It's more of a tight chest, is it?",
+   "t_start": 273.07,
+   "t_end": 282.18,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "No, not really pain, it's more like, tight. It just feels like sometimes, I can't get a full breath in, you know.",
+   "t_start": 281.88,
+   "t_end": 289.07,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, sure. Um, OK. Well, I, I would quite like to, uh, certainly get you some, uh, Ventolin, Clenil Modulite. Have you had asthma exacerbations in the past?",
+   "t_start": 289.1,
+   "t_end": 302.07,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Not in a long time. When I was young, a little bit, more like, back in high school. Um, but, I've been pretty good at taking my , my inhalers, so, not, not so much any more.",
+   "t_start": 302.44,
+   "t_end": 313.76,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Have you ever been to hospital, uh, as an inpatient? As in, you know, stayed in there overnight, for asthma?",
+   "t_start": 308.62,
+   "t_end": 319.45,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, when I was in high school, I had to have a tube put down my throat.",
+   "t_start": 319.64,
+   "t_end": 322.98,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh, OK. So you, so, so you, uh, you , you went to hospital, and had a, a, . So you stayed in hospital for a few days did you, with an asthma exacerbation?",
+   "t_start": 323.13,
+   "t_end": 334.85,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah I did, yeah.",
+   "t_start": 334.81,
+   "t_end": 335.86,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, but currently you're just on Ventolin and Clenil? And you haven't got any of those steroids, uh, those inhalers at the moment?",
+   "t_start": 335.77,
+   "t_end": 341.53,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I'm doing pretty good, I'm doing pretty good, just on the Clenil, and the Salbutamol.",
+   "t_start": 341.88,
+   "t_end": 345.81,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. When, sorry, how old were you when you had that severe asthma exacerbation?",
+   "t_start": 345.68,
+   "t_end": 350.9,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think I was like seventeen. Sixteen maybe.",
+   "t_start": 351.1,
+   "t_end": 355.99,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. OK. Um. Just to quantify how short of breath you are, um, I don't suppose you've got a peak flow with you? No, you won't have will you.",
+   "t_start": 356.38,
+   "t_end": 369.84,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no.",
+   "t_start": 369.46,
+   "t_end": 370.63,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, are you able to, uh, like walk up, flights of stairs OK? Walk on the flat OK, without getting to short of breath? Or um, are you short of breath at rest?",
+   "t_start": 369.84,
+   "t_end": 381.42,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I'm definitely not short of breath at rest, like, except for that feeling I was describing. It does when I'm walking up stairs, I do feel like, I have a little bit, more short of breath than I would normally be.",
+   "t_start": 381.96,
+   "t_end": 392.46,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. Yeah. OK, but you're not short of breath at rest at the moment?",
+   "t_start": 392.56,
+   "t_end": 396.78,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, no I'm not.",
+   "t_start": 396.57,
+   "t_end": 397.92,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine. So, what, what I think, um, and just to, just to go over, . Is there anything you had hoped about getting other than the uh, a, prescription for your inhalers? Was there anything else you'd hoped about getting from this?",
+   "t_start": 397.84,
+   "t_end": 410.4,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "Well I just wanna know that I'm OK, to just like keep. I just don't wanna have to get, um, that, that intubation again.",
+   "t_start": 409.95,
+   "t_end": 417.38,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure, yeah, no, absolutely. Well, I'm really glad you have talked to me today. I think what we can do is, is give you a prescription for, uh, some more of the inhalers. We can get that to you, within the hour, I would hope.",
+   "t_start": 417.39,
+   "t_end": 430.63,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, <INAUDIBLE_SPEECH/>.",
+   "t_start": 418.42,
+   "t_end": 420.69,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and, uh, I think, what, the other thing I'd like to do is just give you a, dose of steroids. So this is, these are tablets which, um, you can take for five days. Uh, two tablets in the morning. And, uh, that should just dampen down your asthmatic response, OK.",
+   "t_start": 430.63,
+   "t_end": 449.14,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 448.93,
+   "t_end": 449.54,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, now there are some side effects to the steroids. Which I should really tell you about, but please read the label, that's associated with. Don't be too worried about the side effects. They're , most, you know , most of the time the steroids are, very well tolerated. And, uh, you . Have you had them in the past, do you know of?",
+   "t_start": 449.14,
+   "t_end": 468.5,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry, sorry, you were cutting in and out a little bit there. What were you saying?",
+   "t_start": 468.97,
+   "t_end": 472.24,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. Have you had steroids in the past?",
+   "t_start": 471.28,
+   "t_end": 474.05,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I can't remember, probably. I think so.",
+   "t_start": 474.71,
+   "t_end": 479.09,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "Probably, yeah I would <INAUDIBLE_SPEECH/> too. So, um, they, they can come, they can make you, your mood change, can be slightly low or too, slightly high. Can give you, a high blood sugar, um, and, uh, their. Uh, <INAUDIBLE_SPEECH/>, they can also cause rash, nausea, um, headaches, but, mostly is well-tolerated, and it should help your asthma an awful lot. Um, uh, what I'd like to do is, is send you these, the, some prescriptions for your, uh, inhalers, , ongoing. So you, um, you can, once you get better from this asthma attack, you can, you can, use the Clenil Modulite in the morning, with Ventolin as a PRN. , so, a Ventolin when you need to, um, when you're getting wheezy.",
+   "t_start": 477.6,
+   "t_end": 523.51,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK.",
+   "t_start": 500.94,
+   "t_end": 523.24,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "If you should start to use the Ventolin more than, uh, every three hours. Uh, at, at anytime, it's a good idea to seek medical attention. So, um, see a doctor, um, in some capacity.",
+   "t_start": 523.51,
+   "t_end": 538.3,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 536.51,
+   "t_end": 537.01,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, and, the other thing I'd like to send you is a spacer, which would allow the medication to actually, go into your lungs better. Have you, do you know what a spacer is? Have you used one before?",
+   "t_start": 538.3,
+   "t_end": 549.57,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, I, somebody told me how to use one a while ago. I don't, I don't really use it, to be honest, but.",
+   "t_start": 549.85,
+   "t_end": 555.53,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you got one?",
+   "t_start": 555.76,
+   "t_end": 557.03,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "I think I do, I have one somewhere.",
+   "t_start": 558.31,
+   "t_end": 560.18,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. All right. Well, um, I'll send you another one, and it has some instructions about how to use it, but essentially, uh, couple of puffs to prime it, inside, breathing in and out, um, uh, for five or , five or ten breaths.",
+   "t_start": 560.18,
+   "t_end": 574.61,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 575.59,
+   "t_end": 576.25,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, yeah. So. Uh, was there anything else that was on your mind? Or you're concerned about at this stage?",
+   "t_start": 576.24,
+   "t_end": 584.86,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": ", I think you got me covered.",
+   "t_start": 584.83,
+   "t_end": 586.6,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, and uh, I might give you some time off work as well. You can self-certify first seven days, but uh, I think I would advise you just to, rest a little bit until you're feeling a bit better, if you're OK with that. All right?",
+   "t_start": 587.02,
+   "t_end": 604.14,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, <INAUDIBLE_SPEECH/>. All righty. Well, thank you very much.",
+   "t_start": 601.6,
+   "t_end": 607.56,
+   "turn": 90
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. No worries. Any deterioration in your symptoms, like worsening shortness of breath. Um, or just generally concerning symptoms, uh, pain in your chest tightness, uh, feeling light-headed. Uh, then, seek further medical attention anytime please. OK?",
+   "t_start": 606.21,
+   "t_end": 622.57,
+   "turn": 91
+  },
+  {
+   "speaker": "patient",
+   "text": "All right, sounds good.",
+   "t_start": 622.84,
+   "t_end": 623.92,
+   "turn": 92
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Thank you.",
+   "t_start": 624.32,
+   "t_end": 625.86,
+   "turn": 93
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, thank you. Bye bye.",
+   "t_start": 625.79,
+   "t_end": 626.98,
+   "turn": 94
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye bye.",
+   "t_start": 627.19,
+   "t_end": 627.76,
+   "turn": 95
+  }
+ ]
+}

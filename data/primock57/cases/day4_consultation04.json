@@ -1,0 +1,138 @@
+{
+ "case_id": "day4_consultation04",
+ "age": 40,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Wheezing and shortness of breath",
+  "hpi": {
+   "onset": "About 2 days ago, after cleaning the house and exposure to dust",
+   "character": "Wheezing with shortness of breath",
+   "location": null,
+   "radiation": null,
+   "duration": "Persistent over 2 days",
+   "frequency": null,
+   "severity": "Sometimes unable to complete sentences",
+   "triggers": [
+    "Cleaning the house",
+    "Dust exposure",
+    "Worse at night",
+    "Long periods of running"
+   ],
+   "relief": [],
+   "associated": [
+    "Problems speaking in full sentences",
+    "History of childhood asthma",
+    "History of hay fever"
+   ]
+  },
+  "negatives": [
+   "No chest pain",
+   "No dizziness",
+   "No nausea",
+   "No vomiting",
+   "No problems eating and drinking",
+   "No known allergies",
+   "No regular medications"
+  ],
+  "pmh": [
+   "Childhood asthma",
+   "Hay fever"
+  ],
+  "medications": [
+   "Asthma inhaler",
+   "Past steroid treatment for asthma"
+  ],
+  "allergies": [
+   "No known allergies"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": null,
+   "other": "Cleaning house exposed her to dust; lives close to a doctor's surgery"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   7
+  ],
+  "sex": [
+   7
+  ],
+  "patient.chief_complaint": [
+   3,
+   10,
+   11
+  ],
+  "patient.hpi.onset": [
+   13,
+   14,
+   15,
+   17
+  ],
+  "patient.hpi.character": [
+   3,
+   10,
+   11,
+   23
+  ],
+  "patient.hpi.duration": [
+   13,
+   15
+  ],
+  "patient.hpi.severity": [
+   25,
+   27
+  ],
+  "patient.hpi.triggers": [
+   13,
+   15,
+   17,
+   19,
+   39
+  ],
+  "patient.hpi.associated": [
+   25,
+   35,
+   39
+  ],
+  "patient.negatives": [
+   21,
+   29,
+   31,
+   33,
+   47
+  ],
+  "patient.pmh": [
+   35
+  ],
+  "patient.medications": [
+   39,
+   41,
+   69
+  ],
+  "patient.allergies": [
+   47
+  ],
+  "patient.social.other": [
+   51
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation04",
+  "conversation_file": "data/primock57/conversations/day4_consultation04.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

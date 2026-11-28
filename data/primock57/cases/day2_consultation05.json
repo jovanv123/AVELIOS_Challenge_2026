@@ -1,0 +1,164 @@
+{
+ "case_id": "day2_consultation05",
+ "age": 32,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Episodes of right hand numbness and pins and needles with transient right arm/leg weakness and gait disturbance",
+  "hpi": {
+   "onset": "About 1.5 to 2 months ago",
+   "character": "Intermittent episodes of right hand numbness and pins and needles with transient weakness affecting the right arm and right leg, associated with gait disturbance",
+   "location": "Right hand, right arm, right leg",
+   "radiation": null,
+   "duration": "Episodes last a few days",
+   "frequency": "Initially about once a week or once a month, now a couple of times a day",
+   "severity": null,
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Fatigue",
+    "Weakness",
+    "Nausea",
+    "Reduced grip strength",
+    "Difficulty drinking coffee",
+    "Slightly altered gait",
+    "Throat sensation during episodes"
+   ]
+  },
+  "negatives": [
+   "No symptoms currently",
+   "No dysphasia",
+   "No persistent gait abnormality outside episodes",
+   "No known prior TIA or stroke",
+   "No visual symptoms",
+   "No difficulty speaking",
+   "No current dysphagia",
+   "No other illnesses"
+  ],
+  "pmh": [],
+  "medications": [
+   "Aspirin 75 mg daily"
+  ],
+  "allergies": [
+   "Penicillin"
+  ],
+  "family_history": [
+   "Father had carotid operation for stroke prevention"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Medical doctor, plastic surgeon",
+   "living": "Lives with wife",
+   "other": "Has had normal blood tests for diabetes, blood pressure, and cholesterol checked previously; started aspirin on own accord because of family history"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Transient ischemic attacks (TIAs)",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   3,
+   5
+  ],
+  "sex": [
+   3,
+   5
+  ],
+  "patient.chief_complaint": [
+   13,
+   17,
+   21,
+   27,
+   29,
+   37,
+   41,
+   43
+  ],
+  "patient.hpi.onset": [
+   13,
+   30,
+   43
+  ],
+  "patient.hpi.character": [
+   17,
+   19,
+   21,
+   27,
+   37,
+   45
+  ],
+  "patient.hpi.location": [
+   21,
+   27,
+   37
+  ],
+  "patient.hpi.duration": [
+   27,
+   29,
+   43
+  ],
+  "patient.hpi.frequency": [
+   41
+  ],
+  "patient.hpi.associated": [
+   15,
+   27,
+   29,
+   33,
+   37,
+   45,
+   51
+  ],
+  "patient.negatives": [
+   39,
+   49,
+   53,
+   55,
+   58,
+   63
+  ],
+  "patient.medications": [
+   65
+  ],
+  "patient.allergies": [
+   81
+  ],
+  "patient.family_history": [
+   57
+  ],
+  "patient.social.smoking": [
+   85
+  ],
+  "patient.social.occupation": [
+   73,
+   75,
+   77,
+   79
+  ],
+  "patient.social.living": [
+   83
+  ],
+  "patient.social.other": [
+   59,
+   61,
+   65,
+   69
+  ],
+  "diagnosis": [
+   88,
+   94
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation05",
+  "conversation_file": "data/primock57/conversations/day2_consultation05.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

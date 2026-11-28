@@ -1,0 +1,151 @@
+{
+ "case_id": "day1_consultation01",
+ "age": null,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Diarrhea for 3 days",
+  "hpi": {
+   "onset": "3 days ago",
+   "character": "Loose, watery stools; crampy intermittent lower abdominal pain; vomiting at onset; weakness and lethargy",
+   "location": "Lower abdomen, left side",
+   "radiation": "No radiation",
+   "duration": "3 days",
+   "frequency": "6-7 times per day",
+   "severity": "Affecting day-to-day activities and needing to stay near toilet",
+   "triggers": [
+    "Takeaway meal / Chinese restaurant 4 days ago"
+   ],
+   "relief": [
+    "Able to hold down fluids"
+   ],
+   "associated": [
+    "Fever at symptom onset",
+    "Vomiting at start of symptoms",
+    "Loss of appetite",
+    "Weak and shaky"
+   ]
+  },
+  "negatives": [
+   "No blood in stool",
+   "No blood in vomit",
+   "No current fever",
+   "No vomiting now",
+   "No other family members with same symptoms",
+   "No other bowel problems",
+   "No smoking",
+   "No alcohol use"
+  ],
+  "pmh": [
+   "Asthma"
+  ],
+  "medications": [
+   "Inhaler"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Never smoker",
+   "alcohol": "Does not drink alcohol",
+   "drugs": null,
+   "occupation": "Accountant",
+   "living": "Lives with wife and two children",
+   "other": "Ate takeaway at a Chinese restaurant 4 days ago; wife and one child had vomiting"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Gastroenteritis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   1
+  ],
+  "patient.hpi.onset": [
+   1,
+   5
+  ],
+  "patient.hpi.character": [
+   3,
+   13,
+   23,
+   27
+  ],
+  "patient.hpi.location": [
+   3,
+   9,
+   11
+  ],
+  "patient.hpi.radiation": [
+   17
+  ],
+  "patient.hpi.duration": [
+   1
+  ],
+  "patient.hpi.frequency": [
+   5
+  ],
+  "patient.hpi.severity": [
+   1,
+   45
+  ],
+  "patient.hpi.triggers": [
+   31,
+   33
+  ],
+  "patient.hpi.relief": [
+   27
+  ],
+  "patient.hpi.associated": [
+   13,
+   19,
+   23,
+   27
+  ],
+  "patient.negatives": [
+   7,
+   25,
+   19,
+   23,
+   35,
+   41,
+   53,
+   55
+  ],
+  "patient.pmh": [
+   37,
+   39
+  ],
+  "patient.medications": [
+   37,
+   39,
+   43
+  ],
+  "patient.social.smoking": [
+   53
+  ],
+  "patient.social.alcohol": [
+   55
+  ],
+  "patient.social.occupation": [
+   47
+  ],
+  "patient.social.living": [
+   51
+  ],
+  "patient.social.other": [
+   31,
+   33,
+   35
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation01",
+  "conversation_file": "data/primock57/conversations/day1_consultation01.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

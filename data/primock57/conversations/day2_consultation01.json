@@ -1,0 +1,418 @@
+{
+ "consultation_id": "day2_consultation01",
+ "presenting_complaint": "I don't hear as well as I used to",
+ "doctor_note": "History: \nHx of difficulty hearing left ear for 6 weeks with tinnitus and slight nausea/ dizziness. \nOne previous similar episode in the past- resolved spontaneously.\nNo discharge/ fever/ itchiness/ pain\nDoesn't use cotton wool buds\nNo Pmhx of note\nEx: Looks well, not in pain.\nImp: need to exclude impacted wax in ear canal first\nPln: for face to face GP appointment in 5 days to examine ear\nPt to read about tinnitus in the meantime via following link: www.patient.co.uk/tinnitus\nIf any problems in interim to ring us back\nPt happy with and understands plan\n",
+ "audio": {
+  "doctor": "audio/day2_consultation01_doctor.wav",
+  "patient": "audio/day2_consultation01_patient.wav"
+ },
+ "duration_s": 327.01,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hi, there. Good morning!",
+   "t_start": 1.31,
+   "t_end": 3.31,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 3.84,
+   "t_end": 4.33,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, I'm Dr. Dean Mesa from Babylon.",
+   "t_start": 4.88,
+   "t_end": 7.3,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 8.73,
+   "t_end": 9.73,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can you hear me OK?",
+   "t_start": 9.28,
+   "t_end": 11.31,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Can you find",
+   "t_start": 11.52,
+   "t_end": 12.72,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, OK, great. Well, nice to see you this morning. Um, before we start your appointment, could I confirm your full name and date of birth please?",
+   "t_start": 12.71,
+   "t_end": 19.49,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh yeah, uh Jack Smith, uh thirty first October nineteen ninety.",
+   "t_start": 19.38,
+   "t_end": 25.32,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's perfect, thank you, John. Um, are you in a private place where you're OK to speak at the moment?",
+   "t_start": 25.12,
+   "t_end": 29.66,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "I am, yes",
+   "t_start": 29.84,
+   "t_end": 30.79,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. So, um, tell me what's been going on. You've been saying there's a problem with your hearing. Is that right?",
+   "t_start": 30.66,
+   "t_end": 36.12,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so I just feel I can't really hear as well as I used to, like my hearing is kind of deteriorating in some way.",
+   "t_start": 36.28,
+   "t_end": 41.27,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. How long has this been going on for?",
+   "t_start": 41.46,
+   "t_end": 43.75,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh about six weeks.",
+   "t_start": 43.92,
+   "t_end": 45.3,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "Six weeks, OK. Um, and before that have you had any hearing problem at all?",
+   "t_start": 45.4,
+   "t_end": 50.02,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um I had something maybe, about a year ago, but it only lasted a couple of days, it wasn't anything as long as this.",
+   "t_start": 50.59,
+   "t_end": 56.79,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK, OK. And, um, in this six week period, have you had anything else happen? Have you had any other ear symptoms at all?",
+   "t_start": 56.65,
+   "t_end": 64.27,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I occasionally get like a ringing in my left ear, uh just on the one side and um there's actually been a few times when I felt kind of a bit sick or a bit dizzy as well.",
+   "t_start": 65.1,
+   "t_end": 74.41,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Uh, uh, um, just to clarify, the difficulty you've got in hearing, is that both ears or just the left ear?",
+   "t_start": 74.35,
+   "t_end": 80.95,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh just the left ear, yeah.",
+   "t_start": 81.0,
+   "t_end": 82.17,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright, so your right ear is fine.",
+   "t_start": 82.19,
+   "t_end": 84.06,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "It seems be yeah.",
+   "t_start": 84.36,
+   "t_end": 85.36,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you've had ringing, difficulty hearing in your left ear, and feeling slightly sick.",
+   "t_start": 85.73,
+   "t_end": 91.8,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Mh-mm.",
+   "t_start": 90.36,
+   "t_end": 90.83,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, that's been, on and off for the six weeks, or is it continuous there throughout that six weeks?",
+   "t_start": 91.8,
+   "t_end": 97.02,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Uh it's kind of on and off. Like some things trigger it as well. So, for example, if I'm watching TV or listen to music or something that'll solve the ringing in the ear.",
+   "t_start": 92.02,
+   "t_end": 104.86,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, and, um, have you had any pain from the ear at all?",
+   "t_start": 104.79,
+   "t_end": 110.57,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh no my left ear.",
+   "t_start": 110.86,
+   "t_end": 112.05,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any discharge coming out of the ear? No, OK. Um, have, have you been experiencing any fever?",
+   "t_start": 112.27,
+   "t_end": 118.97,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Uh, not specifically apart from the dizziness so much.",
+   "t_start": 114.59,
+   "t_end": 123.16,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And, um, has your ear been itchy at all?",
+   "t_start": 123.34,
+   "t_end": 127.14,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 127.5,
+   "t_end": 127.83,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Now, do you use cotton ball buds to try and clean out wax from your ears?",
+   "t_start": 128.16,
+   "t_end": 133.15,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh nah I'll do it.",
+   "t_start": 133.34,
+   "t_end": 134.81,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Well, you're right, you should, you shouldn't be doing that. Doesn't clean up wax, it pushes it back in. Alright, um, the first thing that we need to do is we need to get someone to have a look inside your ear. 'K. I'm just exclude the simple things. Simple things might be wax. You know. Someone might have impacted wax, blocking the tube going into the eardrum, which can",
+   "t_start": 134.75,
+   "t_end": 152.63,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 144.08,
+   "t_end": 144.5,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "lead to muffled hearing. Um, if that's the case, that that's something that's easy fixable. But, um, so we need to exclude that first. and then after that, we can consider other potential possibilities. Um, and for that we need to have a look inside the ear drum. So, um, what I think we could do is, um, maybe if we book you in for a face-to-face appointment in one of our clinics. It's not an emergency. It can be done within the next four, five days or so, OK? And then, um, what I'll do, I'll send a message to our admin team. I'll ask them to slot you into the clinic, one of our clinics in that time frame. You can come in and one of the GPs will just have a quick look in the ear and figure out whether there's physical blockage or whether there's something else going on, OK? Um, can I just double check, the dizziness that you've been getting, um, how severe is it?",
+   "t_start": 152.63,
+   "t_end": 200.13,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah. Uh nothing major it's just kind of uh it's, it's not the kind of dizziness you get with nausea, like uh not, not proper room spinning or anything like that but just, just a little bit kind of off balance.",
+   "t_start": 194.2,
+   "t_end": 211.54,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Right, right, OK. Have, have you had any chest pain with it?",
+   "t_start": 206.97,
+   "t_end": 215.77,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> No.",
+   "t_start": 212.31,
+   "t_end": 216.66,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. Any palpitations, heart beating fast?",
+   "t_start": 216.59,
+   "t_end": 219.07,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 219.37,
+   "t_end": 220.37,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine, alright. Um, so let's get your ear checked out. I think that will be the, the most sensible thing to do. And then after that, we can, we'll be a step closer to figuring out which way we It might be that there's a problem inside the drum or the balance system within the ear. But, we just need to exclude whether there's physical blockage first and trying to deal with that if that's the case, OK? Um, but",
+   "t_start": 220.13,
+   "t_end": 240.35,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "is that the sort of thing that can cause uh like this uh ringing I've got in my ear, 'cause it seems .",
+   "t_start": 239.07,
+   "t_end": 246.28,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "The ringing that you got, that you've got, it's something called Tinnitus. OK? Um",
+   "t_start": 244.97,
+   "t_end": 250.56,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Right.",
+   "t_start": 249.37,
+   "t_end": 249.79,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "and Tinnitus is something actually that medicine doctors, we don't really understand it fully. We haven't",
+   "t_start": 250.56,
+   "t_end": 256.69,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 255.81,
+   "t_end": 256.25,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, people can't give you a specific cause for why some patients get Tinnitus and some patients don't. It can be triggered by a wide range of different things, and in fact I'm glad that you've mentioned that. What I might do, in the time between now and when you come for the appointment, I'm going to, uh, put paste the link for a leaflet about Tinnitus, um, in the notes for this appointment. I'd really appreciate it if you could start reading about it.",
+   "t_start": 256.69,
+   "t_end": 279.54,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Sure.",
+   "t_start": 275.41,
+   "t_end": 279.94,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And often that, that, uh, awareness of what it is and what the treatment options are, and there are limited options um that helps us in terms of conversation about what we do next, if your ear is clear, OK? So, um, I'm going to paste a link to that, um, and you can read about that and what we'll do is we'll see you in about four, five days time. It won't be with me, it'll be another GP but they'll have my notes and they'll know exactly what, what my question is, which is just to check your ears. Is that OK?",
+   "t_start": 279.54,
+   "t_end": 304.68,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah it sounds great.",
+   "t_start": 302.71,
+   "t_end": 305.72,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright, great. So, um, bear with me five minutes and then you can ring the support team, I'll leave the number in the notes for this appointment. Ring them, and then they'll slot you in, OK?",
+   "t_start": 305.85,
+   "t_end": 313.48,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "OK brilliant.",
+   "t_start": 313.73,
+   "t_end": 314.6,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright. If there's any problem, any issues between now and when the clinic appointment is, just book another appointment and you can speak to one of us over video, OK?",
+   "t_start": 314.67,
+   "t_end": 322.68,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 323.04,
+   "t_end": 323.5,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright then. Take care. Nice to see you this morning. OK. Bye bye.",
+   "t_start": 323.97,
+   "t_end": 327.15,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. See you later.",
+   "t_start": 325.48,
+   "t_end": 327.01,
+   "turn": 57
+  }
+ ]
+}

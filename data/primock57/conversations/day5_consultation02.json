@@ -1,0 +1,817 @@
+{
+ "consultation_id": "day5_consultation02",
+ "presenting_complaint": "It hurts when I pee",
+ "doctor_note": "PC: Dysuria\nHPC: 6/7 hx dysuria, burning stinging sensation when PUs. No problem with actually passing urine. Strong odour. E&D normally. No new PV discharge. No back/loin pain. Not feverish but not checked temp.No obvious trigger, no hx dehydration/frequent SI. \nNo PHx urine infections/similar sx. \nNo recent change in BH/blood in stool.\nPMH: IBS\nFH: Nil\nDH: Mebeverine 200mg TDS. NKDA.\n\nSH: Lives with friends. Works as support worker. Non smoker. Drinks 1 unit/week.\nImp: Likely UTI.\nPlan: Nitrofurantoin 3/7 course. \nAdvised patient to contact us if fever/back pain/persistent symptoms or if recurrent episodes of similar symptoms occurs. \n",
+ "audio": {
+  "doctor": "audio/day5_consultation02_doctor.wav",
+  "patient": "audio/day5_consultation02_patient.wav"
+ },
+ "duration_s": 445.62,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Good morning. I'm Doctor Smith from Babylon. Can you just confirm your name, date of birth, and the first line of your address please?",
+   "t_start": 1.59,
+   "t_end": 8.36,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi. My name is Susan. Um, thirty, Redbridge Street, SW two two HZ.",
+   "t_start": 9.56,
+   "t_end": 19.68,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello. And your date of birth?",
+   "t_start": 11.86,
+   "t_end": 21.76,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "forty, oh two, nineteen seventy four.",
+   "t_start": 22.53,
+   "t_end": 25.45,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you in a private place so you can have a consultation today?",
+   "t_start": 25.66,
+   "t_end": 29.48,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I am.",
+   "t_start": 29.71,
+   "t_end": 30.71,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. What can I do for you?",
+   "t_start": 30.7,
+   "t_end": 32.58,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "It hurts when I pee.",
+   "t_start": 33.52,
+   "t_end": 35.16,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and how long has that been going on for?",
+   "t_start": 35.59,
+   "t_end": 38.8,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "It stays now.",
+   "t_start": 38.97,
+   "t_end": 40.22,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Pardon?",
+   "t_start": 40.25,
+   "t_end": 41.27,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, six days.",
+   "t_start": 41.3,
+   "t_end": 42.61,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Six days, OK. And just tell me a bit more about that. How did it start?",
+   "t_start": 42.31,
+   "t_end": 47.87,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I've got this thing when I pee, and it hurts when I go to the loo, and I've got this very unpleasant smell that comes out.",
+   "t_start": 48.76,
+   "t_end": 56.17,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And, have you had any other symptoms along with that? Have you had any abdominal pain, or back, lower back pain at all?",
+   "t_start": 53.41,
+   "t_end": 64.55,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "I've got, pain in my tummy.",
+   "t_start": 65.59,
+   "t_end": 68.23,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, whereabouts?",
+   "t_start": 68.35,
+   "t_end": 69.65,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "In my lower tummy.",
+   "t_start": 69.77,
+   "t_end": 71.11,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is it one-sided, or in the middle?",
+   "t_start": 71.17,
+   "t_end": 74.06,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "In the middle.",
+   "t_start": 74.11,
+   "t_end": 75.32,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "And how bad would you say that is on a scale of one to ten? With ten being the worst pain.",
+   "t_start": 75.15,
+   "t_end": 81.19,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Seven. Seven.",
+   "t_start": 79.68,
+   "t_end": 82.31,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "And is it, constant, or does it come and go?",
+   "t_start": 82.11,
+   "t_end": 85.32,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Comes and goes.",
+   "t_start": 85.94,
+   "t_end": 87.32,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And have you actually been able to pass water OK?",
+   "t_start": 87.27,
+   "t_end": 91.61,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, but I've had spotted, uh, blood in my urine. Spots.",
+   "t_start": 91.93,
+   "t_end": 96.79,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And is that just over the last, six days?",
+   "t_start": 95.72,
+   "t_end": 100.12,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 100.08,
+   "t_end": 100.96,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. And have you been able to eat and drink OK?",
+   "t_start": 101.15,
+   "t_end": 104.18,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 104.5,
+   "t_end": 105.38,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and, have you had a temperature? Do you feel like you've been feverish, or had a temperature with this?",
+   "t_start": 106.32,
+   "t_end": 113.06,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "No, not at all.",
+   "t_start": 113.23,
+   "t_end": 115.09,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and any, did you , you said you didn't have any lower back pain?",
+   "t_start": 115.71,
+   "t_end": 119.82,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I've got. Um, and no loin pain as well.",
+   "t_start": 120.21,
+   "t_end": 125.83,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, have you had these symptoms before?",
+   "t_start": 125.66,
+   "t_end": 129.9,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 130.26,
+   "t_end": 131.26,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Never.",
+   "t_start": 131.23,
+   "t_end": 132.08,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 132.69,
+   "t_end": 133.41,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "And was there anything you were doing recently, which you think may have contributed to it? Have you , have you been doing lots of exercise, been dehydrated, um, been having regular sexual intercourse or anything?",
+   "t_start": 133.33,
+   "t_end": 145.7,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 147.05,
+   "t_end": 148.05,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. And, any, any other symptoms, any vaginal discharge or, anything like that?",
+   "t_start": 147.67,
+   "t_end": 155.56,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "No, just the blood spot, in my.",
+   "t_start": 156.33,
+   "t_end": 160.05,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. Do you have regular periods?",
+   "t_start": 159.59,
+   "t_end": 161.67,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I do.",
+   "t_start": 161.93,
+   "t_end": 163.1,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and , in the past, have you had any medical problems at all?",
+   "t_start": 163.14,
+   "t_end": 170.71,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "No medical, no.",
+   "t_start": 171.2,
+   "t_end": 173.09,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you had any problems with your kidneys, or any urine infections?",
+   "t_start": 172.83,
+   "t_end": 176.91,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "I had IBS before.",
+   "t_start": 177.53,
+   "t_end": 179.55,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how's that been recently? Any change in your bowel habit? Any blood when you pass stool?",
+   "t_start": 179.58,
+   "t_end": 186.55,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I've had spotting in my urine.",
+   "t_start": 187.65,
+   "t_end": 189.7,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "In your, OK. Um, any change in your bowel habit? Any weight loss or anything?",
+   "t_start": 189.58,
+   "t_end": 195.78,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "No. No.",
+   "t_start": 193.24,
+   "t_end": 196.97,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any other medical problems, or surgery in the past?",
+   "t_start": 196.68,
+   "t_end": 199.85,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 200.94,
+   "t_end": 201.94,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you take regular medications?",
+   "t_start": 201.76,
+   "t_end": 203.9,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "I've had Mebeverine, Mebeverine. I've had Mebeverine.",
+   "t_start": 204.74,
+   "t_end": 209.83,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Pardon? No birth . Do you take that regularly?",
+   "t_start": 206.7,
+   "t_end": 211.25,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 211.48,
+   "t_end": 212.44,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And it, do you take it three times a day?",
+   "t_start": 212.4,
+   "t_end": 215.3,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I do.",
+   "t_start": 215.48,
+   "t_end": 216.48,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "Two hundred milligrams?",
+   "t_start": 216.77,
+   "t_end": 218.24,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 218.69,
+   "t_end": 219.57,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any allergies? Any allergies?",
+   "t_start": 220.43,
+   "t_end": 227.99,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Clindamycin.",
+   "t_start": 228.48,
+   "t_end": 229.94,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're allergic to Clindamycin, OK. And anyone in your family had any medical problems?",
+   "t_start": 230.04,
+   "t_end": 236.71,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 237.03,
+   "t_end": 237.88,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's fine. And whereabouts, do you live? Do you live with friends, family?",
+   "t_start": 238.84,
+   "t_end": 243.56,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "I live with friends.",
+   "t_start": 243.99,
+   "t_end": 245.44,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And where do you work? What's your job?",
+   "t_start": 245.3,
+   "t_end": 249.48,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm a support worker.",
+   "t_start": 252.17,
+   "t_end": 253.6,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you drink alcohol at all?",
+   "t_start": 254.75,
+   "t_end": 257.14,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Occasionally.",
+   "t_start": 257.87,
+   "t_end": 259.24,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "So how much in a average week?",
+   "t_start": 259.34,
+   "t_end": 261.34,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "One glass of wine a week.",
+   "t_start": 262.12,
+   "t_end": 263.78,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And do you smoke?",
+   "t_start": 263.53,
+   "t_end": 265.11,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 265.35,
+   "t_end": 266.24,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, it sounds very much like you, might have an infection in your urine. Did you say, you haven't felt feverish?",
+   "t_start": 267.33,
+   "t_end": 276.14,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "No fever at all.",
+   "t_start": 276.19,
+   "t_end": 277.72,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you got a thermometer at home?",
+   "t_start": 277.39,
+   "t_end": 279.53,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 280.34,
+   "t_end": 281.34,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. It would be helpful if you could get a thermometer from the pharmacy and, do check your temperature, just to make sure that it isn't, going up and down.",
+   "t_start": 281.25,
+   "t_end": 290.95,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 290.72,
+   "t_end": 291.63,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, normally we can treat this infection without having to test your urine. Uh, with, with a course of antibiotics.",
+   "t_start": 290.95,
+   "t_end": 298.65,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 299.19,
+   "t_end": 300.5,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, how do you feel about that? Are you happy to take a course of antibiotics?",
+   "t_start": 300.33,
+   "t_end": 304.56,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I would be.",
+   "t_start": 304.54,
+   "t_end": 305.98,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "It would just be for three days.",
+   "t_start": 305.74,
+   "t_end": 307.91,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 308.29,
+   "t_end": 309.18,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um.",
+   "t_start": 309.79,
+   "t_end": 310.79,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>, get my prescription.",
+   "t_start": 310.11,
+   "t_end": 312.16,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes, so I can send a prescription through to your requested pharmacy for that. If you take them, as soon as you can, get them, pick them up as soon as you can, and start taking them. The other thing which is important to do is to drink, lots of water. So, two and a half to three litres a day.",
+   "t_start": 312.26,
+   "t_end": 330.14,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 327.87,
+   "t_end": 328.54,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, you can get some cranberry juice and take, drink that as well, that sometimes helps. And also some, sachets um, which you can get from the chemist, some sachets which just help change the acidity of your urine. So I, I can put the details of that on your notes.",
+   "t_start": 330.14,
+   "t_end": 346.8,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. OK then.",
+   "t_start": 330.14,
+   "t_end": 347.91,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, if you feel like your pain is getting worse or not settling, you get lower back pain, um, or you're getting a high temperature, or you have any problems actually passing urine. Then it's very important that we speak to you again.",
+   "t_start": 347.83,
+   "t_end": 363.56,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 363.72,
+   "t_end": 364.72,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, the other thing is that if it becomes a, common, thing or a recurrent problem. Then we need to talk to you again about it.",
+   "t_start": 364.6,
+   "t_end": 371.34,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "So, do I have to call after I finish my course of antibiotics.",
+   "t_start": 371.98,
+   "t_end": 375.54,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, not if you're better. If you're, if you feel like your symptoms get worse at any point, or they're not resolving with the treatment. Or you keep getting a similar, um, you keep getting a similar, problem, reccurently. Then it's important for us to talk, talk to you in more detail about that.",
+   "t_start": 374.89,
+   "t_end": 395.83,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah. OK then.",
+   "t_start": 376.7,
+   "t_end": 397.07,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, have you got any other questions?",
+   "t_start": 397.41,
+   "t_end": 400.08,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. Uh, where will be the pharmacy I'll be picking up, my medication from?",
+   "t_start": 400.84,
+   "t_end": 405.85,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, so have you already requested a pharmacy through Babylon?",
+   "t_start": 405.63,
+   "t_end": 409.29,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I did.",
+   "t_start": 409.51,
+   "t_end": 410.66,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can I just check that with you?",
+   "t_start": 410.77,
+   "t_end": 412.59,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "Knightsbridge, Practice.",
+   "t_start": 413.72,
+   "t_end": 415.96,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, that's fine. So the antibiotics, that I'm gonna prescribe, um, will go through to that, pharmacy.",
+   "t_start": 416.41,
+   "t_end": 424.45,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "How soon?",
+   "t_start": 425.36,
+   "t_end": 426.36,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "And then , you'll be able to pick them up from there.",
+   "t_start": 425.45,
+   "t_end": 428.43,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "How soon is that gonna be, at the practice? In five minutes?",
+   "t_start": 428.69,
+   "t_end": 432.03,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, I would give it longer than that. Give it a, an hour or so.",
+   "t_start": 432.5,
+   "t_end": 436.59,
+   "turn": 110
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> All right then. Thank you, I'll pick that at lunchtime.",
+   "t_start": 434.81,
+   "t_end": 439.24,
+   "turn": 111
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. All right then. Take care. Bye.",
+   "t_start": 439.14,
+   "t_end": 443.21,
+   "turn": 112
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. . Bye.",
+   "t_start": 440.95,
+   "t_end": 444.14,
+   "turn": 113
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry, I <INAUDIBLE_SPEECH/>.",
+   "t_start": 444.83,
+   "t_end": 445.62,
+   "turn": 114
+  }
+ ]
+}

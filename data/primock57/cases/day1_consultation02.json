@@ -1,0 +1,157 @@
+{
+ "case_id": "day1_consultation02",
+ "age": 31,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Itchy sore red skin rash",
+  "hpi": {
+   "onset": "4 days",
+   "character": "Dry, itchy, sore, red skin; cracked in places",
+   "location": "Chest, hands, arms, inside elbows; previously mainly arms",
+   "radiation": null,
+   "duration": "Persistent over 4 days",
+   "frequency": "All the time",
+   "severity": "Severe; interfering with sleep and concentration",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Cracked skin",
+    "Unable to sleep due to itching",
+    "Difficulty concentrating at work"
+   ]
+  },
+  "negatives": [
+   "No bleeding",
+   "No discharge",
+   "No pus",
+   "No spread to face",
+   "No fever",
+   "No cough",
+   "No breathing difficulties",
+   "No bowel symptoms",
+   "No regular medications",
+   "No allergies"
+  ],
+  "pmh": [
+   "Eczema",
+   "Asthma"
+  ],
+  "medications": [],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Social alcohol use; a few beers per week",
+   "drugs": null,
+   "occupation": "Works at a pharmaceutical company as a project manager",
+   "living": "Lives with flatmates",
+   "other": "No known trigger; used OTC steroid cream last night with minimal effect; has tried antihistamines"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Flare-up of eczema",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   61
+  ],
+  "sex": [
+   4,
+   61
+  ],
+  "patient.chief_complaint": [
+   5
+  ],
+  "patient.hpi.onset": [
+   5,
+   28,
+   29,
+   32
+  ],
+  "patient.hpi.character": [
+   5,
+   7,
+   17,
+   25,
+   33
+  ],
+  "patient.hpi.location": [
+   7,
+   17,
+   33
+  ],
+  "patient.hpi.duration": [
+   5,
+   28,
+   32
+  ],
+  "patient.hpi.frequency": [
+   7
+  ],
+  "patient.hpi.severity": [
+   7,
+   21
+  ],
+  "patient.hpi.associated": [
+   7,
+   21,
+   25
+  ],
+  "patient.negatives": [
+   24,
+   26,
+   27,
+   37,
+   39,
+   40,
+   41,
+   53,
+   59
+  ],
+  "patient.pmh": [
+   9,
+   51
+  ],
+  "patient.medications": [
+   53
+  ],
+  "patient.allergies": [
+   59
+  ],
+  "patient.social.smoking": [
+   65
+  ],
+  "patient.social.alcohol": [
+   67
+  ],
+  "patient.social.occupation": [
+   63
+  ],
+  "patient.social.living": [
+   61
+  ],
+  "patient.social.other": [
+   13,
+   19,
+   31,
+   47,
+   67,
+   81,
+   83
+  ],
+  "diagnosis": [
+   68
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation02",
+  "conversation_file": "data/primock57/conversations/day1_consultation02.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

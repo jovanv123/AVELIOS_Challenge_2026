@@ -1,0 +1,152 @@
+{
+ "case_id": "day4_consultation01",
+ "age": 53,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Acute chest discomfort/pressure",
+  "hpi": {
+   "onset": "Sudden onset a couple of hours before the call while gardening",
+   "character": "Central chest pressure/discomfort, like someone sitting on the chest",
+   "location": "Middle of the chest",
+   "radiation": "To the left shoulder and left arm",
+   "duration": "Ongoing for 1-2 hours",
+   "frequency": "Constant since onset",
+   "severity": "7/10",
+   "triggers": [
+    "Gardening",
+    "Walking uphill",
+    "Climbing stairs"
+   ],
+   "relief": [],
+   "associated": [
+    "Shortness of breath",
+    "Light-headedness",
+    "Nausea",
+    "Reduced ability to perform daily activities",
+    "Calf pain",
+    "Leg swellings"
+   ]
+  },
+  "negatives": [
+   "No radiation to the head",
+   "No back pain",
+   "No problems swallowing",
+   "No problems drinking water",
+   "No problems going to the loo",
+   "No vomiting"
+  ],
+  "pmh": [
+   "High cholesterol",
+   "Hypertension"
+  ],
+  "medications": [],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Smoker",
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "Lives at home with wife",
+   "other": "Gardens fortnightly; usually able to garden and do stairs until recently; limiting activity to moving around the house"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible myocardial infarction",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   9,
+   10,
+   11
+  ],
+  "sex": [
+   9
+  ],
+  "patient.chief_complaint": [
+   13
+  ],
+  "patient.hpi.onset": [
+   15,
+   26
+  ],
+  "patient.hpi.character": [
+   15,
+   42
+  ],
+  "patient.hpi.location": [
+   15
+  ],
+  "patient.hpi.radiation": [
+   71
+  ],
+  "patient.hpi.duration": [
+   15,
+   21,
+   25,
+   40
+  ],
+  "patient.hpi.severity": [
+   20,
+   21,
+   23
+  ],
+  "patient.hpi.triggers": [
+   15,
+   30,
+   31,
+   47,
+   79
+  ],
+  "patient.hpi.associated": [
+   45,
+   47,
+   49,
+   61,
+   65,
+   79
+  ],
+  "patient.negatives": [
+   69,
+   73,
+   75,
+   77,
+   61
+  ],
+  "patient.pmh": [
+   35
+  ],
+  "patient.medications": [
+   37,
+   86
+  ],
+  "patient.allergies": [
+   39
+  ],
+  "patient.social.smoking": [
+   19
+  ],
+  "patient.social.living": [
+   80,
+   81
+  ],
+  "patient.social.other": [
+   29,
+   31,
+   33,
+   47,
+   79
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation01",
+  "conversation_file": "data/primock57/conversations/day4_consultation01.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

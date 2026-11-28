@@ -1,0 +1,572 @@
+{
+ "consultation_id": "day4_consultation05",
+ "presenting_complaint": "I've had bad diarrhea for 3 days",
+ "doctor_note": "PC; diarrhea and central abdominal pain for 3/7. Now unable to go to work due to frequency of bowel movements. No fevers\n\nHPC:\nDiarrhea +++ 5-6 per day (more) only fluid no blood, feels as if there incomplete evacuation.\n\n℅ abdominal pain for since presentation, no radiation, mild to moderate tenderness, and cramping, E+D'ing causing nausea. Feeling of “gas”\n\nSome vomiting, now unable to tolerate fluids and solids.  Ate this morning but vomited immediately. Feels and looks dehydrated.\n\nNo problems with breathing, no chest pain, no headache. \n\nDHx : NKDA. \n\nFHx : father has history of stomach Ca.\n\nDDx : gastroenteritis\n\nPlan: fluids, paracetamol, advised if symptoms do not improve to visit the gp surgery. \n",
+ "audio": {
+  "doctor": "audio/day4_consultation05_doctor.wav",
+  "patient": "audio/day4_consultation05_patient.wav"
+ },
+ "duration_s": 581.07,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 0.0,
+   "t_end": 1.0,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello?",
+   "t_start": 1.55,
+   "t_end": 2.51,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi, hi.",
+   "t_start": 2.53,
+   "t_end": 3.86,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, can you hear me?",
+   "t_start": 3.73,
+   "t_end": 4.92,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": ", I can hear you well.",
+   "t_start": 5.05,
+   "t_end": 6.45,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, my name is Doctor Gohil. I'm one of the doctors that works at Babylon. Can I, can I check your name and date of birth, please?",
+   "t_start": 6.43,
+   "t_end": 15.63,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, hi doctor. My name is. Yes my, my name is uh, Roberto Mendoza. And, uh, I'm, I was born on the first of January, of um, uh, nineteen ninety two.",
+   "t_start": 11.84,
+   "t_end": 26.55,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, and are you in a space that's quiet and you're able to talk?",
+   "t_start": 18.74,
+   "t_end": 31.27,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh sorry, I um, of nineteen ninety, sorry I'm forty eight. Sorry, I forgot that <INAUDIBLE_SPEECH/>.",
+   "t_start": 31.23,
+   "t_end": 37.94,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, you're forty eight, and are you able to talk at the moment?",
+   "t_start": 37.64,
+   "t_end": 40.17,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah.",
+   "t_start": 40.28,
+   "t_end": 41.37,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Tell me, uh, it says here you have a , uh, you're having problems going to the toilet?",
+   "t_start": 41.59,
+   "t_end": 49.69,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, so I have uh, I have um. I don't know how do you say it properly, in English. Uh, I mean without sounding good, like diarrhoea, for, for, yeah. So, it's lasting for like three days. And, uh, yeah, I, I don't know, uh, I don't know, what could cause it. I, uh, um.",
+   "t_start": 50.12,
+   "t_end": 70.85,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 58.63,
+   "t_end": 59.63,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I have a bit of uh, pain, abdominal pain. And I, had a bit of vomiting. And uh, uh, yeah. So this uh, kind of like uh, what is happening to me.",
+   "t_start": 71.83,
+   "t_end": 88.64,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Tell me how you were three days ago, before this started. Did you have any medical problems?",
+   "t_start": 88.67,
+   "t_end": 94.93,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, so I have, I have, I have a, asthma, and I take some uh, some uh, um, inhaler.",
+   "t_start": 95.49,
+   "t_end": 105.79,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 105.76,
+   "t_end": 106.8,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't know, uh, I take an inhaler, um. and um. uh, I have an allergy. I have N, N, NK, NKDA allergy. So, I don't know if it's because, uh, I don't know. Could be the inhaler, or, yeah.",
+   "t_start": 105.79,
+   "t_end": 122.49,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. That's . And apart from asthma, do you have anything else?",
+   "t_start": 116.55,
+   "t_end": 125.54,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I don't maybe it's work, because you know it's, this thing here in the stomach stuff. I, I always have in the back of my head and my father. Because he died about um, ten years ago of bowel cancer.",
+   "t_start": 126.74,
+   "t_end": 139.12,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yep. OK?",
+   "t_start": 133.97,
+   "t_end": 140.03,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "So, yeah, this is kind of uh. Uh, my, my worries. I, I don't know .",
+   "t_start": 140.61,
+   "t_end": 147.21,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you've, you've had the diarrhoea for three days, and now you're having pain and vomiting.",
+   "t_start": 147.53,
+   "t_end": 155.44,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah. Yes, yes, <INAUDIBLE_SPEECH/>.",
+   "t_start": 148.28,
+   "t_end": 158.62,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "Was the diarrhoea been getting better or worse?",
+   "t_start": 157.97,
+   "t_end": 161.78,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, uh, I , I think it, it's not getting better or worse. It's kind of like uh, uh, like, middle, like normal, like uh, it, it, it hasn't gone away, it hasn't worsened.",
+   "t_start": 161.98,
+   "t_end": 177.51,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And how often do you go to the toilet?",
+   "t_start": 173.5,
+   "t_end": 180.15,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "I go, I need to go, I, I can't go to work because I need to go like every. I don't is this feeling like I go to the toilet, and then when I finish, I need to, I feel I need to go again.",
+   "t_start": 181.1,
+   "t_end": 193.67,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 192.66,
+   "t_end": 193.81,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "And, and uh, and, yeah. So, I need to be like close to the toilet uh, all the time.",
+   "t_start": 193.67,
+   "t_end": 199.79,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "That must be, that must be hard.",
+   "t_start": 198.7,
+   "t_end": 200.74,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, it's.",
+   "t_start": 201.26,
+   "t_end": 203.29,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you had to drink more water than normal?",
+   "t_start": 202.48,
+   "t_end": 205.11,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't know, maybe I'm not drinking enough water, yeah. I drink uh, I think I, yeah I don't know. I, I think I don't drink enough water.",
+   "t_start": 205.61,
+   "t_end": 214.98,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "An important question, have you noticed any blood?",
+   "t_start": 215.22,
+   "t_end": 218.2,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I haven't noticed any, any blood.",
+   "t_start": 218.99,
+   "t_end": 222.34,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you mentioned tummy pain, can you tell me more about your tummy pain, like where it is, and if it goes anywhere?",
+   "t_start": 222.33,
+   "t_end": 229.08,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "So, , the pain is mainly uh, focus in, in the centre area of the abdomen, like under the belly, under the belly button. And, uh, yeah, and sometimes I can hear my stomach, uh, like, it comes, uh, yeah.",
+   "t_start": 228.08,
+   "t_end": 247.17,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Yep. OK. You've been able to eat and drink?",
+   "t_start": 237.03,
+   "t_end": 248.39,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes, but, yes but I, I go to the toilet also often. So I, I, I, yeah I try not to eat a lot because I, yeah I just, going to the toilet every, ten minute.",
+   "t_start": 248.47,
+   "t_end": 261.56,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hmm. And you said the tummy pain's in the middle of your tummy. Does it go anywhere else?",
+   "t_start": 261.27,
+   "t_end": 266.39,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, just there, and it, it seems to be alleviate a bit, toilet, and maybe it's like trapped gas. So, I don't know what it is, but.",
+   "t_start": 266.39,
+   "t_end": 275.05,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And when was the last time you vomited?",
+   "t_start": 276.33,
+   "t_end": 279.67,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it was this morning. This morning, I, but the, the thing is like, because I'm not eating anything now. So, I, I haven't vomited again.",
+   "t_start": 281.19,
+   "t_end": 290.69,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Did you have any breakfast?",
+   "t_start": 290.79,
+   "t_end": 292.56,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Right, I don't know. I didn't. Uh, no sorry, yes I did actually, I did. Pardon, I had some fruit, I had some fruit.",
+   "t_start": 291.69,
+   "t_end": 300.1,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And , and you vomited that up, afterwards?",
+   "t_start": 297.4,
+   "t_end": 302.97,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "And afterwards, I didn't have anything, then I got a bit of nausea, and I vomited, and then, uh, yeah and that was it, and that was it. And I have any today, and so now I'm, uh, I think I'm OK, but uh, yeah, and I don't, yeah.",
+   "t_start": 303.51,
+   "t_end": 318.09,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Did you notice any blood when you vomit?",
+   "t_start": 318.07,
+   "t_end": 320.43,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Hmm. I think I do, I think I do, but is uh, uh, no, no actually I can't say sorry, I'm sorry. I, I, I don't think there is blood because uh, yeah it was, it was the strawberries that I was having for breakfast. So, so, yeah, it wasn't blood.",
+   "t_start": 321.73,
+   "t_end": 338.21,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And, um, <INAUDIBLE_SPEECH/> did you eat anything that you think might of been bad, or anything that could have caused the tummy pain?",
+   "t_start": 332.18,
+   "t_end": 347.06,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, . Uh, I, I don't know. To be honest, sometimes I have, when I get a bit of anxiety, I, I use my inhaler. And, but my inhaler kind of um, run out the one. Because you know, I'm a foreigner, so I have uh, this brand, but I bought a new one here.",
+   "t_start": 339.7,
+   "t_end": 364.76,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. . OK.",
+   "t_start": 355.45,
+   "t_end": 365.26,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "And, uh, I don't know maybe this new one has cause it, this, this problem. I don't know.",
+   "t_start": 364.76,
+   "t_end": 370.91,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. It's very unlikely for an inhaler to cause tummy pain, like this. Normally, it's when you eat, um, bad food or food that has gone off, and you normally get symptoms like you have suggested. But just to double-check, have you noticed any problems with your breathing?",
+   "t_start": 368.74,
+   "t_end": 390.15,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm. Uh-huh. Um, uh, I, I always have problems with my breathing, because of the asthma like, . When I, , I need to use my inhaler a little bit, but apart of the normal, I haven't, I haven't.",
+   "t_start": 376.26,
+   "t_end": 405.48,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And how about chest, have you noticed any chest pain?",
+   "t_start": 396.87,
+   "t_end": 409.96,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": ", no, I haven't , I haven't noticed any chest pain.",
+   "t_start": 408.7,
+   "t_end": 413.01,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how about, um, walking and talking, are those all both OK?",
+   "t_start": 412.89,
+   "t_end": 418.22,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, walking and talking, uh, yes, yes. Uh, I, I, but uh, but yeah I don't walk very far because uh, I, yeah I need to, I need to go to the toilet now and then. So, I'm spending some time at home.",
+   "t_start": 418.56,
+   "t_end": 433.26,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yep. And when you press on your tummy, does it cause any pain?",
+   "t_start": 431.96,
+   "t_end": 436.41,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, it does a little bit.",
+   "t_start": 436.92,
+   "t_end": 438.74,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Sorry, I was just writing some things down.",
+   "t_start": 438.7,
+   "t_end": 447.01,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure.",
+   "t_start": 447.81,
+   "t_end": 448.81,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, what it sounds like to me is that you might have eaten something bad, and it's causing your tummy pain. And it's , this is normally called gastroenteritis, so, an infection of the tummy.",
+   "t_start": 449.59,
+   "t_end": 461.34,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Ohh, OK.",
+   "t_start": 456.06,
+   "t_end": 463.07,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Normally, when patients have this <INAUDIBLE_SPEECH/> do some things. Number one is to drink lots of water and fluids, because you're losing lots at the moment. Number two is to make sure and look out for any fevers, so, if you start getting a temperature then you need <INAUDIBLE_SPEECH/>.",
+   "t_start": 462.67,
+   "t_end": 482.43,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Mmm, OK. Uh-huh.",
+   "t_start": 474.09,
+   "t_end": 484.93,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "And please stay home for the time being until you get slightly better.",
+   "t_start": 483.97,
+   "t_end": 489.13,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK, I, yeah.",
+   "t_start": 490.45,
+   "t_end": 494.01,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "And normally, Normally, things like antibiotics don't help, they make the situation worse.",
+   "t_start": 491.56,
+   "t_end": 499.01,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. I didn't, yeah, sorry I didn't. No, I was saying I didn't have any, fever recently. I, I was sweating a little bit the last four days, but I, I. Not sure if, if I had bit of fever, but very, little or, or, I'm, I'm but I don't think so, I don't think. I don't know maybe.",
+   "t_start": 500.1,
+   "t_end": 518.9,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, that's. Go ahead. So, I think that's what we should do for the time being, if you feel you're getting much worse, than I would suggest you go and see your GP in real, in real life, in person, so they can loot at your belly.",
+   "t_start": 500.85,
+   "t_end": 532.06,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> OK. OK, I will, yeah I will book then, <INAUDIBLE_SPEECH/> book , I will wait a couple of days to see, or one more day, and then I will book, and then, yeah.",
+   "t_start": 520.19,
+   "t_end": 541.37,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great! Cool! Do you have any more questions for me?",
+   "t_start": 539.42,
+   "t_end": 543.83,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, , no, that's uh, that's it. I was maybe just concerned about my father's uh, medical history, that would uh, I could be at some kind of risk.",
+   "t_start": 543.72,
+   "t_end": 556.27,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. So, the, the things that you've told me are most suggestive of an infection of your tummy and less likely to be something your father had, but if your things don't get worse, then that's something that we can look up from the GP.",
+   "t_start": 553.84,
+   "t_end": 571.33,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK, OK. Yeah, that sounds good, that sounds good. OK. Thank you very much doctor, for your time. Bye bye.",
+   "t_start": 566.18,
+   "t_end": 581.41,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "Does that sound OK? Thank you . Bye bye.",
+   "t_start": 572.9,
+   "t_end": 581.07,
+   "turn": 79
+  }
+ ]
+}

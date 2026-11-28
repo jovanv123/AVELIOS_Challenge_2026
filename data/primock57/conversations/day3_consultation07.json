@@ -1,0 +1,572 @@
+{
+ "consultation_id": "day3_consultation07",
+ "presenting_complaint": "I have sore red skin",
+ "doctor_note": "History : \nRed sore rash for the past few days \nAll over the chest hands and arms \nWorse especially in the inside of the arms \nThere is no scratch marks \nNo thickened skin\nRash is dry and itchy\nNo fever and joint pains\nUsed hydrocortisone and cetirizine not better\nPMH : asthma , eczema\nMedication: diprobase, dermol , hydrocortisone, salbutamol\nFH Hypothyroidism \nNo allergies \nPlan : advised will prescribe fexofenatidine and Betnovate for eczema. Need to use steroid cream sparingly . Explained one finger tip enough to cover the palms and back of your hands. \nIf your symptoms are getting worse or there is an allergic reaction please speak with doctor urgently. If your symptoms are not better in the next 2 weeks please book another appointment with the doctor.\n",
+ "audio": {
+  "doctor": "audio/day3_consultation07_doctor.wav",
+  "patient": "audio/day3_consultation07_patient.wav"
+ },
+ "duration_s": 456.75,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello?",
+   "t_start": 1.16,
+   "t_end": 2.34,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. Hi. My name is Doctor Jacob, and welcome to Babylon. <INAUDIBLE_SPEECH/> How are you?",
+   "t_start": 2.36,
+   "t_end": 8.76,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. I'm I'm I'm good. I mean I I'm uh, so, I'm bad.",
+   "t_start": 6.77,
+   "t_end": 14.98,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "So. Your , OK. Right so just before we start, is it alright if you could confirm your name for me please?",
+   "t_start": 13.42,
+   "t_end": 22.74,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 23.2,
+   "t_end": 25.05,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, your date of birth?",
+   "t_start": 25.14,
+   "t_end": 27.02,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Seventeen of January, nineteen eighty seven.",
+   "t_start": 27.63,
+   "t_end": 30.25,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your address for me, please.",
+   "t_start": 30.4,
+   "t_end": 32.56,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, sixty Hanover steps. Um",
+   "t_start": 33.82,
+   "t_end": 37.43,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's good. And, just to confirm that you're in a secure location and we can have a confidential conversation.",
+   "t_start": 38.24,
+   "t_end": 44.81,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "London. Yes.",
+   "t_start": 38.5,
+   "t_end": 45.96,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you mentioned in our notes that you've got, um, skin problem. If you can tell me a bit more about it, please.",
+   "t_start": 46.13,
+   "t_end": 53.68,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, over the past few days I had uh, I've noticed my skin is uh, sore and red.",
+   "t_start": 53.85,
+   "t_end": 60.85,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So where is it sore and red?",
+   "t_start": 61.24,
+   "t_end": 64.04,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's uh, all over my chest, my hands and arms, and especially inside of the elbows. And, uh",
+   "t_start": 64.72,
+   "t_end": 72.62,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> that.",
+   "t_start": 71.88,
+   "t_end": 74.87,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "on the, on the inside of the elbow.",
+   "t_start": 74.21,
+   "t_end": 76.9,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "Elbows, OK. Inside of the elbows, yeah?",
+   "t_start": 76.27,
+   "t_end": 79.34,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "Which is the, the worst area.",
+   "t_start": 79.49,
+   "t_end": 81.29,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright, <INAUDIBLE_SPEECH/> area. Is it very itchy?",
+   "t_start": 81.17,
+   "t_end": 83.96,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "It's very itchy and, uh, dry, all over my body",
+   "t_start": 84.56,
+   "t_end": 87.92,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "Itchy and dry, OK. Have you had something like this in the past?",
+   "t_start": 88.25,
+   "t_end": 92.79,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, uh, if I haven't had <INAUDIBLE_SPEECH/>",
+   "t_start": 93.43,
+   "t_end": 97.44,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you think this is similar to your usual eczema, or is it worse?",
+   "t_start": 97.55,
+   "t_end": 101.62,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think it's, yeah, it's getting worse, like, the past few days. Way worse.",
+   "t_start": 102.07,
+   "t_end": 106.78,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. But you, could be like something similar. So on the skin is there any, you know any of the patches, sore and you mentioned it's quite sore. Is it weeping? Is it like watery liquid coming from that area? Weeping?",
+   "t_start": 105.35,
+   "t_end": 120.32,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "No. No.",
+   "t_start": 120.73,
+   "t_end": 122.13,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "Nothing <INAUDIBLE_SPEECH/>. OK. Right.",
+   "t_start": 121.25,
+   "t_end": 124.17,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "But, but, not the areas that are cracked.",
+   "t_start": 123.55,
+   "t_end": 125.68,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So you have cracks over there, OK. And is there any scratch marks on your, on any of the, you know, areas, any scratch marks?",
+   "t_start": 125.93,
+   "t_end": 135.01,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "I mean uh, it's very itchy if I scratch myself, but there's no scratch mark.",
+   "t_start": 134.74,
+   "t_end": 139.05,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. OK. Is there any thickened skin? Like, you know, where it's, the skin's very, um, thick, and darkened areas?",
+   "t_start": 137.56,
+   "t_end": 148.93,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, no, no, I don't think, I don't think so.",
+   "t_start": 148.88,
+   "t_end": 151.74,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, righty-ho. So, you've mentioned you've, got a history of eczema, so what do you do about it? How do you keep it under control?",
+   "t_start": 151.68,
+   "t_end": 160.5,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, usually I use a a a cream called diprobase. Uh, and in the shower I use something called dermal.",
+   "t_start": 160.72,
+   "t_end": 168.94,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Dermal, alright, and have you been using them recently, or not?",
+   "t_start": 164.82,
+   "t_end": 174.0,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. Yes, I, I use them.",
+   "t_start": 174.26,
+   "t_end": 176.19,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "You use them every day?",
+   "t_start": 175.78,
+   "t_end": 177.47,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I, there there's no change in that. I didn't change any .",
+   "t_start": 177.98,
+   "t_end": 182.12,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Have you ever used steroids in the past, for your eczema?",
+   "t_start": 178.78,
+   "t_end": 186.53,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. I, I, I'm not sure. Uh, ah, yes, yes, yes, I remember now, I",
+   "t_start": 187.22,
+   "t_end": 199.51,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> You've used steroids before?",
+   "t_start": 194.94,
+   "t_end": 199.23,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, but it, it's not helping. <INAUDIBLE_SPEECH/>",
+   "t_start": 199.51,
+   "t_end": 204.04,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Yeah. Also, you're still using the steroids.",
+   "t_start": 200.41,
+   "t_end": 205.5,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I tried. I tried.",
+   "t_start": 205.66,
+   "t_end": 207.74,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Which one are you using, the steroids? What's the name?",
+   "t_start": 207.12,
+   "t_end": 211.22,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm not sure, it's uh, I would have <INAUDIBLE_SPEECH/> the box is not there.",
+   "t_start": 211.41,
+   "t_end": 216.6,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": ", is it the <INAUDIBLE_SPEECH/>? OK. So, is it like the over-the-counter ones?",
+   "t_start": 213.41,
+   "t_end": 220.3,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 220.96,
+   "t_end": 221.57,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Over the counter Hydrocortisone. That, does that ring a ? Yeah. So you're using the Hydrocortisone, yeah?",
+   "t_start": 221.35,
+   "t_end": 227.46,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 224.13,
+   "t_end": 224.73,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you using any antihistamines at all?",
+   "t_start": 227.81,
+   "t_end": 230.97,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "I No.",
+   "t_start": 231.44,
+   "t_end": 233.76,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, no antihistamines. OK. Right, fine. Otherwise, other than those rash, you're feeling well in yourself. There's no temperature, no joint pains, yeah? No fever?",
+   "t_start": 233.55,
+   "t_end": 247.74,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> But, I remember that I've tried <INAUDIBLE_SPEECH/> and it didn't work.",
+   "t_start": 245.47,
+   "t_end": 250.43,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "You've tried the antihistamines and it didn't work. OK which one did you try?",
+   "t_start": 250.29,
+   "t_end": 254.76,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "The one over-the-counter.",
+   "t_start": 256.14,
+   "t_end": 257.61,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so like cetirizine, yeah? Yeah, OK, that's fine. Right. OK, so from what you're describing, It looks like, you know, it is quite widespread, your eczema. Yeah? 'Cause you're having it all over your chest and hands and things like that. Um. So do you have any allergies to any medication at all?",
+   "t_start": 257.41,
+   "t_end": 284.76,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm. No, no allergies.",
+   "t_start": 278.48,
+   "t_end": 286.35,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "No allergies, OK. And you don't, other than eczema you don't have any other medical condition.",
+   "t_start": 286.11,
+   "t_end": 292.44,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "I, I have asthma, and, uh, in my family, uh, there's hypothyroidism and migraine. My mother has migraine.",
+   "t_start": 292.42,
+   "t_end": 300.58,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mother has migraine and, what was the other one, I didn't understand.",
+   "t_start": 300.42,
+   "t_end": 304.42,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "hypothyroidism.",
+   "t_start": 304.05,
+   "t_end": 306.78,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "who who has hypothroidism?",
+   "t_start": 305.21,
+   "t_end": 308.48,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "My mother.",
+   "t_start": 308.6,
+   "t_end": 309.6,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, she has hyperthyroidism. OK. That's fine. Right here, you mentioned you have asthma. So, what medications are you using for asthma?",
+   "t_start": 309.59,
+   "t_end": 318.9,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "Um uh, you know, probably neither. Uh",
+   "t_start": 319.71,
+   "t_end": 325.4,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "The blue inhaler? So you don't, you don't use it everyday, so you just use it on and off, yeah?",
+   "t_start": 324.48,
+   "t_end": 329.28,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah.",
+   "t_start": 329.92,
+   "t_end": 331.36,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "Blue inhalers. But your breathing's all OK, yeah?",
+   "t_start": 331.2,
+   "t_end": 334.48,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, yeah, yeah. <INAUDIBLE_SPEECH/> It's only when I have a flare. <INAUDIBLE_SPEECH/>",
+   "t_start": 334.59,
+   "t_end": 339.94,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Sure. So, what we need to do is, obviously, you've got , as I've mentioned. So, extensive eczema. What we'll do, we need a couple of minutes. Because to keep your a bit comfortable, we'll, you would probably need some antihistamines, which I'm going to prescribe. Also, hydrocortisone is a baby steroid that you use for young children. You might probably need a bit more stronger one, like betnovateor something like that. OK? So we'll try that first. So I'm going to it's called the antihistamine is called Fexofenadine. And then we'll try with some Betnovate first. So it's like very small amount, like it's like one fingertip. Yeah. This much is, is enough to cover your palms. And your - back of your hands, yeah? So it's very small amounts, so that if you can imagine you can cover with a very small amount the whole body. Yeah. So use that. You, you have to use it twice a day, for the next couple of weeks. OK. If, if there's no improvement, you need to get back to us. Or, if you have any kind of adverse reaction, like an allergic reaction, which is unlikely, but if it still happens you need to get in touch with us. OK?",
+   "t_start": 335.57,
+   "t_end": 411.03,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK. Thank you very much.",
+   "t_start": 397.5,
+   "t_end": 413.35,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, what we're going to do is, we're going to send off the prescription to your pharmacy. It looks like Boots on the systems, is that correct? Yeah? Yes, so i'll send it across to Boot's. And it will be there for collecting.",
+   "t_start": 411.96,
+   "t_end": 428.38,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 422.52,
+   "t_end": 423.36,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "If things are getting worse in the next two weeks, call us before hand. Otherwise, wait for two weeks, take the medication and the cream. You still need to continue on your, emollients like the dermal soap, and, as well as the, diprovate. Yeah, so you still need to use those, in the interim. Any questions at all?",
+   "t_start": 428.38,
+   "t_end": 449.21,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> No. No questions. Thank you. Thank you very",
+   "t_start": 443.56,
+   "t_end": 452.9,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK then. You take care then. Bye bye now.",
+   "t_start": 450.93,
+   "t_end": 455.1,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 455.27,
+   "t_end": 455.88,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye. Bye.",
+   "t_start": 455.59,
+   "t_end": 456.75,
+   "turn": 79
+  }
+ ]
+}

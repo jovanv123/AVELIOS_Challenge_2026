@@ -1,0 +1,130 @@
+{
+ "case_id": "day3_consultation06",
+ "age": 40,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Breathing difficulty after wasp sting",
+  "hpi": {
+   "onset": "About 15 minutes before call",
+   "character": "Shallow breathing with chest tightness and lip tingling",
+   "location": "Lips and chest",
+   "radiation": null,
+   "duration": "Ongoing for about 15-20 minutes",
+   "frequency": "Single acute episode",
+   "severity": "Concerning enough to seek advice about hospital attendance",
+   "triggers": [
+    "Was gardening and wasp sting"
+   ],
+   "relief": [],
+   "associated": [
+    "Blotching rash",
+    "No throat tightness",
+    "Lip tingling",
+    "Chest tightness"
+   ]
+  },
+  "negatives": [
+   "No previous similar episodes",
+   "No throat closing feeling",
+   "No swelling of the lips"
+  ],
+  "pmh": [
+   "Eczema",
+   "Penicillin allergy",
+   "Aerosinusitis"
+  ],
+  "medications": [],
+  "allergies": [
+   "Penicillin"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "Lives with wife",
+   "other": "Wasp sting while gardening; wife available at home and can call ambulance"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible anaphylactic reaction / urticaria after wasp sting",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5
+  ],
+  "sex": [
+   3
+  ],
+  "patient.chief_complaint": [
+   11,
+   13
+  ],
+  "patient.hpi.onset": [
+   11
+  ],
+  "patient.hpi.character": [
+   13,
+   25
+  ],
+  "patient.hpi.location": [
+   17,
+   25
+  ],
+  "patient.hpi.duration": [
+   11,
+   13
+  ],
+  "patient.hpi.frequency": [
+   11
+  ],
+  "patient.hpi.severity": [
+   21
+  ],
+  "patient.hpi.triggers": [
+   11
+  ],
+  "patient.hpi.relief": [],
+  "patient.hpi.associated": [
+   13,
+   17,
+   19,
+   25,
+   31
+  ],
+  "patient.negatives": [
+   23,
+   17,
+   20
+  ],
+  "patient.pmh": [
+   27,
+   35
+  ],
+  "patient.medications": [],
+  "patient.allergies": [
+   27
+  ],
+  "patient.social.living": [
+   37
+  ],
+  "patient.social.other": [
+   11,
+   37,
+   39,
+   41
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation06",
+  "conversation_file": "data/primock57/conversations/day3_consultation06.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

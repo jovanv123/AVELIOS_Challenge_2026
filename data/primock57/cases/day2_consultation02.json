@@ -1,0 +1,151 @@
+{
+ "case_id": "day2_consultation02",
+ "age": 53,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Left elbow swelling",
+  "hpi": {
+   "onset": "About 1 week ago",
+   "character": "Spontaneous swelling, slightly warm, fluid-like swelling",
+   "location": "Left elbow, around the tip/olecranon area",
+   "radiation": null,
+   "duration": "Present for about 1 week",
+   "frequency": "Constant",
+   "severity": "Not painful",
+   "triggers": [],
+   "relief": [
+    "Feels a bit better now"
+   ],
+   "associated": [
+    "Slight warmth",
+    "Minimal tenderness/odd sensation around the swelling",
+    "Able to move elbow normally"
+   ]
+  },
+  "negatives": [
+   "No trauma",
+   "No previous similar episode",
+   "No family history of rheumatological disease known",
+   "No eczema",
+   "No other significant medical problems",
+   "No regular medication",
+   "No medication allergies known"
+  ],
+  "pmh": [
+   "Osteoarthritis previously diagnosed by GP"
+  ],
+  "medications": [],
+  "allergies": [
+   "Peanuts"
+  ],
+  "family_history": [
+   "No known family history of rheumatological disease"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Desk job",
+   "living": null,
+   "other": "Exercises regularly; runs 2-3 times a week; active"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": [
+   "Looks well",
+   "Not in pain",
+   "Mild erythema and minimal swelling around left olecranon process",
+   "Skin dry over tip of elbow"
+  ]
+ },
+ "tests": {
+  "planned": [
+   "ESR",
+   "CRP",
+   "FBC",
+   "Rheumatoid factor",
+   "Urate"
+  ]
+ },
+ "diagnosis": "Possible bursitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   29
+  ],
+  "sex": [
+   5,
+   29
+  ],
+  "patient.chief_complaint": [
+   8,
+   9
+  ],
+  "patient.hpi.onset": [
+   9
+  ],
+  "patient.hpi.character": [
+   9
+  ],
+  "patient.hpi.location": [
+   13,
+   9
+  ],
+  "patient.hpi.duration": [
+   9
+  ],
+  "patient.hpi.severity": [
+   9
+  ],
+  "patient.hpi.relief": [
+   75
+  ],
+  "patient.hpi.associated": [
+   9,
+   15,
+   37
+  ],
+  "patient.negatives": [
+   14,
+   18,
+   20,
+   23,
+   31,
+   33,
+   35,
+   47
+  ],
+  "patient.pmh": [
+   25,
+   27
+  ],
+  "patient.allergies": [
+   31
+  ],
+  "patient.family_history": [
+   20,
+   21,
+   23
+  ],
+  "patient.social.occupation": [
+   17
+  ],
+  "patient.social.other": [
+   37
+  ],
+  "exam.findings": [
+   40,
+   41,
+   43,
+   44
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation02",
+  "conversation_file": "data/primock57/conversations/day2_consultation02.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

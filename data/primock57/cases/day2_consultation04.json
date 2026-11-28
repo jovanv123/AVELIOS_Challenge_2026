@@ -1,0 +1,182 @@
+{
+ "case_id": "day2_consultation04",
+ "age": 45,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Shortness of breath with right-sided pleuritic back pain, fever, haemoptysis, and palpitations.",
+  "hpi": {
+   "onset": "Shortness of breath and pleuritic pain started today; fatigue for a couple of weeks beforehand.",
+   "character": "Breathlessness with pain that catches on deep inspiration; feels heart beating more noticeably; slight fever; coughed up blood twice.",
+   "location": "Right side of the back.",
+   "radiation": null,
+   "duration": "One day for the acute symptoms; a couple of weeks for fatigue.",
+   "frequency": "Two episodes of haemoptysis; ongoing breathlessness since today.",
+   "severity": "Very breathless recently; daily activities and exercise have been harder than usual.",
+   "triggers": [
+    "Deep breathing"
+   ],
+   "relief": [],
+   "associated": [
+    "Slight fever/warmth",
+    "Haemoptysis",
+    "Palpitations",
+    "Fatigue",
+    "Reduced exercise tolerance",
+    "Difficulty with daily activities"
+   ]
+  },
+  "negatives": [
+   "No smoking",
+   "No recent long-haul flights",
+   "No personal history of blood clots",
+   "No family history of blood clots",
+   "No allergies",
+   "No other medical diagnoses reported"
+  ],
+  "pmh": [
+   "SLE"
+  ],
+  "medications": [
+   "Methotrexate"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Office desk job",
+   "living": "Lives alone in a flat",
+   "other": "Has a cat"
+  }
+ },
+ "exam": {
+  "vitals": {
+   "pulse": "66-74 bpm (patient-measured during consultation)"
+  },
+  "findings": [
+   "Normal capillary refill/circulation by self-check",
+   "Throat inspection normal",
+   "No enlarged neck glands felt by patient",
+   "Not acutely short of breath during consultation",
+   "Appeared well"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5,
+   95
+  ],
+  "patient.chief_complaint": [
+   10,
+   11,
+   15,
+   19,
+   21
+  ],
+  "patient.hpi.onset": [
+   13,
+   25
+  ],
+  "patient.hpi.character": [
+   11,
+   15,
+   19,
+   21,
+   23
+  ],
+  "patient.hpi.location": [
+   11
+  ],
+  "patient.hpi.duration": [
+   13,
+   25
+  ],
+  "patient.hpi.frequency": [
+   15
+  ],
+  "patient.hpi.severity": [
+   11,
+   23
+  ],
+  "patient.hpi.triggers": [
+   11
+  ],
+  "patient.hpi.associated": [
+   15,
+   19,
+   21,
+   23
+  ],
+  "patient.negatives": [
+   29,
+   43,
+   45,
+   47,
+   81,
+   83,
+   85
+  ],
+  "patient.pmh": [
+   41
+  ],
+  "patient.medications": [
+   39,
+   49
+  ],
+  "patient.allergies": [
+   45,
+   47,
+   87
+  ],
+  "patient.family_history": [
+   85
+  ],
+  "patient.social.smoking": [
+   29
+  ],
+  "patient.social.occupation": [
+   31
+  ],
+  "patient.social.living": [
+   33,
+   35
+  ],
+  "patient.social.other": [
+   37
+  ],
+  "exam.vitals.pulse": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60
+  ],
+  "exam.findings": [
+   61,
+   69,
+   73,
+   78,
+   80
+  ],
+  "diagnosis": [
+   78,
+   80,
+   96
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation04",
+  "conversation_file": "data/primock57/conversations/day2_consultation04.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

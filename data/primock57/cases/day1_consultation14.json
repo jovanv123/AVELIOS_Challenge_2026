@@ -1,0 +1,156 @@
+{
+ "case_id": "day1_consultation14",
+ "age": 50,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Dry cough and runny nose for about 5 to 6 days",
+  "hpi": {
+   "onset": "5 to 6 days ago",
+   "character": "continuous dry cough with runny nose",
+   "location": null,
+   "radiation": null,
+   "duration": "about 5 to 6 days",
+   "frequency": "all day, worse at night",
+   "severity": "annoying; keeps her up at night",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "tiredness",
+    "weakness",
+    "myalgia",
+    "shivering",
+    "feeling hot/cold",
+    "possible fever",
+    "initial diarrhea now resolved"
+   ]
+  },
+  "negatives": [
+   "no sputum",
+   "no ear pain",
+   "no significant sore throat",
+   "no shortness of breath",
+   "no chest pain",
+   "no nausea",
+   "no vomiting",
+   "no urinary symptoms",
+   "no rash",
+   "no blocked ears",
+   "no ear discharge"
+  ],
+  "pmh": [
+   "type 2 diabetes",
+   "hypertension"
+  ],
+  "medications": [
+   "metformin",
+   "lisinopril"
+  ],
+  "allergies": [
+   "no known drug allergies"
+  ],
+  "family_history": [
+   "father with type 2 diabetes"
+  ],
+  "social": {
+   "smoking": "ex-smoker; stopped about 6 months ago",
+   "alcohol": "wine, about 2 to 3 glasses on about 3 evenings per week",
+   "drugs": null,
+   "occupation": "works in IT; developer",
+   "living": "lives with partner",
+   "other": "denies stress; partner currently well; concerned about passing illness to partner"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "viral URTI",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   2
+  ],
+  "sex": [
+   2
+  ],
+  "patient.chief_complaint": [
+   4,
+   6,
+   10
+  ],
+  "patient.hpi.onset": [
+   6
+  ],
+  "patient.hpi.character": [
+   4,
+   10
+  ],
+  "patient.hpi.duration": [
+   6
+  ],
+  "patient.hpi.frequency": [
+   10
+  ],
+  "patient.hpi.severity": [
+   10
+  ],
+  "patient.hpi.associated": [
+   18,
+   24,
+   26,
+   30,
+   32,
+   40,
+   44
+  ],
+  "patient.negatives": [
+   11,
+   14,
+   16,
+   22,
+   28,
+   36,
+   39
+  ],
+  "patient.pmh": [
+   48
+  ],
+  "patient.medications": [
+   50
+  ],
+  "patient.allergies": [
+   52
+  ],
+  "patient.family_history": [
+   54
+  ],
+  "patient.social.smoking": [
+   72
+  ],
+  "patient.social.alcohol": [
+   74,
+   76,
+   78
+  ],
+  "patient.social.occupation": [
+   64,
+   66
+  ],
+  "patient.social.living": [
+   58
+  ],
+  "patient.social.other": [
+   68,
+   70,
+   60
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation14",
+  "conversation_file": "data/primock57/conversations/day1_consultation14.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

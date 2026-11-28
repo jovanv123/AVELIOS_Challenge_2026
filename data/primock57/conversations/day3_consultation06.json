@@ -1,0 +1,327 @@
+{
+ "consultation_id": "day3_consultation06",
+ "presenting_complaint": "I'm having difficulty breathing",
+ "doctor_note": "History : breathing difficulty for past 20 minutes after being bitten by wasp \nThere is some blotching rash seen \ntingling feeling around your lips \nno closing of the throat feeling \nno previous similar history \nPast medical history:\nEczema \nAllergic to penicillin\nPlan : advised to start on antihistamines straight away. It might be just urticaria ( Hives)Call the ambulance to r/o possible anaphylactic reaction \n",
+ "audio": {
+  "doctor": "audio/day3_consultation06_doctor.wav",
+  "patient": "audio/day3_consultation06_patient.wav"
+ },
+ "duration_s": 225.73,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello, hi, I'm Doctor Jacob and welcome to Babylon.",
+   "t_start": 1.42,
+   "t_end": 5.06,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "I have been",
+   "t_start": 5.59,
+   "t_end": 6.81,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're right. <INAUDIBLE_SPEECH/> So just before we start, is it alright if you could confirm your name for me, please?",
+   "t_start": 7.16,
+   "t_end": 15.83,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not really. My name is Jonathan Irving.",
+   "t_start": 8.99,
+   "t_end": 19.96,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your date of birth?",
+   "t_start": 20.29,
+   "t_end": 21.85,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, six, twelve, uh, eighty.",
+   "t_start": 22.47,
+   "t_end": 25.9,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your address for me, please.",
+   "t_start": 26.23,
+   "t_end": 28.76,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, sixty two Lewin Road Streatham SW sixteen six JT.",
+   "t_start": 30.25,
+   "t_end": 36.09,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "correct, and just to confirm that you're in a secure location and we can have a confidential conversation.",
+   "t_start": 36.19,
+   "t_end": 41.89,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 41.99,
+   "t_end": 42.97,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. You've mentioned you had some breathing difficulties in the, the notes. How can I help you?",
+   "t_start": 42.47,
+   "t_end": 49.49,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, about fifteen minutes ago, I was gardening and, um, I was stung by wasp. Um, ran inside.",
+   "t_start": 49.71,
+   "t_end": 57.03,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 57.01,
+   "t_end": 57.58,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "And now I'm, um, just starting to notice a few things. Yeah, I'm having quite shallow breath.",
+   "t_start": 57.03,
+   "t_end": 62.47,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're having difficulties breathing since then, yeah?",
+   "t_start": 64.11,
+   "t_end": 66.71,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 66.59,
+   "t_end": 67.69,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, is there any swelling of your lips, you feel your throat is closing up?",
+   "t_start": 67.94,
+   "t_end": 73.81,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Not throat, but I can , yeah, I can I can definitely feel something in the lips, yeah.",
+   "t_start": 74.08,
+   "t_end": 78.05,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, like a tingling kind of feeling?",
+   "t_start": 78.25,
+   "t_end": 80.19,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yeah.",
+   "t_start": 80.33,
+   "t_end": 81.45,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, but no swelling, yeah?",
+   "t_start": 81.41,
+   "t_end": 83.2,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Alright. I mean, you know, to be honest, I'm just doing this to establish whether I should go to the hospital.",
+   "t_start": 83.18,
+   "t_end": 87.76,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Right, OK. Have you had anything like this before?",
+   "t_start": 88.25,
+   "t_end": 91.9,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 92.73,
+   "t_end": 93.58,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. OK. So, um, do you feel wheezy in your chest, or just tightness?",
+   "t_start": 93.47,
+   "t_end": 99.48,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. Um, a bit of tightness. Yeah, a bit of tightness, yeah.",
+   "t_start": 99.99,
+   "t_end": 105.83,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bit of tightness, OK, OK. So, I, unfortunately, I don't have much of your past medical history. Do you have any significant past medical or surgical history you'd like to share?",
+   "t_start": 106.02,
+   "t_end": 115.84,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, not really. Uh, a bit of eczema and I'm allergic to penicillin.",
+   "t_start": 116.18,
+   "t_end": 122.32,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you on any regular medication at all?",
+   "t_start": 122.57,
+   "t_end": 126.79,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 126.96,
+   "t_end": 128.26,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Righty-ho. Are you having any rash on your body at the moment?",
+   "t_start": 128.21,
+   "t_end": 135.27,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes there's a bit of blotching <INAUDIBLE_SPEECH/>.",
+   "t_start": 135.61,
+   "t_end": 139.11,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Well, have you taken anything at all for the blotching?",
+   "t_start": 137.38,
+   "t_end": 142.09,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "I wouldn't even know what to take then.",
+   "t_start": 142.78,
+   "t_end": 144.65,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK so you've, OK. That's fine. So from what you're saying, you do need to have medical attention straight away. OK? Um, do you have any antihistamines in your house at all?",
+   "t_start": 144.36,
+   "t_end": 157.54,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yes, I've used them for flying. I have aerosinusitis, so yes, I do",
+   "t_start": 158.69,
+   "t_end": 165.07,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, why, why, and I'm, because your your breathing problem can get worse very quickly, I would like you to call. Is there someone else at home with you?",
+   "t_start": 164.5,
+   "t_end": 173.79,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, my wife can take me to the emergency room, yeah.",
+   "t_start": 174.51,
+   "t_end": 177.07,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, no, I wouldn't want your wife to take you, I would like, I'd like her to call the ambulance because that might take a bit longer, and, you know, we need to deal with it quickly. So, what we are worried about is, you know, in case you develop an anaphylactic reaction.",
+   "t_start": 176.89,
+   "t_end": 191.24,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> OK. She's listening. I'll get her to call now, yeah",
+   "t_start": 186.76,
+   "t_end": 193.71,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah so, I'll ask her to give you the, um, antihistamine, in the meantime while the ambulance is coming. And take yourself to hospital. Um, it might just be an articularly reaction, but because you're complaining of breathing difficulties, it is quite important that you go to hospital straight away. But I'd like you to call the ambulance because, you know, so that you will be sorted out quickly.",
+   "t_start": 193.45,
+   "t_end": 217.11,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah. Alright, thank you. She's on it now. Yeah, she's on the phone.",
+   "t_start": 211.97,
+   "t_end": 221.09,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Alright then, you take care.",
+   "t_start": 217.66,
+   "t_end": 223.44,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Alright, thank you for the advice .",
+   "t_start": 223.53,
+   "t_end": 225.51,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 225.01,
+   "t_end": 225.73,
+   "turn": 44
+  }
+ ]
+}

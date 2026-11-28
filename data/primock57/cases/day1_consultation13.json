@@ -1,0 +1,152 @@
+{
+ "case_id": "day1_consultation13",
+ "age": 26,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Headache for 3 days",
+  "hpi": {
+   "onset": "Around 3 days ago, gradual onset",
+   "character": "Dull ache with intermittent sharper pain; progressive worsening",
+   "location": "All over head, mainly around right eye",
+   "radiation": null,
+   "duration": "Constant over 3 days, with some fluctuation in intensity",
+   "frequency": "Continuous daily headache",
+   "severity": "8/10",
+   "triggers": [],
+   "relief": [
+    "Ibuprofen with limited relief"
+   ],
+   "associated": [
+    "Visual aura/shooting lights",
+    "Photophobia",
+    "Nausea",
+    "Difficulty focusing"
+   ]
+  },
+  "negatives": [
+   "No vomiting",
+   "No visual loss or blurry vision",
+   "No neck pain or stiffness",
+   "No speech disturbance",
+   "No arm or leg weakness",
+   "No head injury",
+   "No fever",
+   "No rash",
+   "No personal history of migraine"
+  ],
+  "pmh": [],
+  "medications": [],
+  "allergies": [
+   "No known drug allergies"
+  ],
+  "family_history": [
+   "Mother with migraines",
+   "Sister with migraines"
+  ],
+  "social": {
+   "smoking": "Social smoker",
+   "alcohol": "Drinks socially",
+   "drugs": null,
+   "occupation": "Works in IT",
+   "living": "Lives with three housemates",
+   "other": "Wears glasses; some work stress with new project; wonders about stress/dehydration as possible trigger"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Migraine",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   3
+  ],
+  "sex": [
+   3
+  ],
+  "patient.chief_complaint": [
+   5
+  ],
+  "patient.hpi.onset": [
+   7,
+   15
+  ],
+  "patient.hpi.character": [
+   15
+  ],
+  "patient.hpi.location": [
+   9
+  ],
+  "patient.hpi.duration": [
+   11,
+   17
+  ],
+  "patient.hpi.frequency": [
+   11
+  ],
+  "patient.hpi.severity": [
+   13
+  ],
+  "patient.hpi.relief": [
+   21,
+   23
+  ],
+  "patient.hpi.associated": [
+   27,
+   29,
+   33,
+   39
+  ],
+  "patient.negatives": [
+   31,
+   33,
+   35,
+   37,
+   41,
+   47,
+   49,
+   55
+  ],
+  "patient.pmh": [
+   53
+  ],
+  "patient.medications": [
+   57
+  ],
+  "patient.allergies": [
+   59
+  ],
+  "patient.family_history": [
+   55
+  ],
+  "patient.social.smoking": [
+   77
+  ],
+  "patient.social.alcohol": [
+   77
+  ],
+  "patient.social.occupation": [
+   69
+  ],
+  "patient.social.living": [
+   67
+  ],
+  "patient.social.other": [
+   69,
+   73,
+   75,
+   79,
+   81,
+   83
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation13",
+  "conversation_file": "data/primock57/conversations/day1_consultation13.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}
