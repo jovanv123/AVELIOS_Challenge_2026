@@ -1,0 +1,12 @@
+# USD per 1M tokens, used to turn logged token counts into an estimated cost.
+# Source: https://developers.openai.com/api/docs/models/gpt-realtime-2.1 (checked 2026-11-28).
+# Update here if OpenAI changes prices; models missing from this file show tokens but no cost.
+# Patient Lab chats and stories are text-only, so only text rates apply to them.
+models:
+  gpt-realtime-2.1:
+    text_input: 4.00
+    text_cached_input: 0.40
+    text_output: 24.00
+    audio_input: 32.00
+    audio_cached_input: 0.40
+    audio_output: 64.00

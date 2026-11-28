@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f6fc; --surface: #ffffff; --sunk: #eef2fa; --line: #dfe6f3;
+  --ink: #0f1b3d; --muted: #5d6b8a; --faint: #93a0bb;
+  --blue: #2350d8; --blue-d: #1739a8; --blue-l: #e6edff;
+  --teal: #0e9f9a; --teal-d: #0a7773; --teal-l: #dcf5f3;
+  --green: #1f9d63; --green-l: #ddf5e9; --amber: #d98d0b; --amber-l: #fdf1d8;
+  --red: #dc3d43; --red-l: #fde5e5; --indigo: #4b3fc4; --indigo-l: #ebe9ff;
+  --shadow: 0 1px 2px rgba(15, 27, 61, .05), 0 6px 20px rgba(15, 27, 61, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1220; --surface: #131c2e; --sunk: #0f1726; --line: #22304a;
+          --ink: #e7edf9; --muted: #9aa8c4; --faint: #61708d;
+          --blue: #4f7bff; --blue-d: #2c55d6; --blue-l: #1a2a52;
+          --teal: #22c3bc; --teal-d: #12918b; --teal-l: #0f3433;
+          --green: #34c482; --green-l: #0f3424; --amber: #f0b13a; --amber-l: #3a2c0e;
+          --red: #f26b70; --red-l: #3d1719; --indigo: #9d93ff; --indigo-l: #24204a;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 600 15px/1.45 Nunito, system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* chunky game buttons */
+.btn { --c: var(--blue); --cd: var(--blue-d); border: 0; border-radius: 14px; padding: 10px 18px; font-weight: 800;
+       letter-spacing: .02em; background: var(--c); color: #fff; box-shadow: 0 4px 0 var(--cd); cursor: pointer;
+       transition: transform .06s, box-shadow .06s; text-transform: uppercase; font-size: 13.5px; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--cd); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.ghost { background: var(--surface); color: var(--blue); box-shadow: 0 3px 0 var(--line); border: 2px solid var(--line); }
+.btn.teal { --c: var(--teal); --cd: var(--teal-d); }
+.btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 12px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 2px solid var(--line); }
+.top-in { max-width: 1440px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; margin-right: auto; }
+.logo .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); box-shadow: 0 3px 0 var(--blue-d); display: grid; place-items: center; }
+.logo .mark::before, .logo .mark::after { content: ""; position: absolute; background: #fff; border-radius: 2px; }
+.logo .mark { position: relative; }
+.logo .mark::before { width: 16px; height: 5px; } .logo .mark::after { width: 5px; height: 16px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; background: var(--sunk); color: var(--muted); }
+.pill.cost { background: var(--red-l); color: var(--red); }
+.select { appearance: none; border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 34px 8px 12px; font-weight: 700; cursor: pointer;
+          background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+          background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--blue); width: 16px; height: 16px; }
+
+/* layout */
+main { max-width: 1440px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 18px;
+       grid-template-columns: 320px minmax(0, 1fr) 380px; align-items: start; }
+@media (max-width: 1180px) { main { grid-template-columns: 300px minmax(0, 1fr); } .side { grid-column: 1 / -1; } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+.stack > * + * { margin-top: 18px; }
+h3 { margin: 0 0 12px; font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+
+/* patient card */
+.who { text-align: center; }
+.avatar { width: 84px; height: 84px; margin: 2px auto 10px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 30px; color: #fff; position: relative; }
+.mood { position: absolute; right: -4px; bottom: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); display: grid; place-items: center; font-size: 18px; }
+.name { font-size: 21px; font-weight: 900; margin: 0; }
+.sub { color: var(--muted); font-weight: 700; margin: 2px 0 10px; }
+.tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--blue-l); color: var(--blue); }
+.meters { margin-top: 16px; text-align: left; }
+.meter { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; margin: 9px 0; font-size: 13px; color: var(--muted); font-weight: 700; }
+.bar { height: 10px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+
+/* exam tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tile { position: relative; text-align: left; border: 2px solid var(--line); border-radius: 14px; padding: 10px 10px 9px; background: var(--surface);
+        box-shadow: 0 3px 0 var(--line); cursor: pointer; font-weight: 800; font-size: 13px; line-height: 1.25; min-height: 62px; transition: transform .06s; }
+.tile:active:not(.done) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.tile .ico { font-size: 18px; display: block; margin-bottom: 3px; }
+.tile .pts { position: absolute; top: 7px; right: 8px; font-size: 11px; font-weight: 900; color: var(--red); }
+.tile.done { cursor: default; border-color: var(--teal); background: var(--teal-l); box-shadow: 0 3px 0 var(--teal); }
+.tile .res { display: block; margin-top: 4px; font-weight: 700; color: var(--ink); font-size: 12.5px; }
+.tgroup { font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin: 14px 0 7px; }
+.tgroup:first-child { margin-top: 0; }
+
+/* chat */
+.chat { display: flex; flex-direction: column; min-height: 640px; padding: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 2px solid var(--line); }
+.chat-head .t { font-weight: 900; font-size: 16px; margin-right: auto; }
+.msgs { flex: 1; padding: 18px; overflow-y: auto; max-height: 62vh; display: flex; flex-direction: column; gap: 12px; }
+.empty { margin: auto; text-align: center; color: var(--muted); font-weight: 700; padding: 30px 10px; }
+.empty .big { font-size: 40px; display: block; margin-bottom: 6px; }
+.row { display: flex; gap: 10px; align-items: flex-end; }
+.row.doc { justify-content: flex-end; }
+.bubble { max-width: 78%; padding: 10px 14px; border-radius: 18px; font-size: 15.5px; font-weight: 600; white-space: pre-wrap; }
+.row.doc .bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.row.pat .bubble { background: var(--sunk); border: 2px solid var(--line); border-bottom-left-radius: 6px; }
+.mini { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 900; font-size: 12px; color: #fff; }
+.note { font-size: 11.5px; color: var(--faint); font-weight: 700; margin: 3px 0 0 40px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 0 18px 10px; scrollbar-width: none; }
+.chip { flex: none; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 800; color: var(--blue); cursor: pointer; }
+.ask { display: flex; gap: 10px; padding: 12px 18px 16px; border-top: 2px solid var(--line); background: var(--surface); }
+.ask textarea { flex: 1; resize: none; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: var(--sunk); min-height: 46px; max-height: 140px; font-weight: 600; outline: none; }
+.ask textarea:focus { border-color: var(--blue); }
+.cursor { display: inline-block; width: 2px; height: 1em; background: currentColor; vertical-align: -0.12em; animation: blink 1s steps(1) infinite; margin-left: 1px; }
+@keyframes blink { 50% { opacity: 0; } }
+.err { color: var(--red); font-weight: 700; }
+
+/* side panel with tabs */
+.tabs { display: flex; gap: 4px; background: var(--sunk); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+.tabs button { flex: 1; border: 0; background: transparent; border-radius: 10px; padding: 7px 4px; font-weight: 800; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.tabs button.on { background: var(--surface); color: var(--blue); box-shadow: 0 2px 0 var(--line); }
+.pane { display: none; } .pane.on { display: block; }
+.lock { position: relative; }
+.lock.hidden > .content { filter: blur(7px); pointer-events: none; user-select: none; max-height: 340px; overflow: hidden; }
+.lock .cover { display: none; position: absolute; inset: 0; place-items: center; text-align: center; }
+.lock.hidden .cover { display: grid; }
+.dx { background: var(--indigo-l); color: var(--indigo); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+.dx small { display: block; font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; opacity: .75; }
+.dx b { font-size: 18px; font-weight: 900; }
+.sec { font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin: 16px 0 8px; }
+.item { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-top: 2px solid var(--sunk); font-size: 13.5px; font-weight: 600; }
+.item:first-of-type { border-top: 0; }
+.lvl { flex: none; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; margin-top: 1px; }
+.lvl.easy { background: var(--green-l); color: var(--green); } .lvl.mid { background: var(--amber-l); color: var(--amber); }
+.lvl.hard { background: var(--red-l); color: var(--red); } .lvl.neg { background: var(--sunk); color: var(--muted); }
+.lvl.ice { background: var(--indigo-l); color: var(--indigo); }
+.quote { font-weight: 700; } .quote + .quote::before { content: "→ "; color: var(--faint); }
+.chart { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 70px; }
+.chart .b { flex: 1; background: var(--indigo); opacity: .35; border-radius: 4px 4px 0 0; min-height: 2px; }
+.chart .b.on { opacity: 1; }
+.chart .hit { position: absolute; inset: 0; display: flex; gap: 2px; } .chart .hit span { flex: 1; }
+.axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--faint); font-weight: 800; margin-top: 4px; }
+.warn { background: var(--amber-l); color: var(--amber); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 700; margin-top: 10px; }
+.list { margin: 0; padding-left: 18px; font-size: 13.5px; } .list li { margin: 3px 0; }
+.story { font-size: 16px; line-height: 1.65; font-weight: 600; } .story p { margin: 0 0 1em; }
+pre { white-space: pre-wrap; font: 500 12px/1.5 ui-monospace, Menlo, monospace; background: var(--sunk); border-radius: 12px; padding: 12px; max-height: 420px; overflow: auto; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 8px; display: none; z-index: 20; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo"><span class="mark"></span>Patient Lab</div>
+  <select class="select" id="case" aria-label="Case"></select>
+  <label class="toggle"><input type="checkbox" id="keep"> keep case</label>
+  <span class="pill cost" id="cost" title="Points spent on examinations and tests">0 pts</span>
+  <span class="pill" id="tokens" title="Tokens used since the server started"></span>
+  <button class="btn" id="roll">New patient</button>
+</div></header>
+
+<main>
+  <aside class="stack">
+    <section class="card who" id="who"></section>
+    <section class="card"><h3>Examine</h3><div id="actions"></div></section>
+  </aside>
+
+  <section class="card chat">
+    <div class="chat-head"><span class="t" id="chat-title">Consultation</span>
+      <span class="pill" id="convo"></span>
+      <button class="btn ghost sm" id="reset">Restart</button></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask">
+      <textarea id="question" rows="1" placeholder="Ask your patient…"></textarea>
+      <button class="btn" id="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <aside class="side card">
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="key">Answer key</button>
+      <button data-tab="script">Script</button>
+      <button data-tab="profile">Profile</button>
+      <button data-tab="more">More</button>
+    </div>
+    <div class="pane on lock hidden" id="pane-key"><div class="content" id="key"></div>
+      <div class="cover"><div><div style="font-size:34px">🔒</div><p class="muted" style="margin:6px 0 12px">Diagnosis and findings are hidden</p>
+        <button class="btn teal" id="reveal">Reveal</button></div></div></div>
+    <div class="pane" id="pane-script"></div>
+    <div class="pane" id="pane-profile"></div>
+    <div class="pane" id="pane-more">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Story</h3><button class="btn ghost sm" id="write">Write</button></div>
+      <div class="story" id="story" style="margin-top:10px"></div>
+      <h3 style="margin-top:18px">Patient prompt</h3><pre id="prompt"></pre>
+    </div>
+  </aside>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : "";
+const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
+let seed = 42, data = null, controller = null, spent = 0, done = new Set(), history = [], convo = { tokens: 0, turns: 0 };
+
+const ARCH_COLOR = { anxious: "#d98d0b", chatty: "#0e9f9a", downplayer: "#2350d8", stoic: "#5d6b8a", irritable: "#dc3d43" };
+const color = (p) => ARCH_COLOR[p.archetype] || "#2350d8";
+const initials = (n) => n.split(" ").map(w => w[0]).slice(0, 2).join("");
+function moodFace(mood = "") {
+  if (/irritated/.test(mood)) return "😠";
+  if (/impatient/.test(mood)) return "😒";
+  if (/anxious/.test(mood)) return "😟";
+  if (/uneasy/.test(mood)) return "😕";
+  return "🙂";
+}
+function icon(label) {
+  const l = label.toLowerCase();
+  const map = [[/pressure/, "🩺"], [/pulse/, "💓"], [/respirat|breathe|peak/, "🌬️"], [/temp/, "🌡️"], [/oxygen|lung/, "🫁"],
+    [/weight|bmi/, "⚖️"], [/heart/, "❤️"], [/abdomen|pubic|kidney/, "🤲"], [/ankle|feet|foot|leg/, "🦶"], [/eye/, "👁️"],
+    [/neuro|alert/, "🧠"], [/back|spine/, "🧍"], [/neck/, "🧣"], [/hand|nail/, "✋"], [/chest wall|percuss/, "👆"],
+    [/ecg/, "📈"], [/blood|hba1c|glucose/, "🩸"], [/urine|pregnan|dipstick/, "🧪"], [/culture/, "🧫"],
+    [/x-ray|ct |ultrasound|imaging|angiograph/, "🩻"], [/trial/, "💊"], [/score/, "🧮"]];
+  return (map.find(([re]) => re.test(l)) || [null, "🔍"])[1];
+}
+function difficulty(f) {
+  if (f.disclosure === "spontaneous") return ["easy", "easy"];
+  if (f.disclosure === "on_specific_probe") return ["hard", "hard"];
+  return f.first_answer ? ["mid", "follow-up"] : ["easy", "easy"];
+}
+
+/* ---------- loading ---------- */
+async function loadCases() {
+  const cases = await (await fetch("/api/cases")).json();
+  $("case").innerHTML = cases.map(c => `<option value="${esc(c)}">${esc(c.replaceAll("_", " "))}</option>`).join("");
+}
+
+async function loadPersona() {
+  if (controller) controller.abort();
+  const r = await fetch(`/api/persona?case=${encodeURIComponent($("case").value)}&seed=${seed}`);
+  const d = await r.json();
+  if (d.error) { $("who").innerHTML = `<p class="err">${esc(d.error)}</p>`; return; }
+  data = d;
+  renderWho(d, ""); renderActions(d); renderKey(d); renderScript(d); renderProfile(d);
+  $("prompt").textContent = d.prompt;
+  $("story").innerHTML = `<p class="muted">A short portrait of ${esc(first(d))}.</p>`;
+  $("pane-key").classList.add("hidden");
+  resetChat();
+}
+const first = (d) => d.persona.name.split(" ")[0];
+
+/* ---------- patient card ---------- */
+function renderWho(d, mood) {
+  const p = d.persona, t = p.traits;
+  const meters = [["Openness", t.openness], ["Talkative", t.verbosity], ["Anxiety", t.anxiety], ["Health know-how", t.health_literacy]]
+    .map(([k, v]) => `<div class="meter"><span>${k}</span><div class="bar"><i style="width:${Math.round(v * 100)}%"></i></div></div>`).join("");
+  $("who").innerHTML = `
+    <div class="avatar" style="background:${color(p)}">${esc(initials(p.name))}<span class="mood" id="face">${moodFace(mood)}</span></div>
+    <p class="name">${esc(p.name)}</p>
+    <p class="sub">${p.age} · ${esc(p.occupation)}</p>
+    <div class="tags"><span class="tag">${esc(p.archetype)}</span><span class="tag">${esc(t.humour)} humour</span></div>
+    <div class="meters">${meters}</div>`;
+  $("chat-title").textContent = `Consultation with ${first(d)}`;
+}
+
+/* ---------- exam tiles ---------- */
+function renderActions(d) {
+  spent = 0; done = new Set(); $("cost").textContent = "0 pts";
+  const groups = [...new Set(d.actions.map(a => a.group))];
+  $("actions").innerHTML = groups.map(g => `<div class="tgroup">${esc(g)}</div><div class="tiles">${
+    d.actions.filter(a => a.group === g).map(a => `<button class="tile" data-id="${esc(a.id)}"><span class="ico">${icon(a.label)}</span>${esc(a.label)}<span class="pts">−${a.cost}</span></button>`).join("")
+  }</div>`).join("") || '<p class="muted">No exam data for this case.</p>';
+  $("actions").querySelectorAll(".tile").forEach(b => b.onclick = () => {
+    const a = d.actions.find(x => x.id === b.dataset.id);
+    if (done.has(a.id)) return;
+    done.add(a.id); spent += a.cost;
+    b.classList.add("done");
+    b.insertAdjacentHTML("beforeend", `<span class="res">${a.result.map(esc).join(" · ")}</span>`);
+    $("cost").textContent = `−${spent} pts`;
+  });
+}
+
+/* ---------- answer key ---------- */
+function renderKey(d) {
+  const ev = d.examiner_view, p = d.persona;
+  const maxP = Math.max(...d.age_dist.map(x => x.p));
+  const bars = d.age_dist.map(x => `<div class="b ${x.age === p.age ? "on" : ""}" style="height:${(x.p / maxP * 100).toFixed(1)}%"></div>`).join("");
+  const hits = d.age_dist.map(x => `<span data-tip="Age ${x.age} · ${(x.p * 100).toFixed(1)}%${x.age === p.age ? " · this patient" : ""}"></span>`).join("");
+  const facts = d.patient_view.facts.map(f => {
+    const [cls, lbl] = difficulty(f);
+    return `<div class="item"><span class="lvl ${cls}">${lbl}</span><span>${esc(f.lay_text)}</span></div>`;
+  }).join("");
+  const negs = d.patient_view.pertinent_negatives.map(n => `<div class="item"><span class="lvl neg">no</span><span>${esc(n.lay_text)}</span></div>`).join("");
+  const results = d.actions.map(a => `<div class="item"><span>${icon(a.label)}</span><span><b>${esc(a.label)}:</b> ${a.result.map(esc).join(" · ")}</span></div>`).join("");
+  const lst = (title, xs) => xs?.length ? `<div class="sec">${title}</div><ul class="list">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  $("key").innerHTML = `
+    <div class="dx"><small>Diagnosis</small><b>${esc(ev.diagnosis)}</b></div>
+    <div class="sec">Age for this diagnosis</div>
+    <div class="chart" role="img" aria-label="How likely each age is for this diagnosis">${bars}<div class="hit">${hits}</div></div>
+    <div class="axis"><span>${d.age_dist[0].age}</span><span>${p.age}</span><span>${d.age_dist.at(-1).age}</span></div>
+    ${d.warnings.map(w => `<div class="warn">⚠️ ${esc(w)}</div>`).join("")}
+    <div class="sec">Symptoms & history</div>${facts}
+    ${negs ? `<div class="sec">Denies</div>${negs}` : ""}
+    ${results ? `<div class="sec">Findings</div>${results}` : ""}
+    ${lst("Red flags", ev.red_flags_to_check)}${lst("Differential", ev.differential)}${lst("Next steps", ev.expected_next_steps)}`;
+  $("key").querySelectorAll("[data-tip]").forEach(el => {
+    el.onmousemove = (e) => { const t = $("tip"); t.textContent = el.dataset.tip; t.style.display = "block"; t.style.left = e.clientX + 12 + "px"; t.style.top = e.clientY - 30 + "px"; };
+    el.onmouseleave = () => { $("tip").style.display = "none"; };
+  });
+}
+
+/* ---------- script: what they'd say ---------- */
+function renderScript(d) {
+  const p = d.persona, ice = p.ice || {};
+  const facts = d.patient_view.facts.filter(f => !d.ice_replaced.includes(f.id));
+  const say = (f) => {
+    const [cls, lbl] = difficulty(f);
+    const q = f.first_answer ? `<span class="quote">“${esc(f.first_answer)}”</span> <span class="quote">“${esc(f.lay_text)}”</span>` : `<span class="quote">“${esc(f.lay_text)}”</span>`;
+    return `<div class="item"><span class="lvl ${cls}">${lbl}</span><span>${q}</span></div>`;
+  };
+  $("pane-script").innerHTML = `
+    <div class="sec" style="margin-top:0">Opening</div>
+    <div class="item"><span class="lvl easy">first</span><span class="quote">“${esc(p.opening_line)} ${esc(cap(p.chief_complaint_said))}”</span></div>
+    <div class="sec">On their mind</div>
+    ${ice.idea ? `<div class="item"><span class="lvl ice">thinks</span><span class="quote">“${esc(ice.idea)}”</span></div>` : ""}
+    <div class="item"><span class="lvl ice">worry</span><span>${esc(ice.concern)}</span></div>
+    <div class="item"><span class="lvl ice">hopes</span><span>${esc(ice.expectation)}</span></div>
+    <div class="sec">What they'll tell you</div>${facts.map(say).join("")}`;
+}
+
+/* ---------- profile ---------- */
+function renderProfile(d) {
+  const p = d.persona;
+  const li = (xs) => `<ul class="list">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  $("pane-profile").innerHTML = `
+    <div class="sec" style="margin-top:0">About</div>
+    <p style="margin:0">${p.age}, ${p.sex === "M" ? "male" : "female"} · ${esc(p.occupation)} · ${esc(p.family)}</p>
+    <p class="muted" style="margin:4px 0 0;font-size:12.5px">seed ${p.seed} · ${esc(d.model)}</p>
+    <div class="sec">Why they came</div><p style="margin:0">${esc(p.visit_reason)}</p>
+    <div class="sec">In themselves</div>${li(Object.values(p.psychosocial || {}))}
+    <div class="sec">Life</div>${li(p.backstory_hooks)}
+    <div class="sec">How they talk</div>${li(p.speech_quirks)}
+    <div class="sec">Voice</div>
+    <p style="margin:0"><b>${esc(p.voice.tts_voice)}</b> at ${p.voice.rate}× speed</p>
+    ${li([...p.voice.delivery, ...p.voice.presentation])}`;
+}
+
+/* ---------- chat ---------- */
+const CHIPS = ["Hello, what brings you in today?", "Tell me more about that", "When did it start?", "Does it spread anywhere?",
+  "Do you smoke?", "Anything worrying you?", "How are you sleeping?"];
+
+function resetChat() {
+  if (controller) controller.abort();
+  history = []; convo = { tokens: 0, turns: 0 }; $("convo").textContent = "";
+  $("msgs").innerHTML = data ? `<div class="empty"><span class="big">👋</span>Say hello to ${esc(first(data))}</div>` : "";
+  $("chips").innerHTML = CHIPS.map(q => `<button type="button" class="chip">${esc(q)}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { $("question").value = b.textContent; $("question").focus(); });
+  $("send").disabled = false;
+  if (data) setFace("");
+}
+function setFace(mood) { const f = $("face"); if (f) f.textContent = moodFace(mood); }
+
+async function* lines(response) {
+  const reader = response.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) { yield buf.slice(0, i); buf = buf.slice(i + 1); }
+  }
+  if (buf.trim()) yield buf;
+}
+
+async function send(e) {
+  e?.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || $("send").disabled || !data) return;
+  $("question").value = ""; $("send").disabled = true;
+  $("msgs").querySelector(".empty")?.remove();
+  controller = new AbortController();
+  const i = history.length, p = data.persona;
+  $("msgs").insertAdjacentHTML("beforeend", `<div class="row doc"><div class="bubble">${esc(question)}</div></div>
+    <div><div class="row pat"><span class="mini" style="background:${color(p)}">${esc(initials(p.name))}</span><div class="bubble" id="a${i}"><span class="cursor"></span></div></div><div class="note" id="n${i}"></div></div>`);
+  const box = $("msgs"); box.scrollTop = box.scrollHeight;
+  let answer = "";
+  try {
+    const r = await fetch("/api/chat", { method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ case: $("case").value, seed, history, question }) });
+    if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+    for await (const line of lines(r)) {
+      if (!line.trim()) continue;
+      const ev = JSON.parse(line), a = $("a" + i);
+      if (ev.type === "a") { answer += ev.delta; a.textContent = answer; a.insertAdjacentHTML("beforeend", '<span class="cursor"></span>'); box.scrollTop = box.scrollHeight; }
+      else if (ev.type === "end_turn") {
+        a.querySelector(".cursor")?.remove();
+        setFace(ev.mood);
+        $("n" + i).textContent = `${moodFace(ev.mood)} ${ev.mood}`;
+        if (ev.usage) { convo.turns++; convo.tokens += ev.usage.total; $("convo").textContent = `${convo.turns} turns · ${fmt(convo.tokens)} tokens`; }
+        if (ev.session_usage) showUsage(ev.session_usage);
+      }
+      else if (ev.type === "error") a.innerHTML = `<span class="err">${esc(ev.message)}</span>`;
+    }
+    if (answer) history.push({ q: question, a: answer });
+  } catch (err) {
+    if (err.name !== "AbortError") $("a" + i).innerHTML = `<span class="err">${esc(err.message)}</span>`;
+  } finally {
+    $("a" + i)?.querySelector(".cursor")?.remove();
+    $("send").disabled = false; $("question").focus();
+  }
+}
+
+/* ---------- story ---------- */
+async function writeStory() {
+  if (controller) controller.abort();
+  controller = new AbortController();
+  $("write").disabled = true;
+  let text = "";
+  const render = (fin) => {
+    const [body, err] = text.split("[[error]]");
+    const ps = body.trim().split(/\n\s*\n/).filter(Boolean).map(x => `<p>${esc(x)}</p>`);
+    if (!fin && ps.length) ps[ps.length - 1] = ps.at(-1).replace(/<\/p>$/, '<span class="cursor"></span></p>');
+    if (err) ps.push(`<p class="err">${esc(err)}</p>`);
+    $("story").innerHTML = ps.join("") || '<p class="muted">Writing…<span class="cursor"></span></p>';
+  };
+  render(false);
+  try {
+    const r = await fetch(`/api/story?case=${encodeURIComponent($("case").value)}&seed=${seed}`, { signal: controller.signal });
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    for (;;) { const { value, done } = await reader.read(); if (done) break; text += dec.decode(value, { stream: true }); render(false); }
+    render(true); refreshUsage();
+  } catch (e) { if (e.name !== "AbortError") { text += "[[error]]" + e.message; render(true); } }
+  finally { $("write").disabled = false; }
+}
+
+/* ---------- usage ---------- */
+function showUsage(u) { if (u) $("tokens").textContent = `${fmt(u.total)} tokens`; }
+async function refreshUsage() { try { showUsage(await (await fetch("/api/usage")).json()); } catch {} }
+
+/* ---------- wiring ---------- */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + b.dataset.tab));
+});
+$("reveal").onclick = () => $("pane-key").classList.remove("hidden");
+$("roll").onclick = () => {
+  if (!$("keep").checked) {
+    const others = [...$("case").options].map(o => o.value).filter(v => v !== $("case").value);
+    if (others.length) $("case").value = others[Math.floor(Math.random() * others.length)];
+  }
+  seed = Math.floor(Math.random() * 10000);
+  loadPersona();
+};
+$("case").onchange = () => { seed = Math.floor(Math.random() * 10000); loadPersona(); };
+$("reset").onclick = resetChat;
+$("write").onclick = writeStory;
+$("ask").onsubmit = send;
+$("question").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) send(e); });
+$("question").addEventListener("input", (e) => { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px"; });
+(async () => { await loadCases(); loadPersona(); refreshUsage(); })();
+</script>
+</body>
+</html>

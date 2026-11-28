@@ -1,0 +1,99 @@
+# How patients sound. Read by backend/patient/voice.py.
+#
+# Voices are the OpenAI Realtime voices (gpt-realtime-2.1):
+#   alloy ash ballad coral echo sage shimmer verse marin cedar
+# OpenAI doesn't publish an age or gender for each voice: the groupings below are by ear and
+# are a starting point. Listen to a few patients and move voices around.
+
+voices:
+  M:
+    older: [cedar, echo, ballad, ash]      # 55+
+    younger: [ash, verse, echo, cedar]
+  F:
+    older: [sage, marin, coral]
+    younger: [shimmer, coral, marin, alloy]
+
+# Multiplies the chance of each voice for a personality type (missing = 1).
+archetype_preference:
+  anxious: { verse: 3, shimmer: 3, coral: 1.5 }
+  chatty: { ballad: 3, coral: 3, verse: 1.5 }
+  downplayer: { cedar: 3, ash: 2, marin: 2 }
+  stoic: { echo: 3, sage: 3, cedar: 1.5 }
+  irritable: { ash: 3, alloy: 2, sage: 1.5 }
+
+# Speaking speed (Realtime `speed`, 1.0 = normal). Kept in a narrow, natural range.
+speed:
+  base: 1.0
+  verbosity: 0.10      # × (verbosity − 0.5): talkers speak a bit faster
+  anxiety: 0.08        # × (anxiety − 0.5): nervous patients speed up
+  age_55: -0.03
+  age_70: -0.07
+  min: 0.85
+  max: 1.15
+
+# Delivery: HOW the voice sounds, never what is wrong.
+delivery:
+  archetype:
+    anxious: "Slightly fast and breathy when worried; your voice rises at the end of sentences; small nervous laughs."
+    chatty: "Warm and lively with lots of intonation; you speed up when telling a story and chuckle at your own jokes."
+    downplayer: "Easy-going and a little flat; you shrug things off with a light, dismissive tone and dry understatement."
+    stoic: "Calm, even and unhurried; a short pause before you answer; little emotion in your voice."
+    irritable: "Clipped and terse; audible sighs; a sharper tone when something seems pointless."
+  age:
+    young: "A casual, quick rhythm with everyday fillers."     # under 30
+    older: "A little slower and more deliberate."              # 65 and over
+
+# Audible presentation of the patient's current condition, keyed by condition id in
+# data/distributions/epidemiology.yaml. Only conditions that change how someone sounds RIGHT NOW
+# in the consulting room (e.g. not stable angina at rest, not migraine between attacks).
+# `conflicts`: if a case fact or negative matches this regex, the cue is dropped, so the voice
+# never contradicts the case (e.g. "not short of breath at rest").
+# A case can also add its own cues in patient_view.voice_cues.
+presentations:
+  copd_exacerbation:
+    cues: ["Short of breath: speak in short phrases and pause to catch your breath mid-sentence.", "An occasional chesty cough."]
+    conflicts: "not (short of )?breath|breathing (is )?(fine|normal)"
+  asthma_exacerbation:
+    cues: ["A bit breathless: short sentences, with an audible breath between phrases.", "An occasional dry cough."]
+    conflicts: "not (short of )?breath|breathing (is )?(fine|normal)"
+  pneumonia:
+    cues: ["Feverish and unwell: a tired, heavier voice.", "An occasional wet cough; deep breaths hurt, so you breathe shallowly."]
+    conflicts: "\\bno cough\\b(?!ing)|not coughing"   # "no coughing up blood" is not a conflict
+  heart_failure:
+    cues: ["You get breathless on longer sentences and pause to catch your breath."]
+    conflicts: "not (short of )?breath"
+  appendicitis:
+    cues: ["In pain: you speak carefully, wince now and then, and try not to move."]
+    conflicts: "no pain"
+  biliary_colic:
+    cues: ["The pain comes in waves: when it grips, you stop mid-sentence."]
+    conflicts: "no pain"
+  gastroenteritis:
+    cues: ["Washed out and queasy: a low, tired voice."]
+    conflicts: ""
+  tonsillitis:
+    cues: ["A thick, muffled voice; swallowing hurts."]
+    conflicts: "no sore throat"
+  low_back_pain:
+    cues: ["You catch your breath or groan a little when you shift in the chair."]
+    conflicts: ""
+  iron_deficiency_anaemia:
+    cues: ["Low on energy: a quiet, tired voice."]
+    conflicts: ""
+  type2_diabetes_new:
+    cues: ["A tired, worn-out voice."]
+    conflicts: "not tired"
+  depression:
+    cues: ["Flat and slow, with little variation in tone and long pauses."]
+    conflicts: ""
+  anxiety_panic:
+    cues: ["Fast and a little breathy; you talk quicker when nervous."]
+    conflicts: ""
+
+# Per-turn delivery from the patient's current mood (SessionState.mood_text()).
+mood:
+  relaxed: "relaxed and natural"
+  uneasy: "a little tense"
+  anxious: "worried, slightly faster, voice rising"
+  impatient: "clipped and short"
+  irritated: "irritated, with a sharper tone"

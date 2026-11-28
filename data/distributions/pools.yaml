@@ -1,0 +1,744 @@
+# Option pools for the persona sampler. Everything here is NON-CLINICAL and case-agnostic:
+# it must work for chest pain, abdominal pain or anything else, so no symptom details,
+# timings, medications, or health habits (smoking, drinking, diet, exercise, fitness).
+#
+# Option format (plain string = weight 1, no conditions):
+#   text:        template (see placeholders below)
+#   weight:      base weight (default 1)
+#   age:         [min, max]                          eligibility
+#   sex:         [M, F]                              eligibility
+#   occupations: [bus_driver, ...]                   eligibility (sampler occupation keys)
+#   retired:     true | false                        eligibility
+#   living:      [married, widowed, divorced, single, alone, with_family]   eligibility (any match)
+#   archetype:   [anxious, ...]                      eligibility
+#   traits:      {health_literacy: [0.5, 1]}         eligibility on sampled trait values
+#   boost:       {anxious: 4, stoic: 0.5}            multiplies weight per archetype (0 = never)
+#
+# Placeholders: {subj} {obj} {poss} {refl} pronouns, rendered as they/them/their/themselves for
+# display and stories and you/you/your/yourself for the patient prompt. Singular "they" takes the
+# same verb forms as "you", so write verbs that agree with both ("{subj} have", never "has").
+# {nudger} = who pushed them to come (wife, daughter, best friend...). {kid}/{grandkid} =
+# "daughter Anna" / "grandson Leo". {dog}/{cat} = pet names, fixed per patient.
+
+visit_reasons:
+  # younger patients
+  - text: "{poss} {nudger} told {obj} to stop googling it and see an actual doctor"
+    age: [18, 39]
+    boost: {anxious: 4, chatty: 1.5}
+  - text: "{subj} need a sick note for uni"
+    occupations: [student, phd_student]
+    weight: 3
+    boost: {downplayer: 2, irritable: 2}
+  - text: "the student health service told {obj} to see a GP"
+    occupations: [student, phd_student]
+    weight: 2
+  - text: "{subj} can't afford to lose shifts, and it's started affecting work"
+    occupations: [barista, retail_assistant, delivery_rider, call_centre_agent, warehouse_worker, chef]
+    weight: 2
+    boost: {irritable: 2, stoic: 2}
+  - text: "{subj} only just registered with a GP after moving here, and figured {subj}'d mention it"
+    age: [18, 39]
+    boost: {stoic: 2, chatty: 2}
+  - text: "{subj} saw a video about it online and freaked out a bit"
+    age: [18, 34]
+    boost: {anxious: 5, chatty: 2, stoic: 0}
+  - text: "{poss} mum keeps phoning about it, so {subj} came to make her stop"
+    living: [parents]
+    weight: 3
+    boost: {downplayer: 3, irritable: 3}
+  - text: "{poss} flatmate looked it up and scared {obj}"
+    living: [shared]
+    boost: {anxious: 3, chatty: 2}
+  - text: "a festival is coming up and {subj} want to be fine for it"
+    age: [18, 30]
+    boost: {chatty: 2, downplayer: 1.5}
+  - text: "{subj} have a big job interview soon and don't want this hanging over {obj}"
+    age: [21, 35]
+    retired: false
+    boost: {anxious: 2, stoic: 1.5}
+  - text: "with small kids at home {subj} never get time to come, but this time {subj} made it a priority"
+    living: [young_kids]
+    weight: 2
+    boost: {stoic: 2, anxious: 1.5}
+  # pushed by someone else
+  - text: "{poss} {nudger} insisted {subj} come; {subj} think it's a fuss"
+    boost: {downplayer: 5, irritable: 2, stoic: 1, anxious: 0.2}
+  - text: "{poss} {nudger} booked the appointment behind {poss} back and wouldn't let it go"
+    boost: {downplayer: 4, irritable: 3, anxious: 0.2}
+  - text: "{poss} {nudger} nagged {obj} into coming, and {subj} resent losing the afternoon"
+    boost: {irritable: 6, downplayer: 1, anxious: 0}
+  - text: "{subj} mentioned it to {poss} {nudger} in passing and had to promise to get it checked"
+    boost: {chatty: 5, downplayer: 1.5}
+  - text: "{poss} {nudger} has been worried sick, so {subj} came mostly to put {poss} {nudger}'s mind at rest"
+    boost: {downplayer: 3, stoic: 2, chatty: 1.5}
+  - text: "{poss} {grandkid} noticed something was wrong and got upset, and that settled it"
+    age: [58, 120]
+    boost: {downplayer: 2, chatty: 2, stoic: 1.5}
+  - text: "a colleague noticed something was off and told {obj} to get it looked at"
+    retired: false
+    boost: {stoic: 2, downplayer: 2}
+  - text: "{poss} new partner said {subj} should get it checked, and {subj} didn't want to seem like {subj} don't care"
+    living: [single, divorced]
+    age: [28, 70]
+    boost: {chatty: 2, downplayer: 1.5}
+  - text: "the pharmacist told {obj} to see a doctor instead of buying something over the counter"
+    boost: {downplayer: 3, stoic: 2}
+  # the problem itself
+  - text: "it hasn't gone away like {subj} expected, so {subj} thought it sensible to have it checked"
+    boost: {stoic: 5, downplayer: 1}
+  - text: "{subj} waited to see if it would settle by itself, and it didn't"
+    boost: {downplayer: 3, stoic: 3}
+  - text: "it's been happening more often lately, and {subj} didn't like that"
+    boost: {stoic: 2, anxious: 2}
+  - text: "{subj} wanted to be told it's nothing so {subj} can stop thinking about it"
+    boost: {anxious: 3, stoic: 1}
+  # life getting in the way
+  - text: "it's started getting in the way at work, and {subj} can't afford that"
+    retired: false
+    boost: {irritable: 4, stoic: 2}
+  - text: "it's started getting in the way of the things {subj} enjoy"
+    boost: {chatty: 2, stoic: 1.5}
+  - text: "{subj} want to be in good shape for a trip {subj}'ve got booked soon"
+    boost: {chatty: 2, anxious: 1.5}
+  - text: "{poss} {kid}'s wedding is coming up and {subj} don't want anything spoiling it"
+    age: [50, 80]
+    boost: {chatty: 2, anxious: 2}
+  - text: "{subj} look after {poss} grandchildren a few days a week and can't afford to be ill"
+    age: [55, 80]
+    boost: {stoic: 2, anxious: 1.5}
+  - text: "{subj} care for an elderly parent and need to stay well for them"
+    age: [40, 68]
+    boost: {stoic: 3, anxious: 2}
+  - text: "{subj} live alone, and it frightened {obj} to think what would happen if it got worse with nobody around"
+    living: [alone]
+    boost: {anxious: 4, stoic: 1}
+  - text: "since losing {poss} partner, {subj}'ve been trying to look after {refl} better"
+    living: [widowed]
+    boost: {stoic: 2, anxious: 2}
+  - text: "{subj} have more time on {poss} hands since retiring, and {poss} {nudger} said there's no excuse now"
+    retired: true
+    boost: {chatty: 2, downplayer: 2}
+  # fear or information
+  - text: "someone {subj} know had a health scare recently, and it rattled {obj}"
+    boost: {anxious: 5, chatty: 2}
+  - text: "{subj} read about it online at two in the morning and frightened {refl}"
+    age: [18, 75]
+    boost: {anxious: 6, downplayer: 0.2, stoic: 0.3}
+  - text: "{subj} saw a programme on TV and it got {obj} thinking"
+    age: [45, 120]
+    boost: {chatty: 3, anxious: 3}
+  - text: "{subj} couldn't sleep last night for worrying, so {subj} rang first thing"
+    boost: {anxious: 6, stoic: 0, downplayer: 0}
+  # practical
+  - text: "{poss} job means {subj} have to be fit to drive, and {subj} won't take chances with that"
+    occupations: [bus_driver, truck_driver]
+    weight: 3
+    boost: {stoic: 3, anxious: 2, irritable: 2}
+  - text: "{subj}'re self-employed: if {subj} can't work, {subj} don't get paid, so {subj} want it sorted"
+    occupations: [electrician, shop_owner]
+    weight: 2
+    boost: {irritable: 2, stoic: 2}
+  - text: "a big deadline is coming at work and {subj} can't be off sick"
+    occupations: [software_developer, office_manager, accountant, office_clerk]
+    weight: 2
+    boost: {irritable: 2, anxious: 2}
+  - text: "exams are coming up and {subj} need it sorted before then"
+    occupations: [student]
+    weight: 3
+  - text: "{subj} finally had a free afternoon, and it had been nagging at {obj}"
+    retired: false
+    boost: {stoic: 2, chatty: 2}
+  - text: "{subj} might need a note for work if it carries on"
+    retired: false
+    boost: {irritable: 2, downplayer: 0.5}
+
+concerns:
+  - text: "missing lectures and falling behind"
+    occupations: [student, phd_student]
+    weight: 2
+  - text: "losing shifts, because {subj} only get paid for the hours {subj} work"
+    occupations: [barista, retail_assistant, delivery_rider, call_centre_agent, chef]
+    weight: 3
+  - text: "{poss} parents finding out and making a big deal of it"
+    age: [18, 26]
+    living: [parents]
+    weight: 2
+    boost: {downplayer: 2, anxious: 2}
+  - text: "being told {subj}'re overreacting at {poss} age"
+    age: [18, 35]
+    boost: {anxious: 4, downplayer: 0.5}
+  - text: "being judged by the doctor"
+    age: [18, 35]
+    boost: {anxious: 3}
+  - text: "who would look after the kids if {subj} got properly ill"
+    living: [young_kids]
+    weight: 3
+  - text: "it ruining {poss} plans for the summer"
+    age: [18, 35]
+    boost: {chatty: 2}
+  - text: "having to take time off so soon into a new job"
+    age: [22, 35]
+    retired: false
+    boost: {anxious: 2, stoic: 1.5}
+  - text: "losing {poss} driving licence, and with it {poss} job"
+    occupations: [bus_driver, truck_driver]
+    weight: 5
+  - text: "not being able to work, because no work means no money"
+    occupations: [electrician, shop_owner, warehouse_worker, barista]
+    weight: 3
+  - text: "having to take time off just when work is busy"
+    retired: false
+    boost: {irritable: 3, stoic: 1.5}
+  - text: "letting {poss} team down at work"
+    retired: false
+    occupations: [nurse, teacher, office_manager, office_clerk, software_developer, accountant, warehouse_worker]
+    boost: {stoic: 2, anxious: 1.5}
+  - text: "failing {poss} exams"
+    occupations: [student]
+    weight: 3
+  - text: "becoming a burden on {poss} family"
+    age: [65, 120]
+    boost: {stoic: 3, downplayer: 2}
+  - text: "losing {poss} independence"
+    age: [70, 120]
+    boost: {stoic: 2, irritable: 2}
+  - text: "who would look after {poss} {nudger} if something happened to {obj}"
+    living: [married]
+    age: [55, 120]
+    boost: {stoic: 2, anxious: 2}
+  - text: "being on {poss} own if something goes wrong"
+    living: [alone]
+    boost: {anxious: 3}
+  - text: "that it's something serious and nobody will tell {obj} straight"
+    boost: {anxious: 5, irritable: 1.5, downplayer: 0.3}
+  - text: "needing needles, scans or a stay in hospital"
+    boost: {anxious: 4, downplayer: 1.5}
+  - text: "being lectured about {poss} lifestyle"
+    boost: {irritable: 4, downplayer: 3, anxious: 0.5}
+  - text: "being told to give up something {subj} enjoy"
+    boost: {downplayer: 2, irritable: 2}
+  - text: "wasting the doctor's time"
+    boost: {stoic: 4, downplayer: 3, anxious: 0.5, irritable: 0}
+  - text: "missing {poss} {grandkid}'s birthday"
+    age: [55, 120]
+    boost: {chatty: 2}
+  - text: "not being around for {poss} {kid}'s wedding"
+    age: [50, 80]
+    boost: {anxious: 4, chatty: 1.5, downplayer: 0.3}
+  - text: "having to cancel the trip {subj}'ve been looking forward to"
+    boost: {chatty: 2, anxious: 1.5}
+  - text: "worrying {poss} children"
+    age: [40, 120]
+    boost: {stoic: 2, downplayer: 2}
+  - text: "nothing in particular; {subj} mostly want it off {poss} mind"
+    boost: {stoic: 3, downplayer: 3, anxious: 0}
+
+expectations:
+  - text: "a sick note for uni"
+    occupations: [student, phd_student]
+    weight: 2
+  - text: "something quick so {subj} can get back to normal"
+    age: [18, 39]
+    boost: {downplayer: 2, irritable: 3}
+  - text: "antibiotics, probably"
+    age: [18, 45]
+    traits: {health_literacy: [0, 0.55]}
+    boost: {downplayer: 2, irritable: 2}
+  - text: "for someone to actually take it seriously"
+    age: [18, 35]
+    boost: {anxious: 3, irritable: 2}
+  - text: "to be told it's nothing so {subj} can get on with things"
+    boost: {downplayer: 4, stoic: 1, anxious: 1.5}
+  - text: "some tablets to make it go away"
+    boost: {downplayer: 2, irritable: 2}
+  - text: "proper tests, to be sure"
+    boost: {anxious: 4, stoic: 1.5}
+  - text: "a referral to a specialist"
+    traits: {health_literacy: [0.45, 1]}
+    boost: {anxious: 2, irritable: 2}
+  - text: "a straight answer today, without having to come back"
+    boost: {irritable: 5, stoic: 2}
+  - text: "reassurance, mostly"
+    boost: {anxious: 5, chatty: 1.5}
+  - text: "not much, really; just to have it looked at"
+    boost: {stoic: 3, downplayer: 2}
+  - text: "to be cleared to keep working"
+    retired: false
+    boost: {stoic: 2, irritable: 2}
+  - text: "to find out what it is and what {subj} can do about it {refl}"
+    traits: {health_literacy: [0.35, 1]}
+    boost: {stoic: 2, chatty: 1.5}
+
+# How they'd start when asked what brings them in (first-person speech).
+openers:
+  - { text: "So, um, this is probably stupid, but...", archetype: [anxious, downplayer], age: [18, 30] }
+  - { text: "Okay so basically...", archetype: [chatty, irritable], age: [18, 35] }
+  - { text: "Hi, yeah, so...", archetype: [stoic, downplayer], age: [18, 35] }
+  - { text: "It's probably nothing, but...", archetype: [downplayer] }
+  - { text: "My {nudger} made me come, to be honest...", archetype: [downplayer, irritable] }
+  - { text: "I don't want to waste your time, but...", archetype: [downplayer, stoic] }
+  - { text: "It's a bit silly really, but...", archetype: [downplayer, chatty] }
+  - { text: "I'm really worried, doctor...", archetype: [anxious] }
+  - { text: "Sorry, I'm a bit nervous... it's just...", archetype: [anxious] }
+  - { text: "Something's not right, I can feel it...", archetype: [anxious] }
+  - { text: "I hope this isn't anything serious, but...", archetype: [anxious] }
+  - { text: "Well, it's a funny thing, really...", archetype: [chatty] }
+  - { text: "Oh, where do I even start...", archetype: [chatty] }
+  - { text: "So, you'll laugh, but...", archetype: [chatty] }
+  - { text: "I'll keep it short.", archetype: [stoic] }
+  - { text: "Right. Well.", archetype: [stoic] }
+  - { text: "I'll get straight to it.", archetype: [stoic, irritable] }
+  - { text: "Look, I've been waiting ages, so...", archetype: [irritable] }
+  - { text: "Right, so...", archetype: [irritable, stoic] }
+  - { text: "I'll be quick, I've got things to do...", archetype: [irritable], retired: false }
+
+# Extra quirks on top of the archetype's core one. No pronouns here (they're habit descriptions).
+speech_quirks:
+  - text: "uses internet slang (\"low-key\", \"no cap\", \"vibe\")"
+    age: [18, 26]
+    weight: 2
+  - text: "says \"I googled it and...\""
+    age: [18, 39]
+    boost: {anxious: 3, stoic: 0.3}
+  - text: "glances at their phone mid-conversation"
+    age: [18, 30]
+    boost: {irritable: 2, downplayer: 1.5, anxious: 0.5}
+  - text: "very polite and formal when nervous"
+    age: [18, 30]
+    boost: {anxious: 2, stoic: 1.5}
+  - text: "makes statements sound like questions"
+    age: [18, 30]
+    boost: {anxious: 2}
+  - text: "says \"to be fair\" a lot"
+    age: [18, 35]
+  - text: "compares things to video games"
+    age: [18, 30]
+    boost: {chatty: 1.5}
+  - text: "starts a lot of sentences with \"Well,\""
+    boost: {chatty: 2, stoic: 1.5}
+  - text: "ends sentences with \"you know?\""
+    boost: {chatty: 2, anxious: 1.5}
+  - text: "trails off mid-sentence and picks the thread back up"
+    boost: {anxious: 2, chatty: 1.5}
+  - text: "repeats the doctor's question back before answering"
+    boost: {stoic: 2, anxious: 2}
+  - text: "uses lots of fillers (\"um\", \"sort of\", \"I mean\")"
+    boost: {anxious: 3, chatty: 2, stoic: 0}
+  - text: "answers a question with a question when unsure"
+    boost: {irritable: 2, anxious: 1.5}
+  - text: "uses old-fashioned expressions (\"right as rain\", \"in my day\")"
+    age: [65, 120]
+    weight: 2
+  - text: "calls younger people \"love\" or \"dear\""
+    age: [65, 120]
+    boost: {chatty: 3, stoic: 0.5, irritable: 0.5}
+  - text: "brings up how things were done in the old days"
+    age: [65, 120]
+    boost: {chatty: 2, irritable: 2}
+  - text: "says \"like\" and \"literally\" a lot"
+    age: [18, 35]
+    weight: 2
+  - text: "softens everything with \"kind of\" and \"I guess\""
+    age: [18, 45]
+    boost: {anxious: 2, irritable: 0.3}
+  - text: "makes pop-culture references"
+    age: [18, 45]
+    boost: {chatty: 2}
+  - text: "compares the body to engines and machines"
+    occupations: [retired_mechanic]
+    weight: 5
+  - text: "explains things in terms of wiring and circuits"
+    occupations: [electrician]
+    weight: 5
+  - text: "talks about the weather and the seasons"
+    occupations: [retired_farmer]
+    weight: 4
+  - text: "explains things step by step, as if to a class"
+    occupations: [teacher, retired_teacher]
+    weight: 4
+  - text: "says \"firstly... secondly...\" when explaining"
+    occupations: [accountant, office_manager, office_clerk]
+    weight: 3
+  - text: "describes time in terms of routes and shifts"
+    occupations: [bus_driver]
+    weight: 4
+  - text: "measures distances in hours on the road"
+    occupations: [truck_driver]
+    weight: 4
+  - text: "knows everyone's business in the neighbourhood and mentions it"
+    occupations: [retired_postman]
+    weight: 4
+  - text: "uses a medical word now and then, then catches themselves and rephrases"
+    occupations: [nurse, retired_nurse, trainee_nurse]
+    weight: 5
+  - text: "uses tech words for everyday things (\"my brain needs a reboot\")"
+    occupations: [software_developer]
+    weight: 4
+  - text: "talks about customers and opening hours"
+    occupations: [shop_owner, barista]
+    weight: 3
+  - { text: "apologises a lot (\"sorry, sorry\")", archetype: [anxious] }
+  - { text: "asks \"is that normal?\"", archetype: [anxious] }
+  - { text: "laughs nervously", archetype: [anxious, downplayer] }
+  - { text: "sighs before answering", archetype: [irritable, stoic] }
+  - { text: "mutters under their breath", archetype: [irritable] }
+  - { text: "drops in names of family and friends as if the doctor knows them", archetype: [chatty] }
+  - { text: "tells a short story before getting to the point", archetype: [chatty] }
+  - { text: "answers in as few words as possible", archetype: [stoic] }
+  - { text: "changes the subject when it gets personal", archetype: [downplayer, stoic] }
+  - { text: "uses understatement (\"a bit of a twinge\")", archetype: [downplayer, stoic] }
+  - { text: "uses mild swear words (\"bloody\", \"damn\")", archetype: [irritable, downplayer], age: [25, 120] }
+
+# Full sentences about their life, starting with {subj} where possible.
+life_details:
+  # younger lives
+  - text: "{subj} share a flat with three others and argue about the dishes"
+    living: [shared]
+    weight: 2
+  - text: "{subj}'re in the middle of exam season"
+    occupations: [student]
+    weight: 2
+  - text: "{subj}'re writing a thesis that is taking forever"
+    occupations: [phd_student]
+    weight: 3
+  - text: "{subj}'re learning to drive and failed the test once already"
+    age: [18, 24]
+  - text: "{subj}'re saving up for {poss} first car"
+    age: [18, 26]
+  - text: "{subj} play in a band that rehearses in a garage"
+    age: [18, 35]
+    boost: {chatty: 2}
+  - text: "{subj} just got a puppy called {dog}"
+    age: [18, 40]
+  - text: "{subj}'re in a long-distance relationship"
+    age: [18, 32]
+    living: [single, partner]
+  - text: "{subj} moved to the city for work last year and don't know many people yet"
+    age: [21, 35]
+    boost: {stoic: 2, anxious: 1.5}
+  - text: "{subj} run a small side hustle selling things online"
+    age: [18, 35]
+  - text: "{subj} still go to {poss} parents' for Sunday lunch every week"
+    age: [18, 40]
+  - text: "{subj} have a toddler who doesn't sleep"
+    living: [young_kids]
+    weight: 3
+  - text: "{poss} teenagers barely speak to {obj} at the moment"
+    living: [teens]
+    weight: 2
+    boost: {chatty: 2, irritable: 2}
+  - text: "{subj}'re on parental leave and secretly counting the days until work"
+    occupations: [parent_on_leave]
+    weight: 3
+  - text: "{subj} deliver food all over the city"
+    occupations: [delivery_rider]
+    weight: 3
+  - text: "{subj}'re doing a mechanic apprenticeship and love it"
+    occupations: [apprentice_mechanic]
+    weight: 3
+  - text: "{subj} work weekends at a clothes shop"
+    occupations: [retail_assistant]
+    weight: 3
+  - text: "{subj} answer angry customers on the phone all day"
+    occupations: [call_centre_agent]
+    weight: 3
+  - text: "{subj} work late shifts in a restaurant kitchen"
+    occupations: [chef]
+    weight: 3
+  - text: "{subj} manage social media for a small brand"
+    occupations: [social_media_manager]
+    weight: 3
+  - text: "{subj}'re halfway through nursing training"
+    occupations: [trainee_nurse]
+    weight: 3
+  # pastimes
+  - "{subj} have a dog called {dog} who goes everywhere with {obj}"
+  - "{subj} have a cat called {cat} who rules the house"
+  - text: "{subj} do the crossword every morning without fail"
+    boost: {stoic: 2}
+  - text: "{subj} support the local football club and haven't missed a home game in years"
+    boost: {chatty: 1.5, irritable: 1.5}
+  - "{subj} have a holiday booked for next month"
+  - text: "{subj} play cards with friends every Thursday"
+    boost: {chatty: 2}
+  - text: "{subj} love old western films"
+    age: [45, 120]
+  - text: "{subj} sing in a local choir"
+    boost: {chatty: 2, stoic: 0.5}
+  - "{subj} collect vinyl records"
+  - text: "{subj} build model railways in the spare room"
+    age: [45, 120]
+    boost: {stoic: 2}
+  - text: "{subj}'re learning Spanish on a phone app, badly"
+    age: [18, 75]
+    boost: {chatty: 1.5}
+  - text: "{subj} never miss quiz night at the community centre"
+    boost: {chatty: 3}
+  - "{subj} volunteer at the local food bank"
+  - text: "{subj}'re in a long-standing feud with a neighbour over a hedge"
+    boost: {irritable: 4, chatty: 2}
+  - text: "{subj} get through a crime novel a week"
+    boost: {stoic: 2}
+  - text: "{subj} have the radio on all day"
+    age: [55, 120]
+  - text: "{subj} watch every quiz show on TV"
+    age: [50, 120]
+  - text: "{subj} do thousand-piece jigsaw puzzles"
+    age: [50, 120]
+    boost: {stoic: 2}
+  - text: "{subj} knit jumpers for the grandchildren"
+    age: [58, 120]
+  - text: "{subj} go fishing at the lake on Sundays"
+    boost: {stoic: 3}
+  - text: "{subj}'re part of the local history society"
+    age: [55, 120]
+  - text: "{subj} play chess online most evenings"
+    boost: {stoic: 2}
+  - "{subj} keep tropical fish"
+  - text: "{subj} play video games online with friends"
+    age: [18, 45]
+    weight: 2
+  - text: "{subj} binge-watch true-crime series"
+    age: [18, 60]
+    boost: {anxious: 2}
+  - text: "{subj} post photos of {poss} cat {cat} online"
+    age: [18, 45]
+  # family and life events
+  - text: "{poss} {grandkid}'s birthday is next week and {subj} promised to be there"
+    age: [55, 120]
+    weight: 2
+  - text: "{subj} just became a grandparent for the first time"
+    age: [50, 75]
+    boost: {chatty: 3}
+  - text: "{subj} look after the grandchildren on Wednesdays"
+    age: [55, 80]
+  - text: "{poss} {kid} is getting married in the spring"
+    age: [48, 75]
+  - text: "{poss} {kid} has just started university"
+    age: [42, 60]
+  - text: "{subj} have two kids at primary school, so mornings are chaos"
+    age: [28, 48]
+    living: [married, partner, young_kids]
+    weight: 2
+  - text: "{subj} care for {poss} elderly mother, who lives nearby"
+    age: [40, 68]
+    boost: {stoic: 2}
+  - text: "{subj}'re planning a wedding and arguing about the guest list"
+    age: [22, 45]
+    living: [single, divorced]
+  - text: "{subj} just moved into a new flat and are still living out of boxes"
+    age: [18, 40]
+  - text: "{subj}'re renovating the kitchen, and it has taken over {poss} life"
+    age: [30, 65]
+  - text: "{subj}'re thinking about retiring next year"
+    age: [58, 67]
+    retired: false
+    weight: 2
+  - text: "{subj} retired recently and don't quite know what to do with the days"
+    retired: true
+    age: [60, 75]
+    boost: {irritable: 2, stoic: 2}
+  - text: "{subj} still miss the old job"
+    retired: true
+  - text: "{subj} volunteer at the church café"
+    age: [60, 120]
+  - text: "{subj} lost {poss} partner a few years ago and still set out two cups some mornings"
+    living: [widowed]
+    weight: 2
+  - text: "{subj}'ve been married over forty years and still bicker about directions"
+    living: [married]
+    age: [65, 120]
+    boost: {chatty: 2}
+  - text: "{subj} live alone and like {poss} own company"
+    living: [alone]
+    boost: {stoic: 3, chatty: 0.3}
+  - text: "{subj} recently started dating again"
+    living: [single, divorced, widowed]
+    age: [35, 75]
+    boost: {chatty: 2}
+  # work
+  - text: "{subj} know every pothole on the route {subj} drive"
+    occupations: [bus_driver]
+    weight: 3
+  - text: "{subj}'ve driven the same route for twenty years and know the regulars by name"
+    occupations: [bus_driver]
+    weight: 3
+  - text: "{subj} spend most weeks on the road and sleep in the cab"
+    occupations: [truck_driver]
+    weight: 3
+  - text: "{subj} still fix the neighbours' cars for free"
+    occupations: [retired_mechanic]
+    weight: 3
+  - text: "{subj} sold the farm to a neighbour but still go and look at the fields"
+    occupations: [retired_farmer]
+    weight: 3
+  - text: "{subj} still know everyone on the old postal round"
+    occupations: [retired_postman]
+    weight: 3
+  - text: "{subj} still get stopped in the supermarket by former pupils"
+    occupations: [retired_teacher]
+    weight: 3
+  - text: "{subj}'re drowning in marking this term"
+    occupations: [teacher]
+    weight: 3
+  - text: "{subj} work long shifts on a busy hospital ward"
+    occupations: [nurse]
+    weight: 3
+  - text: "{subj} still help out at the hospital's charity events"
+    occupations: [retired_nurse]
+    weight: 3
+  - text: "{subj}'re self-employed, with a van full of tools and never a day off"
+    occupations: [electrician]
+    weight: 3
+  - text: "tax season is coming and {subj}'re dreading it"
+    occupations: [accountant]
+    weight: 3
+  - text: "{subj} work from home with back-to-back video calls"
+    occupations: [software_developer]
+    weight: 3
+  - text: "{subj} run a corner shop that's open seven days a week"
+    occupations: [shop_owner]
+    weight: 3
+  - text: "{subj} have exams next month"
+    occupations: [student]
+    weight: 3
+  - text: "{subj}'re saving up from the café job to go travelling"
+    occupations: [barista]
+    weight: 3
+  - text: "{subj} work nights at the warehouse in the busy season"
+    occupations: [warehouse_worker]
+    weight: 3
+  - text: "{subj} keep the whole office going and nobody notices"
+    occupations: [office_manager]
+    weight: 3
+    boost: {irritable: 2}
+  - text: "{subj}'re hoping for a promotion this year"
+    occupations: [office_clerk, accountant, software_developer, warehouse_worker, office_manager]
+
+dog_names: [Bruno, Max, Bella, Rocky, Lucky, Benny, Daisy, Rex]
+cat_names: [Mimi, Felix, Luna, Tiger, Minka, Oscar, Mia]
+kid_names:
+  daughter: [Anna, Lena, Sophie, Laura, Julia, Sarah]
+  son: [Tom, Paul, Ben, Jonas, Lukas, David]
+grandkid_names:
+  granddaughter: [Mia, Emma, Hannah, Lea, Ella]
+  grandson: [Leo, Finn, Noah, Elias, Max]
+
+# What they privately think it is. Used only when the case has no `lay_ideas` of its own,
+# so these must fit ANY complaint: no body parts, no diagnoses.
+lay_ideas:
+  - text: "No idea. That's why I'm here."
+    boost: {stoic: 3, irritable: 3, anxious: 0.5}
+  - text: "Probably nothing. Just getting older."
+    age: [55, 120]
+    boost: {downplayer: 4, stoic: 2, anxious: 0}
+  - text: "Probably nothing. I'm sure it'll pass."
+    boost: {downplayer: 5, anxious: 0}
+  - text: "Stress, maybe. It's been a lot lately."
+    boost: {irritable: 3, chatty: 2, anxious: 1.5}
+  - text: "I'm scared it's something serious."
+    boost: {anxious: 6, downplayer: 0, stoic: 0.3}
+  - text: "I read some things online and now I don't know what to think."
+    age: [18, 70]
+    boost: {anxious: 5, chatty: 1.5, stoic: 0}
+  - text: "I was hoping you'd tell me."
+    boost: {stoic: 2, chatty: 2, irritable: 1.5}
+
+# --- how they are in themselves (psychosocial). Shared when asked about sleep, mood, stress. ---
+# Keep these NON-CLINICAL background: they are not symptoms of the presenting problem and must
+# not be tiredness, weight, appetite or pain (those belong to the case).
+sleep_states:
+  - text: "{subj} sleep fine, out like a light most nights"
+    boost: {stoic: 3, downplayer: 3, chatty: 1.5, anxious: 0.2}
+  - text: "{subj} lie awake worrying for an hour or two most nights"
+    boost: {anxious: 6, downplayer: 0.2}
+  - text: "{subj} wake up around four and can't get back to sleep"
+    age: [50, 120]
+    boost: {anxious: 2, stoic: 1.5}
+  - text: "the little one still wakes {obj} up a couple of times a night"
+    living: [young_kids]
+    weight: 4
+  - text: "{poss} shift pattern makes a mess of {poss} sleep"
+    occupations: [nurse, trainee_nurse, chef, warehouse_worker, truck_driver, bus_driver]
+    weight: 3
+  - text: "{subj} stay up far too late on {poss} phone"
+    age: [18, 35]
+    weight: 2
+  - text: "{poss} {nudger}'s snoring keeps {obj} up"
+    living: [married, partner]
+    boost: {irritable: 2, chatty: 2}
+  - text: "{subj} nap in the afternoon and then can't sleep at night"
+    age: [70, 120]
+    weight: 2
+  - text: "{subj} haven't slept well since being on {poss} own"
+    living: [widowed]
+    weight: 2
+  - text: "{subj} sleep badly the night before a busy day at work"
+    retired: false
+    boost: {anxious: 2, irritable: 1.5}
+
+mood_states:
+  - text: "{subj}'re generally cheerful, glass half full"
+    boost: {chatty: 4, downplayer: 2, anxious: 0.3, irritable: 0}
+  - text: "{subj}'re fine in {refl}, same as always"
+    boost: {stoic: 4, downplayer: 3, anxious: 0.3}
+  - text: "{subj}'ve been on edge and jumpy lately"
+    boost: {anxious: 5, stoic: 0.2}
+  - text: "{subj}'ve been short-tempered, everything gets on {poss} nerves"
+    boost: {irritable: 6, chatty: 0.3}
+  - text: "{subj}'re a bit flat at the moment, though {subj} wouldn't make a fuss about it"
+    boost: {stoic: 2, downplayer: 2}
+  - text: "{subj}'re in good spirits, mostly busy and getting on with things"
+    boost: {chatty: 2, stoic: 2}
+  - text: "{subj}'ve been missing {poss} late partner a lot lately"
+    living: [widowed]
+    weight: 2
+  - text: "{subj}'re excited about life but a bit overwhelmed"
+    age: [18, 35]
+    boost: {chatty: 2, anxious: 2}
+
+stress_states:
+  - text: "money is tight at the moment"
+    retired: false
+    boost: {irritable: 2, anxious: 2}
+  - text: "work has been hectic for months"
+    retired: false
+    boost: {irritable: 2, stoic: 1.5}
+  - text: "looking after an elderly parent is wearing {obj} down"
+    age: [40, 68]
+    boost: {stoic: 2, anxious: 1.5}
+  - text: "exams are piling up"
+    occupations: [student, phd_student, trainee_nurse]
+    weight: 3
+  - text: "the kids keep {obj} on {poss} toes"
+    living: [young_kids, teens]
+    weight: 2
+  - text: "nothing much, life is pretty quiet these days"
+    retired: true
+    boost: {stoic: 2, chatty: 1.5}
+  - text: "{subj}'ve had a falling-out with {poss} {kid} and it's playing on {poss} mind"
+    age: [48, 120]
+    boost: {chatty: 2, irritable: 2}
+  - text: "the problem that brought {obj} in is on {poss} mind more than {subj} let on"
+    boost: {downplayer: 3, stoic: 2, anxious: 3}
+  - text: "moving flat and everything that comes with it"
+    age: [18, 45]
+  - text: "nothing in particular, life's alright"
+    boost: {downplayer: 3, chatty: 2, anxious: 0.3}
+
+coping_states:
+  - text: "{subj} keep busy and don't dwell on things"
+    boost: {stoic: 3, downplayer: 3, anxious: 0.3}
+  - text: "{subj} talk things through with {poss} {nudger}"
+    boost: {chatty: 3, anxious: 2, stoic: 0.3}
+  - text: "{subj} bottle things up and don't like to burden anyone"
+    boost: {stoic: 4, downplayer: 2}
+  - text: "{subj} look everything up online, which usually makes it worse"
+    age: [18, 70]
+    boost: {anxious: 5}
+  - text: "{subj} make a joke of it"
+    boost: {downplayer: 4, chatty: 2}
+  - text: "{subj} get snappy with the people around {obj}"
+    boost: {irritable: 5}
+  - text: "{subj} distract {refl} with TV, games or the radio"
+    boost: {downplayer: 2, chatty: 1.5}
