@@ -195,7 +195,7 @@ function renderPatient() {
       const items = patient.actions.filter((action) => action.group === group);
       return `<section class="exam-group"><h3 class="tgroup">${escapeHtml(group)}<span>${items.length}</span></h3><div class="tiles">${
         items.map((action) => `<button class="tile" data-id="${escapeHtml(action.id)}">
-          <span class="tile-row"><span class="tile-label">${escapeHtml(action.label)}</span><span class="pts">${action.cost === 0 ? "free" : `${action.cost} ${pointWord(action.cost)}`}</span></span>
+          <span class="tile-row"><span class="tile-label">${escapeHtml(action.label)}</span><span class="pts">${action.cost === 0 ? "free" : `-${action.cost} ${pointWord(action.cost)}`}</span></span>
         </button>`).join("")
       }</div></section>`;
     }).join("")}`
