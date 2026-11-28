@@ -13,12 +13,13 @@ service-account*.json
 .claude/settings.local.json
 
 # --- python / node ---
-__pycache__/
-*.pyc
-.pytest_cache/
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 node_modules/
+dist/
 
 # --- not ours to publish (repo is public) ---
 docs/*.pdf

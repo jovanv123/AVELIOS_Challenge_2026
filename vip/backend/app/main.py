@@ -1,0 +1,515 @@
+from __future__ import annotations
+
+import base64
+import io
+import json
+import logging
+import os
+import time
+import wave
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from openai import APIError, AsyncOpenAI
+from pydantic import BaseModel, Field, ValidationError
+
+logger = logging.getLogger(__name__)
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+GRADING_DIR = Path(__file__).resolve().parents[1] / "grading"
+MAX_AUDIO_BYTES = 4 * 1024 * 1024
+MAX_AUDIO_SECONDS = 30
+MAX_TEXT_CHARS = 4000
+MAX_HISTORY_TURNS = 30
+DEFAULT_ALLOWED_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000"
+SPEECH_ANALYSIS_SCHEMA = json.loads(
+    (GRADING_DIR / "speech_turn_analysis.schema.json").read_text(encoding="utf-8")
+)
+SPEECH_ANALYSIS_PROMPT = (
+    GRADING_DIR / "speech_turn_analysis_prompt.txt"
+).read_text(encoding="utf-8")
+PATIENT_RESPONSE_SCHEMA = json.loads(
+    (GRADING_DIR / "patient_response.schema.json").read_text(encoding="utf-8")
+)
+PATIENT_RESPONSE_PROMPT = (
+    GRADING_DIR / "patient_response_prompt.txt"
+).read_text(encoding="utf-8")
+DEFAULT_PATIENT_INSTRUCTIONS = (
+    "You are a standardized patient in a medical history interview. "
+    "Speak naturally and briefly. Do not invent symptoms, medical history, "
+    "or a diagnosis. Only disclose facts supplied in the patient case "
+    "instructions. No patient case is configured yet; say so rather than "
+    "pretending to have a medical history."
+)
+VOICE_STYLE_INSTRUCTIONS = {
+    "calm": "Speak calmly and naturally, with an even pace.",
+    "hesitant": "Speak naturally with mild hesitation and a few thoughtful pauses.",
+    "worried": "Sound concerned and slightly worried, without becoming dramatic.",
+    "frustrated": "Sound mildly frustrated, while remaining conversational.",
+    "soft": "Speak softly and gently, with a measured pace.",
+    "matter_of_fact": "Speak plainly and matter-of-factly at a natural pace.",
+    "warm": "Sound warm and open, with a natural conversational pace.",
+    "upbeat": "Sound lightly upbeat, without exaggerating the emotion.",
+}
+
+app = FastAPI(title="Virtual Interview Patient")
+app.mount(
+    "/static",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="static",
+)
+
+
+class ConversationTurn(BaseModel):
+    speaker: Literal["student", "patient"]
+    text: str = Field(max_length=MAX_TEXT_CHARS)
+    speech_analysis: dict | None = None
+    response_metadata: dict | None = None
+
+
+class TextTurnRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+    turn: int = Field(ge=0)
+    text: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
+    t_start_ms: int | None = Field(default=None, ge=0)
+    t_end_ms: int | None = Field(default=None, ge=0)
+    history: list[ConversationTurn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+
+
+def allowed_origins() -> set[str]:
+    configured = os.getenv("APP_ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGINS)
+    return {origin.strip().rstrip("/") for origin in configured.split(",") if origin.strip()}
+
+
+def require_allowed_origin(request: Request) -> None:
+    origin = request.headers.get("origin", "").rstrip("/")
+    if origin not in allowed_origins():
+        raise HTTPException(status_code=403, detail="Unexpected request origin")
+
+
+def parse_tool_output(response: object, tool_name: str, error_detail: str) -> dict:
+    choices = getattr(response, "choices", None)
+    tool_calls = choices[0].message.tool_calls if choices else None
+    if not tool_calls:
+        logger.error("OpenAI did not return the required %s tool call", tool_name)
+        raise HTTPException(status_code=502, detail=error_detail)
+
+    tool_call = next(
+        (
+            call
+            for call in tool_calls
+            if call.function.name == tool_name
+        ),
+        None,
+    )
+    if tool_call is None:
+        logger.error("OpenAI returned an unexpected tool call")
+        raise HTTPException(status_code=502, detail=error_detail)
+
+    try:
+        result = json.loads(tool_call.function.arguments)
+    except json.JSONDecodeError as error:
+        logger.exception("OpenAI returned invalid JSON in %s", tool_name)
+        raise HTTPException(status_code=502, detail=error_detail) from error
+    if not isinstance(result, dict):
+        logger.error("OpenAI returned a non-object from %s", tool_name)
+        raise HTTPException(status_code=502, detail=error_detail)
+    return result
+
+
+def function_parameters(schema: dict) -> dict:
+    return {
+        key: value
+        for key, value in schema.items()
+        if key not in {"$schema", "title", "description"}
+    }
+
+
+def normalize_speech_analysis_rating(analysis: dict) -> dict:
+    language = analysis.get("language_observations")
+    directness = language.get("directness") if isinstance(language, dict) else None
+    rating = directness.get("rating") if isinstance(directness, dict) else None
+    if isinstance(rating, str) and rating in {"0", "1", "2", "3", "4", "5"}:
+        directness["rating"] = int(rating)
+    return analysis
+
+
+def validate_speech_analysis(
+    analysis: dict,
+    session_id: str,
+    turn: int,
+    start_ms: int,
+    end_ms: int,
+) -> None:
+    audio = analysis.get("audio_observations")
+    language = analysis.get("language_observations")
+    directness = language.get("directness") if isinstance(language, dict) else None
+    rating = directness.get("rating") if isinstance(directness, dict) else None
+    confidence = directness.get("confidence") if isinstance(directness, dict) else None
+    audio_confidence = audio.get("confidence") if isinstance(audio, dict) else None
+    if (
+        analysis.get("schema_version") != "vip.speech-turn-analysis.v1"
+        or analysis.get("session_id") != session_id
+        or analysis.get("turn") != turn
+        or analysis.get("start_ms") != start_ms
+        or analysis.get("end_ms") != end_ms
+        or not isinstance(analysis.get("text"), str)
+        or not analysis["text"].strip()
+        or not isinstance(audio, dict)
+        or audio.get("available") is not True
+        or not isinstance(language, dict)
+        or not isinstance(directness, dict)
+        or not isinstance(rating, int)
+        or not 0 <= rating <= 5
+        or not isinstance(confidence, (int, float))
+        or not 0 <= confidence <= 1
+        or not isinstance(audio_confidence, (int, float))
+        or not 0 <= audio_confidence <= 1
+    ):
+        logger.error("OpenAI returned invalid speech analysis metadata")
+        raise HTTPException(
+            status_code=502,
+            detail="OpenAI returned speech analysis with an invalid session contract",
+        )
+
+
+def validate_patient_response(response: dict) -> dict:
+    if (
+        not isinstance(response.get("text"), str)
+        or not response["text"].strip()
+        or response.get("emotion") not in PATIENT_RESPONSE_SCHEMA["properties"]["emotion"]["enum"]
+        or response.get("voice_style")
+        not in PATIENT_RESPONSE_SCHEMA["properties"]["voice_style"]["enum"]
+    ):
+        logger.error("OpenAI returned invalid patient response metadata")
+        raise HTTPException(
+            status_code=502,
+            detail="OpenAI returned an invalid patient response",
+        )
+    return response
+
+
+async def analyze_student_audio(
+    client: AsyncOpenAI,
+    audio_bytes: bytes,
+    session_id: str,
+    turn: int,
+    start_ms: int,
+    end_ms: int,
+) -> dict:
+    analysis_input = {
+        "session_id": session_id,
+        "turn": turn,
+        "start_ms": start_ms,
+        "end_ms": end_ms,
+    }
+    try:
+        completion = await client.chat.completions.create(
+            model=os.getenv("OPENAI_AUDIO_ANALYSIS_MODEL", "gpt-audio-1.5"),
+            modalities=["text"],
+            store=False,
+            messages=[
+                {"role": "system", "content": SPEECH_ANALYSIS_PROMPT},
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": json.dumps(analysis_input, ensure_ascii=False),
+                        },
+                        {
+                            "type": "input_audio",
+                            "input_audio": {
+                                "data": base64.b64encode(audio_bytes).decode("ascii"),
+                                "format": "wav",
+                            },
+                        },
+                    ],
+                },
+            ],
+            tools=[
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "speech_turn_analysis",
+                        "description": "Transcribe one student turn and report grounded voice observations.",
+                        "parameters": function_parameters(SPEECH_ANALYSIS_SCHEMA),
+                        "strict": True,
+                    },
+                }
+            ],
+            tool_choice={
+                "type": "function",
+                "function": {"name": "speech_turn_analysis"},
+            },
+        )
+    except APIError as error:
+        logger.exception("OpenAI student speech analysis failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI speech analysis failed (HTTP {error.status_code or 502})",
+        ) from error
+
+    analysis = parse_tool_output(
+        completion,
+        "speech_turn_analysis",
+        "OpenAI did not return structured speech analysis",
+    )
+    normalize_speech_analysis_rating(analysis)
+    validate_speech_analysis(analysis, session_id, turn, start_ms, end_ms)
+    return analysis
+
+
+async def generate_patient_response(
+    client: AsyncOpenAI,
+    session_id: str,
+    turn: int,
+    student_text: str,
+    speech_analysis: dict | None,
+    history: list[ConversationTurn],
+) -> dict:
+    patient_input = {
+        "session_id": session_id,
+        "turn": turn,
+        "conversation_history": [entry.model_dump() for entry in history],
+        "latest_student_turn": {
+            "text": student_text,
+            "speech_analysis": speech_analysis,
+        },
+    }
+    try:
+        completion = await client.chat.completions.create(
+            model=os.getenv("OPENAI_PATIENT_MODEL", "gpt-4.1-mini"),
+            messages=[
+                {
+                    "role": "system",
+                    "content": f"{DEFAULT_PATIENT_INSTRUCTIONS}\n\n{PATIENT_RESPONSE_PROMPT}",
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(patient_input, ensure_ascii=False),
+                },
+            ],
+            tools=[
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "patient_response",
+                        "description": "Return patient dialogue and the delivery metadata for TTS.",
+                        "parameters": function_parameters(PATIENT_RESPONSE_SCHEMA),
+                        "strict": True,
+                    },
+                }
+            ],
+            tool_choice={
+                "type": "function",
+                "function": {"name": "patient_response"},
+            },
+        )
+    except APIError as error:
+        logger.exception("OpenAI patient response generation failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI patient response failed (HTTP {error.status_code or 502})",
+        ) from error
+
+    response = parse_tool_output(
+        completion,
+        "patient_response",
+        "OpenAI did not return a structured patient response",
+    )
+    return validate_patient_response(response)
+
+
+async def synthesize_patient_response(client: AsyncOpenAI, patient_response: dict) -> bytes:
+    try:
+        audio_response = await client.audio.speech.create(
+            model=os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
+            voice=os.getenv("OPENAI_TTS_VOICE", "marin"),
+            input=patient_response["text"],
+            instructions=(
+                f"Convey a {patient_response['emotion']} emotion. "
+                f"{VOICE_STYLE_INSTRUCTIONS[patient_response['voice_style']]}"
+            ),
+            response_format="mp3",
+        )
+    except APIError as error:
+        logger.exception("OpenAI patient speech synthesis failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI patient speech failed (HTTP {error.status_code or 502})",
+        ) from error
+    return audio_response.content
+
+
+async def read_and_validate_wav(audio: UploadFile) -> bytes:
+    audio_bytes = await audio.read(MAX_AUDIO_BYTES + 1)
+    await audio.close()
+    if len(audio_bytes) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Speech audio is too large")
+    try:
+        with wave.open(io.BytesIO(audio_bytes), "rb") as wav_file:
+            if (
+                wav_file.getnchannels() != 1
+                or wav_file.getsampwidth() != 2
+                or not 8000 <= wav_file.getframerate() <= 96000
+                or not 0 < wav_file.getnframes() <= wav_file.getframerate() * MAX_AUDIO_SECONDS
+            ):
+                raise HTTPException(
+                    status_code=415,
+                    detail="Expected mono PCM WAV audio under 30 seconds",
+                )
+    except (wave.Error, EOFError) as error:
+        raise HTTPException(status_code=415, detail="Expected a valid PCM WAV recording") from error
+    return audio_bytes
+
+
+def parse_history(history_json: str) -> list[ConversationTurn]:
+    try:
+        values = json.loads(history_json)
+        if not isinstance(values, list) or len(values) > MAX_HISTORY_TURNS:
+            raise ValueError("Conversation history must be a list of at most 30 turns")
+        return [ConversationTurn.model_validate(value) for value in values]
+    except (json.JSONDecodeError, ValidationError, ValueError) as error:
+        raise HTTPException(status_code=422, detail="Invalid conversation history") from error
+
+
+async def build_turn_result(
+    client: AsyncOpenAI,
+    session_id: str,
+    turn: int,
+    student_text: str,
+    speech_analysis: dict | None,
+    history: list[ConversationTurn],
+) -> dict:
+    patient_started = time.perf_counter()
+    patient_response = await generate_patient_response(
+        client,
+        session_id,
+        turn,
+        student_text,
+        speech_analysis,
+        history,
+    )
+    patient_llm_ms = round((time.perf_counter() - patient_started) * 1000)
+    tts_started = time.perf_counter()
+    audio_bytes = await synthesize_patient_response(client, patient_response)
+    tts_ms = round((time.perf_counter() - tts_started) * 1000)
+    return {
+        "schema_version": "vip.voice-turn.v1",
+        "session_id": session_id,
+        "turn": turn,
+        "student": {
+            "text": student_text,
+            "speech_analysis": speech_analysis,
+        },
+        "patient": {
+            "text": patient_response["text"],
+            "emotion": patient_response["emotion"],
+            "voice_style": patient_response["voice_style"],
+            "voice": os.getenv("OPENAI_TTS_VOICE", "marin"),
+            "audio_format": "audio/mpeg",
+            "audio_base64": base64.b64encode(audio_bytes).decode("ascii"),
+        },
+        "latency_ms": {
+            "patient_llm": patient_llm_ms,
+            "tts": tts_ms,
+        },
+    }
+
+
+@app.get("/")
+async def index() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/api/health")
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.post("/api/voice-turn")
+async def voice_turn(
+    request: Request,
+    session_id: str = Form(min_length=1, max_length=128),
+    turn: int = Form(ge=0),
+    t_start_ms: int = Form(ge=0),
+    t_end_ms: int = Form(ge=0),
+    history_json: str = Form(default="[]"),
+    audio: UploadFile = File(),
+) -> JSONResponse:
+    require_allowed_origin(request)
+    if t_end_ms < t_start_ms:
+        raise HTTPException(status_code=422, detail="Speech timestamps are out of order")
+    audio_bytes = await read_and_validate_wav(audio)
+    history = parse_history(history_json)
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Set OPENAI_API_KEY in the server environment",
+        )
+
+    try:
+        async with AsyncOpenAI(api_key=api_key) as client:
+            turn_started = time.perf_counter()
+            analysis_started = time.perf_counter()
+            analysis = await analyze_student_audio(
+                client,
+                audio_bytes,
+                session_id,
+                turn,
+                t_start_ms,
+                t_end_ms,
+            )
+            speech_analysis_ms = round((time.perf_counter() - analysis_started) * 1000)
+            result = await build_turn_result(
+                client,
+                session_id,
+                turn,
+                analysis["text"],
+                analysis,
+                history,
+            )
+            result["latency_ms"]["speech_analysis"] = speech_analysis_ms
+            result["latency_ms"]["server_total"] = round(
+                (time.perf_counter() - turn_started) * 1000
+            )
+    except APIError as error:
+        logger.exception("OpenAI voice turn failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI voice turn failed (HTTP {error.status_code or 502})",
+        ) from error
+    return JSONResponse(content=result)
+
+
+@app.post("/api/text-turn")
+async def text_turn(request: Request, payload: TextTurnRequest) -> JSONResponse:
+    require_allowed_origin(request)
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Set OPENAI_API_KEY in the server environment",
+        )
+    try:
+        async with AsyncOpenAI(api_key=api_key) as client:
+            result = await build_turn_result(
+                client,
+                payload.session_id,
+                payload.turn,
+                payload.text,
+                None,
+                payload.history,
+            )
+    except APIError as error:
+        logger.exception("OpenAI text turn failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI text turn failed (HTTP {error.status_code or 502})",
+        ) from error
+    return JSONResponse(content=result)
