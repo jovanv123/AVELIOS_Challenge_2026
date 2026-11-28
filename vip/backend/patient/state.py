@@ -45,6 +45,7 @@ class SessionState:
     anxiety: float = field(init=False)
     irritation: float = field(init=False)
     disclosed: set[str] = field(default_factory=set)
+    said: dict[str, str] = field(default_factory=dict)  # fact id -> the words the patient used for it
     volunteered: set[str] = field(default_factory=set)
     improv_memory: list[str] = field(default_factory=list)
     turn: int = 0
@@ -122,8 +123,10 @@ class SessionState:
         return self.persona["voice"]["emotion_default"]
 
     # --- disclosure -------------------------------------------------------
-    def mark_disclosed(self, fact_id: str) -> None:
+    def mark_disclosed(self, fact_id: str, phrase: str | None = None) -> None:
         self.disclosed.add(fact_id)
+        if phrase and fact_id not in self.said:
+            self.said[fact_id] = phrase  # the patient's own words, repeated back so early answers survive history trimming
 
     def _volunteer_cue(self) -> str | None:
         """Openness roll. Only on_question facts can be volunteered, never on_specific_probe."""
@@ -150,6 +153,9 @@ class SessionState:
         cue = self._volunteer_cue()
         if cue:
             lines.append(f"If it fits naturally, you could also mention: {cue}")
+        if self.said:
+            lines.append("What you've already told the doctor (if it comes up again, say it the same way): "
+                         + "; ".join(f'"{p}"' for p in self.said.values()) + ".")
         if self.improv_memory:
             lines.append("Things you've already said (stay consistent): " + "; ".join(self.improv_memory) + ".")
         return "\n".join(lines)

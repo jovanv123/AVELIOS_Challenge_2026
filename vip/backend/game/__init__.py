@@ -110,8 +110,10 @@ def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]]) 
     """Keep the facts this reply revealed; return only the new ones, for the highlight."""
     with _lock:
         new = clues.collect(session.clues, session.case["patient_view"], text, tagged)
-    for fact_id in session.clues:
-        session.state.mark_disclosed(fact_id)  # said already: no need to volunteer it again
+    for fact_id, clue in session.clues.items():
+        # said already: no need to volunteer it again; the exact words (only when really in the reply)
+        # are repeated back each turn so the answer stays the same after old history is trimmed
+        session.state.mark_disclosed(fact_id, clue["phrase"] if clue.get("highlight") else None)
     return new
 
 
