@@ -1,0 +1,768 @@
+{
+ "consultation_id": "day2_consultation05",
+ "presenting_complaint": "My asthma is not responding to my inhalers",
+ "doctor_note": "(the above consultation reason doesn't correlate with the patient's presentation)\nHx: episodes of unilateral right hand numbness/ pins and needles, with some right leg weakness and noticeable gait disturbances, ongoing for 1.5 months\noccurring with increasing frequency- initially once a week, now more often, occurring daily\n symptoms not present now\nno dysphagia, no dysphasia\nno Pmhx of CVA/TIA\nFather had CVA- appears to have had carotid endarterectomy\nNon smoker, normal blood tests for diabetes/ cholesterol when checked a few years ago\nPMHx and FH: otherwise nil of note\nDH PT IS TAKING Aspirin daily on his own accord due to his FH\nSH: pt is a medical doctor, plastic surgeon, lives with wife\nImp: TIAs- despite young age (need to exclude any systemic disease, eg antiphospholipid syndrome, that could be cause)\nPlan: needs to be seen urgently in TIA clinic- will fax referral now. Pt to contact them via PALS/ clinic no to ensure f/u\nIf any prolonged symptoms occur- to attend A/E\n",
+ "audio": {
+  "doctor": "audio/day2_consultation05_doctor.wav",
+  "patient": "audio/day2_consultation05_patient.wav"
+ },
+ "duration_s": 634.56,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hi there. Good morning. I'm Doctor <INAUDIBLE_SPEECH/> from GP at Hand. Nice to see you.",
+   "t_start": 1.0,
+   "t_end": 5.55,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 5.59,
+   "t_end": 7.08,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, um, before we start your appointment. Could I confirm your full name and date of birth please?",
+   "t_start": 6.84,
+   "t_end": 11.57,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, it's John Smith, and I am thirty two years old.",
+   "t_start": 11.43,
+   "t_end": 15.27,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry, I didn't catch your date of birth.",
+   "t_start": 15.95,
+   "t_end": 17.88,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm thirty two years old.",
+   "t_start": 18.31,
+   "t_end": 19.58,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Thirty two years old, OK. Could you tell me the first line of your address, and your postcode please?",
+   "t_start": 19.49,
+   "t_end": 24.95,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "It's four Park Avenue, and it's AB one CB two.",
+   "t_start": 25.11,
+   "t_end": 29.09,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's great, thank you so much for that. Are you in a private place where you're OK to speak at the moment?",
+   "t_start": 29.16,
+   "t_end": 33.79,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 33.89,
+   "t_end": 34.41,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So how can I help you today? You've been having some problems with your asthma. Is that right?",
+   "t_start": 34.52,
+   "t_end": 38.87,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry, say that .",
+   "t_start": 39.91,
+   "t_end": 41.42,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "How can I help you today?",
+   "t_start": 40.84,
+   "t_end": 42.82,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "So, um, I've been experiencing very weird symptoms, over the past month or so. And I don't know what's causing them. I have googled it and, um, nothing's coming up, so I thought I'd come and speak to you about it.",
+   "t_start": 43.23,
+   "t_end": 56.01,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. So, tell me a bit more about these weird symptoms you've been having.",
+   "t_start": 49.12,
+   "t_end": 59.59,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "So, it started with, feeling very tired, but for a couple of days, and then I get back to normal.",
+   "t_start": 61.26,
+   "t_end": 67.22,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 61.66,
+   "t_end": 62.34,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "And then I started losing feeling, in my hands and arms. I get a weird sensation like, uh, I guess, pins and needles.",
+   "t_start": 67.96,
+   "t_end": 75.62,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right <INAUDIBLE_SPEECH/> again, the connection's not so great. You've been getting pins and needles in the hand. Is that right?",
+   "t_start": 76.68,
+   "t_end": 83.97,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "And. Yeah, that's correct.",
+   "t_start": 77.16,
+   "t_end": 85.19,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is that the right or left hand?",
+   "t_start": 85.69,
+   "t_end": 87.46,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "My right hand.",
+   "t_start": 87.41,
+   "t_end": 88.73,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is it always the right?",
+   "t_start": 89.09,
+   "t_end": 90.46,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 89.87,
+   "t_end": 91.45,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, we've lost video now, maybe is there a, a, a button you can press? OK. Are you happy for us to carry on without the video? I can't see you at the moment.",
+   "t_start": 92.45,
+   "t_end": 105.64,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, that's fine.",
+   "t_start": 105.46,
+   "t_end": 106.57,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right. Um, so, you've been having these pins and needles, and episodes of numbness, in the right hand. Is it just the hand, or does it go up the arm as well?",
+   "t_start": 106.96,
+   "t_end": 116.97,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, the pins and needles are in the hand, but I feel like my arm is getting weaker, but it only lasts few days and then goes back to normal. So, it's very weird.",
+   "t_start": 117.59,
+   "t_end": 126.9,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, is there any involvement of your leg at all?",
+   "t_start": 127.69,
+   "t_end": 131.23,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my, colleague said, I'm walking slightly differently to normal. And again, it's only for three days, or three or four days.",
+   "t_start": 131.86,
+   "t_end": 139.86,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You, you said you've been having weird symptoms for about a month.",
+   "t_start": 140.97,
+   "t_end": 144.58,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 145.29,
+   "t_end": 145.85,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": ", so, what has been happening from the beginning of the month? What else has been happening?",
+   "t_start": 146.08,
+   "t_end": 149.3,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I generally feel tired, and weak. And, sometimes I feel nauseous, and I don't feel like I want to do anything.",
+   "t_start": 150.51,
+   "t_end": 158.01,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, and, um. You know, , your colleague said you've, you've not been walking normally.",
+   "t_start": 159.67,
+   "t_end": 169.42,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 169.63,
+   "t_end": 170.25,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you feel anything different, on either side, in terms of your legs? Can , have you noticed anything different?",
+   "t_start": 170.36,
+   "t_end": 175.69,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so, at the same time I get my arm symptoms, my leg feels weaker.",
+   "t_start": 176.47,
+   "t_end": 181.35,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And. You know you, the abnormal gait. Has that been present, outside of these episodes?",
+   "t_start": 182.7,
+   "t_end": 190.93,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it has not. So normally, I'm, fit and well actually.",
+   "t_start": 191.84,
+   "t_end": 195.67,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, . All right, OK. Um, and, these, these episodes. How often have they been happening?",
+   "t_start": 193.49,
+   "t_end": 202.84,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "They have been getting more regular. So at the start, it would be maybe once a week, uh, to every once , once a month, but now it's getting uh, uh, a couple of times a day.",
+   "t_start": 204.18,
+   "t_end": 214.82,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And, how long have these episodes been going on for? When, when did it all start? Was it a month ago?",
+   "t_start": 216.09,
+   "t_end": 222.22,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": ", probably a month and a half, maybe two months.",
+   "t_start": 220.67,
+   "t_end": 223.7,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. OK. And, along with these symptoms, of the weakness and numbness. Do you have any other symptoms at the same time? Like swallowing, or difficulty speaking, or vision problems?",
+   "t_start": 223.98,
+   "t_end": 236.32,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "So, recently I've noticed, I can't hold my cup of coffee. And when I, do drink coffee, it's slightly harder to drink. And that's only been in the last couple of days, I guess.",
+   "t_start": 236.73,
+   "t_end": 249.44,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. Is that during these episodes, or outside of these episodes?",
+   "t_start": 250.85,
+   "t_end": 254.57,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Only during the episodes.",
+   "t_start": 254.6,
+   "t_end": 256.15,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you have any difficulty swallowing at all?",
+   "t_start": 256.39,
+   "t_end": 260.02,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Not currently, no.",
+   "t_start": 260.08,
+   "t_end": 261.3,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": ". During the episodes, do you have any difficulty swallowing?",
+   "t_start": 261.34,
+   "t_end": 263.78,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "I, I, I feel like there's something in my throat.",
+   "t_start": 264.1,
+   "t_end": 266.66,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. What about, um, difficulty speaking during these episodes? Any, any issues with that at all?",
+   "t_start": 267.52,
+   "t_end": 272.98,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I can speak fine.",
+   "t_start": 273.3,
+   "t_end": 274.67,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And any visual problems during these episodes?",
+   "t_start": 275.3,
+   "t_end": 278.34,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "I, I don't think so, but I wear glasses.",
+   "t_start": 278.64,
+   "t_end": 280.75,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Now um, can I just ask? , has, uh, is there any history of stroke, or mini-strokes in your family?",
+   "t_start": 281.08,
+   "t_end": 288.89,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes. My, father has had a, operation to the side of his neck, to reduce the risk of stroke.",
+   "t_start": 289.96,
+   "t_end": 299.26,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, and, uh, how about yourself? Have you had any history of, mini-strokes or anything like that, along those lines? I know you're quite young.",
+   "t_start": 299.79,
+   "t_end": 310.14,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "No, so after my, dad had his operation, I was required to be checked, and my cholesterol , was fine.",
+   "t_start": 310.54,
+   "t_end": 317.62,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "Good, excellent. So you had a, a blood test done. And did they check for diabetes as well?",
+   "t_start": 318.85,
+   "t_end": 324.64,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. They checked my diabetes, my blood pressure and my, cholesterol, and the doctor said it was all OK.",
+   "t_start": 322.87,
+   "t_end": 332.05,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Fantastic, OK. Now, do you have any other illnesses at all?",
+   "t_start": 331.9,
+   "t_end": 335.72,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 335.83,
+   "t_end": 336.49,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. Are you on any medication?",
+   "t_start": 336.7,
+   "t_end": 338.36,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "I take an aspirin, seventy five milligrams, once a day, but that's, because of something I read on the internet.",
+   "t_start": 339.05,
+   "t_end": 344.43,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, so, why is that? Why do you take that?",
+   "t_start": 345.82,
+   "t_end": 348.51,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it's, meant to reduce your risk of stroke and heart attack.",
+   "t_start": 349.07,
+   "t_end": 352.85,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do, have you ever told a doctor before, your GP, that you're on Aspirin?",
+   "t_start": 354.05,
+   "t_end": 357.95,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I took, I started to , taking it after my, father had his operation, but that wasn't the doctor telling me.",
+   "t_start": 358.3,
+   "t_end": 363.56,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, and, has any GP ever spoken to you about, the risks of Aspirin, and whether you should be on it? Or have you not , told the , the GP in the past?",
+   "t_start": 364.24,
+   "t_end": 372.27,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I haven't.",
+   "t_start": 372.27,
+   "t_end": 373.45,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "You haven't, OK. Um, all right. Um. Now, um, in terms of your uh, your kind of social situation. Um, are you working at the moment?",
+   "t_start": 373.57,
+   "t_end": 385.1,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I am.",
+   "t_start": 385.38,
+   "t_end": 386.38,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": ", what do you work as?",
+   "t_start": 386.53,
+   "t_end": 387.69,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I'm, uh, I'm actually a doctor.",
+   "t_start": 388.18,
+   "t_end": 389.8,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're a , a, a medical doctor?",
+   "t_start": 390.19,
+   "t_end": 392.02,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 391.86,
+   "t_end": 392.66,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, which, specialty are you in?",
+   "t_start": 392.93,
+   "t_end": 395.35,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "I work in, uh, plastic surgery.",
+   "t_start": 396.36,
+   "t_end": 398.47,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "Plastic surgery, OK, great. And, um, do you, have any, um, allergies to any medication at all?",
+   "t_start": 398.72,
+   "t_end": 404.98,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm allergic to penicillin only.",
+   "t_start": 405.97,
+   "t_end": 408.13,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, um, are you, um, living alone?",
+   "t_start": 408.37,
+   "t_end": 412.67,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I live with my wife.",
+   "t_start": 413.1,
+   "t_end": 414.36,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, fantastic. Uh , do you smoke at all?",
+   "t_start": 414.69,
+   "t_end": 419.8,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I don't.",
+   "t_start": 420.56,
+   "t_end": 421.42,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, that's fine. Now, obviously you're a, you're a medic yourself. Did you have any thoughts as to what might be going on?",
+   "t_start": 422.14,
+   "t_end": 430.55,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I've actually, got no idea.",
+   "t_start": 431.64,
+   "t_end": 434.22,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, well the, the way you're describing these episodes. They make me concerned about, mini-strokes or TIAs, , transient ischemic attacks. Um.",
+   "t_start": 434.73,
+   "t_end": 446.77,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 446.33,
+   "t_end": 446.84,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "And so, that's something quite urgent. And given that you've got a family history of um, stroke. Um, even though you're quite young, I think um, it's something that we need to exclude. So, what I'm probably going to do, uh, in fact what I am going to do, is I'm going to, refer you to a stroke, a TIA clinic. Um, now just to double-check. Do you have the symptoms right now?",
+   "t_start": 446.77,
+   "t_end": 468.23,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I'm perfectly fine at the moment.",
+   "t_start": 468.61,
+   "t_end": 470.31,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, so, what I'm gonna do, is I'm uh, I'm gonna refer you to a, a mini-stroke clinic, or a TIA clinic. Um, I send that referral off now, and then you can attend them, they, they'll usually, call you in within the next one to two days, OK. Because it's something relatively urgent. Now, today it's Wednesday, so we've got a few days , before the weekend. So, um, uh, basically the deadline should be, Thursday, Friday. We're expecting you to be seen by the time, that's the kind of turnaround we're, we're looking at. And in that clinic, they'll be doing a number of things. Um, they'll be checking, they'll be doing a ultrasound of the, carotid arteries, like your, your father had. Um, and, they'll be doing a, maybe a, they might do a scan of your brain as well, to check if there's any signs of a bleed there. But, um, they'll be doing a range of tests in a short time frame, in order to exclude whether, you have um, any illness. OK, whether you have got any kind of stroke or, mini-stroke.",
+   "t_start": 470.28,
+   "t_end": 522.91,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure.",
+   "t_start": 519.55,
+   "t_end": 520.33,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Now, if your symptoms return and they persist, they're prolonged. Then um, you may need to attend A and E. OK, because um, our presumptive, working diagnosis is, mini-stroke or TIA, OK. And if, a mini-stroke is prolonged then uh, then we end up thinking that this might be a stroke and in that case, that becomes even more of an emergency. So, we're not talking about waiting one or two days, we want you to go to hospital in that instance, as soon as possible, OK.",
+   "t_start": 522.91,
+   "t_end": 551.19,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure.",
+   "t_start": 550.95,
+   "t_end": 551.44,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Now if , things happen again, feel free to contact us, we can assess you over the phone, we can give you direction and guidance over the phone. That's, that's, that's not a problem, you know, you, you've got easy access to us. OK. So, um, this is the plan going forward. Um, I'm going to, um, do that referral. You should hear back from the hospital, relatively soon. The hospital, you can actually ring them, on um, uh, the PALS number, and then there's also the TIA clinic number. I'm going to leave that number in the notes for this consultation, OK. So you'll have all the information you need, to chase this appointment.",
+   "t_start": 551.19,
+   "t_end": 584.87,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 578.7,
+   "t_end": 579.27,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "And um, if you want, you can ring them, either today or tomorrow morning. , today in the afternoon, wait uh, one or two hours. Or tomorrow morning just to find out when they got time to slot you in. And, just to make sure they've got you in the system, that they've got in the books, and they're going to be calling you in, OK.",
+   "t_start": 584.87,
+   "t_end": 598.49,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 598.47,
+   "t_end": 599.39,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>, this isn't, a, an immediate emergency that you need to rush down to A and E. But it's something quite urgent we need to, deal with in a short space of time, OK. So if there's, if there's any delay that, transpires for example, you can't make the appointment or, you know, they, you don't get called. <INAUDIBLE_SPEECH/>, you, you get, get in contact back, back with us, OK.",
+   "t_start": 598.49,
+   "t_end": 617.38,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 617.46,
+   "t_end": 618.04,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right. Did you have any questions at all?",
+   "t_start": 618.31,
+   "t_end": 620.46,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I think that covers, most of it.",
+   "t_start": 620.85,
+   "t_end": 622.7,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. So just bear with me a few minutes, and then I'll send that uh, all through and then you should, um, you should be able to help, you should have the information at your hands to, in order to take things further, OK.",
+   "t_start": 623.06,
+   "t_end": 631.67,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": ", thank you.",
+   "t_start": 631.83,
+   "t_end": 632.73,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "All the best. Take care now. Bye bye.",
+   "t_start": 632.76,
+   "t_end": 634.51,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 634.11,
+   "t_end": 634.56,
+   "turn": 107
+  }
+ ]
+}

@@ -1,0 +1,649 @@
+{
+ "consultation_id": "day1_consultation02",
+ "presenting_complaint": "I have sore, red skin",
+ "doctor_note": "4/7 hx of dry itchy skin, mainly on chest and back. Skin is also sore and cracked. No bleeding or discharge. No spread elsewhere. Not aware of any triggers. Used steroid cream OTC last night with minimal effect. Pt has also tried antihistamines. \nSystemically well otherwise - no fevers, no vomiting, no SOB/cough. No bowel sx. \n\nPMH: Eczema, Asthma \nDHx: Nil regular\nNKDA\nSH: lives with flatmates, works as a pharmaceutical manager. Non-smoker, social EtOH. \nICE: pt thinks might be related to eczema. No concerns\n\nImp: flare up of eczema\n\nPlan:\n1.\tSteroid cream - Betnovate BD\n2.\tEmollients - cetraben - use up to QDS\n3.\tTrial antihistamines\n4.\tKeep trigger diary \n5.\tReview in 10-14d if symptoms no better, or earlier if any concerns/worsening sx\n",
+ "audio": {
+  "doctor": "audio/day1_consultation02_doctor.wav",
+  "patient": "audio/day1_consultation02_patient.wav"
+ },
+ "duration_s": 553.76,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello?",
+   "t_start": 0.0,
+   "t_end": 2.64,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello. Can you hear me well?",
+   "t_start": 3.45,
+   "t_end": 5.42,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh uh yes. I think. It's a bit better. It's a bit, it's a bit, it's not very clear. But let's continue anyway.",
+   "t_start": 4.37,
+   "t_end": 12.33,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 12.67,
+   "t_end": 13.68,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, OK. Let's start again. So how can I help you sir?",
+   "t_start": 12.91,
+   "t_end": 15.62,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. So, it's been a few days now. I have like a sore, and a red skin. It's kind of, it's really itchy, and it's like super annoying. So I'd like to find something quick to solve it.",
+   "t_start": 16.58,
+   "t_end": 27.96,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. No, no problem. I'm happy to help. Um whereabouts in your skin is it affected?",
+   "t_start": 24.96,
+   "t_end": 31.99,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, mostly like my chest, my, my hands, my arms. Like, like really, it's it's super annoying. Like it's itching a lot, like all the time. And I can't even sleep at night. I really need something quickly to, to solve it. Because even at work I, I can, when I'm in a meeting and I have to, like uh think about my work, I can't focus, I can't actually focus on my work. It's really annoying because I can't actually think about, uh, what I have to say. I'm always like, uh, disturbed by this disease.",
+   "t_start": 32.44,
+   "t_end": 61.34,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. <INAUDIBLE_SPEECH/> No no, OK. <INAUDIBLE_SPEECH/> I'm certain this is obviously affecting you. And uh we'll try our very best to get get this sorted out for you. Um, have you had anything like this before in the past?",
+   "t_start": 53.29,
+   "t_end": 69.75,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um so yes. Uh earlier I was like prescribed for my eczema.",
+   "t_start": 70.98,
+   "t_end": 75.8,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 75.65,
+   "t_end": 76.27,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "And <INAUDIBLE_SPEECH/> they gave me like some cream, and something to, uh when I like shower, when I was in the shower, had to put something. But um",
+   "t_start": 75.8,
+   "t_end": 86.43,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Did it help?",
+   "t_start": 84.47,
+   "t_end": 87.55,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Um I mean, at that time yes. That's, those symptoms, like these symptoms appear like, when the symptoms appeared again, I tried those and it didn't work. I've tried a few things. Like I bought a, a steroid cream at the pharmacy last night. But it apparently didn't help, because it's still itching a lot today. Uh, yeah.",
+   "t_start": 88.86,
+   "t_end": 107.41,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. Do you remember the name of the cream you bought?",
+   "t_start": 104.07,
+   "t_end": 109.01,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "A steroid cream.",
+   "t_start": 109.74,
+   "t_end": 111.28,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, steroid, OK. um would you say these symptoms are very similar to your eczema symptoms, or different?",
+   "t_start": 111.1,
+   "t_end": 118.74,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Um it's much more like itchy. And my eczema was more like only in the arm. But now it's also on the chest. And in the on the, on the hands as well.",
+   "t_start": 119.47,
+   "t_end": 130.13,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 129.89,
+   "t_end": 130.6,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Like pretty, yeah when, like I like, for instance hiking, during the weekend. And",
+   "t_start": 130.13,
+   "t_end": 134.87,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 133.6,
+   "t_end": 134.06,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "I am, I can't really do it anymore, because it's like very like I wanted to do that last weekend. And because super painful, and I I have to take like showers every day to be able to, cannot uh ease this itching part, which is very very annoying.",
+   "t_start": 134.87,
+   "t_end": 151.13,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. No. Well OK. That's so you mentioned the itchiness. Um you also mentioned it's been quite sore.",
+   "t_start": 143.15,
+   "t_end": 156.42,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 154.13,
+   "t_end": 154.79,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um have you, have you noticed any uh bleeding or discharge from your skins?",
+   "t_start": 156.42,
+   "t_end": 162.41,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": ". OK. No. Um so my skin is a bit cracked in some parts, like kind of cracked, if you see what I mean. But uh, yeah.",
+   "t_start": 156.88,
+   "t_end": 171.6,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You've not, haven't uh seen any other uh pus or blood, coming out of your skin.",
+   "t_start": 169.89,
+   "t_end": 176.15,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 176.81,
+   "t_end": 177.81,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. And you mentioned it all started three days ago. Are you, four days ago. Are you aware of any triggers, or anything that you may have done, that may have caused your symptoms to start?",
+   "t_start": 177.51,
+   "t_end": 188.03,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Four days ago.",
+   "t_start": 180.96,
+   "t_end": 181.93,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "So for example, have you changed your uh shower gel, any clothing? Have you been around anyone else?",
+   "t_start": 188.03,
+   "t_end": 196.17,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "No I . It's actually like, it's really annoying, because I'm thinking about, maybe I should change something. Because I I haven't, and I don't understand I cannot, um afraid of asking people around me because it's cannot you know um, I don't feel really comfortable asking about these questions. It's kind of intimate that. So I <INAUDIBLE_SPEECH/> your help now.",
+   "t_start": 195.42,
+   "t_end": 215.17,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm. Mm. No no, OK. That's OK. Um Fine, so just to resummarize. For the last four days, you've had very itchy skin, very sore skin all over your body, mainly your chest. And did you also mention your arms and legs as well?",
+   "t_start": 213.14,
+   "t_end": 228.11,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Uh, no. Just the chest, hands and like, like inside the elbows. Yeah.",
+   "t_start": 225.91,
+   "t_end": 235.57,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. anything on your face at all?",
+   "t_start": 231.58,
+   "t_end": 236.63,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Am I what?",
+   "t_start": 238.06,
+   "t_end": 238.98,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "On your face?",
+   "t_start": 238.72,
+   "t_end": 239.86,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "On my face? No.",
+   "t_start": 240.69,
+   "t_end": 241.88,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. And apart from this, any other symptoms have you noticed? For example, have you noticed any temperature or fevers?",
+   "t_start": 241.64,
+   "t_end": 247.38,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "No. just very itchy. Nothing else.",
+   "t_start": 248.82,
+   "t_end": 251.8,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Itchy. OK. So your, your bowels are working OK? Your chest is OK? No cough, no breathing difficulties?",
+   "t_start": 250.42,
+   "t_end": 259.05,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 260.0,
+   "t_end": 260.64,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're passing urine OK.",
+   "t_start": 261.14,
+   "t_end": 262.85,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "I I think so.",
+   "t_start": 264.4,
+   "t_end": 265.58,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. Um It's always good to know. So, I mean, do you have any ideas as to what could be causing your symptoms?",
+   "t_start": 265.52,
+   "t_end": 273.73,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Any what?",
+   "t_start": 275.18,
+   "t_end": 276.03,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any ideas, as to what could be causing your symptoms?",
+   "t_start": 275.93,
+   "t_end": 278.94,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um so I had eczema before. So maybe it's disease, but it seems like more uh, like uh my eczema was only on the arms. So, I'm I'm not sure. I I really have no idea.",
+   "t_start": 279.41,
+   "t_end": 289.99,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. That's OK. So um, normally at this stage I like to examine you. Um To see the rash itself, to see exactly what type of rash it is. But from what you've told me, you mentioned it's, you've got some dry skin and some, uh cracked skin as well. Uh and has been very itchy. And so would your um",
+   "t_start": 288.65,
+   "t_end": 308.11,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 304.7,
+   "t_end": 305.22,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh your your background of eczema. Um So Sorry to say, there's a couple of questions I wanted to ask you, which I completely forgot, my apologies. Um, apart from the eczema, do you have any other medical problems I should be aware of?",
+   "t_start": 308.93,
+   "t_end": 320.0,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. I just had asthma in the past. But not anymore.",
+   "t_start": 320.49,
+   "t_end": 325.13,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Not anymore, OK. And do you take any regular medications at the moment?",
+   "t_start": 324.2,
+   "t_end": 328.72,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh no.",
+   "t_start": 329.51,
+   "t_end": 331.07,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Do you have any allergies to anything?",
+   "t_start": 331.04,
+   "t_end": 333.44,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "I like some , sorry? Yeah?",
+   "t_start": 332.99,
+   "t_end": 335.62,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "sorry I said do you have any allergies to anything? <INAUDIBLE_SPEECH/> Hello?",
+   "t_start": 336.45,
+   "t_end": 347.54,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello? Yes.",
+   "t_start": 347.58,
+   "t_end": 349.05,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "can you hear me? That's alright I think it . Uh do you have any allergies at all?",
+   "t_start": 348.54,
+   "t_end": 352.93,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, allergies. Uh, no.",
+   "t_start": 353.05,
+   "t_end": 354.84,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Um and tell me about your um uh your situation at home. Who do you live with?",
+   "t_start": 354.97,
+   "t_end": 361.65,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh so, I live with a few flatmates. I'm a, so you know I'm thirty one. Uh I, yeah I'm I have a full time job. And so I'm living with a few people to save money.",
+   "t_start": 362.91,
+   "t_end": 374.16,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And what do you do for work?",
+   "t_start": 375.14,
+   "t_end": 376.88,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh I work uh at a pharmaceutical company. So it's been a, it's been a few years now. Uh it's uh, it's kind of interesting. We're working I'm a, like a kind of project manager. Uh I mean, do you want to, to know more about it?",
+   "t_start": 377.65,
+   "t_end": 392.77,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh no no no that's , that's absolutely fine. Um just a couple of questions I want to ask you, which can sometimes affect your symptoms, is, do you smoke at all?",
+   "t_start": 392.7,
+   "t_end": 401.82,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 402.88,
+   "t_end": 403.6,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. And do you drink much in the way of alcohol?",
+   "t_start": 403.49,
+   "t_end": 406.07,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Uh you know, once in a while I can, I like hanging out with people once in a while. So yeah I'd say a few, a few beers per week. Something like this. Nothing, nothing crazy. I used to drink a lot more when I was younger. But it's been, it's been a while.",
+   "t_start": 404.85,
+   "t_end": 420.26,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. OK I've got to say, at this stage I've got to say this sound quality is not uh great. But I will continue because we've come this far. Um So um, based on everything you mentioned Sarah , I do wonder whether this is a flare-up of your eczema. Um",
+   "t_start": 418.5,
+   "t_end": 433.87,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 427.54,
+   "t_end": 427.94,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "The reason being that you said it was quite itchy. Um it's mainly affecting your chest and your back. Um and uh, having looked at your skin, uh the the the rash does appear quite familiar. Um you mentioned using steroid creams, yesterday.",
+   "t_start": 433.87,
+   "t_end": 451.09,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 441.51,
+   "t_end": 442.27,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um from the pharmacy. I wonder whether giving you a stronger prescription of a of a steroid may be beneficial. Uh, which I'm happy to prescribe to you today. As well as, I'm going to give you something, some emollients, which helps to moisturize the skin.",
+   "t_start": 451.09,
+   "t_end": 465.97,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK.",
+   "t_start": 459.09,
+   "t_end": 462.85,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um which use in the bath and shower. And it's definitely worth um using that for the first seven to ten days.",
+   "t_start": 465.97,
+   "t_end": 473.21,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 466.2,
+   "t_end": 467.2,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh before we make the decision on whether it's working or not.",
+   "t_start": 473.21,
+   "t_end": 476.8,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 473.48,
+   "t_end": 474.25,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um it's also worth um using antihistamines, which you can sometimes buy over counter. Things like Loratadine or Piriton, which can help the itchiness of your skin.",
+   "t_start": 476.8,
+   "t_end": 489.39,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 487.85,
+   "t_end": 488.85,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "And uh, um it's also worth keeping a diary of any triggers which are affecting your symptoms, anything you wear or anything you use, in terms of shower gels or soap. Because if that's causing your symptoms, then we need to have a discussion about an eczema CU.",
+   "t_start": 489.39,
+   "t_end": 503.8,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yes, I have tried antihistamines, uh lately, but it didn't really help.",
+   "t_start": 504.01,
+   "t_end": 509.35,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh, could you say that again, sorry?",
+   "t_start": 510.42,
+   "t_end": 512.04,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "I have tried uh antihistamines, but uh but it didn't really help.",
+   "t_start": 512.32,
+   "t_end": 516.75,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. So it's something for you to think about. you can get different types of antihistamines. I can give you something a little bit stronger today as well. Um, something like Fexofenadine, which I can give to you today. It's definitely worth trying, and it's not going to do you any harm.",
+   "t_start": 514.24,
+   "t_end": 529.62,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 523.77,
+   "t_end": 524.36,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um but I think using the steroids and the emollients, um on a regular basis Uh over the next week to ten days, should hopefully control your symptoms. But do come back and see me next week, if things don't get better.",
+   "t_start": 529.62,
+   "t_end": 542.9,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "That sounds good.",
+   "t_start": 543.59,
+   "t_end": 544.71,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? Um do you have any questions for me?",
+   "t_start": 544.7,
+   "t_end": 547.26,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no that's it. Thank you very much. Bye. Thank you as well. Bye.",
+   "t_start": 547.84,
+   "t_end": 555.81,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Well I wish you all the best. Thank you. Have a good day.",
+   "t_start": 549.5,
+   "t_end": 553.76,
+   "turn": 90
+  }
+ ]
+}

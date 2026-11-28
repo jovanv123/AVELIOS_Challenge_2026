@@ -1,0 +1,880 @@
+{
+ "consultation_id": "day1_consultation06",
+ "presenting_complaint": "hard to breathe",
+ "doctor_note": "2/5 hx of SOB, worsening over the past 2/7. Feeling more SOB on minimal exertion, nil SOB at rest. No chest pain/palpitations. Assoc cough - mainly dry. No fevers. Has also noticed ankle odema bilaterally over past few days extending to shins. \nDiagnosed with heart failure previously and currently on diuretics. \nUrinary - Polyuria, nil else\n\nPMH: Heart failure, ?unstable angina \nDH: furosemide, aspirin, bisoprolol, simvastatin\nNKDA\nFH - father died of MI early 60s , mother - osteoporosis \nSH: lives alone, 2 cats , works part time as a lorry driver. Ex-smoker - a pack/d for 25 years. No etOH\n\nImp: exacerbation of heart failure\n\nPlan:\n1.\tIncrease furosemide BD\n2.\tBlood tests, inc U+Es, FBC, BNP\n3.\tArrange echo \n4.\tReview in 7d, or earlier if worsening sx (chest pain, SOB, dizziness, etc)\n",
+ "audio": {
+  "doctor": "audio/day1_consultation06_doctor.wav",
+  "patient": "audio/day1_consultation06_patient.wav"
+ },
+ "duration_s": 656.09,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Hello?",
+   "t_start": 0.0,
+   "t_end": 2.81,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello there.",
+   "t_start": 5.25,
+   "t_end": 6.12,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, hello. Can you hear me OK?",
+   "t_start": 6.53,
+   "t_end": 8.49,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I can hear you.",
+   "t_start": 9.89,
+   "t_end": 11.33,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. . I am, yes. Nice to see you here, Oscar. Um, how can I help you this afternoon?",
+   "t_start": 11.2,
+   "t_end": 18.99,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Are you the doctor? Um, I'm, contacting you because I've been, quite short of breath lately.",
+   "t_start": 12.2,
+   "t_end": 24.93,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you want to tell me a bit more about it? When did it all start?",
+   "t_start": 25.12,
+   "t_end": 28.78,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well it seems to have been, slowly getting worse over the last couple of weeks. Um, now it's, become quite troublesome, in the last few days. Uh, I kind of, normally I can walk to the shops, without a problem but, now I'm having to sort of sit down and catch my breath. And I'm really starting to get a bit breathless, just about the house.",
+   "t_start": 30.38,
+   "t_end": 51.43,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 39.43,
+   "t_end": 40.05,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "And uh, it's got me kind of worried, don't really know what's going on.",
+   "t_start": 51.43,
+   "t_end": 55.13,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. OK. Is there anything you're particularly worried about?",
+   "t_start": 51.44,
+   "t_end": 58.14,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well, I've, I've uh, I've got um, heart failure.",
+   "t_start": 60.13,
+   "t_end": 67.17,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 66.84,
+   "t_end": 67.71,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I was told that, uh, a while ago. Um, and I got a bit breathless when I was first diagnosed, and put on some medicine that, that um, that helped, but I'm a bit worried it's just getting worse.",
+   "t_start": 67.17,
+   "t_end": 81.74,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Right. <INAUDIBLE_SPEECH/> Right, OK. So you mentioned you're feeling, uh, short of breath for the last couple of weeks, but mainly the last couple of days it's got a bit worse. Um, uh, and you're now feeling more breathless on kind of minimal, minimal exertion you mentioned. Um, have you noticed any other symptoms at all, uh, uh, with your breath? So, for example, any pain in your chest?",
+   "t_start": 72.66,
+   "t_end": 98.76,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "No pain in my chest.",
+   "t_start": 100.67,
+   "t_end": 102.0,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And have you found yourself coughing, coughing at all?",
+   "t_start": 102.14,
+   "t_end": 105.62,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Uh, I've got a bit of a dry cough, but it's not too troublesome.",
+   "t_start": 104.08,
+   "t_end": 110.54,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And how's your general health otherwise? Are you feeling uh, weak, lethargic?",
+   "t_start": 110.54,
+   "t_end": 117.39,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I'm feeling a little run-down, um, but otherwise, otherwise pretty normal.",
+   "t_start": 119.03,
+   "t_end": 125.08,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 124.98,
+   "t_end": 125.77,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "I've noticed my ankles have got a bit bigger.",
+   "t_start": 125.31,
+   "t_end": 127.2,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And what do you mean by that?",
+   "t_start": 127.44,
+   "t_end": 129.1,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's just like, it's sort of swollen up a bit.",
+   "t_start": 130.65,
+   "t_end": 134.81,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, is that, is that both ?",
+   "t_start": 135.21,
+   "t_end": 137.71,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Kind of <INAUDIBLE_SPEECH/>. Um, yeah, both ankles. Yeah, it's a bit embarrassing.",
+   "t_start": 137.23,
+   "t_end": 143.35,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "Both ankles? OK. Uh, I can imagine, yeah. Um, and again, over how long has this, have you noticed this for?",
+   "t_start": 138.73,
+   "t_end": 149.34,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I kind of noticed it the last few days.",
+   "t_start": 150.54,
+   "t_end": 153.42,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "Past few days, OK. And is this something that you've had before, in the past?",
+   "t_start": 153.39,
+   "t_end": 156.95,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think my ankles did swell up a bit last time, the heart failure was a problem.",
+   "t_start": 158.59,
+   "t_end": 165.1,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. Um, fine. OK. So, um, just to really recap, uh, so you're really, in the last couple of weeks, uh, you've been feeling breathless, uh, but worse in the last couple of days. You mentioned you had a bit of a dry cough. Um, and some swelling in your ankles. Um, reporting no chest pain. Um, and, and have you had any, have you any, have you noticed your heartbeat racing at all? So, palpitations or skipped heartbeat?",
+   "t_start": 164.91,
+   "t_end": 188.8,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "No, not really.",
+   "t_start": 189.59,
+   "t_end": 191.01,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And any temperatures or fevers?",
+   "t_start": 190.91,
+   "t_end": 193.28,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 194.54,
+   "t_end": 195.38,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how about your appetite? Are you eating and drinking OK?",
+   "t_start": 195.46,
+   "t_end": 198.79,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I, , I'm, that's fine.",
+   "t_start": 199.84,
+   "t_end": 201.68,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And your waterworks? Are you passing urine OK?",
+   "t_start": 201.74,
+   "t_end": 204.95,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, but yeah. I usually pee a lot, <INAUDIBLE_SPEECH/>, ever since the drugs .",
+   "t_start": 206.38,
+   "t_end": 212.51,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. <INAUDIBLE_SPEECH/> Sure, OK. Alright. Um, fine. So, <INAUDIBLE_SPEECH/> your uh, your past medical history. You mentioned heart failure. Any, any other medical history I should be aware of?",
+   "t_start": 209.65,
+   "t_end": 222.59,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well I was told I had like a, they called it like a small heart attack. About, five years ago. Um, I uh, I had, I, I had like some chest pain and, they took me into hospital.",
+   "t_start": 223.94,
+   "t_end": 236.39,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 236.34,
+   "t_end": 237.03,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "And um, they, uh, but then I just got better.",
+   "t_start": 236.9,
+   "t_end": 240.51,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And when, when you say a small heart attack, did they give you a name, for what happened, a, a name of a diagnosis?",
+   "t_start": 240.92,
+   "t_end": 247.35,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Uh, I can't remember. They just called it something a , uh, something like that, a small heart attack.",
+   "t_start": 241.8,
+   "t_end": 254.98,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's more hard to say. OK. Was it like angina or, um,",
+   "t_start": 254.84,
+   "t_end": 259.25,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Uh, no they, they said that it, uh, it seemed, it was like, more than angina.",
+   "t_start": 259.55,
+   "t_end": 265.78,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 265.75,
+   "t_end": 266.52,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, uh, but um, I didn't, but I only had to stay in hospital for a few days, and, uh.",
+   "t_start": 266.39,
+   "t_end": 275.9,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK.",
+   "t_start": 274.51,
+   "t_end": 277.79,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "And yeah, I've been OK since then.",
+   "t_start": 277.34,
+   "t_end": 279.18,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "You've been OK since then. OK, alright. So, apart from the uh, the heart, the heart problems, the heart failure, any other problems I should be aware of?",
+   "t_start": 279.05,
+   "t_end": 285.29,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I think I'm otherwise, I'm OK.",
+   "t_start": 286.71,
+   "t_end": 289.42,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, do you take any regular medications, apart from your diuretics that you're taking? And do you know which ones?",
+   "t_start": 289.26,
+   "t_end": 296.29,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, I take something called Furosemide.",
+   "t_start": 296.02,
+   "t_end": 298.84,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. Do you know which dose you're taking?",
+   "t_start": 299.16,
+   "t_end": 301.01,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "I can't remember, I'm sorry doctor. I have to check.",
+   "t_start": 301.91,
+   "t_end": 305.64,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's OK. No problems. Um, Any other medications?",
+   "t_start": 304.48,
+   "t_end": 310.04,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. I take Aspirin.",
+   "t_start": 311.35,
+   "t_end": 314.41,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 314.26,
+   "t_end": 314.89,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "And uh, Bisoprolol.",
+   "t_start": 315.78,
+   "t_end": 317.84,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "The Metoprolol, was it? Or?",
+   "t_start": 319.18,
+   "t_end": 321.78,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, Bisoprolol.",
+   "t_start": 321.66,
+   "t_end": 323.19,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry, the connection's not very good. OK. Thank you, yeah. <INAUDIBLE_SPEECH/>",
+   "t_start": 323.24,
+   "t_end": 328.05,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, <INAUDIBLE_SPEECH/>.",
+   "t_start": 327.62,
+   "t_end": 330.17,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "And a thousand, OK. Alright. Any allergies at all? Any medications?",
+   "t_start": 330.16,
+   "t_end": 334.93,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, no allergies.",
+   "t_start": 335.0,
+   "t_end": 337.43,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. OK. And is there anything in the family that's, uh, that, that's uh, that's important for me to know? Any family history of medical problems, heart problems, lung problems?",
+   "t_start": 335.91,
+   "t_end": 346.04,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh , my, my father died of a, uh, of a heart attack.",
+   "t_start": 347.38,
+   "t_end": 351.64,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "I'm sorry to hear that. And, um, how old was your father when he passed away?",
+   "t_start": 351.55,
+   "t_end": 356.23,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, he was, um, early sixties.",
+   "t_start": 357.22,
+   "t_end": 361.0,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Early sixties, OK. Alright. Anything else I should be aware of?",
+   "t_start": 360.61,
+   "t_end": 364.44,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, my mother had osteoporosis.",
+   "t_start": 365.93,
+   "t_end": 369.25,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is your mother still with us?",
+   "t_start": 369.09,
+   "t_end": 372.41,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, she's still living.",
+   "t_start": 373.9,
+   "t_end": 375.58,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. Um, and socially, sir, just tell me a bit more about your situation at home. Who lives at home with you?",
+   "t_start": 375.61,
+   "t_end": 382.28,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I live on my own. Well, I got two cats.",
+   "t_start": 383.2,
+   "t_end": 387.64,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "You've got two cats. OK, great. Do they have names?",
+   "t_start": 387.65,
+   "t_end": 390.44,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "They're my family. Uh, they're, they're called, um, they're called, Polly and Tim.",
+   "t_start": 391.5,
+   "t_end": 399.88,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, so it's just you and your cats. And um, in terms of day to day, are you working at the moment?",
+   "t_start": 399.68,
+   "t_end": 407.73,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I work part-time as, a, uh, lorry driver.",
+   "t_start": 409.03,
+   "t_end": 414.72,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how is that? Is that quite stressful, long hours?",
+   "t_start": 415.43,
+   "t_end": 418.79,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's OK. Um, I uh, yeah , when I'm working it's pretty exhausting.",
+   "t_start": 419.51,
+   "t_end": 427.45,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm.",
+   "t_start": 427.35,
+   "t_end": 428.12,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I guess I'm a bit worried, that if I get sick I won't, if I get more sick then, I won't be able to work properly.",
+   "t_start": 427.45,
+   "t_end": 433.97,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, that's certainly a consideration, isn't it? So let's, let's try and get you better soon, so it doesn't have any um, impact on your, on your job.",
+   "t_start": 434.13,
+   "t_end": 442.45,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 440.56,
+   "t_end": 441.1,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, and do you find yourself doing a lot of anti-social hours? Do you <INAUDIBLE_SPEECH/>, do you do a lot of night driving, weekend driving? <INAUDIBLE_SPEECH/>",
+   "t_start": 442.45,
+   "t_end": 450.38,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh no, I , I , I, I only take shifts during the day, I don't like working at night.",
+   "t_start": 449.95,
+   "t_end": 454.93,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, alright. And what about smoking and alcohol? So, 'cause that can sometimes be very important when it comes to heart problems. Do you, do you smoke at all?",
+   "t_start": 453.28,
+   "t_end": 461.56,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Not any more.",
+   "t_start": 463.17,
+   "t_end": 464.19,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, you used to smoke?",
+   "t_start": 464.41,
+   "t_end": 465.94,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 467.36,
+   "t_end": 468.03,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "And how many did you smoke a day, on average?",
+   "t_start": 467.94,
+   "t_end": 470.11,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Ooh it was about, about a pack a day, back in the day.",
+   "t_start": 472.58,
+   "t_end": 476.9,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and how many, how many years was that for?",
+   "t_start": 476.89,
+   "t_end": 480.13,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh that was, oof, good twenty five years.",
+   "t_start": 481.59,
+   "t_end": 485.13,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And what about the stopping? That must have been difficult for you. <INAUDIBLE_SPEECH/> stopping. Um, and what, what about alcohol?",
+   "t_start": 485.15,
+   "t_end": 492.23,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't drink alcohol.",
+   "t_start": 493.67,
+   "t_end": 495.0,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you do much in the way of exercise, sir?",
+   "t_start": 494.92,
+   "t_end": 497.54,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I try and walk to the shops, at least once a day.",
+   "t_start": 499.04,
+   "t_end": 502.97,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 502.94,
+   "t_end": 503.72,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, but uh, that's about it, I've. Yeah, I don't, I don't go running like I used to when i was young.",
+   "t_start": 503.52,
+   "t_end": 511.51,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Right, OK. And certainly now your symptoms, you, you're, you said you're feeling more breathless even walking to the uh, to the shop, she said. Um, right. Ohh um, based on your, based on you history, and having listened to your story, I, I wonder whether you've had a flare-up of your heart failure, sir. Um, Which can sometimes happen. Um, um, and uh,",
+   "t_start": 504.56,
+   "t_end": 532.98,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm. That.",
+   "t_start": 530.09,
+   "t_end": 532.66,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's . So, it seems like your heart's not pumping as well as it should be. Um, and obviously having diagnosed with heart failure, there's obviously",
+   "t_start": 532.98,
+   "t_end": 541.2,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "What's going on.",
+   "t_start": 533.56,
+   "t_end": 534.38,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, that's the first thing that comes to my mind. Um, now there's a couple of options <INAUDIBLE_SPEECH/> move forward. Um,",
+   "t_start": 541.2,
+   "t_end": 547.64,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm.",
+   "t_start": 545.1,
+   "t_end": 545.84,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "Given that you're otherwise well at the moment, and having examined you, your chest, and your saturations and blood pressure are all OK, I'm quite happy to increase your dose of Furosemide. Maybe, rather than one tablet a day, we can do two tablets a day, for the first few days. Um, and see, and see how you're getting on.",
+   "t_start": 547.64,
+   "t_end": 565.13,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. If you think that'll be better.",
+   "t_start": 566.3,
+   "t_end": 568.18,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, I think, I think, it's, it's, it's definitely worth treating your symptoms. But what we should also think about is maybe doing a couple of other tests, like a blood test, and maybe an echocardiogram of your heart, to see how well your heart's pumping.",
+   "t_start": 566.92,
+   "t_end": 580.06,
+   "turn": 110
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 581.28,
+   "t_end": 582.09,
+   "turn": 111
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that something you've had before? Yeah, so um, an , it's a, it's a general scan of your heart. You might have had this done before, when you were diagnosed. And it's just to get a good",
+   "t_start": 582.47,
+   "t_end": 591.37,
+   "turn": 112
+  },
+  {
+   "speaker": "patient",
+   "text": "What does that? Ohh yes, I remember now.",
+   "t_start": 582.99,
+   "t_end": 592.08,
+   "turn": 113
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry?",
+   "t_start": 593.04,
+   "t_end": 593.77,
+   "turn": 114
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, I remember now. .",
+   "t_start": 594.77,
+   "t_end": 597.36,
+   "turn": 115
+  },
+  {
+   "speaker": "doctor",
+   "text": "You remember that. OK, fine. That's something I can organize for you today. And, and that might take a week or two weeks for that to be organized. But, I think certainly in the meantime, let's, um, Let's, let's get a blood test done. We can check your um, you know your full blood count, look for signs of anemia. We can have a check of your kidney function. Um, and we can definitely increase your um, your Furosemide, uh, to you know, one tablet twice a day. But I really like, would like you to come back and see me in about a week's time, see how you're getting on. That sound reasonable?",
+   "t_start": 595.81,
+   "t_end": 625.74,
+   "turn": 116
+  },
+  {
+   "speaker": "patient",
+   "text": "I think that sounds like a good plan.",
+   "t_start": 626.68,
+   "t_end": 628.03,
+   "turn": 117
+  },
+  {
+   "speaker": "doctor",
+   "text": "And of course, in the meantime if you are getting more unwell, feel like you're getting more breathless, or you're having any other symptoms like chest pain, or palpitations or dizziness, then, uh, you know I want you to give me a call sooner than that, and we can have a chat on the phone as well.",
+   "t_start": 628.59,
+   "t_end": 642.04,
+   "turn": 118
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. I'll see how I get on.",
+   "t_start": 643.03,
+   "t_end": 645.09,
+   "turn": 119
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? Do you have any questions for me?",
+   "t_start": 645.35,
+   "t_end": 647.0,
+   "turn": 120
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think that's all pretty clear. Thank you very much Doctor.",
+   "t_start": 648.9,
+   "t_end": 652.07,
+   "turn": 121
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great, and then well I wish you all the best! Have a good day. <INAUDIBLE_SPEECH/> OK. Thank you.",
+   "t_start": 651.86,
+   "t_end": 656.99,
+   "turn": 122
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. See you soon.",
+   "t_start": 654.26,
+   "t_end": 656.09,
+   "turn": 123
+  }
+ ]
+}

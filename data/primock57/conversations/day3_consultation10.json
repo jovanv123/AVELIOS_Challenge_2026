@@ -1,0 +1,670 @@
+{
+ "consultation_id": "day3_consultation10",
+ "presenting_complaint": "I have really bad diarrhea",
+ "doctor_note": "Diarrhoea for 3 days \nAlso associated abdominal pain \nNo mucous, no blood \nVomiting once \nStill eating and drinking \nDiarrhea like water 4-5 times a day \nNo fever \nLoss od appetite \nDid not eat out \nNo foreign travel \nNo dehydration on examination \nPMH : asthma \nFH: Dad died of bowel cancer 10 years, HTN\nMedication ? Lapriso\nNo allergies \nDiagnosis: Gastroenteritis\nPlan : advised soft diet , drink plenty . Start with crackers, soups and mash . Then can build on with mash and vegetable. Can use yoghurts as probiotics and will help build the gut. If the diarhoea goes on for more than a week or there is blood , we would need a stool sample. \nIf there is diarrhea more than 8 episodes, you may get dehydrated please book an appointment.\n",
+ "audio": {
+  "doctor": "audio/day3_consultation10_doctor.wav",
+  "patient": "audio/day3_consultation10_patient.wav"
+ },
+ "duration_s": 559.46,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 2.02,
+   "t_end": 2.74,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello, hi, I'm Doctor Jacob and welcome to Babylon. Hello.",
+   "t_start": 2.74,
+   "t_end": 6.61,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Nice to meet you.",
+   "t_start": 7.3,
+   "t_end": 8.61,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "Nice to meet you too. So just before we start, is it all right if you could confirm your name for me please?",
+   "t_start": 7.96,
+   "t_end": 14.49,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Michael John .",
+   "t_start": 15.32,
+   "t_end": 16.81,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your date of birth?",
+   "t_start": 16.73,
+   "t_end": 18.45,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Oh nine two nine eighty-three.",
+   "t_start": 19.4,
+   "t_end": 22.15,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and your address for me please.",
+   "t_start": 22.17,
+   "t_end": 25.25,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Two three one, Leonard, London street uh, sorry, London.",
+   "t_start": 26.16,
+   "t_end": 31.98,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK and that's correct, and just to confirm that you're in a secure location and we can have a confidential conversation.",
+   "t_start": 32.53,
+   "t_end": 38.88,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 39.34,
+   "t_end": 40.05,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, uh, you've mentioned on our notes that you're suffering from bad diarrhea. I'm sorry to hear about it. So if you tell me a bit more about it, please.",
+   "t_start": 40.12,
+   "t_end": 48.53,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's been happening for about, three days now? Um, yeah it, started off uh, was, I don't know it's just something that I thought would go away pretty quickly.",
+   "t_start": 49.2,
+   "t_end": 64.73,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. <INAUDIBLE_SPEECH/>",
+   "t_start": 53.62,
+   "t_end": 64.95,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "I've had that from time to time after eating certain types of food or going on certain travels, but, uh nothing funky in my diet and no travels recently, um and it just kinda kept up. I'm a bit confused as to what to do .",
+   "t_start": 64.73,
+   "t_end": 81.15,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mmm. Mm-hmm. So you haven't had anything from outside? Nothing dodgy anything ? No.",
+   "t_start": 69.68,
+   "t_end": 84.72,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no no no, just a little bit, yeah I I don't know I mean it's pretty standard diarrhoea, where it's was like a little bit of abdominal pain. I threw up once, that was a little worrying, uh.",
+   "t_start": 85.31,
+   "t_end": 100.23,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Mm-hmm. Repeat that please, that wasn't clear. What did you say?",
+   "t_start": 91.99,
+   "t_end": 102.49,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "I threw up once, yeah.",
+   "t_start": 102.98,
+   "t_end": 106.07,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> After that we'd said something.",
+   "t_start": 104.55,
+   "t_end": 107.34,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, nothing else was worrisome.",
+   "t_start": 108.15,
+   "t_end": 111.24,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, right, and with the diarrhea, how many times a day are you going to the toilet?",
+   "t_start": 111.1,
+   "t_end": 116.44,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, four to five.",
+   "t_start": 117.82,
+   "t_end": 120.73,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "Four to five times, yeah. And is there any? And it's like water? Is it like water or is it just loose?",
+   "t_start": 120.74,
+   "t_end": 127.98,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, what do you mean?",
+   "t_start": 128.86,
+   "t_end": 130.81,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you going like water? Or is it just, you know bit, bit of solid stools, bit loose kind of thing?",
+   "t_start": 131.66,
+   "t_end": 139.41,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "It probably depends on the time of day to be honest, <INAUDIBLE_SPEECH/>.",
+   "t_start": 141.03,
+   "t_end": 144.81,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure OK. Bit of both and is there any blood or mucus?",
+   "t_start": 143.43,
+   "t_end": 148.24,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "No blood. What do you mean mucus?",
+   "t_start": 149.73,
+   "t_end": 152.82,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's like the snotty stuff.",
+   "t_start": 152.6,
+   "t_end": 154.18,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "In the stool?",
+   "t_start": 155.49,
+   "t_end": 156.49,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, it looks like snot .",
+   "t_start": 156.35,
+   "t_end": 158.51,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 159.21,
+   "t_end": 160.02,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, so no mucus, OK. Any fever at all?",
+   "t_start": 159.81,
+   "t_end": 163.95,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, maybe a little bit, but.",
+   "t_start": 165.41,
+   "t_end": 169.8,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 168.99,
+   "t_end": 169.49,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "It hasn't been, that in particular hasn't been too worrying.",
+   "t_start": 170.8,
+   "t_end": 174.43,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you still able to eat, and drink?",
+   "t_start": 174.8,
+   "t_end": 178.26,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, a little bit of. Appetite loss I guess worse than normal, but also not something I've, like I, if that was alone I wouldn't have, reached out.",
+   "t_start": 179.37,
+   "t_end": 192.36,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Sure. So but you're you're still able to drink quite a bit yeah? You're drinking plenty.",
+   "t_start": 185.26,
+   "t_end": 196.1,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah yeah yeah.",
+   "t_start": 196.89,
+   "t_end": 197.89,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Excellent.",
+   "t_start": 198.22,
+   "t_end": 200.36,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Mostly it's been dry and red.",
+   "t_start": 200.03,
+   "t_end": 201.39,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, um, what have you take, have you taken anything so far for the diarrhea?",
+   "t_start": 202.12,
+   "t_end": 207.33,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Nothing yet.",
+   "t_start": 208.66,
+   "t_end": 209.64,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Nothing yet, OK. Anything for the abdominal pain?",
+   "t_start": 209.57,
+   "t_end": 212.7,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, nothing yet.",
+   "t_start": 214.41,
+   "t_end": 216.0,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Right, and any unfortunately we don't have any of your past medical history, is there anything you'd like to say?",
+   "t_start": 216.07,
+   "t_end": 224.43,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I. Probably I I had asthma.",
+   "t_start": 225.52,
+   "t_end": 230.76,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 231.67,
+   "t_end": 232.1,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Um or, or I don't know I guess I still have it.",
+   "t_start": 231.76,
+   "t_end": 234.79,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK and uh, are you, any, uh, anything else other than asthma?",
+   "t_start": 235.02,
+   "t_end": 239.38,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my dad had hypertension.",
+   "t_start": 240.29,
+   "t_end": 244.29,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 244.56,
+   "t_end": 245.3,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "Has hypertension. Had hypertension. Yeah he died of bowel cancer ten years ago.",
+   "t_start": 245.62,
+   "t_end": 251.62,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah <INAUDIBLE_SPEECH/>. Ohh dear, OK. Bowel cancer. Ten years ago. And how old was he when he died?",
+   "t_start": 246.84,
+   "t_end": 257.49,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, sixty-two.",
+   "t_start": 258.21,
+   "t_end": 259.72,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "K, and um, you mentioned you had asthma, are you using any inhalers at all?",
+   "t_start": 260.42,
+   "t_end": 266.56,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 267.23,
+   "t_end": 268.04,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "Which ones?",
+   "t_start": 268.43,
+   "t_end": 269.38,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Lexapro.",
+   "t_start": 270.24,
+   "t_end": 271.11,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry?",
+   "t_start": 272.01,
+   "t_end": 272.59,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "Lexapro.",
+   "t_start": 273.21,
+   "t_end": 274.21,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "Laxepro.",
+   "t_start": 275.33,
+   "t_end": 276.95,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 277.85,
+   "t_end": 278.53,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, not heard of it may. Is it like Salbutamol? Is it like a blue colour?",
+   "t_start": 279.85,
+   "t_end": 284.87,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "Yellow.",
+   "t_start": 285.94,
+   "t_end": 286.76,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yellow, OK. I'll have to check that one, not sure. Laxepro. OK. Um, that's fine. Any other medication that you're using? Over the counter, anything at all? <INAUDIBLE_SPEECH/> OK. Right. Any allergies?",
+   "t_start": 287.41,
+   "t_end": 308.51,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Nothing, yeah, nothing.",
+   "t_start": 302.31,
+   "t_end": 312.86,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "No allergies at all, righty . Fine so, obviously, you know you just have diarrhea it's about four to five times a day. Um, you're still drinking plenty and you look like you're not dehydrated which is a good sign, OK? Um, when we start worrying about diarrhea is if you're going more than eight times a day. That means probably you are, you know, whatever you're eating is going straight through, OK? You still need to drink plenty of water because you're losing a lot of fluids.",
+   "t_start": 312.68,
+   "t_end": 345.41,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm.",
+   "t_start": 345.76,
+   "t_end": 346.51,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, when you go to the toilet. Um, things that one would advise is a soft diet. So avoid dairy, fish, meat, eggs, while you're having the diarrhea. Go, sorry?",
+   "t_start": 346.2,
+   "t_end": 360.8,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "Soft . What is a soft diet? What does that ? Like, outside of, not those things, what do you mean by soft?",
+   "t_start": 357.43,
+   "t_end": 366.37,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so that will be like crackers, toast, jam, those kind of things that's easily digested. Like what we are good give babies yeah. When they start eating you give, simple food for babies. You don't give eggs or meat the first time they start feeding. So that's the kind of soft diet we're talking about, yeah? Once you are able to, you know keep most of it in, you can start off with some just boiled vegetables and mash. Once you're OK with that for about forty-eight hours then you can start having meat. So just don't have meat <INAUDIBLE_SPEECH/> once you feel like you're slightly better, because you might go back to square one again, all right?",
+   "t_start": 366.3,
+   "t_end": 406.13,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> What do you mean OK with that diet, like once?",
+   "t_start": 399.13,
+   "t_end": 409.23,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "Forty-eight hours you're not having any diarrhea, you're fine then you can go and start having meat, egg, fish and all. So that <INAUDIBLE_SPEECH/>.",
+   "t_start": 409.11,
+   "t_end": 418.43,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, if if the diarrhoea is getting better but isn't getting, or do you want it to go away completely at that point, or if it's like trending upwards?",
+   "t_start": 416.08,
+   "t_end": 427.19,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, no, no preferably just don't because, what why do we say this? It's because it takes much more time for meat to get digested. So because your gut flora, you know, the, the, the bacteria in your gut is not you know as it should be, it takes a bit more effort for one to digest these food. While it doesn't take that much of an effort to, you know digest mash and vegetables. Does that make sense?",
+   "t_start": 426.9,
+   "t_end": 453.91,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 454.25,
+   "t_end": 455.22,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah? So, um, at the same time you could have some, although you can't milk is not a good idea, yoghurts are a good idea because they are probiotics, it help to build up the normal, um gut, gut bacteria back. OK.",
+   "t_start": 455.19,
+   "t_end": 472.57,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 472.21,
+   "t_end": 472.9,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": "So those kinda, now, things to look out for, if your diarrhoea doesn't go away in a week's time, or if you're passing blood, we need a stool sample, because that means you you may have , um, some particular bugs that might need treatment with antibiotics.",
+   "t_start": 473.12,
+   "t_end": 491.33,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 492.38,
+   "t_end": 493.28,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. If you're again, as I've mentioned previously if you're going about six to eight times a day, that means there's a high chance that, uh, you are, having dehydration and you might need to go into hospital at that point in time. If that happens you get in touch with us again, all right?",
+   "t_start": 493.2,
+   "t_end": 512.03,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 514.5,
+   "t_end": 515.29,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any questions? You look a bit confused.",
+   "t_start": 515.34,
+   "t_end": 517.53,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "No, that's it.",
+   "t_start": 519.14,
+   "t_end": 520.25,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah? OK and also you could get something called Dioralyte over the counter. So, it helps to uh, replenish your, the salts that you've been, that's lost through going to the toilet.",
+   "t_start": 520.34,
+   "t_end": 533.25,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 534.21,
+   "t_end": 535.01,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? If you're a bit confused you know you can actually, uh, all this is all recorded in your app. So you can go back. I'll put that all in detail so if, you know I know sometimes it's a bit difficult to process everything, you can go back and read, read the notes.",
+   "t_start": 535.07,
+   "t_end": 551.75,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": "Perfect, that's great.",
+   "t_start": 552.81,
+   "t_end": 555.25,
+   "turn": 90
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that OK? All right then, you take care.",
+   "t_start": 552.93,
+   "t_end": 557.31,
+   "turn": 91
+  },
+  {
+   "speaker": "patient",
+   "text": "Bye.",
+   "t_start": 557.93,
+   "t_end": 558.66,
+   "turn": 92
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye now, bye bye.",
+   "t_start": 558.52,
+   "t_end": 559.46,
+   "turn": 93
+  }
+ ]
+}

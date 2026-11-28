@@ -1,0 +1,642 @@
+{
+ "consultation_id": "day1_consultation12",
+ "presenting_complaint": "I've been having really bad diarrhoea for the last 3 days",
+ "doctor_note": "3/7 hx ago developed vomiting. Has now developed diarrhea - 5-6x/day. Watery/loose stools. No blood in stools. No abdo pain. \nReduced oral intake. Not drinking sufficient fluids. Feels dehydrated. Appetite reduced. \nNo fever/temp, but feels warm. Feels weak. No headaches/muscle pain. \nUnaware of triggers. No unwell contacts \n\nPMH: asthma \nDH: salbutamol PRN \nNKDA\nFH: father - HTN, died of bowel Ca. mother - diabetes Type 2\nSH: lives alone , software engineer. Nil smoking, social EtOH\n\nImp: gastroenteritis \n\nPlan:\n1.\tSupportive mx - rest, fluids\n2.\tOTC diarolyte \n3.\tRegular paracetamol\n4.\tReview in 3-5d INB, or earlier if worsening sx (diarrhea, vomiting, abdo pain, reduced oral intake)\n",
+ "audio": {
+  "doctor": "audio/day1_consultation12_doctor.wav",
+  "patient": "audio/day1_consultation12_patient.wav"
+ },
+ "duration_s": 470.33,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Uh no, it is, yes. Hello?",
+   "t_start": 0.0,
+   "t_end": 3.21,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 3.72,
+   "t_end": 4.39,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can you hear me OK? Great. Hello there. Um, before I go any further, can I confirm you name and your age please?",
+   "t_start": 4.85,
+   "t_end": 11.07,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. So, my name is Robert.",
+   "t_start": 11.36,
+   "t_end": 14.18,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Robert?",
+   "t_start": 14.75,
+   "t_end": 15.28,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 15.75,
+   "t_end": 16.37,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 16.42,
+   "t_end": 16.97,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I'm forty eight.",
+   "t_start": 17.32,
+   "t_end": 19.85,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Great.",
+   "t_start": 20.2,
+   "t_end": 21.77,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 21.59,
+   "t_end": 22.43,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Excellent. And how can I help you this afternoon, sir?",
+   "t_start": 22.81,
+   "t_end": 25.74,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Right, so, uh, I've been having, uh, diarrhoea, for like, let's say past three days, more or less.",
+   "t_start": 25.99,
+   "t_end": 34.19,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, well I'm sorry to hear that. Uh can you tell me a bit more about your diarrhoea?",
+   "t_start": 34.61,
+   "t_end": 40.13,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so it's been a, very bad diarrhoea, so it keeps me like, I keep going back and forth, to, to the toilet very often.",
+   "t_start": 40.21,
+   "t_end": 49.98,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right.",
+   "t_start": 49.75,
+   "t_end": 50.28,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah it started like three days ago.",
+   "t_start": 49.98,
+   "t_end": 54.41,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 53.91,
+   "t_end": 54.38,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "And uh, uh, so it started with vomiting, so I vomited a couple of times. Uh, but then, that went away, and, uh, yeah it's just diarrhoea now.",
+   "t_start": 54.41,
+   "t_end": 66.07,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And you mentioned you've been um going to the toilet very often. How many times are you going a day?",
+   "t_start": 66.55,
+   "t_end": 73.27,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, around, five to six times a day.",
+   "t_start": 73.41,
+   "t_end": 76.89,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And uh uh can you tell me, I know it's not nice to talk about, but is it quite watery, your stools, loose?",
+   "t_start": 77.04,
+   "t_end": 85.08,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, it's definitely, definitely watery, uh, loose stools, yeah.",
+   "t_start": 85.16,
+   "t_end": 91.55,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. K. Any blood in your stools?",
+   "t_start": 86.24,
+   "t_end": 93.16,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "No, not that I could see.",
+   "t_start": 93.7,
+   "t_end": 95.59,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And uh uh uh with the diarrhea have you noticed any other symptoms, like tummy pain?",
+   "t_start": 95.67,
+   "t_end": 101.47,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not, not really, no. Uh, but I, I, I feel like, um, I can't, really drink too much, so I feel very dehydrated.",
+   "t_start": 102.04,
+   "t_end": 113.1,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. When you say you can't drink too much, why is that?",
+   "t_start": 105.18,
+   "t_end": 116.5,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah because, really I, uh I, um, I'm like, I feel like I don't drink enough, like I'm, I'm drink, I'm trying to drink, but then I just go to the loo, and I like, I, uh I, I, I do everything and I feel dehydrated again.",
+   "t_start": 116.91,
+   "t_end": 133.66,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. Um have you managed to eat anything, solids?",
+   "t_start": 133.94,
+   "t_end": 139.71,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not much, not much. So just a little bit, but I don't feel, um, I don't really feel like, uh, I have appetite.",
+   "t_start": 140.62,
+   "t_end": 151.7,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You <INAUDIBLE_SPEECH/>. OK. Um with your um, <INAUDIBLE_SPEECH/> the vomiting has now stopped. Is that right? You said",
+   "t_start": 151.53,
+   "t_end": 160.67,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yes.",
+   "t_start": 160.45,
+   "t_end": 161.84,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, alright. Have you had any other symptoms, like fever or temperature?",
+   "t_start": 160.67,
+   "t_end": 165.66,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, so, not, really I , I feel a little bit warm, um, probably at, at the beginning I was feeling I had a bit of temperature, but now I feel, I feel kind of fine.",
+   "t_start": 166.66,
+   "t_end": 181.67,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 181.72,
+   "t_end": 182.95,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "I feel very weak though.",
+   "t_start": 182.29,
+   "t_end": 184.16,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Alright. Any headaches or muscle pains?",
+   "t_start": 184.06,
+   "t_end": 187.5,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Not, not really, no.",
+   "t_start": 188.05,
+   "t_end": 190.66,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. And you mentioned three days ago. What were you doing when the symptoms started? Are you aware of any triggers?",
+   "t_start": 190.65,
+   "t_end": 196.66,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": ", not that I, I remember, what was I doing, I, I was at home I was working, on my computer and. Yeah, just felt, like some nausea and I had to, to vomit, and then I had some diarrhoea, straight after that.",
+   "t_start": 197.85,
+   "t_end": 213.79,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Did you have any takeaway food, or any dodgy restaurant food?",
+   "t_start": 213.8,
+   "t_end": 217.83,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not that I remember, no.",
+   "t_start": 218.22,
+   "t_end": 222.47,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you been around anyone unwell, with diarrhea recently, last week or so?",
+   "t_start": 221.71,
+   "t_end": 227.32,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Hmm, not that I know, not that I.",
+   "t_start": 228.16,
+   "t_end": 230.64,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. Um, right. So moving on, um are you otherwise fit and well?",
+   "t_start": 230.03,
+   "t_end": 237.28,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, .",
+   "t_start": 237.53,
+   "t_end": 239.26,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh OK. And do you take any regular medications?",
+   "t_start": 239.68,
+   "t_end": 242.93,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so I, I do suffer of asthma. So, I do have my inhalers, uh, that I you know, I need, I use infrequently, let's say only when I have, uh, a bit of .",
+   "t_start": 242.85,
+   "t_end": 257.76,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that, is that inhaler?",
+   "t_start": 256.48,
+   "t_end": 258.54,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 259.28,
+   "t_end": 259.89,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that the blue inhaler? Blue inhaler. OK, alright. Any other medications that you take?",
+   "t_start": 259.92,
+   "t_end": 266.57,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes it is, yeah. Uh, no, nothing.",
+   "t_start": 261.57,
+   "t_end": 268.83,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you have any allergies to medications?",
+   "t_start": 268.73,
+   "t_end": 271.67,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, not that I know of.",
+   "t_start": 271.97,
+   "t_end": 274.27,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And any family history of any medical problems?",
+   "t_start": 274.36,
+   "t_end": 279.02,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so, my father has, high uh, well used to have high blood pressure. He actually, so he actually died, of, bowel cancer, like ten years ago.",
+   "t_start": 279.53,
+   "t_end": 291.87,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Sorry to hear that. Um, OK. And uh what about your mother?",
+   "t_start": 292.31,
+   "t_end": 298.36,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yes, so uh, probably is worth mentioning uh, she has diabetes.",
+   "t_start": 297.45,
+   "t_end": 304.31,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Diabetes. Do you know if that's type one or type two?",
+   "t_start": 304.49,
+   "t_end": 308.16,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's type two.",
+   "t_start": 308.08,
+   "t_end": 309.85,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Alright. Fine. And um, just a little bit more about your life in general, sir. Um who, who's at home with you? Who lives at home with you?",
+   "t_start": 310.38,
+   "t_end": 321.82,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 322.43,
+   "t_end": 323.01,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Who lives at home with you, sir?",
+   "t_start": 323.14,
+   "t_end": 324.46,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh I, I live alone.",
+   "t_start": 325.05,
+   "t_end": 326.58,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "You live alone, OK. Are you currently working at the moment?",
+   "t_start": 326.57,
+   "t_end": 329.45,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well I haven't been able to work in the past few days, but yes , like given, uh, my uh.",
+   "t_start": 330.23,
+   "t_end": 337.53,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "What's your employment? What do you do for work?",
+   "t_start": 336.66,
+   "t_end": 338.99,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm a software engineer.",
+   "t_start": 339.35,
+   "t_end": 340.76,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. OK, alright. Have you taken time off work recently?",
+   "t_start": 340.75,
+   "t_end": 345.79,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes, yes I have, uh. Uh, these last three days I've been feeling, really unwell, so I couldn't work.",
+   "t_start": 347.05,
+   "t_end": 355.11,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. And just the last couple of questions with, regarding your smoking and alcohol. Do you do either of those?",
+   "t_start": 355.2,
+   "t_end": 362.03,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not really, I drink infrequently, like socially let's say, and I don't smoke.",
+   "t_start": 362.87,
+   "t_end": 369.22,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. Um fine. uh Robert um having listened to your story, I think you're probably suffering from what we call gastroenteritis, uh which essentially is just a, a tummy bug. It's an infection of your, your tummy. Um and normally lasts about three to five days, and gets better.",
+   "t_start": 369.22,
+   "t_end": 392.5,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. All right.",
+   "t_start": 382.58,
+   "t_end": 394.3,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "the things you can do to really help yourself get better soon, um are you can drink plenty of fluids. Really try and flush the toxins out of your body.",
+   "t_start": 393.57,
+   "t_end": 402.99,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 403.45,
+   "t_end": 404.24,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh you can get things from the pharmacy, which is called Dioralyte, which can help replenish any uh minerals and vitamins you may have lost. Uh, it's called Dioralyte. Um it's, it's a, it's a type of fluid replacement drink.",
+   "t_start": 403.55,
+   "t_end": 420.38,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm sorry, what's the name of that? <INAUDIBLE_SPEECH/>",
+   "t_start": 411.83,
+   "t_end": 417.41,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, you can take some Paracetamol if you're feeling feverish and weak.",
+   "t_start": 420.38,
+   "t_end": 424.8,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "All right.",
+   "t_start": 420.83,
+   "t_end": 421.35,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "I would probably advise you to continue taking time off work for next day or two, until you get better. normally you have to be diarrhea-free for about twenty four to forty eight hours, before you return back to work.",
+   "t_start": 424.8,
+   "t_end": 436.68,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 430.49,
+   "t_end": 431.49,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, let's see how the next few days go. And if you're still not better next week, I want you to come back and see me. And we can have another look at your symptoms, OK?",
+   "t_start": 436.68,
+   "t_end": 445.92,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "That sounds good, that sounds good. Uh, thanks so much.",
+   "t_start": 446.53,
+   "t_end": 449.87,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Thanks. do you have any questions for me, or?",
+   "t_start": 448.31,
+   "t_end": 451.43,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no I think that's fine. Uh, yeah I'll, I'll try to , and drink , drink plenty of fluid and I hope it go away. Uh, if it doesn't I'll uh, I'll call, I'll call back. Is that OK?",
+   "t_start": 451.58,
+   "t_end": 463.81,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/> I really hope you get better soon.",
+   "t_start": 460.45,
+   "t_end": 465.21,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Thanks a lot. Thanks so much, for your time.",
+   "t_start": 465.87,
+   "t_end": 468.01,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Bye bye.",
+   "t_start": 466.72,
+   "t_end": 469.02,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Bye.",
+   "t_start": 469.33,
+   "t_end": 470.33,
+   "turn": 89
+  }
+ ]
+}
