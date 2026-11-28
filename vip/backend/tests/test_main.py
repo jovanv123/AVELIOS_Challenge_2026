@@ -268,3 +268,24 @@ def test_text_turn_still_uses_patient_and_tts_models(monkeypatch) -> None:
     assert response.json()["patient"]["text"] == PATIENT_TEXT
     assert [call["model"] for call in calls] == ["gpt-4.1-mini"]
     assert speech_calls[0]["input"] == PATIENT_TEXT
+
+
+def test_elevenlabs_tts_requires_its_server_api_key(monkeypatch) -> None:
+    install_openai_mocks(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "configured-voice")
+
+    response = client.post(
+        "/api/text-turn",
+        json={
+            "session_id": SESSION_ID,
+            "turn": 1,
+            "text": STUDENT_TEXT,
+            "history": [],
+        },
+        headers={"origin": LOCAL_ORIGIN},
+    )
+
+    assert response.status_code == 503
+    assert "ELEVENLABS_API_KEY" in response.json()["detail"]
