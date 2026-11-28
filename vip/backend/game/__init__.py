@@ -106,10 +106,14 @@ def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
     return {"result": action["result"], "spent": session.spent}
 
 
-def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]],
+                 volunteered: bool = False) -> list[dict[str, Any]]:
     """Keep the facts this reply revealed; return only the new ones, for the highlight."""
     with _lock:
         new = clues.collect(session.clues, session.case["patient_view"], text, tagged)
+    known = clues.catalog(session.case["patient_view"])
+    # what this reply talked about (repeats included) sets the topic for the next afterthought
+    session.state.note_reply([t.get("fact_id") for t in tagged or [] if t.get("fact_id") in known], volunteered)
     for fact_id, clue in session.clues.items():
         # said already: no need to volunteer it again; the exact words (only when really in the reply)
         # are repeated back each turn so the answer stays the same after old history is trimmed

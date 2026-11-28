@@ -339,10 +339,12 @@ async def generate_patient_response(
         # The reply also tags which case facts it revealed, for the clue highlight and score.
         response_schema = {
             **PATIENT_RESPONSE_SCHEMA,
-            "required": [*PATIENT_RESPONSE_SCHEMA["required"], "clues"],
+            "required": [*PATIENT_RESPONSE_SCHEMA["required"], "clues", "volunteered"],
             "properties": {
                 **PATIENT_RESPONSE_SCHEMA["properties"],
                 "clues": game.clues.schema(session.case["patient_view"]),
+                # The model's veto on the offered afterthought: true only if it actually said it.
+                "volunteered": {"type": "boolean"},
             },
         }
         student_text = session.state.wrap_student_turn(student_text, speech_analysis)
@@ -604,7 +606,8 @@ async def build_turn_result(
     audio_bytes, voice_used = await synthesize_patient_response(client, patient_response, session)
     tts_ms = round((time.perf_counter() - tts_started) * 1000)
     new_clues = (
-        game.record_clues(session, patient_response["text"], patient_response.get("clues", []))
+        game.record_clues(session, patient_response["text"], patient_response.get("clues", []),
+                          bool(patient_response.get("volunteered", False)))
         if session else []
     )
     if session:
