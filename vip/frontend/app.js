@@ -411,7 +411,7 @@ function resultShareText(result) {
     date ? `📅 ${date}` : null,
     `🎯 ${result.correct ? "✅ Diagnosis correct" : "❌ Diagnosis missed"}`,
     `🏆 Score ${result.score}/100 ${scoreEmojiRow(result.score)}`,
-    `🩺 History ${points.history} · 🎯 Diagnosis ${points.diagnosis} · 💬 Talk ${points.communication}${points.exams ? ` · 🧪 Tests ${points.exams}` : ""}`,
+    `🩺 ${points.history} · 🎯 ${points.diagnosis} · 💬 ${points.communication}${points.exams ? ` · 🧪 Tests ${points.exams}` : ""}`,
   ].filter(Boolean).join("\n");
 }
 
