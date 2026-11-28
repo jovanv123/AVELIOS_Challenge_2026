@@ -130,6 +130,15 @@ default, but abuse-monitoring logs may retain content for up to 30 days. See
 <https://developers.openai.com/api/docs/guides/your-data> for current controls
 and exceptions.
 
+### On Android
+
+`./android.sh` opens the app in an Android-phone-sized preview in your browser (Pixel 8, Galaxy S24 or a
+small phone, with rotate). With a phone connected over USB (USB debugging on, `adb` installed) it opens
+the app on that phone instead, via `adb reverse`, so the microphone works. `./android.sh --wifi` serves
+it over HTTPS to a phone on the same Wi-Fi (self-signed certificate; it exposes the server to that whole
+network, so only on a trusted one). Add `--showcase` for the Under the hood panel. `./game.sh` runs the
+normal game on this computer.
+
 ### Showcase mode (for the pitch)
 
 `./showcase.sh` (Windows: `powershell -ExecutionPolicy Bypass -File showcase.ps1`) starts the app with
