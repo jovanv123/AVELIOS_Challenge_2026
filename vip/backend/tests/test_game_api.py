@@ -348,6 +348,7 @@ def test_showcase_starts_the_scripted_demo_patient(monkeypatch):
     body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
     session = game.get(body["session_id"])
     assert session.case_id == "stable_angina_01" and session.persona["archetype"] == "downplayer"
+    assert session.showcase_scripted is True
     smoking = next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")
     assert smoking["conceal"] is True and "not really" in smoking["first_answer"].lower()
     assert any("not really" in s["first"].lower() for s in body["showcase"]["secrets"])
@@ -363,6 +364,7 @@ def test_showcase_starts_the_scripted_demo_patient(monkeypatch):
     assert not any(s.case_data and s.case_data["patient_view"] is not None and any(
         f.get("first_answer", "").endswith("at a party, maybe.") for f in s.case["patient_view"]["facts"])
         for s in later_sessions)
+    assert not any(s.showcase_scripted for s in later_sessions)
     # the shared, cached case is untouched: each session changes its own copy
     from vip.backend.cases import load_cases
     assert "conceal" not in next(f for f in load_cases()["stable_angina_01"]["patient_view"]["facts"]
@@ -417,6 +419,45 @@ def test_normal_games_sometimes_hide_smoking_or_heavy_drinking():
     seed = next(s for s in range(200) if "F_smoking" in hidden_habits(view, s))
     session = game.start("stable_angina_01", seed=seed)
     assert next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")["conceal"] is True
+
+
+def test_scripted_showcase_uses_synthetic_statistics_without_persisting_them(monkeypatch):
+    from vip.backend.game import showcase
+
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    showcase.reset()
+    body = client.post("/api/game/start", json={}, headers=ORIGIN).json()
+    session = game.get(body["session_id"])
+    result = client.post("/api/game/finish", headers=ORIGIN, json={
+        "session_id": body["session_id"],
+        "diagnosis": session.case["examiner_view"]["diagnosis"],
+    }).json()
+
+    response = client.post(
+        "/api/game/statistics", headers=ORIGIN, json={"session_id": body["session_id"]})
+    stats = response.json()
+
+    assert response.status_code == 200
+    assert session.showcase_scripted is True
+    assert stats["challenge_date"] == session.challenge_date
+    assert stats["peer_count"] == 10
+    assert stats["other_players"]["diagnosis_correct_count"] == 6
+    assert stats["other_players"]["diagnosis_correct_percentage"] == 60
+    assert stats["other_players"]["average_turns"] == 15.7
+    assert stats["other_players"]["used_exams_count"] == 7
+    assert stats["other_players"]["missed_diagnosis_count"] == 4
+    assert stats["your_result"]["score"] == result["score"]
+    assert not daily.DAILY_GAMES_FILE.exists()
+
+    later = client.post("/api/game/start", json={}, headers=ORIGIN).json()
+    later_session = game.get(later["session_id"])
+    assert later_session.showcase_scripted is False
+    client.post("/api/game/finish", headers=ORIGIN, json={
+        "session_id": later["session_id"], "diagnosis": "unknown",
+    })
+    later_stats = client.post(
+        "/api/game/statistics", headers=ORIGIN, json={"session_id": later["session_id"]})
+    assert later_stats.status_code == 404
     assert session.state.concealed()
 
 

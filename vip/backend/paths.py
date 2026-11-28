@@ -11,4 +11,5 @@ CONFIG_DIR = DATA_DIR / "config"               # exam costs, voices, pricing
 PERSONA_DIR = DATA_DIR / "personas"            # saved personas (gitignored)
 LOGS_DIR = ROOT / "logs"                       # token usage log (gitignored)
 DAILY_GAMES_FILE = LOGS_DIR / "daily_games.json"
+SHOWCASE_STATISTICS_FILE = CONFIG_DIR / "showcase_statistics.json"
 ENV_FILE = ROOT / ".env"                       # API keys (gitignored)
