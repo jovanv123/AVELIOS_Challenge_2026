@@ -25,6 +25,10 @@
   --gold-ink: #8a6100;
   --gold-glow: rgba(240, 186, 60, 0.55);
   --shine: rgba(255, 255, 255, 0.85);
+  --student-message-bg: #e8f0fa;
+  --student-message-accent: #507ba8;
+  --patient-message-bg: #e5f1ec;
+  --patient-message-accent: #2f7d6d;
   font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -54,6 +58,10 @@
   --gold-ink: #f2d578;
   --gold-glow: rgba(240, 186, 60, 0.32);
   --shine: rgba(255, 255, 255, 0.45);
+  --student-message-bg: #243648;
+  --student-message-accent: #78a9dc;
+  --patient-message-bg: #263a33;
+  --patient-message-accent: #62b9a2;
 }
 
 
@@ -86,16 +94,16 @@ h1, h2, p { margin-top: 0; }
 /* The top bar spans the whole window: logo always in the top-left corner, actions in the top-right. */
 .topbar { width: 100%; box-sizing: border-box; margin: 0; padding: clamp(12px, 1.4vw, 26px) clamp(16px, 2.4vw, 44px) 6px; display: flex; align-items: center; gap: 12px; }
 .brand-block { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-right: auto; }
-.brand { font-weight: 700; letter-spacing: 0.08em; font-size: clamp(16px, 1.15vw, 24px); display: inline-flex; align-items: center; gap: 0.6em; }
+.brand { font-weight: 700; letter-spacing: 0.08em; font-size: clamp(20px, 1.3vw, 28px); display: inline-flex; align-items: center; gap: 0.6em; }
 .brand-mark svg { width: 48%; height: 48%; }
-.brand-mark { width: 1.9em; height: 1.9em; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
-.settings-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.9em; height: 1.9em; padding: 0; border-radius: var(--r-item); font-size: clamp(16px, 1.15vw, 24px); }
+.brand-mark { width: 40px; height: 40px; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.settings-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; border-radius: var(--r-item); font-size: clamp(16px, 1.15vw, 24px); }
 .settings-button svg { width: 52%; height: 52%; }
 .status { font-size: 13px; color: var(--muted); }
 .status[data-state="error"] { color: var(--cost); }
 /* Streak: a pill with a flame (grey until there's a streak, then orange), next to the clues pill. */
-.streak-display { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; padding: 0.42em 0.8em;
-  font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.streak-display { display: inline-flex; align-items: center; justify-content: center; gap: 1px; flex: none; width: 40px; height: 40px; white-space: nowrap; padding: 0;
+  font-weight: 700; font-size: 13px; line-height: 1; border-radius: var(--r-item); border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
 .streak-display:empty { display: none; }
 /* Finish: same pill as the streak, in the page's green; only shown during an interview. */
 .finish-button { display: inline-flex; align-items: center; white-space: nowrap; padding: 0.42em 0.9em; font: inherit;
@@ -105,22 +113,31 @@ h1, h2, p { margin-top: 0; }
 .finish-button:hover:not(:disabled), .finish-button:focus-visible { background: var(--accent); color: var(--accent-ink); }
 .finish-button:disabled { opacity: 0.5; cursor: default; }
 body:not(:has(#consult:not([hidden]))) .finish-button { display: none; }
-.streak-display, .clue-count, .finish-button { line-height: 1.25; }  /* the three pills line up at one height */
-.streak-display svg, .clue-count svg { width: 1.1em; height: 1.1em; flex: none; }
+.clue-count, .finish-button { line-height: 1.25; }
+.streak-display svg { width: 14px; height: 14px; flex: none; }
+.clue-count svg { width: 1.1em; height: 1.1em; flex: none; }
 .streak-display svg path:last-child { display: none; }
+.clue-count, .finish-button { height: 40px; }
+.finish-button { padding: 0 14px; }
 .streak-display.lit { border-color: #f6a04d; background: #fff1e2; color: #e5641b; }
 :root[data-theme="dark"] .streak-display.lit { border-color: #b77836; background: #3b2b20; color: #ffb36b; }
 .streak-display.lit svg path:last-child { display: inline; }
-/* Phones: during an interview the top bar needs the room, so the logo steps aside. */
-@media (max-width: 640px) {
-  body:has(#consult:not([hidden])) .brand-block { display: none; }
-  /* menu on the left, Finish on the right, clues and streak in the exact middle */
-  body:has(#consult:not([hidden])) .topbar { display: grid; grid-template-columns: 1fr auto auto auto 1fr; column-gap: 0; }
-  body:has(#consult:not([hidden])) #open-transcript { grid-column: 1; justify-self: start; }
-  body:has(#consult:not([hidden])) #open-clues { grid-column: 2; margin-right: 8px; }
-  body:has(#consult:not([hidden])) #open-hood { grid-column: 3; margin-right: 8px; }
-  body:has(#consult:not([hidden])) #streak-display { grid-column: 4; }
-  body:has(#consult:not([hidden])) #end-session { grid-column: 5; justify-self: end; }
+body:not(:has(#consult:not([hidden]))) .brand-block { margin-right: 0; }
+body:not(:has(#consult:not([hidden]))) .streak-display { align-self: flex-start; }
+/* Compact screens keep the brand left and group consultation actions on the right. */
+@media (max-width: 1200px) {
+  body:not(.docked):has(#consult:not([hidden])) .topbar {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; column-gap: clamp(2px, 1.1vw, 12px);
+  }
+  body:not(.docked):has(#consult:not([hidden])) .brand-block { grid-column: 1; grid-row: 1; align-self: start; }
+  body:not(.docked):has(#consult:not([hidden])) #open-hood { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
+  body:not(.docked):has(#consult:not([hidden])) #open-clues { grid-column: 4; grid-row: 1; justify-self: end; align-self: start; }
+  body:not(.docked):has(#consult:not([hidden])) #end-session { grid-column: 5; grid-row: 1; justify-self: end; align-self: start; }
+  body:not(.docked):has(#consult:not([hidden])) #open-transcript { grid-column: 6; grid-row: 1; justify-self: end; align-self: start; }
+  body:not(.docked):has(#consult:not([hidden])) #open-transcript.transcript-button {
+    width: 40px; height: 40px; padding: 0; border-radius: var(--r-item);
+    border-color: var(--accent); background: var(--accent); color: var(--accent-ink);
+  }
 }
 .daily-status { min-height: 1.45em; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 560px) { #connection-status { display: none; } }
@@ -198,10 +215,9 @@ body[data-phase="thinking"] .core { animation: think 1.2s ease-in-out infinite; 
 .panel { position: fixed; z-index: 21; background: var(--bg); box-shadow: var(--shadow); display: flex; flex-direction: column;
          top: 0; right: 0; bottom: 0; width: min(420px, 100%); }
 @media (max-width: 640px) { .panel { top: auto; left: 0; width: 100%; max-height: 82vh; border-radius: var(--r-panel) var(--r-panel) 0 0; } }
-/* The conversation is opened by the ☰ button on the left, so it slides in from the left
-   (on phones too, as a drawer rather than a bottom sheet). Docked columns are unaffected. */
-body:not(.docked) #transcript-panel { left: 0; right: auto; top: 0; bottom: 0; max-height: none;
-  width: min(420px, 88%); border-radius: 0 var(--r-panel) var(--r-panel) 0; }
+/* The conversation shortcut is on the right, so the drawer opens from that side too. */
+body:not(.docked) #transcript-panel { left: auto; right: 0; top: 0; bottom: 0; max-height: none;
+  width: min(420px, 88%); border-radius: var(--r-panel) 0 0 var(--r-panel); }
 #settings-panel { left: 0; right: auto; top: 0; bottom: 0; max-height: none;
   width: min(420px, 88%); border-radius: 0 var(--r-panel) var(--r-panel) 0; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px; }
@@ -258,8 +274,12 @@ body.docked:has(#settings-panel:not([hidden])) .scrim:not([hidden]) { display: b
 
 .transcript { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .empty-state { color: var(--muted); }
-.message { display: flex; flex-direction: column; gap: 3px; }
+.message { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--r-card); border-left: 3px solid; }
+.message-student { background: var(--student-message-bg); border-left-color: var(--student-message-accent); }
+.message-patient { background: var(--patient-message-bg); border-left-color: var(--patient-message-accent); }
 .message-label { font-size: 12px; color: var(--muted); }
+.message-student .message-label { color: var(--student-message-accent); }
+.message-patient .message-label { color: var(--patient-message-accent); }
 .message-content { font-size: 15px; }
 .message-patient .message-content { font-weight: 500; }
 
@@ -310,7 +330,7 @@ body.docked:has(#settings-panel:not([hidden])) .scrim:not([hidden]) { display: b
 @keyframes clue-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
 @keyframes clue-glow { 0%, 30% { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); } 100% { border-color: var(--line); box-shadow: 0 0 0 0 transparent; } }
 
-.clue-count { display: inline-flex; align-items: center; gap: 0.4em; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-ink); border-radius: var(--r-chip); padding: 0.42em 0.85em; font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); }
+.clue-count { display: inline-flex; align-items: center; gap: 0.4em; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-ink); border-radius: var(--r-chip); padding: 0 12px; font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); }
 .clue-count.bump { animation: bump 0.5s ease-out; }
 @keyframes bump { 40% { transform: scale(1.18); } }
 @media (prefers-reduced-motion: reduce) { .clue-mark.fresh, .clue.fresh, .clue-count.bump { animation: none; } }
@@ -595,9 +615,8 @@ button:active:not(:disabled) { scale: 0.95; }
 .start:not([hidden]), .consult:not([hidden]) { animation: screen-in 0.42s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 @keyframes screen-in { from { opacity: 0; translate: 0 14px; } }
 
-/* slide-over panels come in from their side; the conversation from the left */
+/* Slide-over panels come in from their side. */
 body:not(.docked) .panel:not([hidden]) { animation: panel-from-right 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-body:not(.docked) #transcript-panel:not([hidden]) { animation-name: panel-from-left; }
 #settings-panel:not([hidden]) { animation: panel-from-left 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 @keyframes panel-from-right { from { translate: 100% 0; } }
 @keyframes panel-from-left { from { translate: -100% 0; } }
