@@ -497,8 +497,11 @@ function communicationFeedback(feedback, patientName) {
       <div class="fb-card fb-good"><p class="fb-card-title"><span aria-hidden="true">✓</span>What went well</p>${list(feedback.strengths)}</div>
       <div class="fb-card fb-next"><p class="fb-card-title"><span aria-hidden="true">→</span>Try next time</p>${list(feedback.improvements)}</div>
     </div>
-    ${feedback.patient_perspective ? `<p class="fb-section">How ${escapeHtml(patientName)} felt</p>
-      <p class="patient-view">“${escapeHtml(feedback.patient_perspective)}”<small>${escapeHtml(patientName)}</small></p>` : ""}
+    ${feedback.patient_perspective ? `<figure class="patient-felt">
+      <figcaption>How ${escapeHtml(patientName)} felt</figcaption>
+      <blockquote>${escapeHtml(feedback.patient_perspective)}</blockquote>
+      <p>— ${escapeHtml(patientName)}</p>
+    </figure>` : ""}
     <p class="fb-section">Your consultation</p>`;
 }
 
