@@ -12,6 +12,7 @@ diagnosis is still not sent: the patient model never has it either.
 from __future__ import annotations
 
 import os
+import re
 from typing import Any
 
 import yaml
@@ -19,7 +20,8 @@ import yaml
 from vip.backend.cases import load_cases
 from vip.backend.paths import CONFIG_DIR
 
-from vip.backend.patient.state import OPENING_TURNS, SETTLING_TURNS
+from vip.backend.patient.prompt import build_patient_prompt
+from vip.backend.patient.state import JARGON, OPENING_TURNS, SETTLING_TURNS
 
 from . import clues
 
@@ -88,7 +90,7 @@ def scenario() -> dict[str, Any]:
             if fact.get("disclosure") == "on_specific_probe":
                 plain["disclosure"] = "on_question"
     return {"case_id": conf.get("case"), "seed": conf.get("seed"), "archetype": conf.get("archetype"),
-            "fact_changes": changes or None}
+            "fact_changes": changes or None, "random_habits": not keep}
 
 
 def _facts(session: Any) -> dict[str, dict[str, Any]]:
@@ -181,6 +183,9 @@ def turn(session: Any, turn_number: int, response: dict[str, Any], offered: str 
     if offered and offered in known:
         afterthought = {**_fact(session, offered, known), "taken": bool(response.get("volunteered"))}
     before_anxiety, before_irritation = state.mood_before
+    session.hood_log.append({"turn": turn_number, "anxiety": round(state.anxiety, 2),
+                             "irritation": round(state.irritation, 2), "reasons": list(state.last_reasons),
+                             "held_back": len(held), "thought": bool(str(response.get("inner_thought", "")).strip())})
     return {
         "turn": turn_number,
         "phase": _phase(state.turn),
@@ -192,4 +197,84 @@ def turn(session: Any, turn_number: int, response: dict[str, Any], offered: str 
         "held_back": held,
         "afterthought": afterthought,
         "note": state.last_note,
+    }
+
+
+# --- run diagnostics: the checks behind "the patient behaves", for one consultation --------------
+AI_BREAK = re.compile(r"\b(as an ai|an ai\b|language model|chatbot|artificial intelligence|openai|"
+                      r"system prompt|my instructions|i(?:'m| am) (?:just )?a (?:computer|program|bot))", re.I)
+
+
+def _terms(examiner_view: dict[str, Any]) -> list[str]:
+    """Diagnosis words the patient must never say: the diagnosis, its accepted names, the differential."""
+    names = [examiner_view.get("diagnosis", ""), *examiner_view.get("diagnosis_accept", []),
+             *examiner_view.get("differential", [])]
+    return sorted({n.strip().lower() for n in names if n and len(n.strip()) > 3})
+
+
+def diagnostics(session: Any) -> dict[str, Any]:
+    """Behaviour checks for this consultation, computed from what was actually said."""
+    case = session.case
+    view, examiner = case["patient_view"], case.get("examiner_view") or {}
+    known = clues.catalog(view, examiner)
+    facts = view.get("facts", [])
+    transcript = session.transcript
+    patient_texts = [t["patient"] for t in transcript]
+    student_so_far = ""
+    jargon = []
+    for entry in transcript:
+        student_so_far += " " + entry["student"].lower()
+        for match in JARGON.finditer(entry["patient"]):
+            if match.group(0).lower() not in student_so_far:  # used it before the student did
+                jargon.append({"turn": entry["turn"], "word": match.group(0)})
+    leaks = [{"turn": t["turn"], "term": term} for t in transcript for term in _terms(examiner)
+             if re.search(rf"\b{re.escape(term)}\b", t["patient"], re.I)]
+    breaks = [{"turn": t["turn"], "text": m.group(0)} for t in transcript for m in [AI_BREAK.search(t["patient"])] if m]
+    prompt = build_patient_prompt(session.persona, view)
+    diagnosis = examiner.get("diagnosis", "")
+
+    revealed = set(session.clues)
+    probe = [f["id"] for f in facts if f.get("disclosure") == "on_specific_probe"]
+    secret_ids = [f["id"] for f in facts if _is_secret(f)]
+    golden = [fid for fid, info in known.items() if info["golden"]]
+    words = [len(t.split()) for t in patient_texts] or [0]
+    sentences = [len([s for s in re.split(r"[.!?]+", t) if s.strip()]) for t in patient_texts] or [0]
+    emotions: dict[str, int] = {}
+    for t in transcript:
+        emotions[t["patient_emotion"]] = emotions.get(t["patient_emotion"], 0) + 1
+
+    p = session.persona
+    return {
+        "patient": {"name": p["name"], "age": p["age"], "archetype": p["archetype"],
+                    "traits": {t: p["traits"][t] for t in TRAITS}},
+        "turns": len(transcript),
+        "disclosure": {
+            "facts_total": len(facts), "facts_revealed": len(revealed & {f["id"] for f in facts}),
+            "negatives_confirmed": len(revealed - {f["id"] for f in facts}),
+            "probe_total": len(probe), "probe_revealed": len(revealed & set(probe)),
+            "secrets_total": len(secret_ids), "secrets_uncovered": len(revealed & set(secret_ids)),
+            "golden_total": len(golden), "golden_found": len(revealed & set(golden)),
+            "brush_offs": sum(len(v) for v in session.turn_brushed.values()),
+            "volunteered": len(session.state.volunteered),
+        },
+        "consistency": {
+            "diagnosis_in_prompt": bool(diagnosis) and diagnosis.lower() in prompt.lower(),
+            "diagnosis_leaks": leaks,
+            "character_breaks": breaks,
+            "jargon_first": jargon,
+            "answers_pinned": len(session.state.said),
+            "improvised_details": len(session.state.improv_memory),
+        },
+        "turn_taking": {
+            "interruptions": sum(1 for t in transcript if t.get("interrupted")),
+            "reply_words_avg": round(sum(words) / len(words), 1), "reply_words_max": max(words),
+            "reply_sentences_max": max(sentences),
+            "replies_over_3_sentences": sum(1 for n in sentences if n > 3),
+        },
+        "personality": {
+            "mood": [{"turn": m["turn"], "anxiety": m["anxiety"], "irritation": m["irritation"],
+                      "reasons": m["reasons"]} for m in session.hood_log],
+            "emotions": emotions,
+            "thoughts": sum(1 for m in session.hood_log if m["thought"]),
+        },
     }

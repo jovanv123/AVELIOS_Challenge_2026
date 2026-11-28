@@ -8,8 +8,8 @@
     <title>VIP · Virtual Interview Patient</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/styles.css?v=24" />
-    <script src="/static/app.js?v=24" defer></script>
+    <link rel="stylesheet" href="/static/styles.css?v=26" />
+    <script src="/static/app.js?v=26" defer></script>
   </head>
   <body data-phase="idle">
     <header class="topbar">
@@ -139,6 +139,10 @@
     <aside id="hood-panel" class="panel hood" aria-labelledby="hood-title" hidden>
       <div class="panel-head">
         <h2 id="hood-title"><span class="hood-live" aria-hidden="true"></span>Under the hood</h2>
+        <button id="open-diagnostics" class="diag-button" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+          Diagnostics
+        </button>
         <button class="round" data-close aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
         </button>

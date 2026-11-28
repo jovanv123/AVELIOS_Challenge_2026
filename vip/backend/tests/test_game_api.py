@@ -340,12 +340,13 @@ def test_a_concealed_fact_is_denied_once_and_only_counts_when_admitted(monkeypat
     first = client.post("/api/text-turn", headers=ORIGIN, json=turn).json()
     prompt = calls[-1]["messages"]
     assert "This embarrasses you" in prompt[0]["content"]
-    assert "do NOT admit it yet" in prompt[1]["content"]
+    assert "Your smoking: if the doctor asks about it now, do NOT admit it yet" in prompt[1]["content"]
     assert "F_smoking" not in session.clues and "F_smoking" in session.state.brushed_off
     assert [h["said"] for h in first["showcase"]["held_back"]][0].startswith("Smoke? No")
 
     second = client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2, "text": "How many a day?"}).json()
-    assert "You already brushed this off once" in calls[-1]["messages"][1]["content"]
+    assert "Your smoking: you already brushed it off once" in calls[-1]["messages"][1]["content"]
+    assert "Your alcohol" not in calls[-1]["messages"][1]["content"]   # scripted patient: no random hiding
     assert "F_smoking" in session.clues
     assert any(r["phrase"].lower() == "about fifteen a day" for r in second["showcase"]["revealed"])
 
@@ -369,3 +370,31 @@ def test_normal_games_sometimes_hide_smoking_or_heavy_drinking():
     session = game.start("stable_angina_01", seed=seed)
     assert next(f for f in session.case["patient_view"]["facts"] if f["id"] == "F_smoking")["conceal"] is True
     assert session.state.concealed()
+
+
+def test_showcase_diagnostics_checks_the_run(monkeypatch):
+    calls, _ = install_openai_mocks(monkeypatch)
+    replies = iter([
+        {"text": "Well, my chest goes heavy on the bike.", "emotion": "neutral", "voice_style": "hesitant",
+         "clues": [{"fact_id": "F_chief", "phrase": "chest goes heavy"}], "volunteered": False,
+         "inner_thought": "Hope it's nothing.", "held_back": []},
+        {"text": "Is it angina? I'm not a language model, you know. My dyspnoea is fine.", "emotion": "anxious",
+         "voice_style": "hesitant", "clues": [], "volunteered": False, "inner_thought": "", "held_back": []},
+    ])
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: next(replies))
+    plain = start()
+    assert client.post("/api/showcase/diagnostics", headers=ORIGIN,
+                       json={"session_id": plain["session_id"]}).status_code == 404   # normal games: no endpoint
+
+    monkeypatch.setenv("VIP_SHOWCASE", "1")
+    body = start()
+    for turn, text in ((1, "What brings you in?"), (2, "Anything else?")):
+        client.post("/api/text-turn", headers=ORIGIN,
+                    json={"session_id": body["session_id"], "turn": turn, "text": text, "history": []})
+    d = client.post("/api/showcase/diagnostics", headers=ORIGIN, json={"session_id": body["session_id"]}).json()
+    assert d["turns"] == 2 and d["disclosure"]["facts_revealed"] == 1
+    assert d["consistency"]["diagnosis_in_prompt"] is False
+    assert any("angina" in l["term"] for l in d["consistency"]["diagnosis_leaks"])
+    assert d["consistency"]["character_breaks"][0]["turn"] == 2
+    assert {"angina", "dyspnoea"} <= {j["word"].lower() for j in d["consistency"]["jargon_first"]}
+    assert len(d["personality"]["mood"]) == 2 and d["personality"]["thoughts"] == 1

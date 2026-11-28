@@ -450,6 +450,155 @@ function updateHood(turn) {
   document.querySelector("#hood-progress").style.width = `${(hoodUncovered.size / total) * 100}%`;
 }
 
+/* ---------- showcase: run diagnostics (the five "hard parts" from the challenge brief) ---------- */
+
+const STAGES = [
+  ["transcription", "Speech to text"], ["patient_llm", "Patient model"], ["tts", "Patient voice"],
+];
+
+function percentile(values, q) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil(sorted.length * q) - 1))];
+}
+
+const seconds = (ms) => (ms == null ? "–" : `${(ms / 1000).toFixed(1)} s`);
+
+// Per patient reply: time from the student's release (or Send) to the first audio, split into stages.
+function latencyRows() {
+  return transcriptEvents.filter((e) => e.speaker === "patient" && e.latency).map((e) => {
+    const l = e.latency;
+    const stages = STAGES.map(([key]) => Math.max(0, l[key] ?? 0));
+    const known = stages.reduce((a, b) => a + b, 0);
+    const total = l.e2e_ms ?? l.server_total ?? known;
+    return { turn: e.turn, stages, other: Math.max(0, total - known), total };
+  });
+}
+
+function latencyCard() {
+  const rows = latencyRows();
+  const totals = rows.map((r) => r.total);
+  const p50 = percentile(totals, 0.5);
+  const p95 = percentile(totals, 0.95);
+  const avg = (i) => (rows.length ? rows.reduce((sum, r) => sum + (i < 0 ? r.other : r.stages[i]), 0) / rows.length : 0);
+  // stages that didn't happen (typed questions have no speech-to-text) are left out, not shown as 0 s
+  const parts = [...STAGES.map(([, label], i) => [label, avg(i), `s${i}`]), ["Network & playback", avg(-1), "s3"]]
+    .filter(([, v]) => v >= 5);
+  const typed = rows.filter((r) => !r.stages[0]).length;
+  const sum = parts.reduce((a, [, v]) => a + v, 0) || 1;
+  const max = Math.max(1, ...totals);
+  return `
+    <section class="diag-card">
+      <p class="diag-kicker">1 · Latency</p>
+      <div class="diag-big"><b>${seconds(p50)}</b><span>median, end of question → first word</span></div>
+      <p class="diag-sub">p95 ${seconds(p95)} · ${rows.length} ${rows.length === 1 ? "reply" : "replies"} measured${
+        typed ? ` · ${typed === rows.length ? "all" : typed} typed, so no speech-to-text` : ""}</p>
+      ${rows.length ? `
+      <div class="diag-stack" role="img" aria-label="Average time per stage">${parts.map(([label, v, cls]) =>
+        `<i class="${cls}" style="width:${(v / sum) * 100}%" title="${label}: ${seconds(v)}"></i>`).join("")}</div>
+      <ul class="diag-legend">${parts.map(([label, v, cls]) => `<li><i class="${cls}"></i>${label}<b>${seconds(v)}</b></li>`).join("")}</ul>
+      <div class="diag-turns">${rows.map((r) => `
+        <div class="diag-turn" title="Turn ${r.turn}: ${seconds(r.total)}"><span style="height:${(r.total / max) * 100}%">${
+          [...r.stages, r.other].map((v, i) => `<i class="s${i}" style="flex:${v}"></i>`).join("")}</span><small>${r.turn}</small></div>`).join("")}
+      </div>` : '<p class="diag-empty">Talk to the patient first.</p>'}
+    </section>`;
+}
+
+function check(ok, label, detail = "") {
+  return `<li class="${ok ? "ok" : "bad"}"><span aria-hidden="true">${ok ? "✓" : "!"}</span><div>${label}${detail ? `<small>${detail}</small>` : ""}</div></li>`;
+}
+
+function stat(value, total, label) {
+  return `<div class="diag-stat"><b>${value}${total != null ? `<small>/${total}</small>` : ""}</b><span>${label}</span></div>`;
+}
+
+function moodChart(mood) {
+  if (mood.length < 2) return '<p class="diag-empty">The mood line appears after two replies.</p>';
+  const line = (key) => mood.map((m, i) => `${(i / (mood.length - 1)) * 100},${30 - m[key] * 28 - 1}`).join(" ");
+  return `<svg class="diag-mood" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="Mood over the consultation">
+      <polyline class="anx" points="${line("anxiety")}" /><polyline class="irr" points="${line("irritation")}" /></svg>
+    <ul class="diag-legend diag-legend-inline"><li><i class="anx"></i>Anxiety</li><li><i class="irr"></i>Irritation</li></ul>`;
+}
+
+function renderDiagnostics(d) {
+  const dis = d.disclosure, con = d.consistency, tt = d.turn_taking, per = d.personality;
+  const list = (items) => items.map((x) => `turn ${x.turn}: “${escapeHtml(x.term ?? x.word ?? x.text)}”`).join(", ");
+  modal.innerHTML = `
+    <div class="diag-head">
+      <div><h2>Run diagnostics</h2>
+        <p>${escapeHtml(d.patient.name)}, ${d.patient.age} · ${escapeHtml(ARCHETYPE_LABELS[d.patient.archetype] ?? d.patient.archetype)} · ${d.turns} ${d.turns === 1 ? "turn" : "turns"}</p></div>
+      <div class="diag-actions"><button class="pill-button" id="diag-refresh">Refresh</button><button class="primary-button" id="diag-close">Close</button></div>
+    </div>
+    <div class="diag-grid">
+      ${latencyCard()}
+      <section class="diag-card">
+        <p class="diag-kicker">2 · Selective disclosure</p>
+        <div class="diag-stats">
+          ${stat(dis.facts_revealed, dis.facts_total, "case facts revealed")}
+          ${stat(dis.probe_revealed, dis.probe_total, "only on a specific question")}
+          ${stat(dis.secrets_uncovered, dis.secrets_total, "secrets uncovered")}
+          ${stat(dis.golden_found, dis.golden_total, "key clues found")}
+        </div>
+        <p class="diag-sub">${dis.brush_offs} brushed off at first · ${dis.volunteered} volunteered unprompted · ${dis.negatives_confirmed} things ruled out</p>
+      </section>
+      <section class="diag-card">
+        <p class="diag-kicker">3 · Consistency</p>
+        <ul class="diag-checks">
+          ${check(!con.diagnosis_in_prompt, "Diagnosis never given to the patient model", "it isn't in the patient's prompt at all")}
+          ${check(!con.diagnosis_leaks.length, "Patient never named a diagnosis", con.diagnosis_leaks.length ? list(con.diagnosis_leaks) : "")}
+          ${check(!con.character_breaks.length, "Stayed in character", con.character_breaks.length ? list(con.character_breaks) : "no AI / prompt talk")}
+          ${check(!con.jargon_first.length, "No medical jargon before the student used it", con.jargon_first.length ? list(con.jargon_first) : "")}
+          ${check(true, `${con.answers_pinned} answers pinned`, "repeated in the patient's own words if asked again")}
+        </ul>
+      </section>
+      <section class="diag-card">
+        <p class="diag-kicker">4 · Turn-taking</p>
+        <div class="diag-stats">
+          ${stat(tt.interruptions, null, "interruptions handled")}
+          ${stat(tt.reply_words_avg, null, "words per reply")}
+          ${stat(tt.reply_sentences_max, null, "longest reply, sentences")}
+          ${stat(tt.replies_over_3_sentences, null, "replies over 3 sentences")}
+        </div>
+      </section>
+      <section class="diag-card diag-wide">
+        <p class="diag-kicker">5 · Personality</p>
+        <div class="diag-person">
+          <div>${moodChart(per.mood)}</div>
+          <div>
+            <p class="diag-sub">Emotions in the voice</p>
+            <div class="diag-chips">${Object.entries(per.emotions).map(([e, n]) => `<span>${escapeHtml(e)} ×${n}</span>`).join("") || "–"}</div>
+            <p class="diag-sub">${per.thoughts} private thoughts · mood moved by ${[...new Set(per.mood.flatMap((m) => m.reasons))].map(escapeHtml).join(", ") || "nothing yet"}</p>
+          </div>
+        </div>
+      </section>
+    </div>`;
+  document.querySelector("#diag-close").addEventListener("click", closeDiagnostics);
+  document.querySelector("#diag-refresh").addEventListener("click", () => void openDiagnostics());
+}
+
+let diagnosticsOpen = false;
+function closeDiagnostics() {
+  diagnosticsOpen = false;
+  overlay.hidden = true;
+  modal.classList.remove("wide", "diag");
+}
+
+async function openDiagnostics() {
+  if (!sessionId) return;
+  diagnosticsOpen = true;
+  modal.classList.add("wide", "diag");
+  overlay.hidden = false;
+  try {
+    renderDiagnostics(await postJson("/api/showcase/diagnostics", { session_id: sessionId }));
+  } catch (error) {
+    modal.innerHTML = `<h2>Diagnostics unavailable</h2><p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>
+      <button class="primary-button" id="diag-close">Close</button>`;
+    document.querySelector("#diag-close").addEventListener("click", closeDiagnostics);
+  }
+}
+document.querySelector("#open-diagnostics").addEventListener("click", () => void openDiagnostics());
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && diagnosticsOpen) closeDiagnostics(); });
+
 /* ---------- calm layout: latest exchange, panels, mic pause, text toggle ---------- */
 
 // The stage shows the last few messages as a stack: the newest is big at the bottom, and each new

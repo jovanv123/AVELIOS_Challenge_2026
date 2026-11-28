@@ -49,6 +49,7 @@ class GameSession:
     transcript: list[dict[str, Any]] = field(default_factory=list)   # one entry per turn, for feedback
     turn_clues: dict[int, list[str]] = field(default_factory=dict)   # turn -> fact ids first revealed then
     turn_brushed: dict[int, list[str]] = field(default_factory=dict)  # turn -> concealed facts denied then
+    hood_log: list[dict[str, Any]] = field(default_factory=list)  # showcase: per-turn mood and secrets
     case_data: dict[str, Any] | None = None  # this session's own copy of the case, when a demo changes facts
 
     @property
@@ -69,7 +70,7 @@ def _with_fact_changes(case: dict[str, Any], changes: dict[str, dict[str, Any]])
 
 
 def start(case_id: str | None = None, seed: int | None = None, archetype: str | None = None,
-          fact_changes: dict[str, dict[str, Any]] | None = None) -> GameSession:
+          fact_changes: dict[str, dict[str, Any]] | None = None, random_habits: bool = True) -> GameSession:
     """A new consultation. `archetype` and `fact_changes` are for scripted demos (showcase mode)."""
     cases = load_cases()
     case_id = case_id if case_id in cases else random.choice(list(cases))
@@ -81,7 +82,7 @@ def start(case_id: str | None = None, seed: int | None = None, archetype: str | 
     seed = random.randrange(10_000) if seed is None else seed
     # Some patients play down their smoking or drinking at first (habits.py); a demo's own
     # changes win over that roll.
-    changes = hidden_habits(base["patient_view"], seed)
+    changes = hidden_habits(base["patient_view"], seed) if random_habits else {}
     for fact_id, change in (fact_changes or {}).items():
         changes[fact_id] = {**changes.get(fact_id, {}), **change}
     case = _with_fact_changes(base, changes) if changes else base
