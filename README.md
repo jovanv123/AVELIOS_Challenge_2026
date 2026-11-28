@@ -151,22 +151,35 @@ default, but abuse-monitoring logs may retain content for up to 30 days. See
 <https://developers.openai.com/api/docs/guides/your-data> for current controls
 and exceptions.
 
+### Launch scripts
+
+The launch scripts live in `scripts/`, with one entry point in the repo root for each system:
+
+| | macOS / Linux | Windows (Command Prompt or PowerShell) |
+|---|---|---|
+| Normal game | `./run.sh game` | `run game` (PowerShell: `.\run game`) |
+| Pitch version | `./run.sh showcase` | `run showcase` |
+| Phone preview | `./run.sh android [--wifi] [--showcase]` | `run android [-Wifi] [-Showcase]` |
+| Another port | `PORT=8010 ./run.sh game` | `run game -Port 8010` |
+
+On Windows, `android -Wifi` needs `openssl`, which comes with Git for Windows.
+
 ### On Android
 
-`./android.sh` opens the app in an Android-phone-sized preview in your browser (Pixel 8, Galaxy S24 or a
+`scripts/android.sh` opens the app in an Android-phone-sized preview in your browser (Pixel 8, Galaxy S24 or a
 small phone, with rotate). With a phone connected over USB (USB debugging on, `adb` installed) it opens
-the app on that phone instead, via `adb reverse`, so the microphone works. `./android.sh --wifi` serves
+the app on that phone instead, via `adb reverse`, so the microphone works. `scripts/android.sh --wifi` serves
 it over HTTPS to a phone on the same Wi-Fi (self-signed certificate; it exposes the server to that whole
-network, so only on a trusted one). Add `--showcase` for the Under the hood panel. `./game.sh` runs the
+network, so only on a trusted one). Add `--showcase` for the Under the hood panel. `scripts/game.sh` runs the
 normal game on this computer.
 
 ### Showcase mode (for the pitch)
 
-`./showcase.sh` (Windows: `powershell -ExecutionPolicy Bypass -File showcase.ps1`) starts the app with
+`scripts/showcase.sh` (Windows: `run showcase`) starts the app with
 `VIP_SHOWCASE=1` and opens the browser. Next to the normal game, a dark **Under the hood** panel shows
 the sampled personality, live mood (and what moved it), the patient's unspoken thought each reply, which
 facts they revealed or are holding back, and the hidden direction sent to the model. It shows case facts
-in the browser, so use it for demos only. `PORT=8010 ./showcase.sh` picks another port.
+in the browser, so use it for demos only. `PORT=8010 scripts/showcase.sh` picks another port.
 The first patient of each run is scripted in `data/config/showcase.yaml` (by default a smoker who denies it
 until asked again); every later patient is generated normally. The scripted stable-angina/downplayer
 patient's statistics compare against synthetic demo games from `data/config/showcase_statistics.json`,

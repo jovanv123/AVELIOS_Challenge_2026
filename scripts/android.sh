@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # See VIP the way it runs on Android.
 #
-#   ./android.sh              phone preview on this computer: the app in an Android-sized frame
+#   scripts/android.sh              phone preview on this computer: the app in an Android-sized frame
 #                             (or, if adb sees a phone on USB, straight on that phone)
-#   ./android.sh --wifi       real phone on the same Wi-Fi, over HTTPS (Android only allows the
+#   scripts/android.sh --wifi       real phone on the same Wi-Fi, over HTTPS (Android only allows the
 #                             microphone over HTTPS); accept the certificate warning on the phone
-#   ./android.sh --showcase   any of the above with the "Under the hood" panel
-#   PORT=8010 ./android.sh
+#   scripts/android.sh --showcase   any of the above with the "Under the hood" panel
+#   PORT=8010 scripts/android.sh
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."  # scripts/ lives in the repo root
 PORT="${PORT:-8000}"
 PY=".venv/bin/python"
 WIFI=0; SHOWCASE=0
@@ -23,7 +23,7 @@ done
 [ -x "$PY" ] || { echo "No .venv found. Run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }
 [ -f .env ] || { echo "No .env found. Copy .env.example to .env and add OPENAI_API_KEY."; exit 1; }
 if command -v lsof >/dev/null && lsof -ti "tcp:$PORT" -sTCP:LISTEN >/dev/null; then
-  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 ./android.sh"; exit 1
+  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 scripts/android.sh"; exit 1
 fi
 
 HOST=127.0.0.1
@@ -61,7 +61,7 @@ elif command -v adb >/dev/null && [ "$(adb devices | awk 'NR>1 && $2=="device"' 
 else
   URL="http://127.0.0.1:$PORT/static/phone.html"
   echo "No Android phone on USB (adb), so opening the phone preview in your browser: $URL"
-  echo "  For a real phone: connect it with USB debugging on, or run ./android.sh --wifi"
+  echo "  For a real phone: connect it with USB debugging on, or run scripts/android.sh --wifi"
   ON_READY() { open_url "$URL"; }
 fi
 
