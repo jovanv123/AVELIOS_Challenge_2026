@@ -34,9 +34,11 @@
             <p class="eyebrow">Session transcript</p>
             <h2 id="conversation-title">Conversation</h2>
           </div>
-          <button id="download-transcript" class="button button-quiet" disabled>
-            Download transcript
-          </button>
+          <div class="transcript-actions">
+            <button id="download-transcript" class="button button-quiet" disabled>
+              Download dialogue JSON
+            </button>
+          </div>
         </div>
 
         <ol id="transcript" class="transcript" aria-live="polite">
@@ -76,7 +78,8 @@
 
       <p class="notice">
         The patient case is not wired in yet. Until case and persona data are
-        integrated, the assistant is instructed not to invent a medical history.
+        integrated, the patient is instructed not to invent a medical history.
+        Student audio is analyzed by OpenAI; patient speech is AI-generated.
       </p>
     </main>
   </body>
