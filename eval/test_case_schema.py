@@ -1,5 +1,6 @@
 """Every case file must follow data/case_schema.json.  Run: pytest eval/"""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -33,6 +34,27 @@ def test_unique_ids_and_ages(path):
 def test_ids_unique_across_files():
     ids = [c["case_id"] for p in FILES for c in load(p)]
     assert len(ids) == len(set(ids))
+
+
+UNSURE = re.compile(r"\?|\bpossible\b|\bprobable\b|\blikely\b|\bsuspected\b|to be excluded|rule out|differential|"
+                    r"unclear|under investigation|\+/-|\bvs\b|\bor\b| / ", re.I)
+
+
+def test_diagnosis_is_concrete():
+    """Every case must have one final answer, not a 'possible X / ?Y'."""
+    bad = [f'{c["case_id"]}: {c["diagnosis"]}' for p in FILES for c in load(p) if UNSURE.search(c["diagnosis"])]
+    assert not bad, "\n".join(bad)
+
+
+def test_exam_and_tests_complete():
+    """Full vitals, at least one exam finding and one test result in every case."""
+    bad = []
+    for p in FILES:
+        for c in load(p):
+            missing = [v for v in ("temp_c", "hr", "bp", "rr", "spo2") if v not in c["exam"]["vitals"]]
+            if missing or not c["exam"]["findings"] or not c["tests"]:
+                bad.append(f'{c["case_id"]}: missing vitals {missing}, findings {len(c["exam"]["findings"])}, tests {len(c["tests"])}')
+    assert not bad, "\n".join(bad)
 
 
 def test_no_diagnosis_leak():

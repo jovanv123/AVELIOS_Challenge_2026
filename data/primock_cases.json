@@ -80,7 +80,7 @@
      "creatinine_umol_l": 95
     }
    },
-   "diagnosis": "Gastroenteritis",
+   "diagnosis": "Acute viral gastroenteritis (after a takeaway meal)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -98,6 +98,9 @@
     "tests": [
      "stool_culture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis"
     ]
    }
   },
@@ -174,7 +177,7 @@
    "tests": {
     "skin_swab": "no significant growth"
    },
-   "diagnosis": "Flare-up of eczema",
+   "diagnosis": "Atopic eczema flare",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -190,6 +193,9 @@
     ],
     "tests": [
      "skin_swab"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Flare-up of eczema"
     ]
    }
   },
@@ -279,7 +285,7 @@
    "tests": {
     "imaging": "not indicated (normal neurological examination)"
    },
-   "diagnosis": "Migraine",
+   "diagnosis": "Migraine with aura",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -296,8 +302,15 @@
     ],
     "tests": [
      "imaging"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Migraine"
+    ],
+    "notes": [
+     "teaching note added"
     ]
-   }
+   },
+   "notes": "On the combined pill (Microgynon) with migraine with aura - contraindicated, should be stopped (stroke risk)."
   },
   {
    "case_id": "primock_day1_consultation04",
@@ -386,7 +399,7 @@
      "crp_mg_l": 18
     }
    },
-   "diagnosis": "Viral upper respiratory tract infection / influenza",
+   "diagnosis": "Influenza A",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -404,6 +417,9 @@
     "tests": [
      "covid_influenza_swab",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Viral upper respiratory tract infection / influenza"
     ]
    }
   },
@@ -483,7 +499,7 @@
     "urine_pregnancy_test": "negative",
     "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
    },
-   "diagnosis": "Suspected urinary tract infection (pregnancy to be excluded)",
+   "diagnosis": "Acute cystitis (E. coli)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -501,6 +517,9 @@
      "urine_dipstick",
      "urine_pregnancy_test",
      "urine_culture"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Suspected urinary tract infection (pregnancy to be excluded)"
     ]
    }
   },
@@ -591,7 +610,7 @@
      "hb_g_dl": 12.9
     }
    },
-   "diagnosis": "Exacerbation of heart failure",
+   "diagnosis": "Acute decompensated heart failure with reduced ejection fraction",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -611,6 +630,9 @@
      "chest_xray",
      "echocardiogram",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Exacerbation of heart failure"
     ]
    }
   },
@@ -690,7 +712,7 @@
      "crp_mg_l": 22
     }
    },
-   "diagnosis": "Viral URTI / possible LRTI",
+   "diagnosis": "Acute viral bronchitis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -708,6 +730,9 @@
     "tests": [
      "chest_xray",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Viral URTI / possible LRTI"
     ]
    }
   },
@@ -787,7 +812,7 @@
    "tests": {
     "patch_testing": "negative"
    },
-   "diagnosis": "Dermatitis",
+   "diagnosis": "Irritant contact dermatitis (frequent swimming in chlorinated water)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -803,6 +828,9 @@
     ],
     "tests": [
      "patch_testing"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Dermatitis"
     ]
    }
   },
@@ -883,7 +911,7 @@
     "urine_pregnancy_test": "negative",
     "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
    },
-   "diagnosis": "UTI / cystitis",
+   "diagnosis": "Acute cystitis (E. coli)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -900,6 +928,9 @@
      "urine_dipstick",
      "urine_pregnancy_test",
      "urine_culture"
+    ],
+    "diagnosis": [
+     "doctor's original impression: UTI / cystitis"
     ]
    }
   },
@@ -982,7 +1013,7 @@
     "urine_pregnancy_test": "negative",
     "urine_culture": "Staphylococcus saprophyticus >10^5 CFU/mL, sensitive to nitrofurantoin"
    },
-   "diagnosis": "Urinary tract infection / cystitis",
+   "diagnosis": "Acute cystitis (Staphylococcus saprophyticus)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -999,6 +1030,9 @@
      "urine_dipstick",
      "urine_pregnancy_test",
      "urine_culture"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Urinary tract infection / cystitis"
     ]
    }
   },
@@ -1077,7 +1111,7 @@
      "creatinine_umol_l": 104
     }
    },
-   "diagnosis": "Gastroenteritis",
+   "diagnosis": "Campylobacter gastroenteritis with moderate dehydration",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1094,6 +1128,9 @@
     "tests": [
      "stool_culture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis"
     ]
    }
   },
@@ -1177,7 +1214,7 @@
      "creatinine_umol_l": 90
     }
    },
-   "diagnosis": "Gastroenteritis",
+   "diagnosis": "Norovirus gastroenteritis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1194,6 +1231,9 @@
     "tests": [
      "stool_pcr",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis"
     ]
    }
   },
@@ -1276,7 +1316,7 @@
    "tests": {
     "imaging": "not indicated (normal neurological examination)"
    },
-   "diagnosis": "Migraine",
+   "diagnosis": "Migraine with aura",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1292,6 +1332,9 @@
     ],
     "tests": [
      "imaging"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Migraine"
     ]
    }
   },
@@ -1373,7 +1416,7 @@
      "crp_mg_l": 8
     }
    },
-   "diagnosis": "Viral URTI",
+   "diagnosis": "Viral upper respiratory tract infection (common cold)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1390,6 +1433,9 @@
     "tests": [
      "covid_influenza_swab",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Viral URTI"
     ]
    }
   },
@@ -1467,7 +1513,7 @@
     "patch_testing": "positive to rubber accelerators (thiuram mix)",
     "capillary_glucose_mmol_l": 7.8
    },
-   "diagnosis": "Contact dermatitis",
+   "diagnosis": "Allergic contact dermatitis to rubber gloves (thiuram)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1484,6 +1530,9 @@
     "tests": [
      "patch_testing",
      "capillary_glucose_mmol_l"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Contact dermatitis"
     ]
    }
   },
@@ -1549,7 +1598,7 @@
    "tests": {
     "audiometry": "left conductive hearing loss about 30 dB, right normal"
    },
-   "diagnosis": "Possible impacted ear wax causing left-sided hearing loss and tinnitus",
+   "diagnosis": "Impacted ear wax, left ear (conductive hearing loss and tinnitus)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1566,6 +1615,9 @@
     ],
     "tests": [
      "audiometry"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible impacted ear wax causing left-sided hearing loss and tinnitus"
     ]
    }
   },
@@ -1641,7 +1693,7 @@
      "urate_umol_l": 340
     }
    },
-   "diagnosis": "Possible bursitis",
+   "diagnosis": "Olecranon bursitis, left elbow (non-septic)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1656,6 +1708,9 @@
     ],
     "tests": [
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible bursitis"
     ]
    }
   },
@@ -1731,14 +1786,15 @@
      "reduced light-touch sensation over left cheek",
      "otoscopy normal both ears",
      "Rinne positive both sides, Weber lateralises to right (left sensorineural loss)",
-     "no other focal neurology"
+     "no other focal neurology",
+     "reduced left corneal reflex"
     ]
    },
    "tests": {
     "audiometry": "mild left sensorineural hearing loss",
-    "mri_brain_and_internal_auditory_canals": "no lesion"
+    "mri_brain_and_internal_auditory_canals": "2 cm left vestibular schwannoma (acoustic neuroma) extending into the cerebellopontine angle"
    },
-   "diagnosis": "Possible Bell's palsy",
+   "diagnosis": "Left vestibular schwannoma (acoustic neuroma)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1751,11 +1807,15 @@
      "reduced light-touch sensation over left cheek",
      "otoscopy normal both ears",
      "Rinne positive both sides, Weber lateralises to right (left sensorineural loss)",
-     "no other focal neurology"
+     "no other focal neurology",
+     "reduced left corneal reflex"
     ],
     "tests": [
      "audiometry",
      "mri_brain_and_internal_auditory_canals"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible Bell's palsy"
     ]
    }
   },
@@ -1838,7 +1898,7 @@
      "crp_mg_l": 96
     }
    },
-   "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression",
+   "diagnosis": "Community-acquired pneumonia, right lower lobe (Streptococcus pneumoniae), in an immunosuppressed patient",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1854,6 +1914,9 @@
      "chest_xray",
      "sputum_culture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression"
     ]
    }
   },
@@ -1936,7 +1999,7 @@
      "fbc": "normal"
     }
    },
-   "diagnosis": "Transient ischemic attacks (TIAs)",
+   "diagnosis": "Transient ischaemic attacks due to paradoxical embolism through a patent foramen ovale",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -1956,6 +2019,9 @@
      "carotid_doppler",
      "bubble_echocardiogram",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Transient ischemic attacks (TIAs)"
     ]
    }
   },
@@ -2033,7 +2099,7 @@
    "tests": {
     "mast_cell_tryptase": "normal"
    },
-   "diagnosis": "Localised inflammatory reaction to insect bite/sting",
+   "diagnosis": "Local reaction to an insect sting (no anaphylaxis)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2049,6 +2115,9 @@
     ],
     "tests": [
      "mast_cell_tryptase"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Localised inflammatory reaction to insect bite/sting"
     ]
    }
   },
@@ -2134,7 +2203,7 @@
      "total_cholesterol_mmol_l": 6.4
     }
    },
-   "diagnosis": "Acute cardiac event (suspected myocardial infarction)",
+   "diagnosis": "Acute anterior ST-elevation myocardial infarction (STEMI)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2151,6 +2220,9 @@
     "tests": [
      "ecg",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Acute cardiac event (suspected myocardial infarction)"
     ]
    }
   },
@@ -2254,7 +2326,7 @@
      "crp_mg_l": 110
     }
    },
-   "diagnosis": "Pyrexia of unknown origin; malaria to be excluded",
+   "diagnosis": "Plasmodium falciparum malaria (returning traveller from Vietnam)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2273,6 +2345,9 @@
      "malaria_blood_films",
      "pregnancy_test",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Pyrexia of unknown origin; malaria to be excluded"
     ]
    }
   },
@@ -2353,7 +2428,7 @@
     "ct_angiography": "right middle cerebral artery branch occlusion",
     "ecg": "atrial fibrillation, rate 84/min"
    },
-   "diagnosis": "Possible acute stroke (CVA)",
+   "diagnosis": "Acute ischaemic stroke, right middle cerebral artery, due to atrial fibrillation",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2373,6 +2448,9 @@
      "ct_head",
      "ct_angiography",
      "ecg"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible acute stroke (CVA)"
     ]
    }
   },
@@ -2447,14 +2525,13 @@
     "findings": [
      "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
      "fundoscopy normal, no papilloedema",
-     "no neck stiffness",
-     "tender scalp and neck muscles"
+     "no neck stiffness"
     ]
    },
    "tests": {
-    "imaging": "not indicated (normal neurological examination)"
+    "ct_head": "normal, no subarachnoid haemorrhage"
    },
-   "diagnosis": "Tension-type headache +/- migraine",
+   "diagnosis": "Migraine without aura",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2466,11 +2543,13 @@
     "exam.findings": [
      "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
      "fundoscopy normal, no papilloedema",
-     "no neck stiffness",
-     "tender scalp and neck muscles"
+     "no neck stiffness"
     ],
     "tests": [
-     "imaging"
+     "ct_head"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Tension-type headache +/- migraine"
     ]
    }
   },
@@ -2543,7 +2622,7 @@
    "tests": {
     "mast_cell_tryptase": "raised (32 ug/L at 1 hour)"
    },
-   "diagnosis": "Anaphylactic reaction",
+   "diagnosis": "Anaphylaxis to shellfish (prawns)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2559,6 +2638,9 @@
     ],
     "tests": [
      "mast_cell_tryptase"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Anaphylactic reaction"
     ]
    }
   },
@@ -2639,7 +2721,7 @@
      "crp_mg_l": 24
     }
    },
-   "diagnosis": "Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis",
+   "diagnosis": "Dengue fever (returning traveller from Thailand)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2658,6 +2740,9 @@
      "malaria_blood_films",
      "dengue_ns1_antigen",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis"
     ]
    }
   },
@@ -2741,7 +2826,7 @@
      "sodium_mmol_l": 134
     }
    },
-   "diagnosis": "Fatigue, poor appetite and weight loss with untreated hypothyroidism (thyroxine stopped); under investigation",
+   "diagnosis": "Symptomatic hypothyroidism after stopping levothyroxine",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2758,6 +2843,9 @@
     ],
     "tests": [
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Fatigue, poor appetite and weight loss with untreated hypothyroidism (thyroxine stopped); under investigation"
     ]
    }
   },
@@ -2835,7 +2923,7 @@
    "tests": {
     "peak_flow": "75% of predicted (380 L/min)"
    },
-   "diagnosis": "Mild asthma exacerbation",
+   "diagnosis": "Mild acute asthma exacerbation",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2851,6 +2939,9 @@
     ],
     "tests": [
      "peak_flow"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Mild asthma exacerbation"
     ]
    }
   },
@@ -2919,7 +3010,7 @@
    "tests": {
     "audiometry": "mild left sensorineural hearing loss"
    },
-   "diagnosis": "Labyrinthitis",
+   "diagnosis": "Acute labyrinthitis, left ear",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -2937,6 +3028,9 @@
     ],
     "tests": [
      "audiometry"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Labyrinthitis"
     ]
    }
   },
@@ -3004,7 +3098,7 @@
    "tests": {
     "mast_cell_tryptase": "raised (18 ug/L)"
    },
-   "diagnosis": "Possible anaphylactic reaction vs urticaria after wasp sting",
+   "diagnosis": "Anaphylaxis to wasp venom",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3021,6 +3115,9 @@
     ],
     "tests": [
      "mast_cell_tryptase"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible anaphylactic reaction vs urticaria after wasp sting"
     ]
    }
   },
@@ -3089,7 +3186,7 @@
    "tests": {
     "skin_swab": "no growth"
    },
-   "diagnosis": "Extensive eczema flare",
+   "diagnosis": "Atopic eczema, extensive flare",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3105,6 +3202,9 @@
     ],
     "tests": [
      "skin_swab"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Extensive eczema flare"
     ]
    }
   },
@@ -3170,7 +3270,7 @@
     "capillary_glucose_mmol_l": 6.8,
     "covid_influenza_swab": "negative"
    },
-   "diagnosis": "Upper respiratory tract infection",
+   "diagnosis": "Viral upper respiratory tract infection (common cold)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3182,6 +3282,9 @@
     "tests": [
      "capillary_glucose_mmol_l",
      "covid_influenza_swab"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Upper respiratory tract infection"
     ]
    }
   },
@@ -3275,7 +3378,7 @@
      "fbc": "normal"
     }
    },
-   "diagnosis": "Suspected multiple sclerosis",
+   "diagnosis": "Relapsing-remitting multiple sclerosis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3294,6 +3397,9 @@
      "mri_brain_and_spine",
      "lumbar_puncture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Suspected multiple sclerosis"
     ]
    }
   },
@@ -3367,7 +3473,7 @@
      "urea_mmol_l": 6.2
     }
    },
-   "diagnosis": "Gastroenteritis",
+   "diagnosis": "Acute viral gastroenteritis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3382,6 +3488,9 @@
     "tests": [
      "stool_culture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis"
     ]
    }
   },
@@ -3462,7 +3571,7 @@
      "total_cholesterol_mmol_l": 6.1
     }
    },
-   "diagnosis": "Possible myocardial infarction",
+   "diagnosis": "Non-ST-elevation myocardial infarction (NSTEMI)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3479,6 +3588,9 @@
     "tests": [
      "ecg",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible myocardial infarction"
     ]
    }
   },
@@ -3564,7 +3676,7 @@
      "free_t3_pmol_l": 9.8
     }
    },
-   "diagnosis": "Hyperthyroidism (possible thyroxine over-replacement)",
+   "diagnosis": "Iatrogenic hyperthyroidism (levothyroxine over-replacement)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3582,6 +3694,9 @@
     "tests": [
      "ecg",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Hyperthyroidism (possible thyroxine over-replacement)"
     ]
    }
   },
@@ -3656,7 +3771,7 @@
      "hs_troponin_t_ng_l": 25
     }
    },
-   "diagnosis": "Pulmonary embolism",
+   "diagnosis": "Bilateral pulmonary embolism (after caesarean section)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3673,6 +3788,9 @@
      "d_dimer",
      "ct_pulmonary_angiogram",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Pulmonary embolism"
     ]
    }
   },
@@ -3743,7 +3861,7 @@
    "tests": {
     "peak_flow": "45% of best (220 L/min, best 490)"
    },
-   "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered",
+   "diagnosis": "Acute severe asthma exacerbation (allergic trigger)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3759,6 +3877,9 @@
     ],
     "tests": [
      "peak_flow"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Acute exacerbation of asthma, possibly allergy-triggered"
     ]
    }
   },
@@ -3844,7 +3965,7 @@
      "urea_mmol_l": 7.1
     }
    },
-   "diagnosis": "Gastroenteritis",
+   "diagnosis": "Salmonella gastroenteritis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3860,6 +3981,9 @@
     "tests": [
      "stool_culture",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis"
     ]
    }
   },
@@ -3933,7 +4057,7 @@
    "tests": {
     "ct_head": "normal"
    },
-   "diagnosis": "Migraine",
+   "diagnosis": "Migraine with aura",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -3949,6 +4073,9 @@
     ],
     "tests": [
      "ct_head"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Migraine"
     ]
    }
   },
@@ -4129,7 +4256,7 @@
      "fbc": "normal"
     }
    },
-   "diagnosis": "Depression; possible undertreated hypothyroidism",
+   "diagnosis": "Moderately severe depression, with mildly undertreated hypothyroidism",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4146,6 +4273,9 @@
     "tests": [
      "phq9_score",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Depression; possible undertreated hypothyroidism"
     ]
    }
   },
@@ -4225,7 +4355,7 @@
    "tests": {
     "peak_flow": "65% of best"
    },
-   "diagnosis": "Asthma exacerbation",
+   "diagnosis": "Moderate asthma exacerbation (viral trigger)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4240,6 +4370,9 @@
     ],
     "tests": [
      "peak_flow"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Asthma exacerbation"
     ]
    }
   },
@@ -4325,7 +4458,7 @@
      "crp_mg_l": 46
     }
    },
-   "diagnosis": "Lower abdominal pain: differential UTI vs PID/STI vs simple constipation",
+   "diagnosis": "Pelvic inflammatory disease due to Chlamydia trachomatis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4343,6 +4476,9 @@
      "urine_pregnancy_test",
      "chlamydia_gonorrhoea_naat",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Lower abdominal pain: differential UTI vs PID/STI vs simple constipation"
     ]
    }
   },
@@ -4431,7 +4567,7 @@
    "tests": {
     "imaging": "not indicated (normal neurological examination)"
    },
-   "diagnosis": "Tension headache / first episode migraine",
+   "diagnosis": "Migraine without aura (first episode)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4447,6 +4583,9 @@
     ],
     "tests": [
      "imaging"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Tension headache / first episode migraine"
     ]
    }
   },
@@ -4520,7 +4659,7 @@
     "urine_pregnancy_test": "negative",
     "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
    },
-   "diagnosis": "Likely UTI",
+   "diagnosis": "Acute cystitis (E. coli)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4537,6 +4676,9 @@
      "urine_dipstick",
      "urine_pregnancy_test",
      "urine_culture"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Likely UTI"
     ]
    }
   },
@@ -4621,7 +4763,7 @@
      "tsh_mu_l": "normal"
     }
    },
-   "diagnosis": "Work-related anxiety; insomnia",
+   "diagnosis": "Generalised anxiety disorder (work-related) with insomnia",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4639,6 +4781,9 @@
      "gad7_score",
      "ecg",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Work-related anxiety; insomnia"
     ]
    }
   },
@@ -4713,7 +4858,7 @@
     "serum_beta_hcg_iu_l": 1800,
     "transvaginal_ultrasound": "no pregnancy in the uterus, left adnexal mass (ectopic pregnancy)"
    },
-   "diagnosis": "Lower abdominal pain with PV bleeding, cause unclear (differential: ectopic pregnancy, pelvic inflammatory disease, UTI)",
+   "diagnosis": "Left tubal ectopic pregnancy",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4731,6 +4876,9 @@
      "urine_pregnancy_test",
      "serum_beta_hcg_iu_l",
      "transvaginal_ultrasound"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Lower abdominal pain with PV bleeding, cause unclear (differential: ectopic pregnancy, pelvic inflammatory disease, UTI)"
     ]
    }
   },
@@ -4808,7 +4956,7 @@
     "urine_pregnancy_test": "negative",
     "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
    },
-   "diagnosis": "Possible urinary tract infection",
+   "diagnosis": "Acute cystitis (E. coli)",
    "simulated": {
     "exam.vitals": [
      "hr",
@@ -4824,6 +4972,9 @@
      "urine_dipstick",
      "urine_pregnancy_test",
      "urine_culture"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Possible urinary tract infection"
     ]
    }
   },
@@ -4906,7 +5057,7 @@
      "creatinine_umol_l": 88
     }
    },
-   "diagnosis": "Gastroenteritis, ?viral / ?food poisoning",
+   "diagnosis": "Norovirus gastroenteritis with moderate dehydration",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -4923,6 +5074,9 @@
      "urine_dipstick",
      "stool_pcr",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Gastroenteritis, ?viral / ?food poisoning"
     ]
    }
   },
@@ -5008,7 +5162,7 @@
      "crp_mg_l": 16
     }
    },
-   "diagnosis": "Viral bronchitis",
+   "diagnosis": "Acute viral bronchitis",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -5024,6 +5178,9 @@
     "tests": [
      "chest_xray",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Viral bronchitis"
     ]
    }
   },
@@ -5102,7 +5259,7 @@
    "tests": {
     "peak_flow": "60% of best"
    },
-   "diagnosis": "Exacerbation of asthma",
+   "diagnosis": "Moderate asthma exacerbation",
    "simulated": {
     "exam.vitals": [
      "hr",
@@ -5116,6 +5273,9 @@
     ],
     "tests": [
      "peak_flow"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Exacerbation of asthma"
     ]
    }
   },
@@ -5200,7 +5360,7 @@
      "tsh_mu_l": "normal"
     }
    },
-   "diagnosis": "Fatigue for 6 weeks with preceding circular calf rash ? Lyme disease",
+   "diagnosis": "Early disseminated Lyme disease",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -5217,6 +5377,9 @@
     "tests": [
      "lyme_serology",
      "bloods"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Fatigue for 6 weeks with preceding circular calf rash ? Lyme disease"
     ]
    }
   },
@@ -5309,7 +5472,7 @@
    "tests": {
     "imaging": "not indicated (normal neurological examination)"
    },
-   "diagnosis": "Likely migraine (neurological examination needed to exclude other pathology)",
+   "diagnosis": "Migraine with aura",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -5325,6 +5488,9 @@
     ],
     "tests": [
      "imaging"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Likely migraine (neurological examination needed to exclude other pathology)"
     ]
    }
   },
@@ -5415,7 +5581,7 @@
    "tests": {
     "knee_xray": "normal"
    },
-   "diagnosis": "Right knee overuse injury, likely patellofemoral pain",
+   "diagnosis": "Patellofemoral pain syndrome, right knee (overuse from running)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -5431,6 +5597,9 @@
     ],
     "tests": [
      "knee_xray"
+    ],
+    "diagnosis": [
+     "doctor's original impression: Right knee overuse injury, likely patellofemoral pain"
     ]
    }
   },
@@ -5505,7 +5674,7 @@
    "tests": {
     "imaging": "not indicated (normal neurological examination)"
    },
-   "diagnosis": "New onset headache",
+   "diagnosis": "Migraine without aura (first episode)",
    "simulated": {
     "exam.vitals": [
      "temp_c",
@@ -5521,8 +5690,12 @@
     ],
     "tests": [
      "imaging"
+    ],
+    "diagnosis": [
+     "doctor's original impression: New onset headache"
     ]
-   }
+   },
+   "notes": "Borderline: unilateral, throbbing, severe, but no nausea or photophobia. Normal neurological exam; no red flags."
   }
  ]
 }
