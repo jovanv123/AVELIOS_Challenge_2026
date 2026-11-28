@@ -742,9 +742,13 @@ async function finishStudentTurn() {
   }
 }
 
+// The server only accepts recent history; facts said earlier are remembered server-side.
+const MAX_HISTORY_MESSAGES = 30;
+
 function getConversationHistory(currentTurn) {
   return transcriptEvents
     .filter((event) => event.turn < currentTurn && (event.speaker === "student" || event.speaker === "patient"))
+    .slice(-MAX_HISTORY_MESSAGES)
     .map((event) => ({
       speaker: event.speaker,
       text: event.text,

@@ -166,3 +166,29 @@ def test_elevenlabs_tts_uses_patient_demographics_and_style(monkeypatch):
     assert settings["speed"] == session.persona["voice"]["rate"]
     assert settings["stability"] == 0.32
     assert settings["style"] == 0.38
+
+
+def test_long_conversation_is_trimmed_not_rejected_and_early_answers_are_remembered(monkeypatch):
+    """15+ exchanges must not break the session: history is cut to the last 30 messages, and facts the
+    patient said early on are repeated back in <patient_state> so the answers stay the same."""
+    from vip.backend.app.main import MAX_HISTORY_TURNS, parse_history
+
+    calls, _ = install_openai_mocks(monkeypatch)
+    first = {"text": "About a pack a day, twenty or so.", "emotion": "neutral", "voice_style": "matter_of_fact",
+             "clues": [{"fact_id": "F_smoking", "phrase": "a pack a day"}]}
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: first)
+    body = start()
+    turn = {"session_id": body["session_id"], "turn": 1, "text": "Do you smoke?", "history": []}
+    assert client.post("/api/text-turn", headers=ORIGIN, json=turn).status_code == 200
+
+    long_history = [{"speaker": "student" if i % 2 == 0 else "patient", "text": f"message {i}"} for i in range(40)]
+    response = client.post("/api/text-turn", headers=ORIGIN,
+                           json={**turn, "turn": 21, "text": "How much did you say you smoke?", "history": long_history})
+    assert response.status_code == 200                      # was 422 above 30 messages
+
+    sent = json.loads(calls[-1]["messages"][1]["content"])
+    assert len(sent["conversation_history"]) == MAX_HISTORY_TURNS
+    assert sent["conversation_history"][-1]["text"] == "message 39"   # the most recent ones are kept
+    assert '"a pack a day"' in sent["latest_student_turn"]["text"]   # early answer reminded
+
+    assert len(parse_history(json.dumps(long_history))) == MAX_HISTORY_TURNS  # voice-turn path too

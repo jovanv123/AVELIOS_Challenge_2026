@@ -16,7 +16,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from openai import APIError, AsyncOpenAI
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from vip.backend import feedback, game
 from vip.backend.patient.prompt import build_patient_prompt
@@ -29,7 +29,8 @@ GRADING_DIR = Path(__file__).resolve().parents[1] / "grading"
 MAX_AUDIO_BYTES = 4 * 1024 * 1024
 MAX_AUDIO_SECONDS = 30
 MAX_TEXT_CHARS = 4000
-MAX_HISTORY_TURNS = 30
+MAX_HISTORY_TURNS = 30  # messages the patient model sees; older ones are dropped (facts said stay via state)
+MAX_HISTORY_ACCEPTED = 1000  # hard cap on what a request may carry; anything up to this is trimmed, not rejected
 DEFAULT_ALLOWED_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000"
 SPEECH_ANALYSIS_SCHEMA = json.loads(
     (GRADING_DIR / "speech_turn_analysis.schema.json").read_text(encoding="utf-8")
@@ -113,7 +114,12 @@ class TextTurnRequest(BaseModel):
     text: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
     t_start_ms: int | None = Field(default=None, ge=0)
     t_end_ms: int | None = Field(default=None, ge=0)
-    history: list[ConversationTurn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+    history: list[ConversationTurn] = Field(default_factory=list, max_length=MAX_HISTORY_ACCEPTED)
+
+    @field_validator("history")
+    @classmethod
+    def keep_recent_history(cls, history: list[ConversationTurn]) -> list[ConversationTurn]:
+        return history[-MAX_HISTORY_TURNS:]
 
 
 class GameStartRequest(BaseModel):
@@ -567,9 +573,9 @@ async def read_and_validate_wav(audio: UploadFile) -> bytes:
 def parse_history(history_json: str) -> list[ConversationTurn]:
     try:
         values = json.loads(history_json)
-        if not isinstance(values, list) or len(values) > MAX_HISTORY_TURNS:
-            raise ValueError("Conversation history must be a list of at most 30 turns")
-        return [ConversationTurn.model_validate(value) for value in values]
+        if not isinstance(values, list) or len(values) > MAX_HISTORY_ACCEPTED:
+            raise ValueError(f"Conversation history must be a list of at most {MAX_HISTORY_ACCEPTED} turns")
+        return [ConversationTurn.model_validate(value) for value in values[-MAX_HISTORY_TURNS:]]
     except (json.JSONDecodeError, ValidationError, ValueError) as error:
         raise HTTPException(status_code=422, detail="Invalid conversation history") from error
 
