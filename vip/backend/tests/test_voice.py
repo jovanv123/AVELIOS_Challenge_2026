@@ -16,7 +16,7 @@ def test_every_patient_gets_a_real_voice_in_range():
         for seed in range(15):
             v = sample_persona(case, seed)["voice"]
             assert v["tts_voice"] in VOICES
-            assert 0.85 <= v["rate"] <= 1.15
+            assert 0.82 <= v["rate"] <= 1.08
             assert v["delivery"], cid
 
 
