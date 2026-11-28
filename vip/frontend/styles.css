@@ -64,7 +64,25 @@ h1, h2, p { margin-top: 0; }
 .brand-mark { width: 1.9em; height: 1.9em; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
 .status { font-size: 13px; color: var(--muted); }
 .status[data-state="error"] { color: var(--cost); }
-.streak-display { color: var(--muted); font-size: 13px; white-space: nowrap; }
+/* Streak: a pill with a flame (grey until there's a streak, then orange), next to the clues pill. */
+.streak-display { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; padding: 0.42em 0.8em;
+  font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.streak-display:empty { display: none; }
+.streak-display svg, .clue-count svg { width: 1.1em; height: 1.1em; flex: none; }
+.streak-display svg path:last-child { display: none; }
+.streak-display.lit { border-color: #f6a04d; background: #fff1e2; color: #e5641b; }
+.streak-display.lit svg path:last-child { display: inline; }
+/* Phones: during an interview the top bar needs the room, so the logo steps aside. */
+@media (max-width: 640px) {
+  body:has(#consult:not([hidden])) .brand { display: none; }
+  /* menu on the left, Finish on the right, clues and streak in the exact middle */
+  body:has(#consult:not([hidden])) .topbar { display: grid; grid-template-columns: 1fr auto auto auto 1fr; column-gap: 0; }
+  body:has(#consult:not([hidden])) #open-transcript { grid-column: 1; justify-self: start; }
+  body:has(#consult:not([hidden])) #open-clues { grid-column: 2; margin-right: 8px; }
+  body:has(#consult:not([hidden])) #open-hood { grid-column: 3; margin-right: 8px; }
+  body:has(#consult:not([hidden])) #streak-display { grid-column: 4; }
+  body:has(#consult:not([hidden])) #end-session { grid-column: 5; justify-self: end; }
+}
 .daily-status { min-height: 1.45em; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 560px) { #connection-status { display: none; } }
 
@@ -236,7 +254,7 @@ body.docked .scrim { display: none !important; }
 @keyframes clue-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
 @keyframes clue-glow { 0%, 30% { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); } 100% { border-color: var(--line); box-shadow: 0 0 0 0 transparent; } }
 
-.clue-count { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-ink); border-radius: var(--r-chip); padding: 6px 12px; font-weight: 700; font-size: 14px; }
+.clue-count { display: inline-flex; align-items: center; gap: 0.4em; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-ink); border-radius: var(--r-chip); padding: 0.42em 0.85em; font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); }
 .clue-count.bump { animation: bump 0.5s ease-out; }
 @keyframes bump { 40% { transform: scale(1.18); } }
 @media (prefers-reduced-motion: reduce) { .clue-mark.fresh, .clue.fresh, .clue-count.bump { animation: none; } }

@@ -170,7 +170,9 @@ function getDeviceId() {
 function renderDailyStatus(status) {
   dailyStatus = status;
   const streak = Number(status.streak) || 0;
-  streakDisplay.textContent = `Streak: ${streak}`;
+  // Duolingo-style: a flame and the number; the flame is lit once there's a streak going.
+  streakDisplay.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1 5.1-2.6 7C7.8 10.9 6 12.9 6 15.6A6 6 0 0 0 12 22a6 6 0 0 0 6-6.2c0-2.3-1.1-4-2.3-5.4-.2 1.4-.9 2.5-2 3 .6-3.6-.4-7.3-1.7-11.4z" fill="currentColor"/><path d="M12 22a3 3 0 0 1-3-3.1c0-1.6 1.2-2.6 2.1-3.6.2 1 .8 1.6 1.6 1.9.6-.9.8-1.9.6-3 1 1.1 1.7 2.4 1.7 3.8A3 3 0 0 1 12 22z" fill="#ffd36b"/></svg><b>${streak}</b>`;
+  streakDisplay.classList.toggle("lit", streak > 0);
   streakDisplay.setAttribute("aria-label", `${streak} day streak`);
   dailyStatusElement.textContent = status.played_today
     ? "Today’s game is done. You can keep practising: extra patients don’t change your streak."
