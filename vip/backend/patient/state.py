@@ -65,6 +65,13 @@ class SessionState:
     volunteered: set[str] = field(default_factory=set)
     improv_memory: list[str] = field(default_factory=list)
     turn: int = 0
+    interrupted: str | None = None  # the patient's last words when the doctor cut them off
+
+    def forget_disclosed(self, fact_id: str) -> None:
+        """Undo mark_disclosed: the reply was cut off before the patient said this."""
+        self.disclosed.discard(fact_id)
+        self.said.pop(fact_id, None)
+        self.volunteered.discard(fact_id)
 
     def __post_init__(self) -> None:
         traits = self.persona["traits"]
@@ -200,6 +207,14 @@ class SessionState:
         self.update_from_speech(speech)
         self.update_from_student(student_text)
         lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
+        if self.interrupted is not None:
+            tail = " ".join(self.interrupted.split()[-8:])
+            lines.append(
+                "The doctor just cut you off mid-sentence"
+                + (f' (your last words were "...{tail}")' if tail else " before you got a word out")
+                + ". You never finished that thought. React like a real person would, in your own way; "
+                "if what you didn't get to say matters, you can come back to it later.")
+            self.interrupted = None
         if opening := self._opening_direction():
             lines.append(opening)
         cue = self._volunteer_cue()

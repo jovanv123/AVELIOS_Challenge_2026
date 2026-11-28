@@ -48,6 +48,10 @@ const MIN_HOLD_MS = 250;
 const READY_STATUS = "Hold to talk · or hold Space";
 let isHolding = false;
 let releasePending = false;
+// Barge-in: the reply now playing (so the student can cut it off) and a promise that settles
+// once the current turn has fully wound down.
+let playback = null;
+let turnSettled = Promise.resolve();
 // Speech recognition needs no more than 16 kHz; uploading at the mic's 44.1/48 kHz only adds bytes.
 const UPLOAD_SAMPLE_RATE = 16000;
 
@@ -76,8 +80,9 @@ function setSessionControls(connected) {
   startVoiceButton.disabled = connected;
   startTextButton.disabled = connected;
   endSessionButton.disabled = !connected;
-  textInput.disabled = !connected || isTurnInProgress;
-  sendTextButton.disabled = !connected || isTurnInProgress;
+  const busy = isTurnInProgress && !isPatientSpeaking; // typing over the patient interrupts them
+  textInput.disabled = !connected || busy;
+  sendTextButton.disabled = !connected || busy;
 }
 
 function addMessage(speaker, text) {
@@ -465,13 +470,14 @@ function updateMicLabel() {
 
 function canHold() {
   return inputMode === "talk" && isVoiceSession && audioProcessor && !consultView.hidden && overlay.hidden
-    && !isPatientSpeaking && !isTurnInProgress && !activeTurn && !releasePending;
+    && (isPatientSpeaking || !isTurnInProgress) && !activeTurn && !releasePending;
 }
 
 function pressToTalk() {
   if (isHolding || !canHold()) {
     return;
   }
+  interruptPatient(); // talking over the patient cuts them off where they are
   isHolding = true;
   updateMicLabel();
   muteAudioCapture(false);
@@ -633,7 +639,7 @@ function resetClues() {
 
 const foldQuotes = (text) => text.toLowerCase().replace(/[’‘]/g, "'");
 
-function highlightPhrase(container, phrase) {
+function highlightPhrase(container, phrase, animate = true) {
   const needle = foldQuotes(phrase);
   for (const node of [...container.childNodes]) {
     if (node.nodeType !== Node.TEXT_NODE) continue;
@@ -642,10 +648,10 @@ function highlightPhrase(container, phrase) {
     const match = node.splitText(index);
     match.splitText(needle.length);
     const mark = document.createElement("mark");
-    mark.className = "clue-mark fresh";
+    mark.className = animate ? "clue-mark fresh" : "clue-mark";
     match.replaceWith(mark);
     mark.append(match);
-    setTimeout(() => mark.classList.remove("fresh"), 2000);
+    if (animate) setTimeout(() => mark.classList.remove("fresh"), 2000);
     return true;
   }
   return false;
@@ -656,6 +662,7 @@ function addClue(clue) {
   cluesFound += 1;
   const item = document.createElement("li");
   item.className = `clue fresh${clue.negative ? " clue-negative" : ""}`;
+  item.dataset.id = clue.id;
   item.innerHTML = `<span class="clue-topic">${escapeHtml(clue.topic)}</span><span class="clue-phrase">“${escapeHtml(clue.phrase)}”</span>`;
   cluesList.prepend(item);
   cluesList.scrollTop = 0;
@@ -667,19 +674,67 @@ function addClue(clue) {
   openCluesButton.classList.add("bump");
 }
 
+// A clue the patient was cut off before saying (the server took it back).
+function removeClue(id) {
+  const item = cluesList.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (!item) return;
+  item.remove();
+  cluesFound -= 1;
+  if (cluesFound === 0) cluesList.append(cluesEmpty);
+  document.querySelector("#clues-total").textContent = String(cluesFound);
+  document.querySelector("#clue-count-number").textContent = String(cluesFound);
+}
+
 // Reveal each clue roughly when its words are spoken: its position in the text, scaled to the audio.
-function revealClues(content, text, clues, durationSeconds) {
+function revealClues(content, text, clues, durationSeconds, reply) {
   const owner = sessionId;
   const spokenMs = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds * 1000 : 0;
   for (const clue of clues) {
     const index = clue.highlight ? foldQuotes(text).indexOf(foldQuotes(clue.phrase)) : -1;
     const delay = index > 0 ? Math.max(0, (index / text.length) * spokenMs - 150) : 0;
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       if (sessionId !== owner) return;
       if (clue.highlight) highlightPhrase(content, clue.phrase);
       addClue(clue);
+      reply?.revealed.push(clue);
     }, delay);
+    reply?.timers.push(timer);
   }
+}
+
+// Cut the patient off: stop the audio at the last whole word heard, trim the reply to that,
+// drop clues not yet spoken, and tell the server. Returns false if nobody was speaking.
+function interruptPatient() {
+  const reply = playback;
+  if (!isPatientSpeaking || !reply?.stop) {
+    return false;
+  }
+  const { duration, currentTime } = audioElement;
+  const heard = Number.isFinite(duration) && duration > 0 ? Math.min(1, currentTime / duration) : 0;
+  const text = reply.text;
+  let cut = Math.round(heard * text.length);
+  if (cut < text.length) {
+    const space = text.lastIndexOf(" ", cut);
+    cut = space > 0 ? space : 0; // only words that were fully said
+  }
+  reply.timers.forEach(clearTimeout);
+  reply.interrupted = true;
+  audioElement.pause();
+  isPatientSpeaking = false;
+  isTurnInProgress = false; // the old turn is over; its own clean-up follows right after
+  reply.stop();
+
+  const spoken = text.slice(0, cut).trimEnd();
+  reply.event.text = spoken ? `${spoken} —` : "—";
+  reply.event.interrupted = true;
+  reply.message.content.textContent = reply.event.text;
+  for (const clue of reply.revealed) {
+    if (clue.highlight) highlightPhrase(reply.message.content, clue.phrase, false);
+  }
+  postJson("/api/game/interrupt", { session_id: sessionId, turn: reply.turn, spoken_chars: cut })
+    .then((result) => result.removed.forEach(removeClue))
+    .catch(() => {}); // the patient still stops; the server copy just stays complete
+  return true;
 }
 
 // Box-filter downsampling: each output sample averages its source window, which also
@@ -746,7 +801,7 @@ function encodeWav(chunks, captureRate) {
 
 async function startAudioCapture(stream) {
   audioContext = new AudioContext();
-  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js?v=12");
+  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js?v=13");
   await audioContext.resume();
   const source = audioContext.createMediaStreamSource(stream);
   audioProcessor = new AudioWorkletNode(audioContext, "vip-audio-capture", {
@@ -815,6 +870,8 @@ async function finishStudentTurn() {
   isTurnInProgress = true;
   setSessionControls(true);
   setStatus("Analyzing speech and preparing the patient reply…", "connected");
+  let settle;
+  turnSettled = new Promise((resolve) => { settle = resolve; });
 
   const task = processVoiceTurn(event, message, audioBlob);
   try {
@@ -823,6 +880,7 @@ async function finishStudentTurn() {
     isTurnInProgress = false;
     muteAudioCapture(false);
     setSessionControls(true);
+    settle();
   }
 }
 
@@ -918,6 +976,8 @@ async function processTextTurn(text, startMs) {
   isTurnInProgress = true;
   setSessionControls(true);
   setStatus("Preparing the patient reply…", "connected");
+  let settle;
+  turnSettled = new Promise((resolve) => { settle = resolve; });
 
   const task = (async () => {
     const response = await fetch("/api/text-turn", {
@@ -950,6 +1010,7 @@ async function processTextTurn(text, startMs) {
   } finally {
     isTurnInProgress = false;
     setSessionControls(true);
+    settle();
   }
 }
 
@@ -976,8 +1037,9 @@ async function addPatientResponse(result) {
   event.clues = patient.clues ?? [];
   const message = addMessage("patient", patient.text);
   setFace(patient.face);
-  const firstAudioMs = await playPatientAudio(patient, (duration) =>
-    revealClues(message.content, patient.text, event.clues, duration));
+  const reply = { turn: result.turn, text: patient.text, event, message, timers: [], revealed: [] };
+  const firstAudioMs = await playPatientAudio(patient, reply, (duration) =>
+    revealClues(message.content, patient.text, event.clues, duration, reply));
   if (studentEvent && firstAudioMs !== undefined) {
     latency.e2e_ms = Math.max(0, firstAudioMs - studentEvent.t_end_ms);
     event.t_start_ms = firstAudioMs;
@@ -987,7 +1049,7 @@ async function addPatientResponse(result) {
   event.t_end_ms = nowMs();
 }
 
-async function playPatientAudio(patient, onStart) {
+async function playPatientAudio(patient, reply, onStart) {
   const audioBytes = Uint8Array.from(atob(patient.audio_base64), (char) =>
     char.charCodeAt(0),
   );
@@ -999,12 +1061,15 @@ async function playPatientAudio(patient, onStart) {
   audioElement.src = patientAudioUrl;
   isPatientSpeaking = true;
   muteAudioCapture(true);
+  setSessionControls(true);
   document.querySelector("#avatar")?.classList.add("speaking");
-  setStatus("Patient speaking…", "connected");
+  setStatus("Patient speaking… · talk or type to interrupt", "connected");
 
   let playbackFailed = false;
   let playbackStartedMs;
   const playbackEnded = new Promise((resolve) => {
+    reply.stop = resolve; // interruptPatient() ends playback early
+    playback = reply;
     audioElement.addEventListener("ended", resolve, { once: true });
     audioElement.addEventListener(
       "error",
@@ -1025,10 +1090,14 @@ async function playPatientAudio(patient, onStart) {
     playbackFailed = true;
     if (playbackStartedMs === undefined) onStart?.(0);
   } finally {
+    if (playback === reply) playback = null;
     isPatientSpeaking = false;
     document.querySelector("#avatar")?.classList.remove("speaking");
     muteAudioCapture(false);
-    if (playbackFailed) {
+    setSessionControls(true);
+    if (reply.interrupted) {
+      // the student's new turn owns the status line now
+    } else if (playbackFailed) {
       setStatus("Patient reply ready · press play to hear it", "error");
     } else {
       audioElement.controls = false;
@@ -1091,6 +1160,8 @@ function cleanupSession() {
   microphone = undefined;
   isHolding = false;
   releasePending = false;
+  playback?.timers.forEach(clearTimeout);
+  playback = null;
   activeTurn = undefined;
   speechChunks = [];
   isPatientSpeaking = false;
@@ -1111,11 +1182,12 @@ endSessionButton.addEventListener("click", () => openFinish());
 textForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const text = textInput.value.trim();
-  if (!text || isTurnInProgress) {
+  if (!text || (isTurnInProgress && !isPatientSpeaking)) {
     return;
   }
   const startMs = nowMs();
   textInput.value = "";
-  void processTextTurn(text, startMs);
+  // Typing over the patient cuts them off; the new turn starts once the old one has wound down.
+  void (interruptPatient() ? turnSettled : Promise.resolve()).then(() => processTextTurn(text, startMs));
 });
 

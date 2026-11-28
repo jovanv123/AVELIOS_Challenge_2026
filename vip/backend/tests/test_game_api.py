@@ -214,3 +214,40 @@ def test_only_key_facts_become_golden_clues():
     ], "pertinent_negatives": [{"id": "N_rest", "lay_text": "Never at rest."}]}
     golden = {f for f, info in clues.catalog(view).items() if info["golden"]}
     assert golden == {"F_rad", "F_probe", "F_onset"}
+
+
+def test_interrupting_the_patient_takes_back_what_was_not_said(monkeypatch):
+    calls, _ = install_openai_mocks(monkeypatch)
+    text = "Sometimes it goes down my left arm. Smoke? Twenty a day."
+    reply = {"text": text, "emotion": "concerned", "voice_style": "hesitant",
+             "clues": [{"fact_id": "F_radiation", "phrase": "down my left arm"},
+                       {"fact_id": "F_smoking", "phrase": "twenty a day"}]}
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: reply)
+    body = start()
+    sid = body["session_id"]
+    turn = {"session_id": sid, "turn": 1, "text": "Does it spread? Do you smoke?", "history": []}
+    clues = client.post("/api/text-turn", headers=ORIGIN, json=turn).json()["patient"]["clues"]
+    smoking_id = clues[1]["id"]
+
+    cut = text.index("Smoke?")  # cut off right after "...left arm."
+    response = client.post("/api/game/interrupt", headers=ORIGIN,
+                           json={"session_id": sid, "turn": 1, "spoken_chars": cut})
+    assert response.status_code == 200
+    assert response.json()["removed"] == [smoking_id]  # never said: no clue
+
+    session = game.get(sid)
+    assert session.transcript[-1]["patient"] == "Sometimes it goes down my left arm. —"
+    assert "F_smoking" not in session.clues and "F_smoking" not in session.state.said
+    assert "F_radiation" in session.clues  # said before the cut: stays
+
+    # an older turn, or a second cut of the same reply, changes nothing
+    assert client.post("/api/game/interrupt", headers=ORIGIN,
+                       json={"session_id": sid, "turn": 0, "spoken_chars": 3}).status_code == 409
+    assert client.post("/api/game/interrupt", headers=ORIGIN,
+                       json={"session_id": sid, "turn": 1, "spoken_chars": 3}).json()["removed"] == []
+
+    # the patient learns it was cut off, once
+    client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2, "text": "Sorry, go on."})
+    note = json.loads(calls[-1]["messages"][1]["content"])["latest_student_turn"]["text"]
+    assert "cut you off mid-sentence" in note and "left arm." in note
+    assert session.state.interrupted is None

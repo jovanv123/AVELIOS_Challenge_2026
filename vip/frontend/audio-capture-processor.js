@@ -10,9 +10,11 @@ class VipAudioCaptureProcessor extends AudioWorkletProcessor {
     this.muted = true;
     this.port.onmessage = ({ data }) => {
       if (data.type === "set_muted") {
-        this.muted = data.muted;
-        this.samples = new Float32Array(this.blockSize);
-        this.offset = 0;
+        if (data.muted !== this.muted) { // repeated messages must not drop the current block
+          this.muted = data.muted;
+          this.samples = new Float32Array(this.blockSize);
+          this.offset = 0;
+        }
       } else if (data.type === "flush") {
         if (this.offset > 0) {
           this.port.postMessage({ type: "audio", samples: this.samples.slice(0, this.offset) });
