@@ -1,4 +1,4 @@
-# The FIRST patient of a showcase run (./showcase.sh, VIP_SHOWCASE=1), so a pitch demo opens with
+# The FIRST patient of a showcase run (scripts/showcase.sh, VIP_SHOWCASE=1), so a pitch demo opens with
 # something worth uncovering. Every later patient is generated normally (random case, personality
 # and hidden habits), still with the Under the hood panel. Restart the server to get this one again.
 # Normal games ignore this file.
@@ -15,15 +15,15 @@
 #             first_answer: the brush-off they give that first time
 #             disclosure: on_question | on_specific_probe | spontaneous
 
-case: stable_angina_01
+case: primock_day1_consultation07   # cough and cold for 5 days (acute viral bronchitis), 50-year-old man
 archetype: downplayer
 
 secrets:
-  - F_smoking          # denies it, admits when asked again
-  - F_alcohol          # "just socially" until asked how much
-  - F_radiation        # only if asked about the jaw / neck / back
-  - F_family           # "my dad had heart trouble" until asked what happened
-  - F_statin_stopped   # only if asked whether they still take the cholesterol tablets
+  - F_smoking          # denies it, admits when asked again (and smoking matters for a cough)
+  - F_alcohol          # "just socially" until asked how much: about 9 pints a week
+  - F_associated       # "runny nose, mostly" until asked: also sore throat and hoarseness
+  - F_pmh_2            # "nothing else, I think" until asked: type 2 diabetes
+  - F_pmh_3            # "nothing else, I think" until asked: high blood pressure
 
 facts:
   F_smoking:
