@@ -97,9 +97,22 @@ ELEVENLABS_STYLE_BY_RESPONSE = {
 }
 
 app = FastAPI(title="Virtual Interview Patient")
+class FrontendFiles(StaticFiles):
+    """Frontend assets that browsers must revalidate on every load (cheap 304 via ETag).
+
+    Without this a browser keeps an old app.js or audio worklet after an update, and an old
+    worklet paired with new page code breaks push-to-talk.
+    """
+
+    async def get_response(self, path: str, scope):  # type: ignore[override]
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 app.mount(
     "/static",
-    StaticFiles(directory=FRONTEND_DIR),
+    FrontendFiles(directory=FRONTEND_DIR),
     name="static",
 )
 
@@ -673,7 +686,7 @@ async def build_turn_result(
 
 @app.get("/")
 async def index() -> FileResponse:
-    return FileResponse(FRONTEND_DIR / "index.html")
+    return FileResponse(FRONTEND_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/health")
