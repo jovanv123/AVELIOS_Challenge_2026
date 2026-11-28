@@ -42,6 +42,8 @@ NEEDS = {
     "irritable": "Patience and respect; acknowledge the frustration (e.g. the wait); stay calm, never defensive.",
 }
 
+MAX_POINTS = 2  # strengths / improvements shown: the result screen stays one glance
+
 _DIM = {
     "type": "object",
     "additionalProperties": False,
@@ -120,8 +122,8 @@ def validate(raw: dict[str, Any], transcript: list[dict[str, Any]]) -> dict[str,
     return {
         "overall": overall,
         "dimensions": dimensions,
-        "strengths": [str(s).strip() for s in raw.get("strengths", []) if str(s).strip()][:3],
-        "improvements": [str(s).strip() for s in raw.get("improvements", []) if str(s).strip()][:3],
+        "strengths": [str(s).strip() for s in raw.get("strengths", []) if str(s).strip()][:MAX_POINTS],
+        "improvements": [str(s).strip() for s in raw.get("improvements", []) if str(s).strip()][:MAX_POINTS],
         "patient_perspective": str(raw.get("patient_perspective", "")).strip(),
         "turns": len(transcript),
     }

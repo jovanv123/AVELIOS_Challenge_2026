@@ -1,7 +1,6 @@
 const startVoiceButton = document.querySelector("#start-voice");
 const startTextButton = document.querySelector("#start-text");
 const endSessionButton = document.querySelector("#end-session");
-const downloadButton = document.querySelector("#download-transcript");
 const textForm = document.querySelector("#text-form");
 const textInput = document.querySelector("#text-input");
 const sendTextButton = document.querySelector("#send-text");
@@ -29,28 +28,35 @@ let sessionId;
 let turnNumber = 0;
 let activeTurn;
 let speechChunks = [];
-let audioRingBuffer = [];
 let isVoiceSession = false;
 let isPatientSpeaking = false;
 let isTurnInProgress = false;
 let transcriptEvents = [];
 let firstAudioLatencies = [];
 let patientAudioUrl;
-const pendingTurns = new Set();
 let patient;            // what the student may see about the patient (from /api/game/start)
 let pointsSpent = 0;
 const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "impatient", angry: "irritated" };
 let micPaused = false;
 let cluesFound = 0;
-const AUDIO_BLOCK_SAMPLES = 2048;
-const VAD_SILENCE_MS = 650;
+// Push-to-talk: the student holds the Talk button (or Space) while speaking. Recording stops on
+// release, so no silence has to pass before the turn is sent.
+// Keep recording this long after release: people let go as the last word ends, not after it.
+const RELEASE_TAIL_MS = 120;
+// Shorter holds are treated as an accidental tap, not a question.
+const MIN_HOLD_MS = 250;
+const READY_STATUS = "Hold to talk · or hold Space";
+let isHolding = false;
+let releasePending = false;
+// Speech recognition needs no more than 16 kHz; uploading at the mic's 44.1/48 kHz only adds bytes.
+const UPLOAD_SAMPLE_RATE = 16000;
 
 function setStatus(message, state = "idle") {
   statusElement.textContent = message;
   statusElement.dataset.state = state;
   const phase = /listening/i.test(message) ? "listening"
     : /speaking/i.test(message) ? "speaking"
-    : /analyzing|preparing|transcribing/i.test(message) ? "thinking"
+    : /analyzing|preparing|transcribing|thinking/i.test(message) ? "thinking"
     : "idle";
   document.body.dataset.phase = phase;
   const label = document.querySelector("#phase-label");
@@ -58,7 +64,7 @@ function setStatus(message, state = "idle") {
     label.textContent = { listening: "Listening…", speaking: "Speaking", thinking: "Thinking…" }[phase]
       ?? (state === "error" ? message
         : document.body.dataset.mode === "type" || !isVoiceSession ? "Type your question"
-        : micPaused ? "Microphone paused" : "Speak when you're ready");
+        : micPaused ? "Microphone paused" : "Hold to talk");
   }
 }
 
@@ -72,11 +78,6 @@ function setSessionControls(connected) {
   endSessionButton.disabled = !connected;
   textInput.disabled = !connected || isTurnInProgress;
   sendTextButton.disabled = !connected || isTurnInProgress;
-}
-
-function updateDownloadButton() {
-  downloadButton.disabled =
-    transcriptEvents.length === 0 || activeTurn !== undefined || isTurnInProgress;
 }
 
 function addMessage(speaker, text) {
@@ -109,23 +110,7 @@ function recordTranscriptEvent(speaker, text, turn, startMs, endMs, latency = {}
     latency,
   };
   transcriptEvents.push(event);
-  updateDownloadButton();
   return event;
-}
-
-function renderSpeechAnalysis(event, message) {
-  const analysis = event.speech_analysis;
-  if (!analysis) {
-    return;
-  }
-  const label = document.createElement("span");
-  label.className = "message-analysis";
-  const language = analysis.language_observations;
-  const audio = analysis.audio_observations;
-  label.textContent =
-    `Question: ${language.question_style} · ` +
-    `Pace: ${audio.pace} · Warmth: ${audio.perceived_warmth}`;
-  message.item.append(label);
 }
 
 function updateLatencySummary() {
@@ -142,7 +127,6 @@ function updateLatencySummary() {
 function resetSessionView() {
   transcriptList.replaceChildren(emptyState);
   emptyState.textContent = "Start a session to begin.";
-  downloadButton.disabled = true;
   latencySummary.textContent = "";
   scoreSummary.textContent = "";
 }
@@ -151,16 +135,6 @@ function resetSessionView() {
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-}
-
-function actionIcon(label) {
-  const text = label.toLowerCase();
-  const icons = [[/pressure/, "🩺"], [/pulse/, "💓"], [/respirat|breathe|peak/, "🌬️"], [/temp/, "🌡️"], [/oxygen|lung/, "🫁"],
-    [/weight|bmi/, "⚖️"], [/heart/, "❤️"], [/abdomen|pubic|kidney/, "🤲"], [/ankle|feet|foot|leg/, "🦶"], [/eye/, "👁️"],
-    [/neuro|alert/, "🧠"], [/back|spine/, "🧍"], [/neck/, "🧣"], [/hand|nail/, "✋"], [/chest wall|percuss/, "👆"],
-    [/ecg/, "📈"], [/blood|hba1c|glucose/, "🩸"], [/urine|pregnan|dipstick/, "🧪"], [/culture/, "🧫"],
-    [/x-ray|ct |ultrasound|imaging|angiograph/, "🩻"], [/trial/, "💊"], [/score/, "🧮"]];
-  return (icons.find(([pattern]) => pattern.test(text)) || [null, "🔍"])[1];
 }
 
 async function postJson(path, body) {
@@ -184,10 +158,15 @@ async function startGame() {
   return game.session_id;
 }
 
+function sentenceCase(text) {
+  const value = String(text ?? "").trim();
+  return value ? value[0].toUpperCase() + value.slice(1).toLowerCase() : "";
+}
+
 function renderPatient() {
   patientCard.innerHTML = `
     <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
-    <span class="patient-sub">${patient.age} · ${escapeHtml(patient.complaint.toLowerCase())}</span>`;
+    <span class="patient-sub"><span class="patient-age">${patient.age} yrs</span><span class="patient-complaint">${escapeHtml(sentenceCase(patient.complaint))}</span></span>`;
   document.querySelector("#conversation-title").textContent = `Conversation with ${patient.name.split(" ")[0]}`;
   emptyState.textContent = "Nothing said yet.";
   costElement.textContent = "0 points used";
@@ -197,12 +176,21 @@ function renderPatient() {
   renderStack();
   applyDock();
   const groups = [...new Set(patient.actions.map((action) => action.group))];
-  actionsElement.innerHTML = groups.map((group) => `<div class="tgroup">${escapeHtml(group)}</div><div class="tiles">${
-    patient.actions.filter((action) => action.group === group).map((action) =>
-      `<button class="tile" data-id="${escapeHtml(action.id)}"><span class="ico">${actionIcon(action.label)}</span>${escapeHtml(action.label)}<span class="pts">−${action.cost}</span></button>`,
-    ).join("")
-  }</div>`).join("") || '<p class="summary-note">No examinations for this patient.</p>';
+  actionsElement.innerHTML = groups.length
+    ? `<p class="exam-intro">Each check costs points. Results stay here once you've done it.</p>${groups.map((group) => {
+      const items = patient.actions.filter((action) => action.group === group);
+      return `<section class="exam-group"><h3 class="tgroup">${escapeHtml(group)}<span>${items.length}</span></h3><div class="tiles">${
+        items.map((action) => `<button class="tile" data-id="${escapeHtml(action.id)}">
+          <span class="tile-row"><span class="tile-label">${escapeHtml(action.label)}</span><span class="pts">${action.cost === 0 ? "free" : `${action.cost} ${pointWord(action.cost)}`}</span></span>
+        </button>`).join("")
+      }</div></section>`;
+    }).join("")}`
+    : '<p class="summary-note">No examinations for this patient.</p>';
   actionsElement.querySelectorAll(".tile").forEach((tile) => tile.addEventListener("click", () => void examine(tile)));
+}
+
+function pointWord(count) {
+  return count === 1 ? "pt" : "pts";
 }
 
 function setFace(face) {
@@ -223,7 +211,10 @@ async function examine(tile) {
   try {
     const result = await postJson("/api/game/exam", { session_id: sessionId, action: tile.dataset.id });
     tile.classList.add("done");
-    tile.insertAdjacentHTML("beforeend", `<span class="res">${result.result.map(escapeHtml).join(" · ")}</span>`);
+    tile.setAttribute("aria-disabled", "true");
+    const pts = tile.querySelector(".pts");
+    if (pts) pts.textContent = "done";
+    tile.insertAdjacentHTML("beforeend", `<ul class="res">${result.result.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>`);
     pointsSpent = result.spent;
     costElement.textContent = `${pointsSpent} ${pointsSpent === 1 ? "point" : "points"} used`;
   } catch (error) {
@@ -314,8 +305,7 @@ function communicationFeedback(feedback, patientName) {
     <div class="dim">
       <div class="dim-head"><span>${escapeHtml(dim.label)}</span><span>${dim.score}/5</span></div>
       <div class="dim-bar" role="img" aria-label="${dim.score} out of 5"><i style="width:${dim.score * 20}%"></i></div>
-      <p>${escapeHtml(dim.comment)}</p>
-      ${dim.evidence.map((item) => `<span class="quote">“${escapeHtml(item.quote)}” · turn ${item.turn}</span>`).join("")}
+      ${dim.comment ? `<p>${escapeHtml(dim.comment)}</p>` : ""}
     </div>`).join("");
   const list = (items) => items.length ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : "<p>–</p>";
   return `
@@ -431,10 +421,9 @@ function setMode(mode) {
   other.classList.remove("is-main");
   controlsNav.append(main, other); // Examine stays first, then the main mode, then the other one
   textForm.hidden = mode !== "type";
-  micToggle.classList.toggle("paused", mode === "talk" && micPaused);
-  micToggle.setAttribute("aria-label", mode === "talk" ? (micPaused ? "Resume listening" : "Pause listening") : "Switch to talking");
+  micToggle.setAttribute("aria-label", mode === "talk" ? "Hold to talk" : "Switch to talking");
   typeToggle.setAttribute("aria-label", mode === "type" ? "Focus the text box" : "Switch to typing");
-  document.querySelector("#mic-label").textContent = mode === "talk" && micPaused ? "Paused" : "Talk";
+  updateMicLabel();
 }
 
 async function switchToTalk() {
@@ -452,12 +441,13 @@ async function switchToTalk() {
   }
   isVoiceSession = true;
   micPaused = false;
-  muteAudioCapture(isPatientSpeaking || isTurnInProgress);
+  muteAudioCapture(true);
   setMode("talk");
-  setStatus("Voice ready · speak when ready", "connected");
+  setStatus(READY_STATUS, "connected");
 }
 
 function switchToType() {
+  cancelHold();
   if (microphone) {
     micPaused = true; // stop listening while typing
     muteAudioCapture(true);
@@ -467,16 +457,87 @@ function switchToType() {
   textInput.focus();
 }
 
-micToggle.addEventListener("click", () => {
-  if (inputMode !== "talk") {
-    void switchToTalk();
+function updateMicLabel() {
+  micToggle.classList.toggle("holding", isHolding);
+  document.querySelector("#mic-label").textContent =
+    inputMode !== "talk" ? "Talk" : isHolding ? "Release to send" : "Hold to talk";
+}
+
+function canHold() {
+  return inputMode === "talk" && isVoiceSession && audioProcessor && !consultView.hidden && overlay.hidden
+    && !isPatientSpeaking && !isTurnInProgress && !activeTurn && !releasePending;
+}
+
+function pressToTalk() {
+  if (isHolding || !canHold()) {
     return;
   }
-  micPaused = !micPaused;
-  muteAudioCapture(isPatientSpeaking || isTurnInProgress);
-  setMode("talk");
-  setStatus(micPaused ? "Microphone paused" : "Voice ready · speak when ready", "connected");
+  isHolding = true;
+  updateMicLabel();
+  muteAudioCapture(false);
+  beginStudentTurn();
+}
+
+function releaseToTalk() {
+  if (!isHolding) {
+    return;
+  }
+  isHolding = false;
+  updateMicLabel();
+  if (!activeTurn) {
+    muteAudioCapture(true);
+    return;
+  }
+  if (nowMs() - activeTurn.startMs < MIN_HOLD_MS) {
+    cancelHold();
+    setStatus(READY_STATUS, "connected");
+    return;
+  }
+  releasePending = true;
+  // A short tail, then ask the recorder for its last partial block; the turn ends when it arrives.
+  setTimeout(() => audioProcessor?.port.postMessage({ type: "flush" }), RELEASE_TAIL_MS);
+}
+
+// Drop a hold without sending it (tap too short, switched to typing, session ended).
+function cancelHold() {
+  isHolding = false;
+  releasePending = false;
+  if (activeTurn) {
+    turnNumber -= 1;
+    activeTurn = undefined;
+  }
+  speechChunks = [];
+  muteAudioCapture(true);
+  updateMicLabel();
+}
+
+micToggle.addEventListener("click", () => {
+  if (inputMode !== "talk") void switchToTalk();
 });
+micToggle.addEventListener("pointerdown", (event) => {
+  if (inputMode !== "talk") return;
+  event.preventDefault();
+  micToggle.setPointerCapture(event.pointerId); // a release outside the button still ends the turn
+  pressToTalk();
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  micToggle.addEventListener(type, () => releaseToTalk());
+}
+micToggle.addEventListener("contextmenu", (event) => event.preventDefault()); // long press on mobile
+function isSpaceForTalk(event) {
+  return event.code === "Space" && !/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) && inputMode === "talk";
+}
+window.addEventListener("keydown", (event) => {
+  if (!isSpaceForTalk(event)) return;
+  event.preventDefault(); // no page scroll, no click on a focused button
+  if (!event.repeat) pressToTalk();
+});
+window.addEventListener("keyup", (event) => {
+  if (!isSpaceForTalk(event)) return;
+  event.preventDefault();
+  releaseToTalk();
+});
+window.addEventListener("blur", () => releaseToTalk()); // Space released in another window
 typeToggle.addEventListener("click", () => {
   if (inputMode !== "type") switchToType();
   else textInput.focus();
@@ -539,7 +600,7 @@ function drawVisualizer() {
   if (consultView.hidden) return;
   let analyser;
   if (isPatientSpeaking) analyser = outputAnalyser;
-  else if (inputMode === "talk" && !micPaused && !isTurnInProgress) analyser = inputAnalyser;
+  else if (inputMode === "talk" && isHolding) analyser = inputAnalyser;
   const { bands, level } = analyser ? audioBands(analyser) : { bands: barElements.map(() => 0), level: 0 };
   smoothedLevel = smoothedLevel * 0.7 + level * 0.3;
   orbElement.style.setProperty("--lvl", Math.min(1, smoothedLevel * 2.2).toFixed(3));
@@ -611,8 +672,36 @@ function revealClues(content, text, clues, durationSeconds) {
   }
 }
 
-function encodeWav(chunks, sampleRate) {
-  const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
+// Box-filter downsampling: each output sample averages its source window, which also
+// low-passes enough to keep aliasing out of speech.
+function downsample(chunks, fromRate, toRate) {
+  const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  const input = new Float32Array(total);
+  let position = 0;
+  for (const chunk of chunks) {
+    input.set(chunk, position);
+    position += chunk.length;
+  }
+  if (fromRate <= toRate) {
+    return { samples: input, sampleRate: fromRate };
+  }
+  const ratio = fromRate / toRate;
+  const output = new Float32Array(Math.floor(total / ratio));
+  for (let index = 0; index < output.length; index += 1) {
+    const start = Math.floor(index * ratio);
+    const end = Math.min(total, Math.floor((index + 1) * ratio));
+    let sum = 0;
+    for (let source = start; source < end; source += 1) {
+      sum += input[source];
+    }
+    output[index] = end > start ? sum / (end - start) : 0;
+  }
+  return { samples: output, sampleRate: toRate };
+}
+
+function encodeWav(chunks, captureRate) {
+  const { samples, sampleRate } = downsample(chunks, captureRate, UPLOAD_SAMPLE_RATE);
+  const sampleCount = samples.length;
   const dataBytes = sampleCount * 2;
   const buffer = new ArrayBuffer(44 + dataBytes);
   const view = new DataView(buffer);
@@ -637,12 +726,10 @@ function encodeWav(chunks, sampleRate) {
   view.setUint32(40, dataBytes, true);
 
   let offset = 44;
-  for (const chunk of chunks) {
-    for (const sample of chunk) {
-      const clamped = Math.max(-1, Math.min(1, sample));
-      view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
-      offset += 2;
-    }
+  for (const sample of samples) {
+    const clamped = Math.max(-1, Math.min(1, sample));
+    view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+    offset += 2;
   }
   return new Blob([buffer], { type: "audio/wav" });
 }
@@ -663,17 +750,11 @@ async function startAudioCapture(stream) {
   audioProcessor.port.addEventListener("message", ({ data }) => {
     if (data.type === "audio") {
       const chunk = new Float32Array(data.samples);
-      audioRingBuffer.push(chunk);
-      const maxChunks = Math.ceil((audioContext.sampleRate * 0.6) / AUDIO_BLOCK_SAMPLES);
-      if (audioRingBuffer.length > maxChunks) {
-        audioRingBuffer.splice(0, audioRingBuffer.length - maxChunks);
-      }
       if (activeTurn) {
         speechChunks.push(chunk);
       }
-    } else if (data.type === "speech_started") {
-      beginStudentTurn();
-    } else if (data.type === "speech_stopped") {
+    } else if (data.type === "flushed" && releasePending) {
+      releasePending = false;
       void finishStudentTurn();
     }
   });
@@ -683,9 +764,10 @@ async function startAudioCapture(stream) {
   silentGain.connect(audioContext.destination);
 }
 
+// The recorder only runs while the Talk button is held (or its release tail is being caught).
 function muteAudioCapture(muted) {
-  audioProcessor?.port.postMessage({ type: "set_muted", muted: muted || micPaused });
-  audioRingBuffer = [];
+  const recording = (isHolding || releasePending) && !muted;
+  audioProcessor?.port.postMessage({ type: "set_muted", muted: !recording || micPaused });
 }
 
 function beginStudentTurn() {
@@ -694,9 +776,8 @@ function beginStudentTurn() {
   }
   turnNumber += 1;
   activeTurn = { number: turnNumber, startMs: nowMs() };
-  speechChunks = [...audioRingBuffer];
+  speechChunks = [];
   setStatus("Listening…", "connected");
-  updateDownloadButton();
 }
 
 async function finishStudentTurn() {
@@ -705,12 +786,10 @@ async function finishStudentTurn() {
   }
   const turn = activeTurn;
   activeTurn = undefined;
-  const endMs = nowMs() - VAD_SILENCE_MS;
+  const endMs = nowMs();
   const audioBlob = encodeWav(speechChunks, audioContext.sampleRate);
   speechChunks = [];
-  audioRingBuffer = [];
   if (audioBlob.size <= 44) {
-    updateDownloadButton();
     return;
   }
 
@@ -720,25 +799,21 @@ async function finishStudentTurn() {
     turn.number,
     turn.startMs,
     endMs,
-    { vad_end_ms: VAD_SILENCE_MS },
+    { vad_end_ms: RELEASE_TAIL_MS },
   );
   const message = addMessage("student", event.text);
   muteAudioCapture(true);
   isTurnInProgress = true;
   setSessionControls(true);
   setStatus("Analyzing speech and preparing the patient reply…", "connected");
-  updateDownloadButton();
 
   const task = processVoiceTurn(event, message, audioBlob);
-  pendingTurns.add(task);
   try {
     await task;
   } finally {
-    pendingTurns.delete(task);
     isTurnInProgress = false;
     muteAudioCapture(false);
     setSessionControls(true);
-    updateDownloadButton();
   }
 }
 
@@ -757,6 +832,26 @@ function getConversationHistory(currentTurn) {
     }));
 }
 
+async function* readJsonLines(response) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffered = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    buffered += decoder.decode(value ?? new Uint8Array(), { stream: !done });
+    let newline;
+    while ((newline = buffered.indexOf("\n")) >= 0) {
+      const line = buffered.slice(0, newline).trim();
+      buffered = buffered.slice(newline + 1);
+      if (line) yield JSON.parse(line);
+    }
+    if (done) {
+      if (buffered.trim()) yield JSON.parse(buffered);
+      return;
+    }
+  }
+}
+
 async function processVoiceTurn(event, message, audioBlob) {
   const requestSessionId = sessionId;
   const form = new FormData();
@@ -773,15 +868,30 @@ async function processVoiceTurn(event, message, audioBlob) {
       const error = await response.json();
       throw new Error(error.detail ?? "Voice turn failed");
     }
-    const result = await response.json();
-    if (sessionId !== requestSessionId) {
-      return;
+    // NDJSON: the transcript arrives first, then the patient's full reply.
+    let result;
+    for await (const line of readJsonLines(response)) {
+      if (sessionId !== requestSessionId) {
+        return;
+      }
+      if (line.type === "transcript") {
+        event.text = line.text;
+        event.latency = { ...event.latency, ...line.latency_ms };
+        message.content.textContent = event.text;
+        setStatus("Patient is thinking…", "connected");
+      } else if (line.type === "error") {
+        throw new Error(line.detail ?? "Voice turn failed");
+      } else if (line.type === "result") {
+        result = line.result;
+      }
+    }
+    if (!result) {
+      throw new Error("The voice turn ended without a reply");
     }
     event.text = result.student.text;
     event.speech_analysis = result.student.speech_analysis;
     event.latency = { ...event.latency, ...result.latency_ms };
     message.content.textContent = event.text;
-    renderSpeechAnalysis(event, message);
     await addPatientResponse(result);
   } catch (error) {
     event.turn_error = error instanceof Error ? error.message : String(error);
@@ -799,7 +909,6 @@ async function processTextTurn(text, startMs) {
   isTurnInProgress = true;
   setSessionControls(true);
   setStatus("Preparing the patient reply…", "connected");
-  updateDownloadButton();
 
   const task = (async () => {
     const response = await fetch("/api/text-turn", {
@@ -824,17 +933,14 @@ async function processTextTurn(text, startMs) {
       await addPatientResponse(result);
     }
   })();
-  pendingTurns.add(task);
   try {
     await task;
   } catch (error) {
     event.turn_error = error instanceof Error ? error.message : String(error);
     setStatus(`Could not complete the text turn: ${event.turn_error}`, "error");
   } finally {
-    pendingTurns.delete(task);
     isTurnInProgress = false;
     setSessionControls(true);
-    updateDownloadButton();
   }
 }
 
@@ -917,7 +1023,7 @@ async function playPatientAudio(patient, onStart) {
       setStatus("Patient reply ready · press play to hear it", "error");
     } else {
       audioElement.controls = false;
-      setStatus("Ready for your next question", "connected");
+      setStatus(inputMode === "talk" && isVoiceSession ? READY_STATUS : "Ready for your next question", "connected");
     }
   }
   return playbackStartedMs;
@@ -933,7 +1039,6 @@ async function startSession(withMicrophone) {
   isTurnInProgress = false;
   transcriptEvents = [];
   firstAudioLatencies = [];
-  audioRingBuffer = [];
   turnNumber = 0;
 
   ensureVisualizer();
@@ -956,7 +1061,7 @@ async function startSession(withMicrophone) {
     setSessionControls(true);
     micPaused = false;
     setMode(withMicrophone ? "talk" : "type");
-    setStatus(withMicrophone ? "Voice ready · speak when ready" : "Text ready", "connected");
+    setStatus(withMicrophone ? READY_STATUS : "Text ready", "connected");
     if (!withMicrophone) textInput.focus();
   } catch (error) {
     cleanupSession();
@@ -975,9 +1080,10 @@ function cleanupSession() {
   audioProcessor = undefined;
   microphone?.getTracks().forEach((track) => track.stop());
   microphone = undefined;
+  isHolding = false;
+  releasePending = false;
   activeTurn = undefined;
   speechChunks = [];
-  audioRingBuffer = [];
   isPatientSpeaking = false;
   isTurnInProgress = false;
   audioElement.pause();
@@ -987,24 +1093,6 @@ function cleanupSession() {
     patientAudioUrl = undefined;
   }
   setSessionControls(false);
-  updateDownloadButton();
-}
-
-function downloadDialogue() {
-  const dialogue = {
-    schema_version: "vip.dialogue.v1",
-    session_id: sessionId,
-    events: transcriptEvents,
-  };
-  const file = new Blob([JSON.stringify(dialogue, null, 2)], {
-    type: "application/json",
-  });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `vip-dialogue-${new Date().toISOString().replaceAll(":", "-")}.json`;
-  link.click();
-  URL.revokeObjectURL(url);
 }
 
 startVoiceButton.addEventListener("click", () => void startSession(true));
@@ -1022,13 +1110,3 @@ textForm.addEventListener("submit", (event) => {
   void processTextTurn(text, startMs);
 });
 
-downloadButton.addEventListener("click", async () => {
-  if (pendingTurns.size > 0) {
-    downloadButton.disabled = true;
-    downloadButton.textContent = "Finishing turn…";
-    await Promise.all([...pendingTurns]);
-    downloadButton.textContent = "Download dialogue JSON";
-  }
-  downloadDialogue();
-  updateDownloadButton();
-});

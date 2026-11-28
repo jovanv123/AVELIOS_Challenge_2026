@@ -88,8 +88,8 @@ exposing the API-key-backed voice-turn and text-turn endpoints publicly.
    ```
 
 4. Open <http://localhost:8000>, choose a voice or text session, and speak or
-   type a question. Voice turns are captured in memory and sent to the backend
-   after a brief silence. Use **Download dialogue JSON** to save the transcript,
+   type a question. Voice turns are push-to-talk: hold the Talk button (or
+   Space) while speaking; the turn is captured in memory and sent on release. Use **Download dialogue JSON** to save the transcript,
    speech analysis, patient response, and voice-delivery metadata. Contracts
    and prompts are in `vip/backend/grading/`.
 
