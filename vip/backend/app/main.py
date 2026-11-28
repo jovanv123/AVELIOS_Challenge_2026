@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
 import json
@@ -7,6 +8,8 @@ import logging
 import os
 import time
 import wave
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
@@ -247,6 +250,39 @@ def validate_patient_response(response: dict) -> dict:
             detail="OpenAI returned an invalid patient response",
         )
     return response
+
+
+_openai_client: tuple[type, str, AsyncOpenAI] | None = None
+# Background voice-analysis tasks, kept referenced until they finish.
+_background: set[asyncio.Task] = set()
+# How long a finished reply waits for the voice analysis before going out without it.
+ANALYSIS_GRACE_SECONDS = 0.25
+
+
+@asynccontextmanager
+async def shared_openai(api_key: str) -> AsyncIterator[AsyncOpenAI]:
+    """One long-lived client, so turns reuse its open HTTPS connections instead of a new handshake."""
+    global _openai_client
+    if _openai_client is None or _openai_client[0] is not AsyncOpenAI or _openai_client[1] != api_key:
+        _openai_client = (AsyncOpenAI, api_key, AsyncOpenAI(api_key=api_key))
+    yield _openai_client[2]
+
+
+async def transcribe_student_audio(client: AsyncOpenAI, audio_bytes: bytes) -> str:
+    """Plain speech-to-text: much faster than the full voice analysis, so the patient can start sooner."""
+    try:
+        transcription = await client.audio.transcriptions.create(
+            model=os.getenv("OPENAI_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe"),
+            file=("turn.wav", audio_bytes, "audio/wav"),
+            language="en",
+        )
+    except APIError as error:
+        logger.exception("OpenAI transcription failed")
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenAI transcription failed (HTTP {error.status_code or 502})",
+        ) from error
+    return (transcription.text or "").strip()
 
 
 async def analyze_student_audio(
@@ -677,12 +713,26 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
     api_key = os.getenv("OPENAI_API_KEY")
     if session.transcript and api_key:
         try:
-            async with AsyncOpenAI(api_key=api_key) as client:
+            async with shared_openai(api_key) as client:
                 result["communication"] = await feedback.communication_feedback(client, session)
         except (APIError, ValueError, json.JSONDecodeError):
             logger.exception("Communication feedback failed")
             result["communication_error"] = "Feedback on your communication couldn't be generated this time."
     return JSONResponse(content=result)
+
+
+def apply_speech_analysis(task: asyncio.Task, session_id: str, turn: int) -> dict | None:
+    """Let a finished voice analysis move the patient's mood and fill in the turn log."""
+    if task.cancelled() or task.exception() is not None:
+        if not task.cancelled():
+            logger.warning("Voice analysis for turn %s failed: %s", turn, task.exception())
+        return None
+    analysis = task.result()
+    session = game.get(session_id)
+    if session is not None:
+        session.state.update_from_speech(analysis)
+        game.record_speech(session, turn, analysis)
+    return analysis
 
 
 @app.post("/api/voice-turn")
@@ -708,27 +758,32 @@ async def voice_turn(
         )
 
     try:
-        async with AsyncOpenAI(api_key=api_key) as client:
+        async with shared_openai(api_key) as client:
+            # The transcript is all the patient needs to answer, so it goes first; the voice
+            # analysis (tone, pace, warmth) runs alongside and shapes the patient's mood from the
+            # next turn on, instead of holding up this one.
             turn_started = time.perf_counter()
-            analysis_started = time.perf_counter()
-            analysis = await analyze_student_audio(
-                client,
-                audio_bytes,
-                session_id,
-                turn,
-                t_start_ms,
-                t_end_ms,
-            )
-            speech_analysis_ms = round((time.perf_counter() - analysis_started) * 1000)
-            result = await build_turn_result(
-                client,
-                session_id,
-                turn,
-                analysis["text"],
-                analysis,
-                history,
-            )
-            result["latency_ms"]["speech_analysis"] = speech_analysis_ms
+            analysis_task = asyncio.create_task(analyze_student_audio(
+                client, audio_bytes, session_id, turn, t_start_ms, t_end_ms,
+            ))
+            try:
+                text = await transcribe_student_audio(client, audio_bytes)
+            except HTTPException:
+                text = ""
+            if not text:  # transcription failed or heard nothing: fall back to the analysis' transcript
+                text = (await analysis_task)["text"]
+            transcription_ms = round((time.perf_counter() - turn_started) * 1000)
+            result = await build_turn_result(client, session_id, turn, text, None, history)
+            done, _ = await asyncio.wait({analysis_task}, timeout=ANALYSIS_GRACE_SECONDS)
+            if done:
+                analysis = apply_speech_analysis(analysis_task, session_id, turn)
+                result["student"]["speech_analysis"] = analysis
+                result["latency_ms"]["speech_analysis"] = round((time.perf_counter() - turn_started) * 1000)
+            else:
+                _background.add(analysis_task)
+                analysis_task.add_done_callback(_background.discard)
+                analysis_task.add_done_callback(lambda task: apply_speech_analysis(task, session_id, turn))
+            result["latency_ms"]["transcription"] = transcription_ms
             result["latency_ms"]["server_total"] = round(
                 (time.perf_counter() - turn_started) * 1000
             )
@@ -751,7 +806,7 @@ async def text_turn(request: Request, payload: TextTurnRequest) -> JSONResponse:
             detail="Set OPENAI_API_KEY in the server environment",
         )
     try:
-        async with AsyncOpenAI(api_key=api_key) as client:
+        async with shared_openai(api_key) as client:
             result = await build_turn_result(
                 client,
                 payload.session_id,

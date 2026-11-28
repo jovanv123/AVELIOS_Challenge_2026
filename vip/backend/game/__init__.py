@@ -109,7 +109,8 @@ def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
 def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep the facts this reply revealed; return only the new ones, for the highlight."""
     with _lock:
-        new = clues.collect(session.clues, session.case["patient_view"], text, tagged)
+        new = clues.collect(session.clues, session.case["patient_view"], text, tagged,
+                            session.case.get("examiner_view"))
     for fact_id, clue in session.clues.items():
         # said already: no need to volunteer it again; the exact words (only when really in the reply)
         # are repeated back each turn so the answer stays the same after old history is trimmed
@@ -117,21 +118,36 @@ def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]]) 
     return new
 
 
+def _speech_summary(speech: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not speech:
+        return None
+    audio = speech.get("audio_observations") or {}
+    language = speech.get("language_observations") or {}
+    return {
+        "question_style": language.get("question_style"),
+        "jargon": language.get("jargon"),
+        "rapport_language": language.get("rapport_language"),
+        "warmth": audio.get("perceived_warmth"),
+        "pace": audio.get("pace"),
+    }
+
+
+def record_speech(session: GameSession, turn: int, speech: dict[str, Any]) -> None:
+    """Fill in how a turn sounded once its voice analysis arrives (it runs alongside the reply)."""
+    with _lock:
+        for entry in reversed(session.transcript):
+            if entry["turn"] == turn:
+                entry["speech"] = _speech_summary(speech)
+                return
+
+
 def record_turn(session: GameSession, turn: int, student_text: str, speech: dict[str, Any] | None,
                 patient_text: str, emotion: str) -> None:
     """Keep what was said each turn (the student's own words, never the hidden patient state)."""
-    audio = (speech or {}).get("audio_observations") or {}
-    language = (speech or {}).get("language_observations") or {}
     entry = {
         "turn": turn,
         "student": student_text,
-        "speech": {
-            "question_style": language.get("question_style"),
-            "jargon": language.get("jargon"),
-            "rapport_language": language.get("rapport_language"),
-            "warmth": audio.get("perceived_warmth"),
-            "pace": audio.get("pace"),
-        } if speech else None,
+        "speech": _speech_summary(speech),
         "patient": patient_text,
         "patient_emotion": emotion,
         "patient_mood": session.state.mood_text(),
@@ -162,7 +178,7 @@ def finish(session: GameSession, diagnosis: str) -> dict[str, Any]:
     Score out of 100: weighted clue coverage (60) + correct diagnosis (40) - points spent on exams.
     """
     correct = diagnosis_correct(session.case, diagnosis)
-    found = clues.summary(session.clues, session.case["patient_view"])
+    found = clues.summary(session.clues, session.case["patient_view"], session.case.get("examiner_view"))
     history = round(HISTORY_POINTS * found["coverage"])
     score = max(0, history + (DIAGNOSIS_POINTS if correct else 0) - session.spent)
     session.finished = {

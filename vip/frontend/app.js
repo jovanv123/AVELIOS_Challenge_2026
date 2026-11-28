@@ -43,7 +43,10 @@ const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "im
 let micPaused = false;
 let cluesFound = 0;
 const AUDIO_BLOCK_SAMPLES = 2048;
-const VAD_SILENCE_MS = 650;
+// Trailing silence that ends a student turn. Shorter replies faster but cuts off longer pauses.
+const VAD_SILENCE_MS = 450;
+// Speech recognition needs no more than 16 kHz; uploading at the mic's 44.1/48 kHz only adds bytes.
+const UPLOAD_SAMPLE_RATE = 16000;
 
 function setStatus(message, state = "idle") {
   statusElement.textContent = message;
@@ -153,16 +156,6 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
-function actionIcon(label) {
-  const text = label.toLowerCase();
-  const icons = [[/pressure/, "🩺"], [/pulse/, "💓"], [/respirat|breathe|peak/, "🌬️"], [/temp/, "🌡️"], [/oxygen|lung/, "🫁"],
-    [/weight|bmi/, "⚖️"], [/heart/, "❤️"], [/abdomen|pubic|kidney/, "🤲"], [/ankle|feet|foot|leg/, "🦶"], [/eye/, "👁️"],
-    [/neuro|alert/, "🧠"], [/back|spine/, "🧍"], [/neck/, "🧣"], [/hand|nail/, "✋"], [/chest wall|percuss/, "👆"],
-    [/ecg/, "📈"], [/blood|hba1c|glucose/, "🩸"], [/urine|pregnan|dipstick/, "🧪"], [/culture/, "🧫"],
-    [/x-ray|ct |ultrasound|imaging|angiograph/, "🩻"], [/trial/, "💊"], [/score/, "🧮"]];
-  return (icons.find(([pattern]) => pattern.test(text)) || [null, "🔍"])[1];
-}
-
 async function postJson(path, body) {
   const response = await fetch(path, {
     method: "POST",
@@ -197,12 +190,21 @@ function renderPatient() {
   renderStack();
   applyDock();
   const groups = [...new Set(patient.actions.map((action) => action.group))];
-  actionsElement.innerHTML = groups.map((group) => `<div class="tgroup">${escapeHtml(group)}</div><div class="tiles">${
-    patient.actions.filter((action) => action.group === group).map((action) =>
-      `<button class="tile" data-id="${escapeHtml(action.id)}"><span class="ico">${actionIcon(action.label)}</span>${escapeHtml(action.label)}<span class="pts">−${action.cost}</span></button>`,
-    ).join("")
-  }</div>`).join("") || '<p class="summary-note">No examinations for this patient.</p>';
+  actionsElement.innerHTML = groups.length
+    ? `<p class="exam-intro">Each check costs points. Results stay here once you've done it.</p>${groups.map((group) => {
+      const items = patient.actions.filter((action) => action.group === group);
+      return `<section class="exam-group"><h3 class="tgroup">${escapeHtml(group)}<span>${items.length}</span></h3><div class="tiles">${
+        items.map((action) => `<button class="tile" data-id="${escapeHtml(action.id)}">
+          <span class="tile-row"><span class="tile-label">${escapeHtml(action.label)}</span><span class="pts">${action.cost === 0 ? "free" : `${action.cost} ${pointWord(action.cost)}`}</span></span>
+        </button>`).join("")
+      }</div></section>`;
+    }).join("")}`
+    : '<p class="summary-note">No examinations for this patient.</p>';
   actionsElement.querySelectorAll(".tile").forEach((tile) => tile.addEventListener("click", () => void examine(tile)));
+}
+
+function pointWord(count) {
+  return count === 1 ? "pt" : "pts";
 }
 
 function setFace(face) {
@@ -223,7 +225,10 @@ async function examine(tile) {
   try {
     const result = await postJson("/api/game/exam", { session_id: sessionId, action: tile.dataset.id });
     tile.classList.add("done");
-    tile.insertAdjacentHTML("beforeend", `<span class="res">${result.result.map(escapeHtml).join(" · ")}</span>`);
+    tile.setAttribute("aria-disabled", "true");
+    const pts = tile.querySelector(".pts");
+    if (pts) pts.textContent = "done";
+    tile.insertAdjacentHTML("beforeend", `<ul class="res">${result.result.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>`);
     pointsSpent = result.spent;
     costElement.textContent = `${pointsSpent} ${pointsSpent === 1 ? "point" : "points"} used`;
   } catch (error) {
@@ -611,8 +616,36 @@ function revealClues(content, text, clues, durationSeconds) {
   }
 }
 
-function encodeWav(chunks, sampleRate) {
-  const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
+// Box-filter downsampling: each output sample averages its source window, which also
+// low-passes enough to keep aliasing out of speech.
+function downsample(chunks, fromRate, toRate) {
+  const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  const input = new Float32Array(total);
+  let position = 0;
+  for (const chunk of chunks) {
+    input.set(chunk, position);
+    position += chunk.length;
+  }
+  if (fromRate <= toRate) {
+    return { samples: input, sampleRate: fromRate };
+  }
+  const ratio = fromRate / toRate;
+  const output = new Float32Array(Math.floor(total / ratio));
+  for (let index = 0; index < output.length; index += 1) {
+    const start = Math.floor(index * ratio);
+    const end = Math.min(total, Math.floor((index + 1) * ratio));
+    let sum = 0;
+    for (let source = start; source < end; source += 1) {
+      sum += input[source];
+    }
+    output[index] = end > start ? sum / (end - start) : 0;
+  }
+  return { samples: output, sampleRate: toRate };
+}
+
+function encodeWav(chunks, captureRate) {
+  const { samples, sampleRate } = downsample(chunks, captureRate, UPLOAD_SAMPLE_RATE);
+  const sampleCount = samples.length;
   const dataBytes = sampleCount * 2;
   const buffer = new ArrayBuffer(44 + dataBytes);
   const view = new DataView(buffer);
@@ -637,12 +670,10 @@ function encodeWav(chunks, sampleRate) {
   view.setUint32(40, dataBytes, true);
 
   let offset = 44;
-  for (const chunk of chunks) {
-    for (const sample of chunk) {
-      const clamped = Math.max(-1, Math.min(1, sample));
-      view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
-      offset += 2;
-    }
+  for (const sample of samples) {
+    const clamped = Math.max(-1, Math.min(1, sample));
+    view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+    offset += 2;
   }
   return new Blob([buffer], { type: "audio/wav" });
 }
@@ -656,6 +687,7 @@ async function startAudioCapture(stream) {
     numberOfInputs: 1,
     numberOfOutputs: 1,
     outputChannelCount: [1],
+    processorOptions: { silenceMs: VAD_SILENCE_MS },
   });
   const silentGain = audioContext.createGain();
   silentGain.gain.value = 0;
