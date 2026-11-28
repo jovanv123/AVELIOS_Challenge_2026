@@ -112,7 +112,12 @@ body[data-phase="thinking"] .core { animation: think 1.2s ease-in-out infinite; 
 @keyframes think { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 @keyframes speak { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .orb, .core, .orb::before, .orb::after { animation: none !important; } }
-.phase-label { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.phase-label { font-size: 13px; color: var(--muted); margin: 0 0 18px; min-height: 1.45em; }  /* keeps its line when empty */
+/* During a consultation the orb sits in the middle of the free space between the name and the messages. */
+.consult:not([hidden]) { flex: 1; }
+.consult > .patient, .consult > .phase-label { margin-bottom: auto; }
+/* Before anyone has spoken the message area only holds the hint, so it doesn't reserve its full height. */
+.stack:has(.stack-hint) { min-height: 0; }
 
 /* ---------- latest exchange ---------- */
 
@@ -260,10 +265,7 @@ body.docked .scrim { display: none !important; }
 .core { transform: scale(calc(1 + var(--lvl) * 0.12)); transition: transform 0.08s linear; }
 .bars { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 6%; }
 .bars i { display: block; width: 6%; height: 46%; border-radius: 99px; background: #ffffff; transform: scaleY(0.15); transition: transform 0.07s linear; }
-.mode-glyph { display: none; }
-body[data-mode="talk"] .glyph-talk, body[data-mode="type"] .glyph-type { display: block; }
 body[data-audio="on"] .bars { display: flex; }
-body[data-audio="on"] .mode-glyph { display: none; }
 
 /* ---------- message stack (LIFO): newest big at the bottom, older pushed up and fading ---------- */
 .stack { list-style: none; margin: 0 0 18px; padding: 0; width: 100%; min-height: clamp(150px, 22vh, 260px);

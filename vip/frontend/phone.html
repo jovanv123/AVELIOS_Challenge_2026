@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Android Preview</title>
+    <!-- Dev preview only (android.sh): the real app at "/" inside an Android-phone-sized frame. -->
+    <style>
+      :root { --bg: #1b1f1e; --ink: #e8efec; --muted: #9aa8a3; --line: #343b39; --accent: #5fd6b3; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body { background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; }
+      header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px 16px; }
+      header b { margin-right: 8px; font-weight: 600; }
+      button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+      button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      .stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding: 0 16px 16px; }
+      .phone { position: relative; flex: none; border: 12px solid #000; border-radius: 34px; background: #000; box-shadow: 0 0 0 2px #3a3f3e, 0 20px 60px rgba(0, 0, 0, 0.5); transform-origin: center; }
+      .phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #111; z-index: 2; }
+      .status { height: 24px; background: #f3f7f4; color: #15302a; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 22px 22px 0 0; }
+      .navbar { height: 20px; background: #f3f7f4; display: flex; align-items: center; justify-content: center; border-radius: 0 0 22px 22px; }
+      .navbar i { width: 96px; height: 4px; border-radius: 2px; background: #15302a; opacity: 0.5; }
+      iframe { display: block; border: 0; background: #f3f7f4; }
+      p.note { color: var(--muted); font-size: 12px; margin: 0 0 12px; text-align: center; padding: 0 16px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>Android preview</b>
+      <button data-w="412" data-h="915" aria-pressed="true">Pixel 8 · 412×915</button>
+      <button data-w="384" data-h="832">Galaxy S24 · 384×832</button>
+      <button data-w="360" data-h="780">Small phone · 360×780</button>
+      <button id="rotate">Rotate</button>
+      <button id="reload">Reload</button>
+    </header>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="status"><span id="clock">9:41</span><span>▾ ▴ ▮</span></div>
+        <iframe id="screen" src="/" title="VIP on a phone" allow="microphone; autoplay"></iframe>
+        <div class="navbar"><i></i></div>
+      </div>
+    </div>
+    <p class="note">Same app and server as on a phone, at phone width. Touch is simulated by the mouse; for a real device run <code>./android.sh</code> with a phone on USB (adb) or <code>--wifi</code>.</p>
+    <script>
+      const phone = document.querySelector("#phone");
+      const screen = document.querySelector("#screen");
+      let size = { w: 412, h: 915 };
+      let landscape = false;
+      function layout() {
+        const w = landscape ? size.h : size.w;
+        const h = landscape ? size.w : size.h;
+        screen.style.width = `${w}px`;
+        screen.style.height = `${h - 44}px`; // status bar + gesture bar take the rest
+        const stage = document.querySelector(".stage");
+        const scale = Math.min(1, (stage.clientHeight - 8) / (h + 24), (stage.clientWidth - 8) / (w + 24));
+        phone.style.transform = `scale(${scale})`;
+      }
+      document.querySelectorAll("button[data-w]").forEach((button) => button.addEventListener("click", () => {
+        document.querySelectorAll("button[data-w]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        size = { w: Number(button.dataset.w), h: Number(button.dataset.h) };
+        layout();
+      }));
+      document.querySelector("#rotate").addEventListener("click", () => { landscape = !landscape; layout(); });
+      document.querySelector("#reload").addEventListener("click", () => { screen.src = "/"; });
+      window.addEventListener("resize", layout);
+      const clock = () => { document.querySelector("#clock").textContent = new Date().toTimeString().slice(0, 5); };
+      clock(); setInterval(clock, 30000);
+      layout();
+    </script>
+  </body>
+</html>

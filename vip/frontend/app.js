@@ -66,9 +66,7 @@ function setStatus(message, state = "idle") {
   const label = document.querySelector("#phase-label");
   if (label) {
     label.textContent = { listening: "Listening…", speaking: "Speaking", thinking: "Thinking…" }[phase]
-      ?? (state === "error" ? message
-        : document.body.dataset.mode === "type" || !isVoiceSession ? "Type your question"
-        : micPaused ? "Microphone paused" : "Hold to talk");
+      ?? (state === "error" ? message : micPaused ? "Microphone paused" : "");  // idle: the button below says it
   }
 }
 
