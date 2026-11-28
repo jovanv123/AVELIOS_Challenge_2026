@@ -1,0 +1,789 @@
+{
+ "consultation_id": "day4_consultation01",
+ "presenting_complaint": "I'm having chest discomfort",
+ "doctor_note": "PC: acute onset left sided chest discomfort / pressure, feels like someone sitting on his chest 7/10, radiating to the left shoulder and arm.\n1-2 hours in duration, acute onset, 1st presentation started while gardening.\nNo radiation to the head. \n℅ nausea no vomiting since presentation\nSOBAR\n\nHPC. longer term hx of reduced ADLs due to SOBOE, walking up hills / stairs with no chest discomfort. \n\nPMHx - high cholesterol and high blood pressure. \n\n\nDHx - allergies aspirin.\n\nSHx - lives with wife at home, able to walk up stairs until previously\n\nDDx - MI, PE, GORD\n\nPlan - called ambulance ?? MI for further investigation and assessment.\n",
+ "audio": {
+  "doctor": "audio/day4_consultation01_doctor.wav",
+  "patient": "audio/day4_consultation01_patient.wav"
+ },
+ "duration_s": 512.77,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Hello.",
+   "t_start": 0.0,
+   "t_end": 5.69,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello. Can you hear me?",
+   "t_start": 5.88,
+   "t_end": 7.04,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, I can. Can you hear me?",
+   "t_start": 7.3,
+   "t_end": 8.91,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 9.16,
+   "t_end": 11.61,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, my name is Doctor Gohill. I'm one of, Hi, I'm one of the physicians that works at Babylon.",
+   "t_start": 15.22,
+   "t_end": 21.54,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 18.04,
+   "t_end": 18.6,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you in a quiet and private space to talk?",
+   "t_start": 22.22,
+   "t_end": 24.95,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "I am, yes.",
+   "t_start": 25.43,
+   "t_end": 26.44,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Good, and can I confirm your name and date of birth please?",
+   "t_start": 26.69,
+   "t_end": 29.87,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's Joe Bloggs. It's the seventh, of June, nineteen seventy four.",
+   "t_start": 30.16,
+   "t_end": 37.57,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Seventy four, and how old does that make you?",
+   "t_start": 38.03,
+   "t_end": 40.58,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry, fifty four . I'm, suppose I'd be fifty three, well, yeah.",
+   "t_start": 40.75,
+   "t_end": 45.13,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Perfect. Great, and it says here, um, it says you're having chest discomfort. Is that correct?",
+   "t_start": 42.05,
+   "t_end": 50.99,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "That, that is correct, yes. I'm experiencing discomfort in my chest.",
+   "t_start": 50.26,
+   "t_end": 55.29,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, can you tell me a little bit more about your chest discomfort? When it started, and how you're feeling at the moment?",
+   "t_start": 52.22,
+   "t_end": 60.4,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure, um, it's been ongoing for, a couple of hours now. Um, I'd say that it's come on, quite suddenly. I was, digging in the garden. And it, if I had to describe where it is, it's somewhere in the middle of my chest. And it's more, it feels like it's pressure, <INAUDIBLE_SPEECH/> discomfort, than more, than a pain. Um, if I, had to . If I, if I had to describe what <INAUDIBLE_SPEECH/> discomfort feeling, it's, it's like someone's sitting on my chest. <INAUDIBLE_SPEECH/>.",
+   "t_start": 61.48,
+   "t_end": 94.55,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 93.67,
+   "t_end": 94.65,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "And. Yeah.",
+   "t_start": 96.0,
+   "t_end": 99.68,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. So, you've talked about your chest. Are you still in, discomfort at the moment?",
+   "t_start": 99.55,
+   "t_end": 104.39,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes I do smoke, yeah.",
+   "t_start": 104.52,
+   "t_end": 106.11,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and when it started, how would you rate it out, out of ten?",
+   "t_start": 106.06,
+   "t_end": 109.76,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Say about, say, seven out of ten.",
+   "t_start": 111.76,
+   "t_end": 116.33,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, .",
+   "t_start": 116.11,
+   "t_end": 117.25,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Ten being, very sort of, unbearable and severe pain. Seven is. Quite manageable, well, it's quite <INAUDIBLE_SPEECH/>.",
+   "t_start": 116.74,
+   "t_end": 124.03,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and how about now?",
+   "t_start": 124.4,
+   "t_end": 125.95,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's still the same.",
+   "t_start": 126.5,
+   "t_end": 127.94,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and tell me before this happened, what were you doing?",
+   "t_start": 129.16,
+   "t_end": 133.69,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Um, I was, <INAUDIBLE_SPEECH/> relaxing. My wife, and, we're watching Jeremy Kyle.",
+   "t_start": 133.2,
+   "t_end": 143.46,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 143.53,
+   "t_end": 144.5,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "still go out into the garden.",
+   "t_start": 144.09,
+   "t_end": 145.96,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and how often do you do gardening?",
+   "t_start": 146.23,
+   "t_end": 148.66,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, every other week. So, fortnightly.",
+   "t_start": 149.24,
+   "t_end": 152.35,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and are you normally fit and well? So, are you normally OK to garden as you would?",
+   "t_start": 152.27,
+   "t_end": 157.26,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes.",
+   "t_start": 157.73,
+   "t_end": 158.52,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great, and apart from this, do you have any other medical problems?",
+   "t_start": 159.42,
+   "t_end": 163.88,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, high cholesterol, and, I've had hypertension, <INAUDIBLE_SPEECH/> hypertension.",
+   "t_start": 167.2,
+   "t_end": 173.13,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so that's high blood pressure, and high cholesterol. Do you take any medicines for that?",
+   "t_start": 173.62,
+   "t_end": 178.66,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> No, I don't take any medicine.",
+   "t_start": 177.39,
+   "t_end": 184.8,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and are you allergic to anything?",
+   "t_start": 185.05,
+   "t_end": 187.13,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, <INAUDIBLE_SPEECH/>.",
+   "t_start": 187.53,
+   "t_end": 189.08,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, let me summarise what you've told me already. You were gardening a few hours ago, and you experienced chest discomfort, which was roughly seven out of ten.",
+   "t_start": 190.62,
+   "t_end": 201.15,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 194.45,
+   "t_end": 194.88,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "And it feels more like someone's sitting on your chest, as opposed to pain.",
+   "t_start": 201.73,
+   "t_end": 205.75,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yes, that's great.",
+   "t_start": 201.73,
+   "t_end": 207.78,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "And apart from this, have you noticed anything else unusual, specifically with your breathing?",
+   "t_start": 208.24,
+   "t_end": 213.47,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes I have. Um, I've got shortness of breath. And I feel slightly, light-headed.",
+   "t_start": 216.83,
+   "t_end": 224.57,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and is that getting worse or better?",
+   "t_start": 226.62,
+   "t_end": 228.77,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's remained the same. Although, I would say recently I've noticed, in terms of sort of breathing, I've had, some difficulty climbing the stairs. And, if I have to sort of walk uphill, there's that sort of challenge as well.",
+   "t_start": 231.73,
+   "t_end": 245.99,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "And when you get short of breath, when you're walking up the stairs, have you noticed any pain?",
+   "t_start": 246.37,
+   "t_end": 252.13,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no pain as such, but there's often calf pain and, leg swellings.",
+   "t_start": 255.18,
+   "t_end": 262.03,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, let me confirm. You have the pressure at the moment, and you have shortness of breath, is that correct?",
+   "t_start": 262.82,
+   "t_end": 268.69,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "That is correct, yes.",
+   "t_start": 268.68,
+   "t_end": 269.69,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": ". So, given what you've told me about your past medical history. I think it might be worth, you calling an ambulance.",
+   "t_start": 269.28,
+   "t_end": 276.44,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 276.84,
+   "t_end": 277.58,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "get you to the hospital as soon as possible. Because, my concern is, it might be something to do with your heart. So, While <INAUDIBLE_SPEECH/> to you, I will ring an ambulance. Who, should come to your address.",
+   "t_start": 277.27,
+   "t_end": 291.82,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, OK. Ohh right.",
+   "t_start": 285.3,
+   "t_end": 292.75,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "But in the meantime, I think we should stay on the phone. So I can gather some more information, that we can give to the paramedics. Is that OK?",
+   "t_start": 292.58,
+   "t_end": 299.98,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Um, should I, be concerned about anything?",
+   "t_start": 297.21,
+   "t_end": 303.54,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's nothing to worry about at the moment, but, given that you've got high blood pressure and high cholesterol, and you've got some chest pain. I'm always worried about the heart first, before anything else.",
+   "t_start": 304.07,
+   "t_end": 314.65,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": ", OK, <INAUDIBLE_SPEECH/>.",
+   "t_start": 314.02,
+   "t_end": 316.3,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": ", and we, and we need to look after your heart before anything else. So, apart from this light-headedness, and this chest discomfort, have you noticed anything else unusual?",
+   "t_start": 315.32,
+   "t_end": 327.33,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, nothing, else unusual. Um, I'm not sure if I spoke to you about nausea? I've noticed nausea, but no vomiting, yet.",
+   "t_start": 331.39,
+   "t_end": 340.39,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Did you have anything to eat or drink this morning?",
+   "t_start": 340.05,
+   "t_end": 342.33,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no.",
+   "t_start": 342.44,
+   "t_end": 343.36,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you feel, still feel nauseous at the moment?",
+   "t_start": 344.68,
+   "t_end": 347.31,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "I have, yeah. I am, yeah.",
+   "t_start": 347.93,
+   "t_end": 349.65,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, I have a couple of other questions to ask you, and I'm gonna reel them off. So, apologies for not letting you talk very much.",
+   "t_start": 350.34,
+   "t_end": 356.49,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. No, that's fine.",
+   "t_start": 354.58,
+   "t_end": 357.8,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you noticed this pressure, radiating to your head?",
+   "t_start": 357.51,
+   "t_end": 360.87,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not to my head, no.",
+   "t_start": 361.71,
+   "t_end": 363.44,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "And how about to your left, or right arm?",
+   "t_start": 363.43,
+   "t_end": 365.85,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes. There is some pain in my left shoulder and arm.",
+   "t_start": 366.63,
+   "t_end": 371.32,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "And does that pain go anywhere else? To your left arm, or to your back?",
+   "t_start": 372.02,
+   "t_end": 375.65,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 376.27,
+   "t_end": 377.32,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, have you noticed any problems swallowing, or drinking water?",
+   "t_start": 378.24,
+   "t_end": 381.77,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 384.87,
+   "t_end": 385.73,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Good. And have you noticed any problems going to the loo?",
+   "t_start": 386.6,
+   "t_end": 390.51,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no problems going to the loo.",
+   "t_start": 391.19,
+   "t_end": 392.85,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you're normally fit and well, apart from the two things you told me about?",
+   "t_start": 394.32,
+   "t_end": 398.12,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Yes, however, there's some problems just, performing daily activities. Um, like I said, with the difficulties climbing up the stairs and going uphill. Um, I try to limit my daily activity to just moving around the house, nothing too strenuous.",
+   "t_start": 398.68,
+   "t_end": 415.52,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> And, do you live at home with your wife at the moment?",
+   "t_start": 414.31,
+   "t_end": 419.89,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes.",
+   "t_start": 420.02,
+   "t_end": 421.04,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. I would suggest, if she's there, you let her know that, you'll both be having an adventure to the hospital today. So, she might need to get your things together.",
+   "t_start": 420.6,
+   "t_end": 429.88,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Got it, OK.",
+   "t_start": 428.33,
+   "t_end": 431.48,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "The ambulance should be there very soon. In the meantime, I would suggest that you stay calm, and have some water if you need to.",
+   "t_start": 431.71,
+   "t_end": 439.2,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 434.73,
+   "t_end": 435.39,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Don't take any of those medications.",
+   "t_start": 439.2,
+   "t_end": 441.71,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Right. OK.",
+   "t_start": 439.58,
+   "t_end": 442.96,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "And the paramedics should be with you, very shortly.",
+   "t_start": 442.38,
+   "t_end": 445.71,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "All right.",
+   "t_start": 446.26,
+   "t_end": 446.94,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, when they do come, there are two things they will be worried about.",
+   "t_start": 446.88,
+   "t_end": 450.56,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 450.72,
+   "t_end": 451.32,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "The one is your chest, so, your heart. And the second is your breathing, which is your lungs.",
+   "t_start": 451.07,
+   "t_end": 456.31,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. OK.",
+   "t_start": 453.87,
+   "t_end": 457.13,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, they will give you lots of things to breathe through, and attach things to your arms. Just to check, things like your blood pressure, and your heart rate. So, don't be worried.",
+   "t_start": 456.97,
+   "t_end": 466.51,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 466.75,
+   "t_end": 467.24,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, when you get to the hospital, you'll be seen by a consultant, pretty, pretty much immediately.",
+   "t_start": 467.13,
+   "t_end": 472.66,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, <INAUDIBLE_SPEECH/>.",
+   "t_start": 474.5,
+   "t_end": 475.64,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 474.83,
+   "t_end": 476.1,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Reassuring, I'm getting <INAUDIBLE_SPEECH/>.",
+   "t_start": 476.77,
+   "t_end": 478.97,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. So, I will let the paramedics do their job. And when, you're at the hospital, the consultant would normally call me within a couple of minutes, to let me know how everything's going.",
+   "t_start": 479.91,
+   "t_end": 489.8,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, that's great.",
+   "t_start": 489.95,
+   "t_end": 490.81,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. I'll um, book another appointment, to see you soon. Uh, , once you've had your adventure.",
+   "t_start": 491.22,
+   "t_end": 496.22,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. That is perfect. Thank you so much.",
+   "t_start": 494.27,
+   "t_end": 498.89,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "No problems. Do you have any questions for me?",
+   "t_start": 498.57,
+   "t_end": 500.6,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no questions. I'll just await the ambulance.",
+   "t_start": 500.38,
+   "t_end": 504.0,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great, thank you very much.",
+   "t_start": 504.7,
+   "t_end": 506.14,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "No problems. I'll speak to you soon.",
+   "t_start": 506.24,
+   "t_end": 507.88,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye bye.",
+   "t_start": 507.14,
+   "t_end": 508.45,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you so much. Bye.",
+   "t_start": 508.2,
+   "t_end": 510.44,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 511.9,
+   "t_end": 512.77,
+   "turn": 110
+  }
+ ]
+}

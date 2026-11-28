@@ -1,0 +1,789 @@
+{
+ "consultation_id": "day1_consultation13",
+ "presenting_complaint": "I've had a blinding headache for a few days",
+ "doctor_note": "3/7 hx developed headache - all over of my head and mainly over right eye. Constant, severity 8/10, dull ache with associated sharp pain, gradual onset. Progressively worsening. Has tried ibuprofen with limited relief. \nNo visual sx\nVisual aura prior to headaches. Some photophobia. \nFeels nauseous, no vomiting\nNo neck pain/stiffness\nNo speech disturbances \nNo arm or leg weakness\nNo head injury \nNo fevers\nNo rashes \n\nPMH: Nil \nDH: Nil\nNKDA\nFH: mother and sister - migraines\nSH: lives with housemates, works in IT, wears glasses, denies stress. Socially smoke/EtOH \n\nICE: ?related to stress/dehydration. Concerned about migraines. \n\nImp: migraines \n\nPlan:\n1.\tParacetamol/NSAIDs regular \n2.\tHeadache diary\n3.\tReview in 1/52 - discuss prophylactic Rx if necessary\n4.\tPatient aware of red flag sx - knows to seek urgent medical attention if present \n",
+ "audio": {
+  "doctor": "audio/day1_consultation13_doctor.wav",
+  "patient": "audio/day1_consultation13_patient.wav"
+ },
+ "duration_s": 622.78,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "There's no <INAUDIBLE_SPEECH/>. , hello?",
+   "t_start": 0.0,
+   "t_end": 4.61,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": ". Hi there.",
+   "t_start": 2.72,
+   "t_end": 6.81,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello there. Um, thanks for, thanks for, being here. Um, before I go any further, can I uh, confirm your name and your age please?",
+   "t_start": 6.32,
+   "t_end": 14.06,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, it's um Adriana Katherine . And I'm twenty six year old.",
+   "t_start": 14.45,
+   "t_end": 21.23,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, Adriana, and how can I help you this afternoon?",
+   "t_start": 16.32,
+   "t_end": 22.6,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, I have this like really crazy headache that's been going on for a few days. And it really annoys me.",
+   "t_start": 21.23,
+   "t_end": 31.92,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh dear, OK. , when, when did it exactly start, this headache?",
+   "t_start": 30.76,
+   "t_end": 35.83,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Eh, around three days ago, maybe.",
+   "t_start": 35.49,
+   "t_end": 39.11,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Three days ago, OK. And whereabout in your head, is this pain?",
+   "t_start": 38.67,
+   "t_end": 42.15,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's basically like, it kind of feels all over my head, but like mainly, um, around my right eye. Um",
+   "t_start": 42.73,
+   "t_end": 54.05,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>, OK. Um, and is the, headache there all the time, or does it come and go?",
+   "t_start": 52.53,
+   "t_end": 58.19,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Um it's, it kind of comes and goes. Um but, I mean it is there all the time, but like sometimes it's stronger.",
+   "t_start": 58.91,
+   "t_end": 69.28,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so it comes and, fine, OK. And if I was to ask you on a scale of one to ten, um, ten being the worst type of pain you ever had. How would you rate this headache?",
+   "t_start": 68.69,
+   "t_end": 77.68,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh it's probably a eight.",
+   "t_start": 78.75,
+   "t_end": 81.5,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "Eight. And if I was to ask you describe the headache to me, um, in terms of the nature of the pain. Is it sharp? Is it dull? Is it crampy? Is it throbbing?",
+   "t_start": 80.94,
+   "t_end": 89.56,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's kind of, it's dull but sometimes it gets a bit sharper. So basically it like, it developed gradually, I guess. It's like the first day it just started when I was at work.",
+   "t_start": 90.98,
+   "t_end": 104.45,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 104.14,
+   "t_end": 104.6,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "And by the end of the day it was like pretty, pretty, like it was a lot, basically. And then I was thinking OK, maybe I'll just go to sleep. And when I woke up the next morning like, it was even, even worse basically. So",
+   "t_start": 104.45,
+   "t_end": 118.1,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm. So, you think the headache is getting worse over the last three days?",
+   "t_start": 112.82,
+   "t_end": 120.19,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 120.48,
+   "t_end": 121.48,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you tried anything which has made the headache better?",
+   "t_start": 121.57,
+   "t_end": 124.35,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Um so I tried uh Ibuprofen. Um so I took, like a few. Um for the last two days, basically.",
+   "t_start": 125.13,
+   "t_end": 135.9,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Did that help?",
+   "t_start": 135.79,
+   "t_end": 136.36,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "But it doesn't really help, no. In in the past it did help me, which is why I decided to try it. But",
+   "t_start": 135.9,
+   "t_end": 141.99,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. And except for the headaches, any other symptoms at all?",
+   "t_start": 141.78,
+   "t_end": 145.37,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Um",
+   "t_start": 146.05,
+   "t_end": 148.59,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, example any, problems your eyesight or your vision?",
+   "t_start": 146.71,
+   "t_end": 150.96,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Not really, but just when it started, I I got this like weird shooting lights. And like now like light is quite annoying, my eyes.",
+   "t_start": 152.04,
+   "t_end": 163.89,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "So when you say annoying, does it hurt to look, uh, look at bright lights?",
+   "t_start": 164.07,
+   "t_end": 167.49,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah. It hurts. So",
+   "t_start": 167.08,
+   "t_end": 170.62,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": ", OK. And um, have you had any loss of vision or blurry vision?",
+   "t_start": 169.94,
+   "t_end": 174.54,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Not loss of vision, I wouldn't say. It's just like some lights from, shooting lights <INAUDIBLE_SPEECH/>.",
+   "t_start": 175.94,
+   "t_end": 183.49,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mmm, , OK. Any nausea or any vomiting?",
+   "t_start": 180.96,
+   "t_end": 185.64,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well I'm like basically, I I'm sick with the headache. But I, no vomiting.",
+   "t_start": 186.51,
+   "t_end": 192.79,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "When you say sick, you mean you feel sick? OK. Yeah, no vomiting, OK. Any neck pain or neck stiffness?",
+   "t_start": 193.25,
+   "t_end": 200.37,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. No.",
+   "t_start": 195.22,
+   "t_end": 202.37,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And any difficulty with speaking or, um, speech?",
+   "t_start": 203.07,
+   "t_end": 207.94,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 207.13,
+   "t_end": 209.65,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any difficulty , with weakness in your arms and legs?",
+   "t_start": 209.53,
+   "t_end": 212.71,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it's hard to focus though. So, I I had to take a couple of days off work, actually.",
+   "t_start": 214.11,
+   "t_end": 219.88,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh really? OK. OK, yeah probably, well I'll, I'll ask you a bit more about your work later on. Um, any recent head injuries at all?",
+   "t_start": 219.93,
+   "t_end": 229.21,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 229.79,
+   "t_end": 231.75,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And have you had anything like this before in the past?",
+   "t_start": 232.21,
+   "t_end": 236.89,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah I mean, headaches, you mean.",
+   "t_start": 236.15,
+   "t_end": 238.98,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Or, uh, or similar, similar to, similar to this kind of headache, <INAUDIBLE_SPEECH/>?",
+   "t_start": 238.62,
+   "t_end": 241.58,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. I mean I had. But, usually after I I take uh Ibuprofen it kind of goes away. So, but this time it's just not. <INAUDIBLE_SPEECH/>.",
+   "t_start": 241.93,
+   "t_end": 253.02,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> not, OK. All right. Um, any temperatures, or fevers?",
+   "t_start": 250.62,
+   "t_end": 255.92,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 256.35,
+   "t_end": 257.52,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any rashes at all, on your skin?",
+   "t_start": 257.97,
+   "t_end": 260.01,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm, no not that I've noticed.",
+   "t_start": 260.58,
+   "t_end": 263.5,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And just moving forwards. Are you otherwise fit and well, Adriana?",
+   "t_start": 262.94,
+   "t_end": 267.0,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Am I what, sorry?",
+   "t_start": 267.68,
+   "t_end": 269.27,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "You fit and well? , do you have any other medical history?",
+   "t_start": 268.81,
+   "t_end": 271.18,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I think so. It's just the headache.",
+   "t_start": 270.41,
+   "t_end": 273.66,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any history of migraines at all?",
+   "t_start": 273.53,
+   "t_end": 275.39,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Not myself, I've never had a migraine. But my sister and my mom have them quite frequently.",
+   "t_start": 276.39,
+   "t_end": 282.61,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, fine. I'll ask you a bit more about that in just a second. Before I go any further, can I ask, do you take any regular medication?",
+   "t_start": 282.82,
+   "t_end": 290.53,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no no.",
+   "t_start": 291.98,
+   "t_end": 297.12,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you on the pill? OK. Do you have any allergies to any medications?",
+   "t_start": 294.28,
+   "t_end": 299.42,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm not that I know of.",
+   "t_start": 299.87,
+   "t_end": 302.24,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you mentioned your mother and sister both have migraines.",
+   "t_start": 302.32,
+   "t_end": 305.29,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 306.07,
+   "t_end": 307.07,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are they, is that normally well-controlled or are they um, having difficulty, controlling their symptoms?",
+   "t_start": 307.18,
+   "t_end": 312.79,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Um so my sister's, like better. Like it's kind of, it's very rare. But my mom's is like quite bad, um usually when there's like a season changing and stuff like that. It's, yeah.",
+   "t_start": 312.3,
+   "t_end": 326.51,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm, OK.",
+   "t_start": 326.04,
+   "t_end": 327.17,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Takes her out for a few days, basically.",
+   "t_start": 326.51,
+   "t_end": 329.09,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh right, OK, fine. Um, socially, tell me a bit more about your life, outside of, um, outside of, work. So , who lives at home with you?",
+   "t_start": 329.03,
+   "t_end": 338.82,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh I live with housemates. So, three of them. So we're four .",
+   "t_start": 339.57,
+   "t_end": 344.59,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Excellent. And are you working at the moment? You mentioned this , impacting on your work.",
+   "t_start": 342.71,
+   "t_end": 347.96,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah so I work, well I work in IT. So I work with computers a lot. So it kind of is difficult to focus. Um I had to like reduce the uh, brightness of my screen.",
+   "t_start": 348.59,
+   "t_end": 360.87,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mmm. OK. Do you wear glasses?",
+   "t_start": 360.53,
+   "t_end": 363.18,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I do.",
+   "t_start": 363.45,
+   "t_end": 364.82,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you had any, uh, have you had any recent eye check, done? Eye test?",
+   "t_start": 364.69,
+   "t_end": 367.78,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "No, uh I've been wearing them since I was five , five year old. So, it's quite a long time.",
+   "t_start": 368.62,
+   "t_end": 375.74,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Something for you to bear in mind if you feel that you are, your eyes are straining. Um I would always recommend having a repeat eye test done. Um, have you been feeling more stressed or anxious at work recently?",
+   "t_start": 373.69,
+   "t_end": 386.79,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Well, it's been a bit stressful, kicking off a new project. But um, yeah nothing out of the ordinary, really.",
+   "t_start": 381.78,
+   "t_end": 394.84,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Great. Um, regarding smoking or alcohol. Do you drink or smoke at all?",
+   "t_start": 394.47,
+   "t_end": 402.21,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "I socially smoke. And I drink only socially.",
+   "t_start": 403.12,
+   "t_end": 408.97,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "But only socially? OK. Right. Now um, Adriana, do you have any ideas as to what could be causing your symptoms? Have you, have you read anything online, or spoken to people?",
+   "t_start": 409.42,
+   "t_end": 422.3,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Um Not really. Um <INAUDIBLE_SPEECH/> at first I thought it's stress, or maybe I didn't drink enough water. Because sometimes when I don't drink enough water, I I like get headaches. Um",
+   "t_start": 422.96,
+   "t_end": 437.59,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 436.11,
+   "t_end": 436.6,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "But, I don't think that's it. And I'm like worried, it's, I don't want it to be a migraine. Because I know what it's like, from my mom and my sister.",
+   "t_start": 437.59,
+   "t_end": 446.42,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Mmm.",
+   "t_start": 440.34,
+   "t_end": 446.99,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "And it's really annoying. So I I really don't want to have that. And I know it's genetic. So I've researched that. Um but I don't know if that is the case. So, yeah.",
+   "t_start": 446.42,
+   "t_end": 456.13,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is it anything in particular you were hoping I could do for you today?",
+   "t_start": 455.72,
+   "t_end": 459.76,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah maybe just kinda, if you have any recommendations of that I can take something stronger. Because apparently, Ibuprofen doesn't help me. Uh",
+   "t_start": 460.9,
+   "t_end": 469.67,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 468.57,
+   "t_end": 469.15,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Usually it gets resolved if I have headache in like, after like one or two days. But currently it, it didn't help me.",
+   "t_start": 469.67,
+   "t_end": 476.15,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "How many tablets did you take of Ibuprofen?",
+   "t_start": 476.25,
+   "t_end": 478.1,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, three a day.",
+   "t_start": 479.22,
+   "t_end": 482.55,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "Three a day, OK. All right. Um, so uh, Adriana, so um, really what I think is going on here. I , uh, unfortunately I do think this could be, a headache very similar to a migraine.",
+   "t_start": 483.0,
+   "t_end": 495.28,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 495.87,
+   "t_end": 496.87,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, the reason I say that is because the history is very suggestive of it, given your mum and your sister also migraines. I think it's something for us to think about. Um, now I'm not saying it's gonna, keep happening, but, it may just be a one-off. But it's certainly worth treating it today stronger analgesia or painkillers. Um, now moving forward, we have some options which we can discuss. Uh, you tried the Ibuprofen. Now, my only worry is, I'm not sure whether you're taking, the correct dose. You can take up to two tablets, three times a day.",
+   "t_start": 496.05,
+   "t_end": 529.36,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh right.",
+   "t_start": 530.12,
+   "t_end": 531.36,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, so , there's definitely room for, improvement there. Or, I can prescribe you something stronger, like Naproxen, which is another anti-inflammatory, which can be helpful.",
+   "t_start": 530.36,
+   "t_end": 540.75,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 541.37,
+   "t_end": 542.37,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, we can also add in other, painkillers like, Paracetamol, or Codeine. Which might be helpful as well.",
+   "t_start": 541.5,
+   "t_end": 548.85,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm, yeah. I think is what my mom takes for when she has um, um migraines.",
+   "t_start": 549.67,
+   "t_end": 556.8,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And I think it's , certainly worth looking into that, so I can give you a , prescription for that today. Um, with regards to um, the next few days. It may be worth keeping a headache diary so we can try and work out what's, you know, if there's any triggers which could be causing your headaches to become worse.",
+   "t_start": 556.21,
+   "t_end": 572.97,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 573.34,
+   "t_end": 574.76,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, and, you know I'd like you to come back and see me, in about uh, a week's time, week to two weeks' time. If you are having , more frequent episodes of these type of headaches. We can think about giving you medications as, prophylactic. Which basically means, medications to stop you from having these headaches on a regular basis. But we can have that discussion next time.",
+   "t_start": 573.53,
+   "t_end": 595.6,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm, OK.",
+   "t_start": 595.78,
+   "t_end": 597.9,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. In the meantime if your headaches aren't getting any better, or they're getting worse. Um, you know, I want you to give me a call, or come back and see me sooner. OK?",
+   "t_start": 597.83,
+   "t_end": 607.19,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah.",
+   "t_start": 607.24,
+   "t_end": 608.47,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, if you're having any problems with your vision, or weakness in your arms and legs, or you're just not feeling very well. Just give me a call, and come back and see me.",
+   "t_start": 608.12,
+   "t_end": 615.46,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 615.94,
+   "t_end": 616.53,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right?",
+   "t_start": 616.76,
+   "t_end": 617.39,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Great.",
+   "t_start": 618.46,
+   "t_end": 619.02,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. Well, have a good day.",
+   "t_start": 619.35,
+   "t_end": 620.35,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. You too. Bye!",
+   "t_start": 620.67,
+   "t_end": 622.34,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye.",
+   "t_start": 622.36,
+   "t_end": 622.78,
+   "turn": 110
+  }
+ ]
+}

@@ -27,3 +27,6 @@ docs/*.pdf
 # --- generated ---
 logs/
 data/personas/
+
+# --- personal Claude notes ---
+CLAUDE.local.md

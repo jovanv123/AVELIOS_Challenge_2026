@@ -1,0 +1,481 @@
+{
+ "consultation_id": "day3_consultation05",
+ "presenting_complaint": "I've been feeling dizzy",
+ "doctor_note": "History : having dizziness for the past few hours \nYou had sometime similar a month ago but only lasted 10 minutes \nYou feel as though you are in a boat \nThere is no recent viral illness \nThere is a buzzing noise in your ears \nThere is no hearing problems \nNo ear discharge or ear pain \nYou feel nauseous but not been sick \nThere is no weakness of the arms and legs \nPast medical history #\nYou have premature ovarian failure and take HRT\nThere is no allergies \nPlan we will prescribe some stemitil for symptom relief . Most likely disgnosis is labrynthitis\nIf you will need to book a pace to face appointment to have your ears checked . If you develop any weakness of arms and legs, vomiting . Please go to A & E\n",
+ "audio": {
+  "doctor": "audio/day3_consultation05_doctor.wav",
+  "patient": "audio/day3_consultation05_patient.wav"
+ },
+ "duration_s": 409.77,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 1.28,
+   "t_end": 2.12,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello. Hi, I'm Doctor Jacob and welcome to Babylon. How are you doing?",
+   "t_start": 1.99,
+   "t_end": 6.48,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm OK, thank you. Um, not feeling that great actually.",
+   "t_start": 6.83,
+   "t_end": 11.8,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Good. <INAUDIBLE_SPEECH/> Alright. I can't see your face properly , just, yeah that's it. That's good. Thank you. So, I'm sorry to hear that. But just before we start, is it alright if you could confirm your name for me please?",
+   "t_start": 6.95,
+   "t_end": 24.57,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> I'm Mary Jane Grey, um.",
+   "t_start": 13.89,
+   "t_end": 28.14,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "Date of birth?",
+   "t_start": 26.81,
+   "t_end": 29.31,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Date of birth, um nineteen eighty.",
+   "t_start": 30.25,
+   "t_end": 35.35,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And your address for me please?",
+   "t_start": 30.68,
+   "t_end": 38.48,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I live on SW four zero NG.",
+   "t_start": 39.57,
+   "t_end": 43.38,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> That's correct. And just to confirm that you're in a secure location, and we can have a confidential conversation.",
+   "t_start": 40.67,
+   "t_end": 49.39,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 49.64,
+   "t_end": 50.4,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you've mentioned that you're feeling dizzy. <INAUDIBLE_SPEECH/>, yes.",
+   "t_start": 50.08,
+   "t_end": 57.1,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah, I'm feeling I'm, I'm yeah, I'm feeling very sick. It's probably because i'm feeling dizzy, um the the room is sort of spinning, um.",
+   "t_start": 55.31,
+   "t_end": 65.75,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 62.81,
+   "t_end": 63.34,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "And I, I can't, I can't walk properly. Uh, well I can walk properly but not straight, um. and my ears are buzzing a bit. I'm just, they're feeling a bit off.",
+   "t_start": 66.26,
+   "t_end": 77.2,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm. OK, ear's buzzing. So when did it all start?",
+   "t_start": 75.4,
+   "t_end": 80.6,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Started probably about two hours ago maybe. but I, I, um, I had a a similar sort of thing about a month ago, um But I didn't really think anything of it, 'cause it it settled quite quickly. Um, but this has been going for a bit more now.",
+   "t_start": 81.42,
+   "t_end": 95.41,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. So you said, you mentioned it started a few hours ago. So did it start? What were you doing?",
+   "t_start": 92.94,
+   "t_end": 102.24,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Um, I was just actually making my husband some breakfast, um. And I, yeah, I just suddenly felt very fuzzy and dizzy, um, and a bit shaky.",
+   "t_start": 99.8,
+   "t_end": 115.69,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you mentioned, like the room spinning around?",
+   "t_start": 115.74,
+   "t_end": 120.43,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yep.",
+   "t_start": 116.7,
+   "t_end": 121.16,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And is, how long does it last for? Or is it there now, continuously now?",
+   "t_start": 121.63,
+   "t_end": 127.47,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah it's, it's there, the whole time.",
+   "t_start": 127.99,
+   "t_end": 130.71,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "So it's there now for the past two hours you'd say, yeah?",
+   "t_start": 130.57,
+   "t_end": 133.92,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 134.62,
+   "t_end": 135.25,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Did you have any kind of viral illness in the recent past, past couple of weeks?",
+   "t_start": 135.01,
+   "t_end": 140.62,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 141.17,
+   "t_end": 142.12,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "No cold, cough, nothing.",
+   "t_start": 141.93,
+   "t_end": 143.63,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I've been pretty healthy I think, um, yeah.",
+   "t_start": 143.82,
+   "t_end": 147.67,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, OK. Um, you've mentioned that you have a, some ear buzzing kind of thing. Any kind of ear pain or ear discharge, anything like that?",
+   "t_start": 147.54,
+   "t_end": 156.73,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "No, nothing.",
+   "t_start": 156.83,
+   "t_end": 158.22,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you have a temperature at all?",
+   "t_start": 158.9,
+   "t_end": 161.39,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't think so, um.",
+   "t_start": 161.93,
+   "t_end": 164.03,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, right. You also mentioned that you can walk, but you're not walking straight. Why is that? Is it because",
+   "t_start": 164.27,
+   "t_end": 171.94,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "I think just 'cause the room feels like it's moving a bit. Um",
+   "t_start": 172.08,
+   "t_end": 175.46,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "Feels like to move . That's why you're feeling like you're a bit unsteady, yeah?",
+   "t_start": 175.48,
+   "t_end": 179.62,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "I'll look <INAUDIBLE_SPEECH/>. <INAUDIBLE_SPEECH/> My, my legs and arms and everything are working fine I just, I don't feel like I'm stable. My, the room is spinning.",
+   "t_start": 176.0,
+   "t_end": 187.52,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "So there's no weakness of your arms and legs. OK.",
+   "t_start": 187.95,
+   "t_end": 190.83,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 191.0,
+   "t_end": 191.61,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "K. Right. Um, so you mentioned you had something like this a month ago. So how, how, how long did that episode last for?",
+   "t_start": 191.43,
+   "t_end": 201.61,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Probably only about five, ten minutes.",
+   "t_start": 202.65,
+   "t_end": 205.01,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, right. And do you have any problems hearing at the moment? Like, is it muffled or something?",
+   "t_start": 205.01,
+   "t_end": 212.44,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "No. It's just a bit of a buzzy noise in my ears, but otherwise I can hear everything.",
+   "t_start": 210.41,
+   "t_end": 216.68,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Righty-ho. OK. So, have you been physically sick?",
+   "t_start": 216.57,
+   "t_end": 223.06,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "No, but now I'm feeling very sick.",
+   "t_start": 223.38,
+   "t_end": 225.51,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Nausea, OK. Righty-ho. And, I don't have much information of your past medical history. So is there any medical conditions you'd like to tell me, surgical, medical conditions?",
+   "t_start": 225.52,
+   "t_end": 239.03,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I've had premature ovarian failure, um, and I've taken HRT.",
+   "t_start": 239.13,
+   "t_end": 244.71,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK charting premature hearing failure. OK, and um any other medications at all?",
+   "t_start": 244.64,
+   "t_end": 251.77,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 252.09,
+   "t_end": 252.8,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, do you have any allergies at all?",
+   "t_start": 253.49,
+   "t_end": 255.72,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 256.17,
+   "t_end": 256.92,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Right. OK so , talking to you today, um, in the , the most common um, you know, diagnosis we would you're suffering from at the moment is something called labyrinthitis. Yeah? OK, that's when your middle ear...there is something um, some inflammation going on there, and there is some imbalances in the crystals there in your middle ear. OK, so what the most important treatment is actually giving you some kind of middle ear stability so that you won't feel as if you're going around in a boat, kind of feeling. OK? So that's what we need to . Because to actually make you <INAUDIBLE_SPEECH/> function a bit more, we'll start you on certain medications. I would still like you to be seen by one of our doctors to take a look inside your ears to just make sure. So this is like just symptomatic relief like you have a fever we just give paracetamol. So just to, you know, make you able to come and see one of the doctors and things like that. while you're with the doctors, we'd like to do your blood pressure, just examine your, you know, you know, how your walking and everything is. OK, while we're waiting, while you're waiting on seeing the doctor if you double up any weakness of your legs or arms or, or, you know, a sudden headache.",
+   "t_start": 256.73,
+   "t_end": 340.29,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 329.69,
+   "t_end": 330.35,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any of those symptoms, or you start being violently sick with it, then you know, you would need to take your to A and E.",
+   "t_start": 340.29,
+   "t_end": 348.23,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 348.55,
+   "t_end": 349.19,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "But if not, wait for the appointment for the doctor to examine you um and we'll take it from there. So i'll, i'll send the a prescription at cross pharmacy looks like it's the Lloyd pharmacy on our system. Is that correct?",
+   "t_start": 349.43,
+   "t_end": 363.91,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 363.94,
+   "t_end": 364.48,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So we'll send you across that prescription. Um, it's called , yeah? It's one tablet three times a day. So I'll give you about ten days worth. In the interim, obviously in the next few days, you'll get to see one of my doctors and we'll have to just take it from there.",
+   "t_start": 364.35,
+   "t_end": 380.37,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, thank you so much.",
+   "t_start": 380.78,
+   "t_end": 382.44,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Any questions at all?",
+   "t_start": 381.32,
+   "t_end": 383.69,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, can you take, do you need to take those tablets with food? Or can you just take them any time?",
+   "t_start": 384.01,
+   "t_end": 389.76,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "It doesn't really matter, you can take it, because sometimes, you know, you get the symptoms as soon as you wake up, so probably you'll feel a bit sick to eat anything so might as well just take the tablets.",
+   "t_start": 389.92,
+   "t_end": 399.88,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> OK, that's great. Thank you so much, that's so helpful.",
+   "t_start": 395.41,
+   "t_end": 402.96,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "Just make sure you call support to book that appointment, OK?",
+   "t_start": 403.14,
+   "t_end": 406.46,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "I will, thank you very much.",
+   "t_start": 406.46,
+   "t_end": 408.18,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Bye bye now. Bye",
+   "t_start": 407.07,
+   "t_end": 409.29,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 409.26,
+   "t_end": 409.77,
+   "turn": 66
+  }
+ ]
+}
