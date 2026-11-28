@@ -212,15 +212,14 @@ function sentenceCase(text) {
 }
 
 // One photo per sex and age band (files in avatars/, cropped square around the face).
-function avatarFor(sex, age) {
-  const bands = sex === "F" ? [[27, "f20"], [42, "f30"], [62, "f50"]] : [[30, "m20"], [45, "m35"], [65, "m50"]];
-  const band = bands.find(([upTo]) => age < upTo);
-  return `/static/avatars/${band ? band[1] : sex === "F" ? "f70" : "m70"}.jpg`;
+// The server picks the photo (game.avatar) so it can keep back-to-back patients from looking alike.
+function avatarFor(patient) {
+  return `/static/avatars/${patient.avatar ?? (patient.sex === "F" ? "f50" : "m50")}.jpg`;
 }
 
 function renderPatient() {
   patientCard.innerHTML = `
-    <img class="patient-photo" src="${avatarFor(patient.sex, Number(patient.age))}" alt="" width="72" height="72" />
+    <img class="patient-photo" src="${avatarFor(patient)}" alt="" width="72" height="72" />
     <span class="patient-info">
       <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
     </span>`;

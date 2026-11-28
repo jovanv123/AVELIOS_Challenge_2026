@@ -18,7 +18,7 @@ def test_start_payload_has_no_examiner_or_debug_data():
         session = game.start()
         public = game.public(session)
         blob = json.dumps(public).lower()
-        assert set(public) == {"name", "age", "sex", "complaint", "actions"}
+        assert set(public) == {"name", "age", "sex", "avatar", "complaint", "actions"}
         assert session.case["examiner_view"]["diagnosis"].lower() not in blob
         assert session.case_id not in blob
         for a in public["actions"]:
