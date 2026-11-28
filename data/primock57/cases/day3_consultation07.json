@@ -1,55 +1,56 @@
 {
  "case_id": "day3_consultation07",
  "age": 34,
- "sex": "M",
+ "sex": null,
  "patient": {
-  "chief_complaint": "Red, sore, itchy rash",
+  "chief_complaint": "Sore, red, itchy rash for a few days",
   "hpi": {
    "onset": "Past few days",
-   "character": "Sore, red, dry, very itchy rash; worsening eczema",
-   "location": "Chest, hands, arms, especially inside of the elbows",
+   "character": "Sore, red, very itchy, dry rash",
+   "location": "Chest, hands and arms, worst inside of elbows",
    "radiation": null,
    "duration": "Few days",
-   "frequency": "Persistent over the past few days",
-   "severity": "Way worse; worst in the inside of the elbows",
+   "frequency": null,
+   "severity": "Much worse than usual eczema",
    "triggers": [],
    "relief": [],
    "associated": [
-    "Dry skin",
-    "Cracked areas"
+    "Dry skin all over body",
+    "Cracked skin areas"
    ]
   },
   "negatives": [
-   "No fever",
-   "No joint pains",
    "No weeping",
    "No scratch marks",
    "No thickened skin",
-   "No medication allergies"
+   "No relief with hydrocortisone",
+   "No relief with over-the-counter antihistamine",
+   "No change in emollient routine",
+   "No known allergies"
   ],
   "pmh": [
-   "Asthma",
-   "Eczema"
+   "Eczema with previous flares",
+   "Asthma"
   ],
   "medications": [
-   "Diprobase",
-   "Dermol",
-   "Hydrocortisone",
-   "Salbutamol",
-   "Cetirizine tried but not helping"
+   "Diprobase cream daily",
+   "Dermol in shower",
+   "Hydrocortisone cream, over the counter",
+   "Salbutamol inhaler as needed during flares",
+   "Over-the-counter antihistamine tried"
   ],
   "allergies": [],
   "family_history": [
-   "Hypothyroidism in mother",
-   "Migraine in mother"
+   "Mother with migraine",
+   "Mother with hypothyroidism"
   ],
   "social": {
    "smoking": null,
    "alcohol": null,
    "drugs": null,
    "occupation": null,
-   "living": "Lives in London",
-   "other": "Uses Boots pharmacy; rash not linked to any change in emollients or other routine skin care"
+   "living": null,
+   "other": null
   }
  },
  "exam": {
@@ -57,25 +58,22 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Extensive eczema",
+ "diagnosis": "Extensive eczema flare",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    6
   ],
-  "sex": [
-   1
-  ],
   "patient.chief_complaint": [
-   12
+   12,
+   20
   ],
   "patient.hpi.onset": [
    12
   ],
   "patient.hpi.character": [
    12,
-   20,
-   24
+   20
   ],
   "patient.hpi.location": [
    14,
@@ -87,7 +85,6 @@
    24
   ],
   "patient.hpi.severity": [
-   18,
    24
   ],
   "patient.hpi.associated": [
@@ -98,13 +95,15 @@
    26,
    30,
    32,
-   53,
+   38,
+   42,
+   54,
+   56,
    58
   ],
   "patient.pmh": [
-   60,
-   68,
-   70
+   22,
+   60
   ],
   "patient.medications": [
    34,
@@ -113,15 +112,13 @@
    50,
    54,
    56,
-   68
+   68,
+   70
   ],
   "patient.family_history": [
    60,
    62,
    64
-  ],
-  "patient.social.living": [
-   10
   ]
  },
  "source": {
@@ -129,6 +126,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation07",
   "conversation_file": "data/primock57/conversations/day3_consultation07.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Sex set null (not stated); removed doctor-only no fever/joint pain, London and pharmacy; cetirizine (doctor's word) generalised; treatment failures moved to negatives; evidence fixed"
  }
 }

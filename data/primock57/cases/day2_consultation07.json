@@ -1,33 +1,34 @@
 {
  "case_id": "day2_consultation07",
- "age": 58,
+ "age": 63,
  "sex": "M",
  "patient": {
   "chief_complaint": "Chest discomfort",
   "hpi": {
-   "onset": "Earlier today, a couple of hours before the call",
-   "character": "Central chest pressure/tightness, like someone sitting on chest; diffuse pain",
+   "onset": "A couple of hours ago, while gardening",
+   "character": "Pressure, not exactly pain, like someone sitting on chest; diffuse",
    "location": "Middle of chest",
-   "radiation": "Left arm, shoulder, neck",
-   "duration": "Persistent since onset",
-   "frequency": "Constant",
+   "radiation": "Left arm and shoulder",
+   "duration": "A couple of hours, still present",
+   "frequency": null,
    "severity": null,
    "triggers": [
-    "Gardening",
-    "Mild physical exertion"
+    "Started while gardening (kneeling, not strenuous)"
    ],
    "relief": [],
    "associated": [
     "Nausea",
     "Sweating",
-    "Palpitations",
-    "Shortness of breath"
+    "Shortness of breath",
+    "Palpitations"
    ]
   },
   "negatives": [
    "No vomiting",
    "No previous similar episodes",
-   "No diabetes"
+   "No diabetes",
+   "Cholesterol never checked",
+   "No other allergies"
   ],
   "pmh": [
    "Hypertension",
@@ -35,8 +36,7 @@
   ],
   "medications": [],
   "allergies": [
-   "Aspirin allergy",
-   "Mild allergic reaction with swelling"
+   "Aspirin (mild swelling reaction)"
   ],
   "family_history": [
    "Father died of heart attack around age 60",
@@ -48,7 +48,7 @@
    "drugs": null,
    "occupation": "Restaurant owner; owns a sushi shop",
    "living": "Lives alone",
-   "other": "Front door open; was gardening when symptoms started"
+   "other": "Generally does little physical activity; no one else at home"
   }
  },
  "exam": {
@@ -61,7 +61,7 @@
   ]
  },
  "tests": {},
- "diagnosis": "Acute cardiac event, concern for myocardial infarction",
+ "diagnosis": "Acute cardiac event (suspected myocardial infarction)",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -93,11 +93,6 @@
    15,
    17
   ],
-  "patient.hpi.frequency": [
-   15,
-   17,
-   33
-  ],
   "patient.hpi.triggers": [
    13,
    27
@@ -109,7 +104,9 @@
   "patient.negatives": [
    13,
    31,
-   45
+   45,
+   47,
+   79
   ],
   "patient.pmh": [
    45,
@@ -133,19 +130,14 @@
    57
   ],
   "patient.social.occupation": [
-   63,
    65
   ],
   "patient.social.living": [
    61
   ],
   "patient.social.other": [
-   37,
-   39,
-   61
-  ],
-  "exam.findings": [
-   18
+   29,
+   35
   ]
  },
  "source": {
@@ -153,6 +145,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation07",
   "conversation_file": "data/primock57/conversations/day2_consultation07.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "age 58->63 from DOB 1958; removed neck radiation (note only) and invented \"constant\"; cleaned allergies; added denials; removed wrong exam evidence"
  }
 }

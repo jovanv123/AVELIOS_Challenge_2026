@@ -6,43 +6,41 @@
   "chief_complaint": "Shortness of breath",
   "hpi": {
    "onset": "Slowly worsening over the last couple of weeks, worse over the last few days",
-   "character": "Progressive dyspnea",
+   "character": "Exertional breathlessness, progressively worsening",
    "location": null,
    "radiation": null,
    "duration": "Couple of weeks",
-   "frequency": "Present most days, now with minimal exertion and around the house",
-   "severity": "Troublesome; breathless walking to the shops and around the house",
+   "frequency": null,
+   "severity": "Has to stop and catch breath walking to shops; breathless around the house",
    "triggers": [
-    "Minimal exertion",
-    "Walking to the shops",
-    "Activity around the house"
+    "Exertion (walking to shops, moving about the house)"
    ],
    "relief": [],
    "associated": [
-    "Dry cough",
-    "Bilateral ankle swelling",
+    "Mild dry cough",
+    "Bilateral ankle swelling for a few days (also occurred with previous heart failure)",
     "Feeling run-down",
-    "Polyuria"
+    "Frequent urination since starting diuretics"
    ]
   },
   "negatives": [
-   "Chest pain",
-   "Palpitations",
-   "Fevers",
-   "SOB at rest"
+   "No chest pain",
+   "No palpitations",
+   "No fever",
+   "No appetite change",
+   "No other medical problems",
+   "No known allergies"
   ],
   "pmh": [
    "Heart failure",
-   "Possible previous myocardial infarction / \"small heart attack\""
+   "Small heart attack about 5 years ago with chest pain, brief hospital admission"
   ],
   "medications": [
-   "Furosemide",
+   "Furosemide (dose unknown)",
    "Aspirin",
    "Bisoprolol"
   ],
-  "allergies": [
-   "No known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [
    "Father died of myocardial infarction in early 60s",
    "Mother has osteoporosis"
@@ -53,7 +51,7 @@
    "drugs": null,
    "occupation": "Part-time lorry driver",
    "living": "Lives alone",
-   "other": "Has two cats; works daytime shifts only"
+   "other": "Two cats; daytime shifts only; walks to shops daily"
   }
  },
  "exam": {
@@ -64,6 +62,9 @@
  "diagnosis": "Exacerbation of heart failure",
  "diagnosis_source": "doctor_note",
  "evidence": {
+  "sex": [
+   74
+  ],
   "patient.chief_complaint": [
    5
   ],
@@ -76,50 +77,50 @@
   "patient.hpi.duration": [
    7
   ],
-  "patient.hpi.frequency": [
-   7,
-   9,
-   99
-  ],
   "patient.hpi.severity": [
-   7,
-   9
+   7
   ],
   "patient.hpi.triggers": [
-   7,
-   99
+   7
   ],
   "patient.hpi.associated": [
    17,
    19,
    21,
+   23,
+   25,
+   27,
+   29,
    37
   ],
   "patient.negatives": [
    15,
    31,
    33,
-   35
+   35,
+   51,
+   65
   ],
   "patient.pmh": [
    11,
    13,
    39,
-   45
+   41,
+   45,
+   47
   ],
   "patient.medications": [
    53,
+   55,
    57,
    59,
    61
   ],
-  "patient.allergies": [
-   65
-  ],
   "patient.family_history": [
    67,
    69,
-   71
+   71,
+   73
   ],
   "patient.social.smoking": [
    89,
@@ -138,8 +139,8 @@
   ],
   "patient.social.other": [
    75,
-   77,
-   87
+   87,
+   99
   ]
  },
  "source": {
@@ -147,6 +148,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation06",
   "conversation_file": "data/primock57/conversations/day1_consultation06.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Moved NKDA from allergies to negatives, removed undenied \"SOB at rest\", detailed prior MI, fixed evidence"
  }
 }

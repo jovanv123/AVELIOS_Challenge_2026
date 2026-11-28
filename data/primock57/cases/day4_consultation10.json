@@ -1,51 +1,58 @@
 {
  "case_id": "day4_consultation10",
- "age": 30,
+ "age": 26,
  "sex": "F",
  "patient": {
   "chief_complaint": "Lower abdominal ache with nausea for 2 days",
   "hpi": {
-   "onset": "2 days",
-   "character": "Aching, dull lower abdominal pain with nausea; hot and sweaty",
-   "location": "Lower tummy, below belly button",
+   "onset": "Gradual, over the last couple of days",
+   "character": "Dull ache",
+   "location": "Lower abdomen, just below the umbilicus",
    "radiation": null,
-   "duration": "Constant over the last 2 days",
+   "duration": "2 days",
    "frequency": "Constant",
-   "severity": "Uncomfortable",
+   "severity": "Really horrible ache, getting uncomfortable",
    "triggers": [],
    "relief": [],
    "associated": [
     "Nausea",
-    "Hot and sweaty",
+    "Feeling hot and sweaty (temperature)",
     "Increased urinary frequency",
-    "Constipation last week",
-    "Spotting"
+    "Pink-tinged urine/spotting for the last couple of days",
+    "Mild constipation a week ago, now resolved"
    ]
   },
   "negatives": [
    "No vomiting",
-   "No dysuria",
+   "No diarrhoea",
+   "No pain or stinging on passing urine",
+   "No foul-smelling urine",
    "No urinary urgency",
-   "No discharge",
-   "No light-headedness or fainting"
+   "No vaginal discharge",
+   "No light-headedness or feeling faint",
+   "No other medical problems",
+   "No other drug allergies",
+   "No regular medications apart from implant",
+   "Non-smoker",
+   "Pregnancy thought unlikely"
   ],
   "pmh": [],
   "medications": [
-   "Implanon"
+   "Implanon contraceptive implant"
   ],
   "allergies": [
    "Amoxicillin"
   ],
   "family_history": [
-   "Brother with type 1 diabetes"
+   "Brother has type 1 diabetes"
   ],
   "social": {
    "smoking": "Non-smoker",
    "alcohol": null,
    "drugs": null,
    "occupation": null,
-   "living": "With boyfriend",
-   "other": "Sexually active; regular boyfriend; uses contraceptive implant; LMP around 3.5 weeks ago"
+   "living": "Lives with boyfriend",
+   "other": "Sexually active with one regular partner; LMP about 3.5 weeks ago, period due; drinks a lot of water; last bowel movement yesterday"
   }
  },
  "exam": {
@@ -53,64 +60,68 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Simple constipation",
+ "diagnosis": "Lower abdominal pain: differential UTI vs PID/STI vs simple constipation",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    4
   ],
   "sex": [
-   37,
-   38,
-   46
+   44,
+   74
   ],
   "patient.chief_complaint": [
    8,
-   10,
-   12
+   10
   ],
   "patient.hpi.onset": [
    8,
    12,
-   54
+   54,
+   56
   ],
   "patient.hpi.character": [
    10,
-   30,
-   78
+   30
   ],
   "patient.hpi.location": [
-   8,
    30
   ],
   "patient.hpi.duration": [
-   8,
    12,
-   32,
-   54
+   32
   ],
   "patient.hpi.frequency": [
    32
   ],
   "patient.hpi.severity": [
    8,
+   78,
    82
   ],
   "patient.hpi.associated": [
    8,
+   12,
    14,
    16,
+   18,
    20,
+   28,
    40,
-   58,
-   76
+   58
   ],
   "patient.negatives": [
    12,
+   18,
    22,
    24,
    26,
    28,
+   36,
+   66,
+   68,
+   70,
+   72,
    90,
    96
   ],
@@ -132,13 +143,13 @@
    74
   ],
   "patient.social.other": [
+   14,
    38,
    44,
    46,
    48,
-   58,
-   60,
-   70
+   50,
+   60
   ]
  },
  "source": {
@@ -146,6 +157,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day4_consultation10",
   "conversation_file": "data/primock57/conversations/day4_consultation10.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age fixed from DOB 1995 (26); diagnosis expanded to full note DDx (constipation had resolved); added urinary denials, pink urine, pregnancy unlikely; fixed evidence turns."
  }
 }

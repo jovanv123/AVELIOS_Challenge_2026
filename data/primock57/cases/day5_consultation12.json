@@ -5,57 +5,52 @@
  "patient": {
   "chief_complaint": "Headache",
   "hpi": {
-   "onset": "Started yesterday mid-morning",
-   "character": "Intense, throbbing, gradual build-up",
-   "location": "Left posterior head",
+   "onset": "Yesterday mid-morning, built up gradually",
+   "character": "Intense, throbbing",
+   "location": "Left side, back of head",
    "radiation": null,
    "duration": "Since yesterday",
-   "frequency": "Persistent, no time-of-day variation",
+   "frequency": "Persistent; no variation with time of day",
    "severity": "8/10",
    "triggers": [],
    "relief": [],
    "associated": [
-    "Difficulty concentrating",
-    "Reduced ability to do work and normal activities"
+    "Difficulty doing work and normal activities"
    ]
   },
   "negatives": [
-   "No visual disturbance",
-   "No visual floaters",
-   "No tingling",
-   "No numbness",
-   "No weakness",
-   "No nausea",
-   "No vomiting",
-   "No fever",
-   "No neck stiffness",
-   "No blurred vision",
-   "No eye pain",
-   "No funny lights in vision",
-   "No photophobia",
-   "No worse with coughing, sneezing, or bending",
-   "Did not wake her from sleep",
-   "Sleeping ok",
-   "No past headaches",
-   "No stomach problems",
-   "No asthma"
+   "No nausea or vomiting",
+   "No tingling, numbness or weakness",
+   "No blurred vision or eye pain",
+   "No abnormal lights in vision; no photophobia",
+   "No fever or shivers",
+   "No rash",
+   "No previous headaches",
+   "No relief from Nurofen",
+   "Not disturbing sleep",
+   "Not affected by position, bending, cough or sneeze",
+   "No other medical problems",
+   "No regular medications",
+   "No known allergies",
+   "No stomach problems or asthma",
+   "No recent change in stress, diet or lifestyle"
   ],
   "pmh": [],
   "medications": [
-   "Nurofen/ibuprofen taken yesterday"
+   "Nurofen (ibuprofen) taken yesterday"
   ],
   "allergies": [],
   "family_history": [
-   "Mother has hypertension",
-   "Mother gets migraines"
+   "Mother: hypertension",
+   "Mother: migraines"
   ],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Does not drink alcohol regularly",
-   "drugs": "No recreational drugs",
+   "alcohol": "Does not drink regularly",
+   "drugs": "None",
    "occupation": "Designer",
    "living": "Lives with partner",
-   "other": "No recent change in diet or lifestyle; no increased stress"
+   "other": null
   }
  },
  "exam": {
@@ -69,15 +64,13 @@
   "age": [
    6
   ],
-  "sex": [
-   4
-  ],
   "patient.chief_complaint": [
    10
   ],
   "patient.hpi.onset": [
    12,
-   18
+   18,
+   20
   ],
   "patient.hpi.character": [
    20
@@ -90,6 +83,7 @@
    12
   ],
   "patient.hpi.frequency": [
+   10,
    46
   ],
   "patient.hpi.severity": [
@@ -99,6 +93,7 @@
    68
   ],
   "patient.negatives": [
+   12,
    22,
    24,
    26,
@@ -106,10 +101,14 @@
    32,
    34,
    36,
+   42,
+   44,
    48,
    50,
    52,
-   56
+   54,
+   56,
+   76
   ],
   "patient.medications": [
    40,
@@ -118,13 +117,20 @@
   "patient.family_history": [
    58
   ],
-  "patient.social": [
-   64,
-   66,
-   70,
-   72,
-   74,
-   76
+  "patient.social.smoking": [
+   70
+  ],
+  "patient.social.alcohol": [
+   72
+  ],
+  "patient.social.drugs": [
+   74
+  ],
+  "patient.social.occupation": [
+   66
+  ],
+  "patient.social.living": [
+   64
   ]
  },
  "source": {
@@ -132,6 +138,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation12",
   "conversation_file": "data/primock57/conversations/day5_consultation12.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed unasked negatives (neck stiffness, floaters); stress/diet denial moved from social.other to negatives; social evidence split per field; sex from note"
  }
 }

@@ -1,51 +1,52 @@
 {
  "case_id": "day5_consultation06",
- "age": 35,
+ "age": 36,
  "sex": "F",
  "patient": {
   "chief_complaint": "Diarrhoea",
   "hpi": {
    "onset": "3 days ago",
-   "character": "Initially watery diarrhoea, now very loose stools; associated vomiting and periumbilical cramping abdominal pain in waves",
-   "location": "Periumbilical/central navel area",
+   "character": "Very loose stools, initially watery",
+   "location": "Periumbilical (abdominal pain)",
    "radiation": null,
-   "duration": "Ongoing for 3 days",
-   "frequency": "At least 4 episodes today; usually once daily bowel movement at baseline",
-   "severity": "Severe enough to prevent work and keep down fluids",
-   "triggers": [
-    "Worse when needing to open bowels"
-   ],
+   "duration": "3 days",
+   "frequency": "At least 4 times today (normally once daily)",
+   "severity": "Not improving; unable to keep anything down",
+   "triggers": [],
    "relief": [],
    "associated": [
-    "Urgency",
-    "Vomiting",
-    "Feverish feeling",
-    "Unable to keep fluids down",
-    "Abdominal pain"
+    "Vomiting, cannot keep fluids down; last vomited ~2 hours ago",
+    "Subjective fever (feels very hot, not measured)",
+    "Periumbilical abdominal pain, comes and goes with urge to open bowels"
    ]
   },
   "negatives": [
-   "No blood in stool",
-   "No rash",
+   "No blood in stool or urine",
+   "No problems passing urine",
+   "No previous episodes of diarrhoea or constipation",
    "No foreign travel",
-   "No urinary blood",
+   "No rash",
+   "No previous abdominal pain",
+   "Not using contraception",
    "No regular sexual intercourse"
   ],
-  "pmh": [],
+  "pmh": [
+   "Menstrual cramps"
+  ],
   "medications": [
-   "Vitamin D",
+   "Vitamin D daily",
    "Ibuprofen as needed for menstrual cramps",
-   "Oral rehydration solution"
+   "Oral rehydration salts three times daily for 2 days"
   ],
   "allergies": [],
   "family_history": [],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "Drinks a pint from time to time",
-   "drugs": "No recreational drugs",
+   "alcohol": "A pint from time to time",
+   "drugs": "None",
    "occupation": "Graphic designer",
    "living": "Lives with mother and brother",
-   "other": "Brother has similar gastrointestinal symptoms; working from home due to illness"
+   "other": "Brother has similar symptoms (illness going around his school); working from home today due to illness; LMP 2 weeks ago; normal diet"
   }
  },
  "exam": {
@@ -53,14 +54,15 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Gastroenteritis, likely viral vs food poisoning",
+ "diagnosis": "Gastroenteritis, ?viral / ?food poisoning",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    8
   ],
   "sex": [
-   8
+   64,
+   66
   ],
   "patient.chief_complaint": [
    14
@@ -69,15 +71,12 @@
    16
   ],
   "patient.hpi.character": [
-   18,
-   26,
-   56
+   18
   ],
   "patient.hpi.location": [
    54
   ],
   "patient.hpi.duration": [
-   14,
    16
   ],
   "patient.hpi.frequency": [
@@ -86,26 +85,29 @@
   ],
   "patient.hpi.severity": [
    26,
-   74,
    84
-  ],
-  "patient.hpi.triggers": [
-   56
   ],
   "patient.hpi.associated": [
    22,
+   24,
    26,
-   30,
+   28,
    52,
    54,
    56
   ],
   "patient.negatives": [
+   30,
    36,
+   42,
    44,
    50,
-   67,
+   52,
+   68,
    70
+  ],
+  "patient.pmh": [
+   52
   ],
   "patient.medications": [
    58,
@@ -121,7 +123,6 @@
    62
   ],
   "patient.social.drugs": [
-   63,
    64
   ],
   "patient.social.occupation": [
@@ -132,13 +133,10 @@
   ],
   "patient.social.other": [
    44,
-   74,
-   78,
-   82
-  ],
-  "diagnosis": [
-   85,
-   93
+   46,
+   60,
+   66,
+   74
   ]
  },
  "source": {
@@ -146,6 +144,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation06",
   "conversation_file": "data/primock57/conversations/day5_consultation06.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 35->36 (DOB 1984); removed trigger/'urgency' duplication, added dysmenorrhoea PMH and denials; evidence turns fixed"
  }
 }

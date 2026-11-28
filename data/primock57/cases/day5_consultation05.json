@@ -1,13 +1,13 @@
 {
  "case_id": "day5_consultation05",
  "age": null,
- "sex": null,
+ "sex": "F",
  "patient": {
   "chief_complaint": "Lower abdominal pain",
   "hpi": {
-   "onset": "2 days",
-   "character": "Lower abdominal pain with hot/sweaty feeling; mild nausea",
-   "location": "Lower tummy, central",
+   "onset": "2 days ago",
+   "character": null,
+   "location": "Lower abdomen, central",
    "radiation": null,
    "duration": "2 days",
    "frequency": null,
@@ -15,72 +15,67 @@
    "triggers": [],
    "relief": [],
    "associated": [
-    "feels hot and sweaty",
-    "mild nausea",
-    "slightly increased urinary frequency",
-    "more thirsty than normal",
-    "pink urine",
-    "recent constipation, now resolved"
+    "Feeling hot and sweaty",
+    "Mild nausea",
+    "Slightly increased urinary frequency",
+    "Increased thirst",
+    "Pink/slight blood in urine",
+    "Constipation last week, now resolved"
    ]
   },
   "negatives": [
-   "no previous similar episode",
-   "no vomiting",
-   "no dysuria",
-   "no back pain",
-   "no diarrhea",
-   "no blood in stool",
-   "no fever measured, temperature around 37",
-   "no other discharge below",
-   "no recent travel",
-   "no strong smell to urine",
-   "no intermenstrual bleeding",
-   "no bleeding after intercourse"
+   "No previous similar pain",
+   "No vomiting",
+   "No pain passing urine",
+   "No back pain",
+   "No upper abdominal pain or reflux",
+   "No vaginal discharge",
+   "No recent travel",
+   "No intermenstrual or postcoital bleeding",
+   "No significant past medical history",
+   "No regular or over-the-counter medications",
+   "Last bowel motion normal"
   ],
   "pmh": [
-   "nothing significant"
+   "Previous contraceptive implant, no longer in use"
   ],
-  "medications": [
-   "no regular medications",
-   "no over-the-counter medications",
-   "previous contraceptive implant, no longer using"
-  ],
+  "medications": [],
   "allergies": [
-   "amoxicillin"
+   "Amoxicillin"
   ],
   "family_history": [
-   "mother had breast cancer"
+   "Mother: breast cancer, treated"
   ],
   "social": {
-   "smoking": "non-smoker",
-   "alcohol": "beer, about 4 times per week",
-   "drugs": "no drugs",
+   "smoking": "Non-smoker",
+   "alcohol": "About one beer, ~4 times per week",
+   "drugs": null,
    "occupation": null,
-   "living": "lives with parents",
-   "other": "Has Babylon pharmacy; had been drinking less recently"
+   "living": "Lives with parents",
+   "other": "Low fluid intake recently; regular periods"
   }
  },
  "exam": {
-  "vitals": {},
+  "vitals": {
+   "temperature": "~37 C (self-measured)"
+  },
   "findings": []
  },
  "tests": {},
  "diagnosis": "Possible urinary tract infection",
  "diagnosis_source": "doctor_note",
  "evidence": {
+  "sex": [
+   59,
+   61
+  ],
   "patient.chief_complaint": [
    9
   ],
   "patient.hpi.onset": [
    9
   ],
-  "patient.hpi.character": [
-   9,
-   19,
-   67
-  ],
   "patient.hpi.location": [
-   9,
    15,
    17
   ],
@@ -94,32 +89,25 @@
    29,
    35,
    37,
-   39,
-   61
+   45,
+   67
   ],
   "patient.negatives": [
    11,
    19,
    27,
-   31,
    33,
-   43,
    45,
    47,
    49,
    51,
    53,
-   55,
    57,
    59,
    63,
    69
   ],
   "patient.pmh": [
-   53
-  ],
-  "patient.medications": [
-   57,
    59
   ],
   "patient.allergies": [
@@ -134,17 +122,15 @@
   "patient.social.alcohol": [
    79,
    81,
+   83,
    85
-  ],
-  "patient.social.drugs": [
-   79
   ],
   "patient.social.living": [
    75
   ],
   "patient.social.other": [
-   59,
-   93
+   35,
+   61
   ]
  },
  "source": {
@@ -152,6 +138,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation05",
   "conversation_file": "data/primock57/conversations/day5_consultation05.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Sex F from periods/implant; drugs not asked -> null; removed unasked negatives (smell, blood in stool, diarrhoea); temp 37 moved to exam vitals; pharmacy text removed; evidence fixed"
  }
 }

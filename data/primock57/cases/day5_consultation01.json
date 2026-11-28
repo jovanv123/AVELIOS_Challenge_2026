@@ -1,69 +1,64 @@
 {
  "case_id": "day5_consultation01",
- "age": 36,
+ "age": 31,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Bad headache",
+  "chief_complaint": "Headache",
   "hpi": {
-   "onset": "Since yesterday morning",
-   "character": "Throbbing, intermittent, quite intense",
-   "location": "Left side of head",
+   "onset": "Yesterday morning, on waking",
+   "character": "Throbbing, intense",
+   "location": "Mainly left side of head",
    "radiation": null,
    "duration": "About 1 day",
-   "frequency": "Intermittent",
-   "severity": "Quite bad / quite painful",
+   "frequency": "Comes and goes; fades but never fully resolves",
+   "severity": "Really bad, quite intense",
    "triggers": [
-    "Light/sunlight"
+    "Bright light/sunlight"
    ],
    "relief": [
-    "Lying down",
-    "Paracetamol"
+    "Lying down"
    ],
    "associated": [
-    "Photophobia",
-    "No appetite change not reported",
-    "Feeling better staying at home"
+    "Photophobia"
    ]
   },
   "negatives": [
-   "No vision changes",
-   "No altered smell or taste",
-   "No nausea",
-   "No vomiting",
-   "No feverish feeling",
-   "No cold symptoms",
-   "No sore ears",
-   "No weakness",
-   "No tingling",
-   "No numbness",
-   "No rash",
-   "No cough",
-   "No positional worsening",
-   "No menstrual association identified",
-   "No prodromal illness",
-   "No history of headaches"
+   "No change in vision",
+   "No abnormal smell or taste",
+   "No nausea or vomiting",
+   "No previous headaches",
+   "No relation to menstrual cycle",
+   "No cold symptoms, runny nose or sore ears",
+   "No preceding illness",
+   "Does not feel feverish",
+   "No skin changes or rash",
+   "No weakness, tingling or numbness",
+   "Not worse with position",
+   "Not worse with cough/sneeze; no cough",
+   "No significant past medical history",
+   "No side effects from contraceptive pill"
   ],
   "pmh": [
-   "No significant past medical history"
+   "Blood pressure normal at pill review ~6 months ago"
   ],
   "medications": [
-   "Microgynon",
-   "Paracetamol"
+   "Microgynon (combined oral contraceptive pill) for ~6 years",
+   "Paracetamol for headache"
   ],
   "allergies": [
-   "Aspirin allergy causes nausea"
+   "Aspirin (makes her feel sick)"
   ],
   "family_history": [
-   "Mother with hypertension",
-   "Mother with migraines"
+   "Mother: hypertension",
+   "Mother: migraines"
   ],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "A few glasses of wine at weekends",
-   "drugs": "No illicit drug use",
-   "occupation": "Work stress recently",
-   "living": "Lives with housemates/friends",
-   "other": "Possible trigger: stress at work"
+   "alcohol": "A few drinks at the weekend",
+   "drugs": "None",
+   "occupation": null,
+   "living": "Lives with housemates (friends)",
+   "other": "Recent stress at work"
   }
  },
  "exam": {
@@ -71,15 +66,15 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Tension headache/first episode migraine",
+ "diagnosis": "Tension headache / first episode migraine",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    5
   ],
   "sex": [
-   57,
-   64
+   29,
+   51
   ],
   "patient.chief_complaint": [
    9
@@ -90,17 +85,16 @@
   "patient.hpi.character": [
    11,
    15,
-   17,
    33
   ],
   "patient.hpi.location": [
    13
   ],
   "patient.hpi.duration": [
-   9,
-   11
+   9
   ],
   "patient.hpi.frequency": [
+   15,
    17
   ],
   "patient.hpi.severity": [
@@ -109,12 +103,10 @@
    33
   ],
   "patient.hpi.triggers": [
-   41,
-   87
+   41
   ],
   "patient.hpi.relief": [
-   43,
-   75
+   43
   ],
   "patient.hpi.associated": [
    15,
@@ -130,23 +122,20 @@
    35,
    37,
    39,
+   43,
    45,
    47,
    55,
-   57,
-   69,
-   71,
-   75,
-   79,
    81
   ],
   "patient.pmh": [
-   46,
-   47
+   61,
+   63
   ],
   "patient.medications": [
    49,
    51,
+   53,
    75
   ],
   "patient.allergies": [
@@ -165,17 +154,11 @@
   "patient.social.drugs": [
    71
   ],
-  "patient.social.occupation": [
-   87
-  ],
   "patient.social.living": [
    65
   ],
   "patient.social.other": [
    87
-  ],
-  "diagnosis": [
-   86
   ]
  },
  "source": {
@@ -183,6 +166,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation01",
   "conversation_file": "data/primock57/conversations/day5_consultation01.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 36->31 (DOB 1990); removed invented 'associated' items and paracetamol from relief; PMH nil moved to negatives; occupation null; evidence turns fixed"
  }
 }

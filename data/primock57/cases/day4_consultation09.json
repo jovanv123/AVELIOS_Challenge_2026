@@ -5,61 +5,55 @@
  "patient": {
   "chief_complaint": "Tight chest",
   "hpi": {
-   "onset": "About 3 hours before consultation",
-   "character": "Chest tightness with mild shortness of breath, wheeze, and cough; non-productive; cough worse at night",
+   "onset": "About 3 hours ago, following a cold last week",
+   "character": "Tightness rather than pain; cannot get a full breath in",
    "location": "Chest",
    "radiation": null,
-   "duration": "3 hours",
-   "frequency": "Persistent since onset",
-   "severity": "Mild shortness of breath; chest tightness not described as pain",
+   "duration": "About 3 hours",
+   "frequency": null,
+   "severity": "Mild breathlessness; tightest in a long time",
    "triggers": [
-    "Worse with stairs",
-    "Recent cold/upper respiratory symptoms"
+    "Walking up stairs worsens breathlessness"
    ],
    "relief": [],
    "associated": [
-    "Slight shortness of breath",
+    "Mild shortness of breath",
     "Wheeze",
-    "Slight cough",
-    "Recent cold symptoms",
-    "Sore throat",
-    "Runny nose"
+    "Dry cough, slightly worse at night, persisting since cold",
+    "Sore throat and runny nose from cold last week, improving"
    ]
   },
   "negatives": [
-   "No productive cough",
+   "No sputum",
    "No chest pain",
    "No shortness of breath at rest",
    "No drug allergies"
   ],
   "pmh": [
    "Asthma",
-   "Hayfever",
-   "Dust allergy",
+   "Hay fever",
    "Eczema in childhood",
    "Milk protein allergy in childhood",
-   "Previous severe asthma exacerbation in high school with intubation/hospital admission"
+   "Severe asthma exacerbation aged 16-17 requiring hospital admission and intubation"
   ],
   "medications": [
-   "Ventolin (salbutamol)",
-   "Clenil inhaler (Clenil Modulite)"
+   "Ventolin (salbutamol) inhaler",
+   "Clenil (steroid) inhaler"
   ],
   "allergies": [
-   "Dust",
-   "Milk protein allergy in childhood",
-   "No known drug allergies"
+   "Dust"
   ],
   "family_history": [
-   "Mother with eczema",
-   "Father with asthma"
+   "Mother has eczema",
+   "Father has asthma"
   ],
   "social": {
    "smoking": null,
    "alcohol": null,
    "drugs": null,
-   "occupation": "University student",
+   "occupation": null,
    "living": null,
-   "other": "Recently away at university and ran out of inhalers about a week ago"
+   "other": "Away at university last week; ran out of both inhalers about a week ago and not used them since; has a spacer but rarely uses it; worried about needing intubation again"
   }
  },
  "exam": {
@@ -71,59 +65,48 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   6,
-   13
+   14
   ],
   "sex": [
-   4,
-   6,
-   13
+   4
   ],
   "patient.chief_complaint": [
    10
   ],
   "patient.hpi.onset": [
-   12
+   12,
+   18
   ],
   "patient.hpi.character": [
-   14,
-   16,
-   22,
-   48,
+   10,
    50
   ],
   "patient.hpi.location": [
-   10,
-   49,
-   50
+   10
   ],
   "patient.hpi.duration": [
    12
   ],
-  "patient.hpi.frequency": [
-   20,
-   22,
-   48
-  ],
   "patient.hpi.severity": [
    14,
-   64,
-   66
+   46
   ],
   "patient.hpi.triggers": [
-   64,
-   18
+   64
   ],
   "patient.hpi.associated": [
    14,
    16,
    18,
-   22
+   20,
+   22,
+   48
   ],
   "patient.negatives": [
    24,
    42,
    50,
+   64,
    66
   ],
   "patient.pmh": [
@@ -131,26 +114,29 @@
    44,
    52,
    54,
+   56,
    60
   ],
   "patient.medications": [
    28,
-   30
+   30,
+   58
   ],
   "patient.allergies": [
-   42,
-   44
+   26,
+   42
   ],
   "patient.family_history": [
    44
   ],
-  "patient.social.occupation": [
-   34
-  ],
   "patient.social.other": [
    34,
    36,
-   38
+   38,
+   40,
+   68,
+   82,
+   84
   ]
  },
  "source": {
@@ -158,6 +144,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day4_consultation09",
   "conversation_file": "data/primock57/conversations/day4_consultation09.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "NKDA moved from allergies to negatives, childhood milk allergy to PMH; recent cold removed from triggers; occupation 'student' not stated -> null; fixed evidence turns."
  }
 }

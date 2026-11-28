@@ -1,38 +1,36 @@
 {
  "case_id": "day5_consultation02",
- "age": 40,
+ "age": 47,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Dysuria",
+  "chief_complaint": "Pain on passing urine",
   "hpi": {
-   "onset": "6 days",
-   "character": "burning/stinging pain on urination with strong unpleasant odour; intermittent lower abdominal pain; spots of blood in urine",
-   "location": "when passing urine; lower central abdomen",
+   "onset": "6 days ago",
+   "character": "Pain on passing urine with unpleasant smell",
+   "location": "Lower central abdomen (abdominal pain)",
    "radiation": null,
-   "duration": "persistent over 6 days",
-   "frequency": "ongoing; lower abdominal pain comes and goes",
-   "severity": "lower abdominal pain 7/10",
+   "duration": "6 days",
+   "frequency": "Abdominal pain comes and goes",
+   "severity": "Abdominal pain 7/10",
    "triggers": [],
    "relief": [],
    "associated": [
-    "lower abdominal pain",
-    "strong odour",
-    "blood in urine"
+    "Lower central abdominal pain",
+    "Unpleasant urine smell",
+    "Spots of blood in urine"
    ]
   },
   "negatives": [
-   "no difficulty passing urine",
-   "no fever",
-   "no back pain",
-   "no loin pain",
-   "no vaginal discharge",
-   "no previous similar symptoms",
-   "no urinary infections",
-   "no dehydration",
-   "no frequent sexual intercourse",
-   "no change in bowel habit",
-   "no blood in stool",
-   "no weight loss"
+   "No difficulty passing urine",
+   "No fever",
+   "No lower back or loin pain",
+   "No previous similar symptoms",
+   "No recent dehydration, exercise or sexual intercourse",
+   "No vaginal discharge",
+   "No change in bowel habit",
+   "No weight loss",
+   "No other medical problems or surgery",
+   "No family medical history"
   ],
   "pmh": [
    "IBS"
@@ -41,18 +39,16 @@
    "Mebeverine 200 mg three times daily"
   ],
   "allergies": [
-   "clindamycin"
+   "Clindamycin"
   ],
-  "family_history": [
-   "nil"
-  ],
+  "family_history": [],
   "social": {
-   "smoking": "non-smoker",
-   "alcohol": "1 glass of wine per week",
+   "smoking": "Non-smoker",
+   "alcohol": "One glass of wine per week",
    "drugs": null,
-   "occupation": "support worker",
-   "living": "lives with friends",
-   "other": "requested pharmacy: Knightsbridge Practice"
+   "occupation": "Support worker",
+   "living": "Lives with friends",
+   "other": null
   }
  },
  "exam": {
@@ -64,15 +60,10 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   1,
    3
   ],
   "sex": [
-   1,
-   3,
-   43,
-   64,
-   66
+   43
   ],
   "patient.chief_complaint": [
    7
@@ -82,10 +73,10 @@
   ],
   "patient.hpi.character": [
    7,
-   13,
-   25
+   13
   ],
   "patient.hpi.location": [
+   15,
    17,
    19
   ],
@@ -102,20 +93,24 @@
   "patient.hpi.associated": [
    13,
    15,
-   25
+   17,
+   25,
+   41,
+   49
   ],
   "patient.negatives": [
-   24,
-   29,
+   25,
    31,
    33,
    35,
+   37,
    39,
    41,
    45,
-   47,
-   49,
-   51
+   51,
+   53,
+   65,
+   77
   ],
   "patient.pmh": [
    47
@@ -129,9 +124,6 @@
   "patient.allergies": [
    63
   ],
-  "patient.family_history": [
-   65
-  ],
   "patient.social.smoking": [
    75
   ],
@@ -144,9 +136,6 @@
   ],
   "patient.social.living": [
    67
-  ],
-  "patient.social.other": [
-   105
   ]
  },
  "source": {
@@ -154,6 +143,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation02",
   "conversation_file": "data/primock57/conversations/day5_consultation02.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age 40->47 (DOB 1974); removed note-only 'burning/stinging', unasked negatives (UTI hx, blood in stool) and pharmacy text; FH nil->negatives; evidence fixed"
  }
 }

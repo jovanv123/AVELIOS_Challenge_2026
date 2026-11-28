@@ -5,38 +5,41 @@
  "patient": {
   "chief_complaint": "Left-sided headache",
   "hpi": {
-   "onset": "Woke with headache this morning",
-   "character": "Really horrible headachy pain",
+   "onset": "Woke him at about 5:30 this morning",
+   "character": "Horrible headachy pain",
    "location": "Left side of head",
    "radiation": null,
-   "duration": "Since around 5:30am this morning, ongoing at time of consultation",
-   "frequency": "Acute episode; history of previous headaches",
-   "severity": "Severe, worse than prior headaches",
+   "duration": "Since about 5:30 this morning, still present",
+   "frequency": null,
+   "severity": "Severe, worse than any previous headache",
    "triggers": [],
    "relief": [
     "Lying down"
    ],
    "associated": [
-    "Mild photophobia",
-    "Dizziness this morning, now resolved"
+    "Mild sensitivity to bright light, eyes sore",
+    "Dizziness on waking, now resolved"
    ]
   },
   "negatives": [
    "No neck stiffness",
    "No fever",
    "No nausea",
-   "No self-harm thoughts",
-   "No family history of migraines",
-   "No hypertension diagnosis",
-   "No medication allergies"
+   "No thoughts of self-harm",
+   "No family history of migraine",
+   "No other illnesses",
+   "No hypertension",
+   "Blood pressure never checked",
+   "No medication allergies",
+   "no known allergies"
   ],
   "pmh": [
    "Anxiety for about 2 years",
-   "History of headaches"
+   "Previous headaches, less severe, across front of head"
   ],
   "medications": [
    "Sertraline",
-   "Paracetamol"
+   "Paracetamol taken this morning, not helped"
   ],
   "allergies": [],
   "family_history": [
@@ -46,9 +49,9 @@
    "smoking": "Non-smoker",
    "alcohol": null,
    "drugs": null,
-   "occupation": "Work is stressful with late nights",
+   "occupation": null,
    "living": "Lives with partner",
-   "other": "Has a cat; runs at least 3 times a week; diet reasonable"
+   "other": "Stressful work with backlog and late nights for a couple of months; sometimes anxious at work; runs at least 3 times a week; diet OK; has a cat"
   }
  },
  "exam": {
@@ -83,18 +86,12 @@
   "patient.hpi.duration": [
    11,
    13,
-   16,
    17
-  ],
-  "patient.hpi.frequency": [
-   19,
-   21
   ],
   "patient.hpi.severity": [
    19
   ],
   "patient.hpi.relief": [
-   48,
    49,
    51
   ],
@@ -105,45 +102,43 @@
   "patient.negatives": [
    23,
    25,
-   28,
+   29,
    31,
    47,
+   59,
    61,
+   63,
    69
   ],
   "patient.pmh": [
    19,
+   21,
    39
   ],
   "patient.medications": [
    39,
    41,
    53,
+   55,
    67
   ],
   "patient.family_history": [
-   31,
    65
   ],
   "patient.social.smoking": [
    73
   ],
-  "patient.social.occupation": [
-   33,
-   35
-  ],
   "patient.social.living": [
    71
   ],
   "patient.social.other": [
+   33,
+   35,
+   43,
    75,
    77,
    79,
    81
-  ],
-  "diagnosis": [
-   82,
-   86
   ]
  },
  "source": {
@@ -151,6 +146,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation10",
   "conversation_file": "data/primock57/conversations/day2_consultation10.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "removed invented frequency; moved work stress from occupation to social.other; added denials (other illnesses, BP never checked, NKA); paracetamol not helping noted; fixed evidence"
  }
 }

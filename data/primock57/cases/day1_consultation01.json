@@ -6,50 +6,46 @@
   "chief_complaint": "Diarrhea for 3 days",
   "hpi": {
    "onset": "3 days ago",
-   "character": "Loose, watery stools; crampy intermittent lower abdominal pain; vomiting at onset; weakness and lethargy",
-   "location": "Lower abdomen, left side",
+   "character": "Loose watery stools; crampy intermittent lower abdominal pain",
+   "location": "Left lower abdomen",
    "radiation": "No radiation",
    "duration": "3 days",
    "frequency": "6-7 times per day",
-   "severity": "Affecting day-to-day activities and needing to stay near toilet",
-   "triggers": [
-    "Takeaway meal / Chinese restaurant 4 days ago"
-   ],
-   "relief": [
-    "Able to hold down fluids"
-   ],
+   "severity": "Affecting daily activities; needs to stay near toilet; struggling at work",
+   "triggers": [],
+   "relief": [],
    "associated": [
-    "Fever at symptom onset",
-    "Vomiting at start of symptoms",
-    "Loss of appetite",
-    "Weak and shaky"
+    "Felt hot at symptom onset (not measured)",
+    "Vomiting at onset, now stopped",
+    "Loss of appetite, tolerating fluids and light foods",
+    "Weakness and shakiness"
    ]
   },
   "negatives": [
    "No blood in stool",
    "No blood in vomit",
    "No current fever",
-   "No vomiting now",
-   "No other family members with same symptoms",
+   "No current vomiting",
    "No other bowel problems",
+   "No other medications",
    "No smoking",
-   "No alcohol use"
+   "No alcohol"
   ],
   "pmh": [
    "Asthma"
   ],
   "medications": [
-   "Inhaler"
+   "Asthma inhaler"
   ],
   "allergies": [],
   "family_history": [],
   "social": {
-   "smoking": "Never smoker",
-   "alcohol": "Does not drink alcohol",
+   "smoking": "Non-smoker",
+   "alcohol": "No alcohol",
    "drugs": null,
    "occupation": "Accountant",
    "living": "Lives with wife and two children",
-   "other": "Ate takeaway at a Chinese restaurant 4 days ago; wife and one child had vomiting"
+   "other": "Chinese restaurant meal with friends 4 days ago; one child vomiting, no household contacts with same symptoms"
   }
  },
  "exam": {
@@ -65,13 +61,12 @@
   ],
   "patient.hpi.onset": [
    1,
-   5
+   19
   ],
   "patient.hpi.character": [
    3,
    13,
-   23,
-   27
+   15
   ],
   "patient.hpi.location": [
    3,
@@ -89,28 +84,24 @@
   ],
   "patient.hpi.severity": [
    1,
-   45
-  ],
-  "patient.hpi.triggers": [
-   31,
-   33
-  ],
-  "patient.hpi.relief": [
-   27
+   45,
+   49
   ],
   "patient.hpi.associated": [
    13,
    19,
+   21,
    23,
-   27
+   27,
+   29
   ],
   "patient.negatives": [
    7,
-   25,
    19,
    23,
-   35,
+   25,
    41,
+   43,
    53,
    55
   ],
@@ -120,8 +111,7 @@
   ],
   "patient.medications": [
    37,
-   39,
-   43
+   39
   ],
   "patient.social.smoking": [
    53
@@ -133,6 +123,7 @@
    47
   ],
   "patient.social.living": [
+   35,
    51
   ],
   "patient.social.other": [
@@ -146,6 +137,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation01",
   "conversation_file": "data/primock57/conversations/day1_consultation01.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Moved meal exposure out of triggers, removed non-relief item, fixed household contact (one child, not wife), cleaned character, fixed evidence"
  }
 }

@@ -1,37 +1,34 @@
 {
  "case_id": "day2_consultation01",
- "age": 29,
+ "age": 31,
  "sex": "M",
  "patient": {
   "chief_complaint": "Difficulty hearing in the left ear with intermittent tinnitus for 6 weeks",
   "hpi": {
    "onset": "About 6 weeks ago",
-   "character": "Reduced hearing in the left ear with intermittent ringing; mild off-balance sensation and occasional mild nausea/sickness",
+   "character": "Reduced hearing in left ear, intermittent ringing",
    "location": "Left ear",
    "radiation": null,
    "duration": "6 weeks",
    "frequency": "On and off",
-   "severity": "Not major; mild",
+   "severity": "Mild; dizziness nothing major, just off balance",
    "triggers": [
     "Watching TV",
     "Listening to music"
    ],
    "relief": [],
    "associated": [
-    "Tinnitus",
-    "Slight nausea",
-    "Dizziness",
-    "Off-balance sensation"
+    "Tinnitus left ear",
+    "Occasional nausea",
+    "Occasional mild dizziness/off-balance feeling"
    ]
   },
   "negatives": [
    "No ear pain",
    "No ear discharge",
    "No fever",
-   "No chest pain",
-   "No palpitations",
    "No room-spinning vertigo",
-   "No itchiness"
+   "No chest pain"
   ],
   "pmh": [
    "Previous similar episode about 1 year ago, lasted a couple of days and resolved spontaneously"
@@ -53,7 +50,7 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Possible impacted ear wax causing unilateral hearing loss and tinnitus; needs face-to-face ear examination to exclude wax blockage",
+ "diagnosis": "Possible impacted ear wax causing left-sided hearing loss and tinnitus",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
@@ -63,19 +60,16 @@
    7
   ],
   "patient.chief_complaint": [
-   10,
    11,
-   18,
-   19,
-   22
+   17,
+   19
   ],
   "patient.hpi.onset": [
    13
   ],
   "patient.hpi.character": [
    11,
-   17,
-   37
+   17
   ],
   "patient.hpi.location": [
    17,
@@ -99,10 +93,9 @@
   ],
   "patient.negatives": [
    27,
-   28,
-   30,
-   39,
-   40
+   29,
+   37,
+   39
   ],
   "patient.pmh": [
    15
@@ -116,6 +109,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day2_consultation01",
   "conversation_file": "data/primock57/conversations/day2_consultation01.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "age 29->31 from DOB; removed itchiness/palpitations negatives (inaudible answers); fixed negatives evidence; cleaned diagnosis"
  }
 }

@@ -5,70 +5,67 @@
  "patient": {
   "chief_complaint": "Headache",
   "hpi": {
-   "onset": "Sudden onset 3 days ago on waking",
-   "character": "Constant blinding headache with pressure and stabbing pains; partial relief with ibuprofen",
-   "location": "Generalized, worse over right eye; pressure between eyes",
+   "onset": "Sudden, on waking 3 days ago",
+   "character": "Blinding, constant; stabbing pain on standing quickly",
+   "location": "All over, stronger over right eye",
    "radiation": null,
-   "duration": "Persistent for 3 days",
-   "frequency": "Continuous",
-   "severity": "5-8/10",
+   "duration": "3 days",
+   "frequency": "Constant, fluctuating in intensity",
+   "severity": "Mostly 8/10, down to 5/10",
    "triggers": [
-    "Bright lights",
+    "Strong light",
     "Standing up quickly"
    ],
    "relief": [
-    "Ibuprofen eases slightly"
+    "Ibuprofen (eases slightly, does not resolve)"
    ],
    "associated": [
     "Photophobia",
-    "Flashing lights/visual disturbance",
-    "Mild nausea",
-    "Lack of energy"
+    "Shooting lights / odd vision",
+    "Feeling a bit sick",
+    "Lack of energy",
+    "Difficulty focusing; unable to work at times",
+    "Wakes with headache in the morning"
    ]
   },
   "negatives": [
    "No vomiting",
-   "No altered smell",
-   "No altered taste",
-   "No numbness",
-   "No tingling",
-   "No weakness",
-   "No fever",
-   "No coryzal symptoms",
-   "No rash",
-   "Not woken from sleep by headache",
-   "No weight loss",
-   "No visual loss",
-   "No cough",
-   "No sore throat",
-   "No sore ears",
-   "No sinus pain",
-   "No nosebleeds",
-   "No haemoptysis",
+   "No tingling, numbness or weakness",
+   "No change in smell or taste",
+   "Not waking at night; sleeping well",
+   "Recent eye check: no change",
+   "No cold symptoms, sore throat, sore ears, sinus pain, cough or phlegm",
+   "No nosebleeds or haemoptysis",
+   "No weight change",
    "No recent travel",
-   "No allergies",
    "No side effects from pill",
-   "No increase in headache frequency since starting pill"
+   "No increase in headaches since starting pill",
+   "Previous headaches without visual symptoms, nausea or vomiting",
+   "No known allergies",
+   "No other drugs",
+   "Does not feel feverish",
+   "No other family history"
   ],
   "pmh": [
-   "Previous minor intermittent headaches",
-   "Unexplained pain when younger"
+   "Previous on-off mild headaches (pressure between eyes), recent 2-day episode settled with ibuprofen",
+   "Pain when younger, no cause found",
+   "BP normal at pharmacy check ~1 year ago"
   ],
   "medications": [
-   "Combined oral contraceptive pill",
+   "Oral contraceptive pill, started ~1 year ago",
    "Ibuprofen as needed"
   ],
   "allergies": [],
   "family_history": [
-   "Mother with migraines"
+   "Mother: migraines with vomiting"
   ],
   "social": {
    "smoking": "Non-smoker",
-   "alcohol": "About 3 beers/week",
-   "drugs": "No illicit drugs",
+   "alcohol": "About 3 drinks, once a week",
+   "drugs": "None",
    "occupation": "Works from home",
-   "living": "Lives by herself",
-   "other": ""
+   "living": "Lives alone",
+   "other": null
   }
  },
  "exam": {
@@ -76,9 +73,12 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Likely migraine",
+ "diagnosis": "Likely migraine (neurological examination needed to exclude other pathology)",
  "diagnosis_source": "doctor_note",
  "evidence": {
+  "sex": [
+   53
+  ],
   "patient.chief_complaint": [
    9
   ],
@@ -87,19 +87,14 @@
   ],
   "patient.hpi.character": [
    9,
-   13,
-   15,
    27,
    35
   ],
   "patient.hpi.location": [
-   15,
-   25
+   15
   ],
   "patient.hpi.duration": [
-   9,
-   13,
-   27
+   13
   ],
   "patient.hpi.frequency": [
    27
@@ -116,9 +111,13 @@
    27
   ],
   "patient.hpi.associated": [
+   9,
    17,
    19,
-   43
+   33,
+   43,
+   47,
+   83
   ],
   "patient.negatives": [
    19,
@@ -130,23 +129,27 @@
    39,
    41,
    43,
-   49,
    51,
    59,
    61,
    63,
-   69
+   69,
+   81,
+   85,
+   95
   ],
   "patient.pmh": [
    11,
-   49
+   25,
+   49,
+   65,
+   67
   ],
   "patient.medications": [
+   13,
    53,
+   57,
    81
-  ],
-  "patient.allergies": [
-   69
   ],
   "patient.family_history": [
    93,
@@ -163,7 +166,6 @@
    81
   ],
   "patient.social.occupation": [
-   9,
    45,
    47
   ],
@@ -176,6 +178,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day5_consultation10",
   "conversation_file": "data/primock57/conversations/day5_consultation10.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed 'pressure' (past headaches) from character and 'combined' pill name not stated; alcohol unit 'beers' not said; empty other -> null; allergy denial added to negatives; evidence fixed"
  }
 }

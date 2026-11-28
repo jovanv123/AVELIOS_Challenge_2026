@@ -1,53 +1,48 @@
 {
  "case_id": "day4_consultation06",
- "age": 35,
+ "age": 31,
  "sex": "F",
  "patient": {
   "chief_complaint": "Severe new headache with blurred vision",
   "hpi": {
-   "onset": "This morning",
-   "character": "Severe, sudden-onset headache with blurred vision and zigzag/funny lines",
-   "location": "Left side of head, behind the eye",
+   "onset": "Sudden onset this morning, about 4 hours ago",
+   "character": "Severe, really painful headache",
+   "location": "Left side of the head",
    "radiation": null,
-   "duration": "About 4 hours at time of call",
-   "frequency": "First episode",
+   "duration": "About 4 hours, ongoing",
+   "frequency": null,
    "severity": "6/10",
    "triggers": [
-    "Screens",
-    "Movement"
+    "Looking at screens",
+    "Moving/getting out of bed"
    ],
-   "relief": [
-    "Paracetamol: no relief",
-    "Keeping head still"
-   ],
+   "relief": [],
    "associated": [
     "Dizziness",
     "Blurred vision",
-    "Zigzag/funny lines in vision",
+    "Zigzag lines in vision (slightly improving)",
     "Nausea",
-    "Vomiting x2"
+    "Vomiting twice"
    ]
   },
   "negatives": [
-   "No previous similar headache",
-   "No arm or leg weakness",
-   "No abnormal gait",
-   "No neurological symptoms",
-   "No medication allergies",
-   "Unlikely pregnant"
+   "No previous headache like this",
+   "No relief from paracetamol taken 3 hours ago",
+   "No weakness in arms or legs",
+   "No problems walking",
+   "No regular medications",
+   "No known drug allergies",
+   "Pregnancy unlikely",
+   "No other relevant family history"
   ],
   "pmh": [
-   "Renal stones"
+   "Kidney stones"
   ],
-  "medications": [
-   "No regular medications"
-  ],
-  "allergies": [
-   "NKDA"
-  ],
+  "medications": [],
+  "allergies": [],
   "family_history": [
-   "Mother with migraines",
-   "Hypothyroidism in family"
+   "Mother has migraines",
+   "Mother has hypothyroidism"
   ],
   "social": {
    "smoking": null,
@@ -55,7 +50,7 @@
    "drugs": null,
    "occupation": null,
    "living": null,
-   "other": "Concerned about possible brain tumour or stroke; wondered if needed A&E"
+   "other": "Self-described hypochondriac; worried about brain tumour or stroke and whether to go to A&E"
   }
  },
  "exam": {
@@ -67,12 +62,11 @@
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   3,
    9
   ],
   "sex": [
-   3,
-   9
+   58,
+   59
   ],
   "patient.chief_complaint": [
    11
@@ -80,34 +74,25 @@
   "patient.hpi.onset": [
    11,
    13,
-   15
+   15,
+   35
   ],
   "patient.hpi.character": [
    11,
-   29,
-   37,
-   39
+   13
   ],
   "patient.hpi.location": [
    27,
    69
   ],
   "patient.hpi.duration": [
-   35
-  ],
-  "patient.hpi.frequency": [
-   23,
-   25
+   35,
+   69
   ],
   "patient.hpi.severity": [
    17
   ],
   "patient.hpi.triggers": [
-   37,
-   11
-  ],
-  "patient.hpi.relief": [
-   33,
    37
   ],
   "patient.hpi.associated": [
@@ -119,28 +104,23 @@
   ],
   "patient.negatives": [
    23,
+   25,
+   33,
+   35,
+   53,
+   55,
    57,
    59,
    63,
-   65,
-   75,
-   79
+   65
   ],
   "patient.pmh": [
-   17,
-   42
-  ],
-  "patient.medications": [
-   55
-  ],
-  "patient.allergies": [
-   57
+   17
   ],
   "patient.family_history": [
    45,
    49,
-   51,
-   53
+   51
   ],
   "patient.social.other": [
    61
@@ -151,6 +131,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day4_consultation06",
   "conversation_file": "data/primock57/conversations/day4_consultation06.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Age fixed from DOB 1990 (31); removed 'behind the eye' (patient denied); paracetamol failure and denials moved out of relief/medications; diagnosis migraine verified."
  }
 }

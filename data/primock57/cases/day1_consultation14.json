@@ -3,61 +3,54 @@
  "age": 50,
  "sex": "F",
  "patient": {
-  "chief_complaint": "Dry cough and runny nose for about 5 to 6 days",
+  "chief_complaint": "Dry cough and runny nose for 5-6 days",
   "hpi": {
-   "onset": "5 to 6 days ago",
-   "character": "continuous dry cough with runny nose",
+   "onset": "5-6 days ago",
+   "character": "Continuous dry cough with runny nose",
    "location": null,
    "radiation": null,
-   "duration": "about 5 to 6 days",
-   "frequency": "all day, worse at night",
-   "severity": "annoying; keeps her up at night",
+   "duration": "5-6 days",
+   "frequency": "All day and at night",
+   "severity": "Keeps her up at night; took a day off work",
    "triggers": [],
    "relief": [],
    "associated": [
-    "tiredness",
-    "weakness",
-    "myalgia",
-    "shivering",
-    "feeling hot/cold",
-    "possible fever",
-    "initial diarrhea now resolved"
+    "Throat irritation from coughing",
+    "Tiredness",
+    "Shivering and chills, possible fever (not measured)",
+    "Muscle aches in arms and legs",
+    "Diarrhea at onset, now resolved"
    ]
   },
   "negatives": [
-   "no sputum",
-   "no ear pain",
-   "no significant sore throat",
-   "no shortness of breath",
-   "no chest pain",
-   "no nausea",
-   "no vomiting",
-   "no urinary symptoms",
-   "no rash",
-   "no blocked ears",
-   "no ear discharge"
+   "No pain on swallowing",
+   "No ear pain or blockage",
+   "No shortness of breath",
+   "No chest pain",
+   "No nausea or vomiting",
+   "No loss of appetite",
+   "No urinary problems",
+   "No known allergies"
   ],
   "pmh": [
-   "type 2 diabetes",
-   "hypertension"
+   "Type 2 diabetes",
+   "High blood pressure, controlled"
   ],
   "medications": [
-   "metformin",
-   "lisinopril"
+   "Metformin",
+   "Lisinopril"
   ],
-  "allergies": [
-   "no known drug allergies"
-  ],
+  "allergies": [],
   "family_history": [
-   "father with type 2 diabetes"
+   "Father: type 2 diabetes"
   ],
   "social": {
-   "smoking": "ex-smoker; stopped about 6 months ago",
-   "alcohol": "wine, about 2 to 3 glasses on about 3 evenings per week",
+   "smoking": "Ex-smoker, stopped 6 months ago",
+   "alcohol": "Wine, 2-3 glasses on about 3 evenings per week",
    "drugs": null,
-   "occupation": "works in IT; developer",
-   "living": "lives with partner",
-   "other": "denies stress; partner currently well; concerned about passing illness to partner"
+   "occupation": "Software developer (IT)",
+   "living": "Lives with partner",
+   "other": "Partner well with no symptoms; no increased work stress; does pilates"
   }
  },
  "exam": {
@@ -65,19 +58,18 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "viral URTI",
+ "diagnosis": "Viral URTI",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
    2
   ],
   "sex": [
-   2
+   26
   ],
   "patient.chief_complaint": [
    4,
-   6,
-   10
+   6
   ],
   "patient.hpi.onset": [
    6
@@ -93,9 +85,11 @@
    10
   ],
   "patient.hpi.severity": [
-   10
+   10,
+   62
   ],
   "patient.hpi.associated": [
+   12,
    18,
    24,
    26,
@@ -105,22 +99,22 @@
    44
   ],
   "patient.negatives": [
-   11,
+   12,
    14,
    16,
+   18,
    22,
    28,
+   30,
    36,
-   39
+   52
   ],
   "patient.pmh": [
-   48
+   48,
+   56
   ],
   "patient.medications": [
    50
-  ],
-  "patient.allergies": [
-   52
   ],
   "patient.family_history": [
    54
@@ -141,9 +135,9 @@
    58
   ],
   "patient.social.other": [
-   68,
-   70,
-   60
+   42,
+   60,
+   68
   ]
  },
  "source": {
@@ -151,6 +145,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day1_consultation14",
   "conversation_file": "data/primock57/conversations/day1_consultation14.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Removed unanswered denials (sputum, rash, ear discharge) and doctor-only weakness/hot, NKDA to negatives, fixed evidence"
  }
 }

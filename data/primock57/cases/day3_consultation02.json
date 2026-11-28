@@ -3,24 +3,22 @@
  "age": 35,
  "sex": "M",
  "patient": {
-  "chief_complaint": "Severe headache for 4 days with fever and rash after recent travel.",
+  "chief_complaint": "Severe headache for 4 days with fever after recent travel to Thailand",
   "hpi": {
-   "onset": "4 days ago",
-   "character": "very bad, severe headache; rash red, itchy, blanching",
-   "location": "headache not otherwise localised; rash all over body",
+   "onset": "4 days ago; headache first, fever followed",
+   "character": "Severe headache",
+   "location": null,
    "radiation": null,
-   "duration": "persistent over 4 days",
+   "duration": "4 days",
    "frequency": null,
-   "severity": "severe",
+   "severity": "Severe",
    "triggers": [],
    "relief": [],
    "associated": [
-    "fever/feels hot",
-    "generalized muscle aches",
-    "itchy rash",
-    "mosquito bites",
-    "recent travel to Thailand",
-    "sick contact/travel companion unwell"
+    "Subjective fever, not measured",
+    "Feeling cold",
+    "Generalised muscle aches",
+    "Red itchy rash all over body, blanches under glass"
    ]
   },
   "negatives": [
@@ -29,31 +27,31 @@
    "no neck pain",
    "no vomiting",
    "no cough",
-   "no cold",
+   "no cold symptoms",
    "no ear pain",
    "no pins and needles",
-   "no weakness",
-   "no bleeding spots on skin"
-  ],
-  "pmh": [
+   "no muscle weakness",
+   "no shivering",
+   "no bleeding spots",
    "no past medical history",
-   "no surgical history"
-  ],
-  "medications": [
-   "paracetamol",
-   "ibuprofen"
-  ],
-  "allergies": [
+   "no surgical history",
+   "no regular medications",
    "no known allergies"
   ],
+  "pmh": [],
+  "medications": [
+   "Paracetamol",
+   "Ibuprofen"
+  ],
+  "allergies": [],
   "family_history": [],
   "social": {
    "smoking": null,
    "alcohol": null,
    "drugs": null,
    "occupation": null,
-   "living": "secure location for consultation",
-   "other": "Returned from Thailand about a week ago; had mosquito bites; friend also unwell"
+   "living": null,
+   "other": "Returned from Thailand about a week ago; mosquito bites while travelling; friend also unwell"
   }
  },
  "exam": {
@@ -61,32 +59,25 @@
   "findings": []
  },
  "tests": {},
- "diagnosis": "Possible viral illness with need to rule out dengue and meningitis",
+ "diagnosis": "Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis",
  "diagnosis_source": "doctor_note",
  "evidence": {
   "age": [
-   4,
    5
   ],
   "sex": [
-   5
+   3
   ],
   "patient.chief_complaint": [
-   10,
-   11
+   11,
+   39
   ],
   "patient.hpi.onset": [
    11,
    15
   ],
   "patient.hpi.character": [
-   11,
-   51,
-   53,
-   55
-  ],
-  "patient.hpi.location": [
-   51
+   11
   ],
   "patient.hpi.duration": [
    11
@@ -98,7 +89,7 @@
    11,
    13,
    21,
-   39,
+   33,
    41,
    49,
    51,
@@ -108,30 +99,22 @@
   "patient.negatives": [
    17,
    19,
-   20,
+   21,
    23,
    25,
    27,
    29,
    31,
    35,
+   37,
+   39,
+   41,
+   43,
    45,
-   48,
    49
   ],
-  "patient.pmh": [
-   37,
-   38
-  ],
   "patient.medications": [
-   17,
-   43
-  ],
-  "patient.allergies": [
-   45
-  ],
-  "patient.social.living": [
-   9
+   17
   ],
   "patient.social.other": [
    39
@@ -142,6 +125,8 @@
   "licence": "CC BY 4.0",
   "consultation": "day3_consultation02",
   "conversation_file": "data/primock57/conversations/day3_consultation02.json",
-  "extracted_by": "gpt-5.4-mini"
+  "extracted_by": "gpt-5.4-mini",
+  "reviewed_by": "claude-opus-5-5",
+  "review_notes": "Moved PMH/allergy denials and exposures out of pmh/allergies/associated; removed invented living; added shivering/no regular meds; diagnosis adds malaria rule-out; evidence fixed"
  }
 }
