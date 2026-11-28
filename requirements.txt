@@ -3,6 +3,7 @@ fastapi>=0.115,<1.0
 uvicorn[standard]>=0.30,<1.0
 python-multipart>=0.0.20,<1.0
 python-dotenv>=1.0,<2.0
+httpx>=0.27,<1.0
 
 # OpenAI: patient, speech and TTS calls; Realtime connections need websockets
 openai==3.60.0
@@ -13,7 +14,6 @@ PyYAML==6.0.4
 
 # Tests (httpx is needed by FastAPI's TestClient)
 pytest==9.2.0
-httpx>=0.27,<1.0
 
 # Case data checks (eval/test_case_schema.py)
 jsonschema>=4.0,<5.0
