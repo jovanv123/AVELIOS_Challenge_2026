@@ -1,0 +1,3686 @@
+{
+ "_about": "57 real primary-care cases from PriMock57 (CC BY 4.0, see data/primock57/README.md). Conversation for case primock_<id> is data/primock57/conversations/<id>.json. Format: data/case_schema.json.",
+ "cases": [
+  {
+   "case_id": "primock_day1_consultation01",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Diarrhea for 3 days",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Loose watery stools; crampy intermittent lower abdominal pain",
+     "location": "Left lower abdomen",
+     "duration": "3 days",
+     "frequency": "6-7 times per day",
+     "severity": "Affecting daily activities; needs to stay near toilet; struggling at work",
+     "associated": [
+      "Felt hot at symptom onset (not measured)",
+      "Vomiting at onset, now stopped",
+      "Loss of appetite, tolerating fluids and light foods",
+      "Weakness and shakiness"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No blood in vomit",
+     "No current fever",
+     "No current vomiting",
+     "No other bowel problems",
+     "No other medications",
+     "No smoking",
+     "No alcohol",
+     "no radiation"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Asthma inhaler"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "No alcohol",
+     "occupation": "Accountant",
+     "living": "Lives with wife and two children",
+     "other": [
+      "Chinese restaurant meal with friends 4 days ago",
+      "one child vomiting, no household contacts with same symptoms"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis"
+  },
+  {
+   "case_id": "primock_day1_consultation02",
+   "age_range": [
+    31,
+    31
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Itchy, sore, red skin for 4 days",
+    "hpi": {
+     "onset": "4 days ago",
+     "character": "Itchy, sore, red skin; cracked in places",
+     "location": "Chest, hands, inside elbows",
+     "duration": "4 days",
+     "frequency": "Itching constant",
+     "severity": "Severe itching; unable to sleep, cannot focus at work, unable to go hiking",
+     "relief": [
+      "Daily showers ease itching"
+     ],
+     "associated": [
+      "Sleep disturbance due to itching",
+      "Skin painful"
+     ]
+    },
+    "negatives": [
+     "No bleeding or discharge",
+     "No pus",
+     "No rash on face",
+     "No fever",
+     "No cough or breathing difficulty",
+     "No bowel symptoms",
+     "No known trigger (no change in shower gel or clothing)",
+     "No regular medications",
+     "No known allergies",
+     "No smoking"
+    ],
+    "pmh": [
+     "Eczema (previously arms only, treated with cream and shower emollient)",
+     "Asthma in the past, resolved"
+    ],
+    "medications": [
+     "OTC steroid cream since last night, no effect",
+     "Antihistamines tried recently, no effect"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A few beers per week; drank more when younger",
+     "occupation": "Project manager at a pharmaceutical company",
+     "living": "Lives with flatmates",
+     "other": [
+      "Enjoys hiking"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Flare-up of eczema"
+  },
+  {
+   "case_id": "primock_day1_consultation03",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Left-sided headache since mid-day",
+    "hpi": {
+     "onset": "Mid-day today, preceded by zigzag visual aura",
+     "character": "Throbbing",
+     "location": "Left side of head",
+     "duration": "A few hours",
+     "frequency": "Second similar episode in a few weeks; previous one lasted a couple of days",
+     "severity": "Severe, feels very unwell",
+     "triggers": [
+      "Moving head or neck",
+      "Leaning forward"
+     ],
+     "relief": [
+      "Previous episode relieved by painkillers and bed rest"
+     ],
+     "associated": [
+      "Zigzag visual aura minutes before headache",
+      "Blurred vision",
+      "Photophobia",
+      "Nausea",
+      "Vomited twice"
+     ]
+    },
+    "negatives": [
+     "Not normally prone to headaches",
+     "No fever",
+     "No rash",
+     "No speech difficulty",
+     "No limb numbness or weakness",
+     "No balance or coordination problems",
+     "No head injury",
+     "No past medical history",
+     "No previous migraine diagnosis",
+     "No family history of brain disease",
+     "Not feeling low in mood",
+     "No smoking",
+     "No alcohol",
+     "no radiation"
+    ],
+    "medications": [
+     "Microgynon (combined pill) for contraception, 3 months"
+    ],
+    "family_history": [
+     "Mother: migraines",
+     "Mother: underactive thyroid"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "No alcohol",
+     "occupation": "Works in fashion industry",
+     "living": "Lives alone",
+     "other": [
+      "Very stressful job with pressure from managers",
+      "no exercise",
+      "worried about brain tumour (friend's mother died of one)"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine"
+  },
+  {
+   "case_id": "primock_day1_consultation04",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Feeling unwell for 4 days with sore throat, runny nose and cough",
+    "hpi": {
+     "onset": "4 days ago, starting with sore throat and runny nose",
+     "character": "Sore throat with painful swallowing, now improving; runny, congested nose; dry constant cough",
+     "location": "Throat, nose, chest",
+     "duration": "4 days; cough since yesterday",
+     "frequency": "Cough constant; headaches intermittent",
+     "severity": "Managing work but slower; stopped gym due to breathlessness",
+     "relief": [
+      "Paracetamol and ibuprofen help fever"
+     ],
+     "associated": [
+      "Fatigue",
+      "Nasal congestion",
+      "Night sweats",
+      "Fever at onset, now settling",
+      "Shortness of breath on exertion only",
+      "Generalized intermittent headaches",
+      "Muscle aches and joint pain for past couple of days",
+      "Slightly reduced appetite"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No breathlessness at rest",
+     "No ear pain, blockage or discharge",
+     "No visual symptoms",
+     "No photophobia",
+     "No nausea or vomiting",
+     "No bowel symptoms",
+     "No urinary symptoms",
+     "No rash",
+     "No other medical problems",
+     "No known allergies",
+     "No low mood"
+    ],
+    "medications": [
+     "Paracetamol (OTC, for fever)",
+     "Ibuprofen (OTC, for fever)"
+    ],
+    "family_history": [
+     "Grandmother with type 2 diabetes",
+     "Great-grandfather with eczema"
+    ],
+    "social": {
+     "smoking": "Occasional cigars at company parties",
+     "alcohol": "Occasional, social",
+     "occupation": "Accountant",
+     "living": "Lives alone",
+     "other": [
+      "Colleague sneezing nearby (her children unwell from kindergarten)",
+      "stressful end-of-year work period"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral upper respiratory tract infection / influenza"
+  },
+  {
+   "case_id": "primock_day1_consultation05",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Lower abdominal pain for 2 days with feeling hot and sweaty",
+    "hpi": {
+     "onset": "About 2 days ago",
+     "character": "Burning, constant, gradual onset, worsening; sore when pressed",
+     "location": "Lower abdomen, below the umbilicus",
+     "duration": "2 days",
+     "frequency": "Constant",
+     "severity": "Moderate; still able to move and function",
+     "associated": [
+      "Feeling hot and sweaty (temperature not measured)",
+      "Pink urine, possibly blood",
+      "Urinary frequency (also drinking more fluids)",
+      "Mild nausea",
+      "Constipation last week, now resolved"
+     ]
+    },
+    "negatives": [
+     "No diarrhea",
+     "No dysuria",
+     "No vomiting",
+     "No shortness of breath",
+     "No cough",
+     "No palpitations",
+     "No headaches",
+     "No visual symptoms",
+     "No previous similar episodes",
+     "No previous surgery",
+     "No other medications",
+     "No relevant family history",
+     "No smoking",
+     "no radiation"
+    ],
+    "medications": [
+     "Implanon implant (inserted about 1 year ago)"
+    ],
+    "social": {
+     "smoking": "No smoking",
+     "alcohol": "Social drinking",
+     "occupation": "Accountant",
+     "living": "Shares house with two flatmates",
+     "other": [
+      "Sexually active with one regular partner, last intercourse 4 days ago, no barrier contraception",
+      "last STI screen normal 6 months ago",
+      "LMP about 2 weeks ago"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Suspected urinary tract infection (pregnancy to be excluded)"
+  },
+  {
+   "case_id": "primock_day1_consultation06",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Shortness of breath",
+    "hpi": {
+     "onset": "Slowly worsening over the last couple of weeks, worse over the last few days",
+     "character": "Exertional breathlessness, progressively worsening",
+     "duration": "Couple of weeks",
+     "severity": "Has to stop and catch breath walking to shops; breathless around the house",
+     "triggers": [
+      "Exertion (walking to shops, moving about the house)"
+     ],
+     "associated": [
+      "Mild dry cough",
+      "Bilateral ankle swelling for a few days (also occurred with previous heart failure)",
+      "Feeling run-down",
+      "Frequent urination since starting diuretics"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No palpitations",
+     "No fever",
+     "No appetite change",
+     "No other medical problems",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Heart failure",
+     "Small heart attack about 5 years ago with chest pain, brief hospital admission"
+    ],
+    "medications": [
+     "Furosemide (dose unknown)",
+     "Aspirin",
+     "Bisoprolol"
+    ],
+    "family_history": [
+     "Father died of myocardial infarction in early 60s",
+     "Mother has osteoporosis"
+    ],
+    "social": {
+     "smoking": "Ex-smoker; previously about 1 pack/day for 25 years",
+     "alcohol": "No alcohol",
+     "occupation": "Part-time lorry driver",
+     "living": "Lives alone",
+     "other": [
+      "Two cats",
+      "daytime shifts only",
+      "walks to shops daily"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Exacerbation of heart failure"
+  },
+  {
+   "case_id": "primock_day1_consultation07",
+   "age_range": [
+    50,
+    50
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Feeling unwell with cough and cold for 5 days",
+    "hpi": {
+     "onset": "About 5 days ago (Saturday)",
+     "character": "Mostly dry cough, a little phlegm, worse in the mornings; run-down",
+     "duration": "5 days",
+     "associated": [
+      "Runny nose",
+      "Sore throat and hoarseness (shouting at football)",
+      "Slightly blocked ears",
+      "Shortness of breath",
+      "Hot and cold sweats at night (temperature not measured)",
+      "Stiffness in elbows and knees",
+      "Mild diarrhea on first day, now resolved"
+     ]
+    },
+    "negatives": [
+     "No chest pain",
+     "No nausea, vomiting or abdominal pain",
+     "No appetite loss",
+     "No known trigger",
+     "No other medications",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Overweight",
+     "Type 2 diabetes",
+     "High blood pressure"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril",
+     "Aspirin occasionally"
+    ],
+    "social": {
+     "smoking": "Occasional cigarettes, cutting down using a vape",
+     "alcohol": "About 9 pints per week; previously told drinking too much",
+     "occupation": "Factory worker manufacturing steel parts",
+     "living": "Lives with wife; children have left home",
+     "other": [
+      "Dinner out celebrating wife's promotion on day of onset",
+      "shouting at football matches"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral URTI / possible LRTI"
+  },
+  {
+   "case_id": "primock_day1_consultation08",
+   "age_range": [
+    26,
+    26
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Dry itchy skin on arms and hands for a few days",
+    "hpi": {
+     "onset": "A few days ago",
+     "character": "Dry, itchy, red skin",
+     "location": "Arms and hands",
+     "duration": "A few days",
+     "associated": [
+      "Tiredness"
+     ]
+    },
+    "negatives": [
+     "No previous skin problems",
+     "No spots",
+     "No fever",
+     "No sweating",
+     "No bleeding or discharge from skin",
+     "No vomiting or loose stools",
+     "Appetite normal",
+     "No bowel or urinary problems",
+     "No other medications",
+     "No family history of skin problems",
+     "No smoking",
+     "No alcohol",
+     "No recreational drugs"
+    ],
+    "pmh": [
+     "Possible lactose intolerance"
+    ],
+    "medications": [
+     "Microgynon (contraceptive pill)",
+     "Coconut butter on skin for past few days, no help"
+    ],
+    "family_history": [
+     "Father with asthma",
+     "Mother with hayfever"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "No alcohol",
+     "drugs": "No recreational drugs",
+     "occupation": "Primary school teacher",
+     "living": "Lives alone",
+     "other": [
+      "Went swimming a few days ago, symptoms started afterwards",
+      "stressful work with long hours",
+      "thinks weather may be the cause"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Dermatitis"
+  },
+  {
+   "case_id": "primock_day1_consultation09",
+   "age_range": [
+    19,
+    19
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Pain on passing urine for a few days",
+    "hpi": {
+     "onset": "A few days ago",
+     "character": "Stinging pain on urination; mild cramping lower abdominal pain",
+     "location": "Lower abdomen",
+     "duration": "A few days",
+     "frequency": "With each urination",
+     "severity": "Not too bad but bothersome",
+     "triggers": [
+      "Urinating"
+     ],
+     "associated": [
+      "Small amount of blood in urine earlier today",
+      "Urine smells unusual"
+     ]
+    },
+    "negatives": [
+     "No urinary frequency",
+     "No nausea or vomiting",
+     "No fever",
+     "No diarrhoea",
+     "No vaginal discharge",
+     "No back or flank pain",
+     "Does not think she could be pregnant",
+     "No regular medications",
+     "No relevant family history",
+     "no radiation to back or flank"
+    ],
+    "pmh": [
+     "Irritable bowel syndrome"
+    ],
+    "medications": [
+     "OTC bicarbonate tried for pain, no help"
+    ],
+    "allergies": [
+     "Clindamycin (swelling)"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Drinks at weekends",
+     "occupation": "Student studying biology",
+     "living": "Lives in a flat near college with friends",
+     "other": [
+      "Sexually active with boyfriend of a couple of months, uses condoms",
+      "never had STI screen",
+      "LMP a couple of weeks ago"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "UTI / cystitis"
+  },
+  {
+   "case_id": "primock_day1_consultation10",
+   "age_range": [
+    19,
+    19
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Painful urination with frequency and lower abdominal pain",
+    "hpi": {
+     "onset": "Just under a week ago",
+     "character": "Burning, stinging pain on urination; aching lower abdominal pain",
+     "location": "Lower abdomen",
+     "duration": "Just under a week",
+     "frequency": "Going to the toilet much more often",
+     "severity": "Unable to attend university properly",
+     "triggers": [
+      "Passing urine"
+     ],
+     "associated": [
+      "Urinary frequency",
+      "Pink urine today"
+     ]
+    },
+    "negatives": [
+     "No previous similar episodes",
+     "No back or side pain",
+     "No nausea or vomiting",
+     "No fever",
+     "No change in usual bowel habit",
+     "No vaginal discharge",
+     "No other medical conditions",
+     "No family history of bladder or kidney problems",
+     "No smoking",
+     "no radiation to back or sides"
+    ],
+    "pmh": [
+     "IBS (variable stools, frequent bowel movements)"
+    ],
+    "medications": [
+     "Combined oral contraceptive pill",
+     "IBS medication for cramps (name begins with M)"
+    ],
+    "allergies": [
+     "Clindamycin (adverse reaction)"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Occasional, social",
+     "drugs": "Cannabis once at a party about 1.5 weeks ago",
+     "occupation": "University student studying English",
+     "living": "Lives in student halls with a flatmate",
+     "other": [
+      "Long-term boyfriend, no condoms, last unprotected sex 1-2 weeks ago",
+      "LMP 2 weeks ago",
+      "family lives outside London"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Urinary tract infection / cystitis"
+  },
+  {
+   "case_id": "primock_day1_consultation11",
+   "age_range": [
+    27,
+    27
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Watery diarrhea for 3 days",
+    "hpi": {
+     "onset": "About 3 days ago",
+     "character": "Watery loose stools; intermittent crampy abdominal pain before each bowel movement",
+     "location": "Central lower abdomen",
+     "duration": "3 days",
+     "frequency": "Almost every hour while awake",
+     "severity": "Abdominal pain about 6-7/10",
+     "associated": [
+      "Nausea",
+      "Vomiting, mainly after milk",
+      "Feeling hot, thinks feverish (not measured)",
+      "Passing urine less often",
+      "Fluids and food going straight through"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No past medical history",
+     "No regular medications",
+     "No known allergies",
+     "No known trigger"
+    ],
+    "medications": [
+     "Paracetamol recently, not regular"
+    ],
+    "family_history": [
+     "Father: colon cancer, stage 3"
+    ],
+    "social": {
+     "smoking": "Occasional social cigarette",
+     "alcohol": "A beer on weekdays, more on Fridays; heavy drinking with friends once or twice a month",
+     "occupation": "Government office worker",
+     "living": "Lives with mum and sister",
+     "other": [
+      "Brother (lives separately) has had similar symptoms for 5 days, possibly improving",
+      "still going to work"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis"
+  },
+  {
+   "case_id": "primock_day1_consultation12",
+   "age_range": [
+    48,
+    48
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Diarrhoea for 3 days",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Watery, loose stools; started after nausea and vomiting",
+     "duration": "3 days",
+     "frequency": "5-6 times per day",
+     "severity": "Very bad",
+     "associated": [
+      "Nausea and vomiting a couple of times at onset, now resolved",
+      "Felt warm, possible temperature at onset",
+      "Unable to drink enough, feels dehydrated",
+      "Reduced appetite, eating little",
+      "Marked weakness"
+     ]
+    },
+    "negatives": [
+     "No blood in stools",
+     "No abdominal pain",
+     "No headaches",
+     "No muscle pains",
+     "No takeaway or restaurant food",
+     "No known unwell contacts",
+     "No other medications",
+     "No known allergies",
+     "No smoking"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Blue reliever inhaler as needed"
+    ],
+    "family_history": [
+     "Father: high blood pressure, died of bowel cancer 10 years ago",
+     "Mother: type 2 diabetes"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Infrequent, social",
+     "occupation": "Software engineer",
+     "living": "Lives alone",
+     "other": [
+      "Symptoms began while working at home on computer",
+      "off work for past 3 days"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis"
+  },
+  {
+   "case_id": "primock_day1_consultation13",
+   "age_range": [
+    26,
+    26
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Headache for 3 days",
+    "hpi": {
+     "onset": "About 3 days ago at work, gradual onset",
+     "character": "Dull ache, sometimes sharper; progressively worsening",
+     "location": "All over head, mainly around right eye",
+     "duration": "3 days",
+     "frequency": "Constant with fluctuating intensity",
+     "severity": "8/10",
+     "associated": [
+      "Shooting lights at onset",
+      "Photophobia",
+      "Nausea",
+      "Difficulty focusing, off work for 2 days"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No loss of vision",
+     "No neck pain or stiffness",
+     "No speech difficulty",
+     "No arm or leg weakness",
+     "No head injury",
+     "No fever",
+     "No rash",
+     "No personal history of migraine",
+     "No other medical history",
+     "No regular medications",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Previous headaches, usually resolved with ibuprofen within 1-2 days"
+    ],
+    "medications": [
+     "Ibuprofen 3 tablets a day for 2 days, no relief"
+    ],
+    "family_history": [
+     "Mother: migraines",
+     "Sister: migraines"
+    ],
+    "social": {
+     "smoking": "Social smoker",
+     "alcohol": "Social",
+     "occupation": "Works in IT",
+     "living": "Lives with three housemates",
+     "other": [
+      "Wears glasses since age 5, no recent eye test",
+      "mild stress with new project",
+      "thinks stress or dehydration may be the cause",
+      "worried about migraine"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine"
+  },
+  {
+   "case_id": "primock_day1_consultation14",
+   "age_range": [
+    50,
+    50
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Dry cough and runny nose for 5-6 days",
+    "hpi": {
+     "onset": "5-6 days ago",
+     "character": "Continuous dry cough with runny nose",
+     "duration": "5-6 days",
+     "frequency": "All day and at night",
+     "severity": "Keeps her up at night; took a day off work",
+     "associated": [
+      "Throat irritation from coughing",
+      "Tiredness",
+      "Shivering and chills, possible fever (not measured)",
+      "Muscle aches in arms and legs",
+      "Diarrhea at onset, now resolved"
+     ]
+    },
+    "negatives": [
+     "No pain on swallowing",
+     "No ear pain or blockage",
+     "No shortness of breath",
+     "No chest pain",
+     "No nausea or vomiting",
+     "No loss of appetite",
+     "No urinary problems",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Type 2 diabetes",
+     "High blood pressure, controlled"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril"
+    ],
+    "family_history": [
+     "Father: type 2 diabetes"
+    ],
+    "social": {
+     "smoking": "Ex-smoker, stopped 6 months ago",
+     "alcohol": "Wine, 2-3 glasses on about 3 evenings per week",
+     "occupation": "Software developer (IT)",
+     "living": "Lives with partner",
+     "other": [
+      "Partner well with no symptoms",
+      "no increased work stress",
+      "does pilates"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral URTI"
+  },
+  {
+   "case_id": "primock_day1_consultation15",
+   "age_range": [
+    45,
+    45
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Sore, cracked skin on hands for 3-4 months",
+    "hpi": {
+     "onset": "3-4 months ago",
+     "character": "Sore, cracked, dry skin; itchy at times; bleeds when scratched",
+     "location": "Hands, mainly palms",
+     "duration": "3-4 months",
+     "frequency": "Itching intermittent",
+     "severity": "Painful; unable to work for past 3 days",
+     "associated": [
+      "Mild longstanding dry skin on legs"
+     ]
+    },
+    "negatives": [
+     "No spontaneous bleeding",
+     "No fever",
+     "No nausea or vomiting",
+     "No bowel problems",
+     "No urinary problems",
+     "Appetite normal",
+     "No other medical conditions",
+     "No previous skin problems or eczema/dermatitis diagnosis",
+     "No known allergies",
+     "No family history of skin problems, asthma or bowel problems",
+     "No smoking"
+    ],
+    "pmh": [
+     "Type 2 diabetes"
+    ],
+    "medications": [
+     "Metformin",
+     "E45 cream tried, no effect",
+     "Antihistamine tried, no effect"
+    ],
+    "family_history": [
+     "Diabetes"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A couple of pints a week",
+     "occupation": "Hotel housekeeper (bedrooms, bathrooms, corridors)",
+     "other": [
+      "Uses cleaning products, often without gloves (gloves mainly for bathrooms)",
+      "changed jobs 4 months ago"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Contact dermatitis"
+  },
+  {
+   "case_id": "primock_day2_consultation01",
+   "age_range": [
+    31,
+    31
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Difficulty hearing in the left ear with intermittent tinnitus for 6 weeks",
+    "hpi": {
+     "onset": "About 6 weeks ago",
+     "character": "Reduced hearing in left ear, intermittent ringing",
+     "location": "Left ear",
+     "duration": "6 weeks",
+     "frequency": "On and off",
+     "severity": "Mild; dizziness nothing major, just off balance",
+     "triggers": [
+      "Watching TV",
+      "Listening to music"
+     ],
+     "associated": [
+      "Tinnitus left ear",
+      "Occasional nausea",
+      "Occasional mild dizziness/off-balance feeling"
+     ]
+    },
+    "negatives": [
+     "No ear pain",
+     "No ear discharge",
+     "No fever",
+     "No room-spinning vertigo",
+     "No chest pain"
+    ],
+    "pmh": [
+     "Previous similar episode about 1 year ago, lasted a couple of days and resolved spontaneously"
+    ],
+    "social": {
+     "other": [
+      "Does not use cotton wool buds in ears"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible impacted ear wax causing left-sided hearing loss and tinnitus"
+  },
+  {
+   "case_id": "primock_day2_consultation02",
+   "age_range": [
+    53,
+    53
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Left elbow swelling",
+    "hpi": {
+     "onset": "About 1 week ago",
+     "character": "Painless swelling, slightly warm, feels like fluid inside",
+     "location": "Left elbow, next to the tip",
+     "duration": "About 1 week",
+     "severity": "Not painful",
+     "associated": [
+      "Slight warmth",
+      "Odd sensation on pressing swelling"
+     ]
+    },
+    "negatives": [
+     "No pain",
+     "No trauma",
+     "No previous similar episode",
+     "No known family history of rheumatological disease",
+     "No other illnesses",
+     "No known medication allergies",
+     "No regular medication",
+     "No dry skin elsewhere",
+     "No eczema"
+    ],
+    "pmh": [
+     "Osteoarthritis diagnosed by GP a few years ago, occasional joint pain"
+    ],
+    "allergies": [
+     "Peanuts"
+    ],
+    "social": {
+     "occupation": "Desk job",
+     "other": [
+      "Runs 2-3 times a week, active"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Looks well",
+     "Not in pain",
+     "Mild erythema and minimal swelling around left olecranon process",
+     "Skin dry over tip of elbow"
+    ]
+   },
+   "tests": {
+    "planned": [
+     "ESR",
+     "CRP",
+     "FBC",
+     "Rheumatoid factor",
+     "Urate"
+    ]
+   },
+   "diagnosis": "Possible bursitis"
+  },
+  {
+   "case_id": "primock_day2_consultation03",
+   "age_range": [
+    40,
+    40
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Left-sided hearing loss and left facial numbness",
+    "hpi": {
+     "onset": "About 3 weeks ago",
+     "character": "Reduced hearing on the left with numbness of the left face/jawline; intermittent ringing in the ear; occasional dizziness when tinnitus occurs",
+     "location": "Left ear and left side of face/jawline",
+     "duration": "About 3 weeks",
+     "frequency": "Numbness present quite often/all the time; tinnitus occasional",
+     "associated": [
+      "Occasional tinnitus",
+      "Dizziness when tinnitus occurs"
+     ]
+    },
+    "negatives": [
+     "No weakness or numbness elsewhere in body",
+     "No dysphagia",
+     "No dysarthria",
+     "No visual disturbance",
+     "No ear discharge",
+     "No ear pain",
+     "No fever",
+     "No cotton bud use",
+     "No other regular medication",
+     "No pets"
+    ],
+    "pmh": [
+     "Nasal polyps",
+     "Labyrinthitis in the past",
+     "Heartburn"
+    ],
+    "medications": [
+     "Rennie PRN (OTC)",
+     "Nasal spray PRN for polyps (prescribed, name unknown)"
+    ],
+    "allergies": [
+     "latex"
+    ],
+    "family_history": [
+     "brother with neurofibromatosis"
+    ],
+    "social": {
+     "occupation": "Jockey",
+     "living": "Lives with partner",
+     "other": [
+      "Has had to reduce training due to symptoms"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "No facial asymmetry",
+     "Looks well",
+     "Normal facial expressions and movements"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Possible Bell's palsy"
+  },
+  {
+   "case_id": "primock_day2_consultation04",
+   "age_range": [
+    45,
+    45
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Shortness of breath with right-sided back pain on deep breathing",
+    "hpi": {
+     "onset": "Today; tiredness for a couple of weeks beforehand",
+     "character": "Breathlessness; pain catches on deep breathing",
+     "location": "Right side of back",
+     "duration": "1 day; tiredness a couple of weeks",
+     "severity": "Very breathless",
+     "triggers": [
+      "Deep breathing"
+     ],
+     "associated": [
+      "Slight fever (felt warm, not measured)",
+      "Haemoptysis on two occasions",
+      "Awareness of heartbeat",
+      "Tiredness",
+      "Exercise and daily activities harder than usual"
+     ]
+    },
+    "negatives": [
+     "No other illnesses",
+     "No medication allergies",
+     "No other allergies",
+     "No antibiotic allergies",
+     "no known allergies",
+     "No recent long-haul flights",
+     "No previous blood clots",
+     "No family history of blood clots"
+    ],
+    "pmh": [
+     "SLE"
+    ],
+    "medications": [
+     "Methotrexate (last dose this morning)"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "occupation": "Office desk job",
+     "living": "Lives alone in a flat",
+     "other": [
+      "Has a cat"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {
+     "pulse": "66-74 bpm (patient-measured during consultation)"
+    },
+    "findings": [
+     "Normal capillary refill/circulation by self-check",
+     "Throat inspection normal",
+     "No enlarged neck glands felt by patient",
+     "Not acutely short of breath during consultation",
+     "Appeared well"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression"
+  },
+  {
+   "case_id": "primock_day2_consultation05",
+   "age_range": [
+    32,
+    32
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Episodes of right hand numbness and pins and needles with right arm and leg weakness",
+    "hpi": {
+     "onset": "About 1.5 to 2 months ago",
+     "character": "Episodic numbness and pins and needles in right hand, with weakness of right arm and leg",
+     "location": "Right hand, right arm, right leg",
+     "duration": "Episodes last 3-4 days",
+     "frequency": "Initially about once a week or once a month, now a couple of times a day",
+     "associated": [
+      "Tiredness",
+      "General weakness",
+      "Occasional nausea",
+      "Altered gait during episodes (noticed by colleague)",
+      "Difficulty holding and drinking cup of coffee during episodes",
+      "Sensation of something in throat during episodes"
+     ]
+    },
+    "negatives": [
+     "No gait abnormality outside episodes",
+     "No current difficulty swallowing",
+     "No difficulty speaking",
+     "No visual problems",
+     "No previous TIA or stroke",
+     "No other illnesses",
+     "No symptoms at present"
+    ],
+    "medications": [
+     "Aspirin 75 mg once daily (self-started)"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [
+     "Father had carotid operation for stroke prevention"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "occupation": "Medical doctor, plastic surgeon",
+     "living": "Lives with wife",
+     "other": [
+      "Previous blood tests for diabetes, blood pressure and cholesterol normal"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Transient ischemic attacks (TIAs)"
+  },
+  {
+   "case_id": "primock_day2_consultation06",
+   "age_range": [
+    27,
+    27
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Difficulty breathing and possible lip swelling after wasp/bee sting",
+    "hpi": {
+     "onset": "A few minutes ago, after wasp/bee sting",
+     "character": "Difficulty breathing, not particularly acute; possible lip swelling, tongue feels weird",
+     "location": "Lips (right side); sting site on arm",
+     "duration": "A few minutes, ongoing",
+     "severity": "Not particularly acute",
+     "triggers": [
+      "Wasp/bee sting"
+     ],
+     "associated": [
+      "Slightly red blotchy rash at sting site on arm with puncture mark",
+      "Soreness right side of lips",
+      "Tongue feels weird",
+      "Anxiety"
+     ]
+    },
+    "negatives": [
+     "No known history of anaphylaxis",
+     "Never given EpiPen",
+     "No swelling at sting site",
+     "No antihistamines taken yet",
+     "No relevant family history",
+     "No known pet allergies",
+     "No food allergies",
+     "Never on medication for anxiety"
+    ],
+    "pmh": [
+     "Eczema",
+     "Occasional anxiety/panic attacks"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "social": {
+     "occupation": "Computer scientist",
+     "living": "Lives alone",
+     "other": [
+      "Has a cat at home"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Breathing appeared normal",
+     "No lip swelling seen",
+     "Speaking normally",
+     "No airway compromise",
+     "No rash seen on arm"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Localised inflammatory reaction to insect bite/sting"
+  },
+  {
+   "case_id": "primock_day2_consultation07",
+   "age_range": [
+    63,
+    63
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Chest discomfort",
+    "hpi": {
+     "onset": "A couple of hours ago, while gardening",
+     "character": "Pressure, not exactly pain, like someone sitting on chest; diffuse",
+     "location": "Middle of chest",
+     "radiation": "Left arm and shoulder",
+     "duration": "A couple of hours, still present",
+     "triggers": [
+      "Started while gardening (kneeling, not strenuous)"
+     ],
+     "associated": [
+      "Nausea",
+      "Sweating",
+      "Shortness of breath",
+      "Palpitations"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No previous similar episodes",
+     "No diabetes",
+     "Cholesterol never checked",
+     "No other allergies"
+    ],
+    "pmh": [
+     "Hypertension",
+     "Overweight"
+    ],
+    "allergies": [
+     "Aspirin (mild swelling reaction)"
+    ],
+    "family_history": [
+     "Father died of heart attack around age 60",
+     "Mother had heart problems"
+    ],
+    "social": {
+     "smoking": "Smokes about 10 cigarettes/day for 15 years",
+     "alcohol": "About 7-8 pints/week",
+     "occupation": "Restaurant owner; owns a sushi shop",
+     "living": "Lives alone",
+     "other": [
+      "Generally does little physical activity",
+      "no one else at home"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Haemodynamically stable",
+     "At rest, seated",
+     "Well perfused",
+     "Not short of breath on video inspection"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Acute cardiac event (suspected myocardial infarction)"
+  },
+  {
+   "case_id": "primock_day2_consultation08",
+   "age_range": [
+    29,
+    29
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Fever for one week with sweats and muscle aches after recent travel to Vietnam",
+    "hpi": {
+     "onset": "About 7 days ago",
+     "character": "Feels hot and sweaty all the time, alternating hot and cold",
+     "duration": "About 1 week",
+     "frequency": "Hot and cold episodes interchangeable, no pattern",
+     "severity": "Feels very unwell; struggling at work due to tiredness",
+     "relief": [
+      "Ibuprofen and paracetamol bring temperature down slightly"
+     ],
+     "associated": [
+      "Muscle aches all over",
+      "Nausea",
+      "Reduced appetite",
+      "Drinking less than normal",
+      "Tiredness",
+      "Night sweats",
+      "Feeling cold"
+     ]
+    },
+    "negatives": [
+     "No cough",
+     "No cold symptoms",
+     "No sore throat",
+     "No ear pain",
+     "No diarrhoea",
+     "No neck stiffness",
+     "No headache more than usual",
+     "No rash",
+     "No joint swelling or pain apart from back",
+     "No urinary symptoms",
+     "No dysuria",
+     "No urinary frequency",
+     "No medication allergies"
+    ],
+    "pmh": [
+     "Chronic back pain under physiotherapy (posture-related)",
+     "Long-standing headaches/migraines related to screen use and weather",
+     "Hay fever"
+    ],
+    "medications": [
+     "Seroxat (doctor note records Cerazette)",
+     "Ibuprofen OTC regular dose",
+     "Paracetamol OTC regular dose"
+    ],
+    "allergies": [
+     "Pollen (hay fever)"
+    ],
+    "family_history": [
+     "Father died of heart attack aged about 68"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Moderate alcohol intake",
+     "occupation": "Nurse",
+     "other": [
+      "Returned from several weeks in Vietnam 4 weeks ago",
+      "rural and urban areas, trekking and cycling through farmland",
+      "took daily malaria prophylaxis (two tablets, name not recalled)",
+      "vaccinations up to date incl. hepatitis B",
+      "moderate exercise a few times a week"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Pyrexia of unknown origin; malaria to be excluded"
+  },
+  {
+   "case_id": "primock_day2_consultation09",
+   "age_range": [
+    63,
+    63
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Sudden inability to move left arm on waking",
+    "hpi": {
+     "onset": "On waking this morning, about 1 hour ago",
+     "character": "Painless inability to move left arm",
+     "location": "Left arm",
+     "duration": "About 1 hour, ongoing",
+     "severity": "Cannot move left arm",
+     "associated": [
+      "Tingling left side of face",
+      "Difficulty swallowing, dribbled water",
+      "Speech harder and slower, getting worse"
+     ]
+    },
+    "negatives": [
+     "No pain",
+     "No previous similar episodes",
+     "No unusual sleeping position",
+     "No discolouration of hand",
+     "No coldness of hand/arm",
+     "No left leg symptoms",
+     "No facial asymmetry noticed"
+    ],
+    "pmh": [
+     "Type 2 diabetes",
+     "Hypertension"
+    ],
+    "medications": [
+     "Metformin",
+     "Losartan",
+     "Amlodipine"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "family_history": [
+     "Father with heart disease"
+    ],
+    "social": {
+     "smoking": "Ex-smoker",
+     "alcohol": "A few pints at weekends, a couple more during the week",
+     "living": "Lives alone",
+     "other": [
+      "No one at home with him"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible acute stroke (CVA)"
+  },
+  {
+   "case_id": "primock_day2_consultation10",
+   "age_range": [
+    40,
+    40
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Left-sided headache",
+    "hpi": {
+     "onset": "Woke him at about 5:30 this morning",
+     "character": "Horrible headachy pain",
+     "location": "Left side of head",
+     "duration": "Since about 5:30 this morning, still present",
+     "severity": "Severe, worse than any previous headache",
+     "relief": [
+      "Lying down"
+     ],
+     "associated": [
+      "Mild sensitivity to bright light, eyes sore",
+      "Dizziness on waking, now resolved"
+     ]
+    },
+    "negatives": [
+     "No neck stiffness",
+     "No fever",
+     "No nausea",
+     "No thoughts of self-harm",
+     "No family history of migraine",
+     "No other illnesses",
+     "No hypertension",
+     "Blood pressure never checked",
+     "No medication allergies",
+     "no known allergies"
+    ],
+    "pmh": [
+     "Anxiety for about 2 years",
+     "Previous headaches, less severe, across front of head"
+    ],
+    "medications": [
+     "Sertraline",
+     "Paracetamol taken this morning, not helped"
+    ],
+    "family_history": [
+     "Mother has anxiety"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "living": "Lives with partner",
+     "other": [
+      "Stressful work with backlog and late nights for a couple of months",
+      "sometimes anxious at work",
+      "runs at least 3 times a week",
+      "diet OK",
+      "has a cat"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Tension-type headache +/- migraine"
+  },
+  {
+   "case_id": "primock_day3_consultation01",
+   "age_range": [
+    22,
+    22
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Progressive lip swelling after eating prawn soup with difficulty breathing",
+    "hpi": {
+     "onset": "About 30 minutes after eating prawn soup around 7pm",
+     "character": "Swelling of upper lip, throbbing, preceded by odd sensation at left corner of lips",
+     "location": "Upper lip, starting at left corner of lips",
+     "frequency": "Similar episode once before, about a year ago",
+     "severity": "Worsening, swelling getting bigger",
+     "triggers": [
+      "Prawn soup"
+     ],
+     "associated": [
+      "Odd sensation at corner of lips",
+      "Difficulty breathing",
+      "Possible chest tightness",
+      "Dizziness"
+     ]
+    },
+    "pmh": [
+     "Asthma",
+     "Peanut allergy",
+     "Severe allergic reaction as a child around age 6, possibly needing injection",
+     "Previous episode of swelling and breathing difficulty after Chinese takeaway a year ago"
+    ],
+    "medications": [
+     "Salbutamol inhaler, regular",
+     "Antihistamine occasionally, name unknown"
+    ],
+    "allergies": [
+     "Peanut"
+    ],
+    "social": {
+     "alcohol": "Was drunk during previous episode a year ago",
+     "occupation": "Works, occupation not stated",
+     "other": [
+      "Ate prawn soup at restaurant with friends",
+      "alone at start of call, mother then arrived",
+      "no antihistamines on hand"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Appeared to have breathing difficulty",
+     "Lips appeared to be increasingly swelling"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Anaphylactic reaction"
+  },
+  {
+   "case_id": "primock_day3_consultation02",
+   "age_range": [
+    35,
+    35
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Severe headache for 4 days with fever after recent travel to Thailand",
+    "hpi": {
+     "onset": "4 days ago; headache first, fever followed",
+     "character": "Severe headache",
+     "duration": "4 days",
+     "severity": "Severe",
+     "associated": [
+      "Subjective fever, not measured",
+      "Feeling cold",
+      "Generalised muscle aches",
+      "Red itchy rash all over body, blanches under glass"
+     ]
+    },
+    "negatives": [
+     "no relief with paracetamol or ibuprofen",
+     "no photophobia",
+     "no neck pain",
+     "no vomiting",
+     "no cough",
+     "no cold symptoms",
+     "no ear pain",
+     "no pins and needles",
+     "no muscle weakness",
+     "no shivering",
+     "no bleeding spots",
+     "no past medical history",
+     "no surgical history",
+     "no regular medications",
+     "no known allergies"
+    ],
+    "medications": [
+     "Paracetamol",
+     "Ibuprofen"
+    ],
+    "social": {
+     "other": [
+      "Returned from Thailand about a week ago",
+      "mosquito bites while travelling",
+      "friend also unwell"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis"
+  },
+  {
+   "case_id": "primock_day3_consultation03",
+   "age_range": [
+    35,
+    35
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Low energy and poor appetite for about 3 months",
+    "hpi": {
+     "onset": "About 3 to 3.5 months ago, around change to new law firm",
+     "character": "Low energy, feeling down and out of place",
+     "duration": "About 3 to 3.5 months",
+     "triggers": [
+      "Being in a lift (palpitations and breathlessness)"
+     ],
+     "associated": [
+      "Loss of appetite, eating little",
+      "Low mood",
+      "Shortness of breath",
+      "Palpitations",
+      "Intermittent nausea",
+      "Weight loss of up to a stone over about 6 months",
+      "Headaches at work",
+      "Reduced libido",
+      "Feeling unwell in bowel region"
+     ]
+    },
+    "negatives": [
+     "No pain on opening bowels",
+     "No diarrhoea",
+     "No blood or mucus in stool",
+     "No vomiting",
+     "No food triggers for nausea",
+     "No acid reflux",
+     "No cough",
+     "No breathlessness walking a mile",
+     "No chest pain"
+    ],
+    "pmh": [
+     "Underactive thyroid"
+    ],
+    "medications": [
+     "Thyroxine, stopped since changing doctor"
+    ],
+    "social": {
+     "occupation": "Lawyer, recently changed law firm",
+     "living": "Has a wife",
+     "other": [
+      "Not walking lately due to feeling unwell",
+      "no blood test in a long time"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Fatigue, poor appetite and weight loss with untreated hypothyroidism (thyroxine stopped); under investigation"
+  },
+  {
+   "case_id": "primock_day3_consultation04",
+   "age_range": [
+    25,
+    25
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Shortness of breath with wheeze and cough for 2-3 days",
+    "hpi": {
+     "onset": "2-3 days ago while running",
+     "character": "Exertional breathlessness with wheeze and cough",
+     "duration": "2-3 days",
+     "severity": "Unable to talk while running; breathless on brisk walking",
+     "triggers": [
+      "Running",
+      "Brisk walking"
+     ],
+     "associated": [
+      "Wheeze",
+      "Cough"
+     ]
+    },
+    "negatives": [
+     "No relief with salbutamol inhaler",
+     "No sputum",
+     "No previous hospital admission for asthma",
+     "No previous oral steroids or antibiotics for asthma",
+     "No medication allergies"
+    ],
+    "pmh": [
+     "Asthma, well controlled until now",
+     "Last asthma attack 3-4 years ago",
+     "Last asthma review about 2 years ago",
+     "Possible eczema",
+     "Hay fever"
+    ],
+    "medications": [
+     "Salbutamol inhaler as needed, now using daily morning and evening",
+     "Clenil inhaler twice daily",
+     "Hydrocortisone",
+     "Cetraben"
+    ],
+    "family_history": [
+     "Brother with asthma",
+     "Sister with eczema"
+    ],
+    "social": {
+     "other": [
+      "Symptoms began while running with a friend",
+      "checks peak flow occasionally, normal about 380"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Mild asthma exacerbation"
+  },
+  {
+   "case_id": "primock_day3_consultation05",
+   "age_range": [
+    41,
+    41
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Dizziness with room spinning and ear buzzing",
+    "hpi": {
+     "onset": "Sudden, about 2 hours ago while making breakfast",
+     "character": "Room spinning, fuzzy, shaky, unsteady",
+     "duration": "Continuous for about 2 hours",
+     "frequency": "One similar episode about a month ago lasting 5-10 minutes",
+     "associated": [
+      "Nausea",
+      "Buzzing in ears",
+      "Unsteady gait"
+     ]
+    },
+    "negatives": [
+     "No recent viral illness, cold or cough",
+     "No ear pain",
+     "No ear discharge",
+     "No fever",
+     "No weakness of arms or legs",
+     "No hearing loss",
+     "No vomiting",
+     "No other medications",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Premature ovarian failure"
+    ],
+    "medications": [
+     "HRT"
+    ],
+    "social": {
+     "living": "Has a husband",
+     "other": [
+      "Symptoms started while making breakfast"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Labyrinthitis"
+  },
+  {
+   "case_id": "primock_day3_consultation06",
+   "age_range": [
+    40,
+    40
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Shallow breathing after wasp sting",
+    "hpi": {
+     "onset": "About 15 minutes ago after wasp sting while gardening",
+     "character": "Shallow breathing",
+     "duration": "About 15 minutes",
+     "triggers": [
+      "Wasp sting"
+     ],
+     "associated": [
+      "Tingling of lips",
+      "Chest tightness",
+      "Blotchy rash"
+     ]
+    },
+    "negatives": [
+     "No throat closing feeling",
+     "No previous similar episodes"
+    ],
+    "pmh": [
+     "Eczema",
+     "Aerosinusitis"
+    ],
+    "medications": [
+     "Antihistamines when flying"
+    ],
+    "allergies": [
+     "Penicillin"
+    ],
+    "social": {
+     "living": "Wife at home with him",
+     "other": [
+      "Stung by wasp while gardening",
+      "has antihistamines at home"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible anaphylactic reaction vs urticaria after wasp sting"
+  },
+  {
+   "case_id": "primock_day3_consultation07",
+   "age_range": [
+    34,
+    34
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Sore, red, itchy rash for a few days",
+    "hpi": {
+     "onset": "Past few days",
+     "character": "Sore, red, very itchy, dry rash",
+     "location": "Chest, hands and arms, worst inside of elbows",
+     "duration": "Few days",
+     "severity": "Much worse than usual eczema",
+     "associated": [
+      "Dry skin all over body",
+      "Cracked skin areas"
+     ]
+    },
+    "negatives": [
+     "No weeping",
+     "No scratch marks",
+     "No thickened skin",
+     "No relief with hydrocortisone",
+     "No relief with over-the-counter antihistamine",
+     "No change in emollient routine",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Eczema with previous flares",
+     "Asthma"
+    ],
+    "medications": [
+     "Diprobase cream daily",
+     "Dermol in shower",
+     "Hydrocortisone cream, over the counter",
+     "Salbutamol inhaler as needed during flares",
+     "Over-the-counter antihistamine tried"
+    ],
+    "family_history": [
+     "Mother with migraine",
+     "Mother with hypothyroidism"
+    ]
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Extensive eczema flare"
+  },
+  {
+   "case_id": "primock_day3_consultation08",
+   "age_range": [
+    40,
+    40
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Cough and runny nose for 5 days",
+    "hpi": {
+     "onset": "About 5 days ago, start of the weekend",
+     "character": "Dry hacking cough",
+     "duration": "About 5 days",
+     "associated": [
+      "Runny nose",
+      "Muscle aches",
+      "Occasional headache",
+      "Chills"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No shortness of breath",
+     "No wheeze",
+     "No rattling in chest",
+     "No swollen neck glands"
+    ],
+    "pmh": [
+     "Diabetes for 5-6 years",
+     "High blood pressure"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril",
+     "Painkillers for current illness"
+    ],
+    "social": {
+     "other": [
+      "Monitors blood sugar and blood pressure at home, normal recently"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {
+     "blood_pressure": "Normal today"
+    },
+    "findings": [
+     "Mild redness at the back of the throat",
+     "No enlarged tonsils",
+     "No neck glands"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Upper respiratory tract infection"
+  },
+  {
+   "case_id": "primock_day3_consultation09",
+   "age_range": [
+    45,
+    45
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Left arm numbness and tingling for at least 2 weeks",
+    "hpi": {
+     "onset": "At least 2 weeks ago, tingling first then numbness",
+     "character": "Numbness and tingling, progressively worse",
+     "location": "Left elbow, arm and hand; palm side of second to fourth fingers; sometimes shoulder",
+     "duration": "At least 2 weeks",
+     "frequency": "Constant, present at rest",
+     "severity": "Worsening",
+     "triggers": [
+      "Boxing movements (shoulder discomfort)"
+     ],
+     "associated": [
+      "Tingling in fingertips",
+      "Difficulty playing piano notes with left hand",
+      "Episode of left peripheral visual field loss lasting about 20 minutes a few weeks ago",
+      "Occasional headaches",
+      "Fatigue",
+      "Jaw pain"
+     ]
+    },
+    "negatives": [
+     "No relief with massage or warm baths",
+     "No pain in the numb arm",
+     "No neck pain",
+     "No glasses or contact lenses",
+     "No seizures",
+     "No leg weakness, walking normal",
+     "No significant past medical problems"
+    ],
+    "pmh": [
+     "Flu-like illness about a month ago, unwell for about 2 weeks",
+     "Right knuckle pain from boxing"
+    ],
+    "medications": [
+     "Ibuprofen occasionally",
+     "Vitamin D",
+     "Iron supplements, often forgets",
+     "Melatonin occasionally for sleep"
+    ],
+    "family_history": [
+     "Father with hypothyroidism",
+     "Father with autoimmune disease",
+     "Mother with type 2 diabetes",
+     "Mother with hypertension",
+     "Mother with high cholesterol"
+    ],
+    "social": {
+     "alcohol": "Heavy drinking at a work party about a month ago, uncharacteristic",
+     "occupation": "Works long hours, occupation not stated",
+     "other": [
+      "Started boxing classes a few weeks ago",
+      "plays piano",
+      "works out regularly",
+      "right-handed"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Suspected multiple sclerosis"
+  },
+  {
+   "case_id": "primock_day3_consultation10",
+   "age_range": [
+    38,
+    38
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Diarrhoea for about 3 days",
+    "hpi": {
+     "onset": "About 3 days ago",
+     "character": "Loose to watery stools, consistency varies through the day",
+     "duration": "About 3 days",
+     "frequency": "4-5 times per day",
+     "severity": "Mild, not very worrying to patient",
+     "associated": [
+      "Mild abdominal pain",
+      "Vomited once",
+      "Possible mild fever",
+      "Reduced appetite"
+     ]
+    },
+    "negatives": [
+     "No recent travel",
+     "No unusual food eaten",
+     "No blood in stool",
+     "No mucus in stool",
+     "No medication taken for diarrhoea or abdominal pain",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Asthma",
+     "Previous episodes of diarrhoea after certain foods or travel"
+    ],
+    "medications": [
+     "Yellow inhaler, name unclear (reported as Lexapro)"
+    ],
+    "family_history": [
+     "Father with hypertension",
+     "Father died of bowel cancer aged 62, ten years ago"
+    ],
+    "social": {
+     "other": [
+      "Drinking plenty of fluids"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "No dehydration on examination"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis"
+  },
+  {
+   "case_id": "primock_day4_consultation01",
+   "age_range": [
+    53,
+    53
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Chest discomfort/pressure",
+    "hpi": {
+     "onset": "Sudden onset a couple of hours ago while digging in the garden",
+     "character": "Pressure/discomfort rather than pain, like someone sitting on the chest",
+     "location": "Middle of the chest",
+     "radiation": "Left shoulder and left arm",
+     "duration": "A couple of hours, ongoing",
+     "frequency": "Constant since onset, unchanged",
+     "severity": "7/10",
+     "triggers": [
+      "Started while gardening"
+     ],
+     "associated": [
+      "Shortness of breath",
+      "Light-headedness",
+      "Nausea",
+      "Breathlessness climbing stairs and walking uphill",
+      "Calf pain",
+      "Leg swelling",
+      "Reduced ability to perform daily activities"
+     ]
+    },
+    "negatives": [
+     "No radiation to the head",
+     "No radiation to the back",
+     "No chest pain on exertion",
+     "No vomiting",
+     "No problems swallowing or drinking",
+     "No problems going to the toilet",
+     "No regular medications"
+    ],
+    "pmh": [
+     "High cholesterol",
+     "Hypertension"
+    ],
+    "social": {
+     "smoking": "Smoker",
+     "living": "Lives at home with wife",
+     "other": [
+      "Gardens fortnightly",
+      "normally fit and well",
+      "limits activity to moving around the house",
+      "nothing to eat or drink this morning"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible myocardial infarction"
+  },
+  {
+   "case_id": "primock_day4_consultation02",
+   "age_range": [
+    35,
+    35
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Intermittent headaches, reduced appetite, tingling in arms and palpitations",
+    "hpi": {
+     "onset": "Started around the time of changing jobs",
+     "location": "Frontal",
+     "duration": "Since changing jobs",
+     "frequency": "Comes and goes at random times, symptoms usually one at a time; palpitations about once a day or more",
+     "severity": "Affecting work",
+     "triggers": [
+      "At work, in meetings or on laptop",
+      "In the elevator in the morning"
+     ],
+     "associated": [
+      "Mild nausea",
+      "Reduced appetite",
+      "Unintentional 5 lb weight loss",
+      "Tingling (pins and needles) in both arms",
+      "Palpitations",
+      "Shortness of breath at rest/at desk",
+      "Loss of libido"
+     ]
+    },
+    "negatives": [
+     "No radiation of headache",
+     "No previous headaches",
+     "No tingling in legs",
+     "No shortness of breath on exercise",
+     "Clothes not looser",
+     "No one has commented on weight loss",
+     "Non-smoker",
+     "No recreational drugs (no cocaine or marijuana)"
+    ],
+    "pmh": [
+     "Hyperthyroidism (patient-reported)"
+    ],
+    "medications": [
+     "Thyroxine (taking regularly)"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A couple of glasses of wine once a week",
+     "drugs": "Denies recreational drugs",
+     "occupation": "Lawyer",
+     "other": [
+      "Works at a law firm in London",
+      "half meetings, half computer work with lots of reading",
+      "stress level 7-8/10"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Hyperthyroidism (possible thyroxine over-replacement)"
+  },
+  {
+   "case_id": "primock_day4_consultation03",
+   "age_range": [
+    41,
+    41
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Shortness of breath",
+    "hpi": {
+     "onset": "Acute, over the last hour while sitting watching TV",
+     "character": "Shortness of breath at rest",
+     "duration": "About 1 hour",
+     "associated": [
+      "Dry cough since yesterday",
+      "Palpitations (heart racing)",
+      "Chest soreness on deep breath (C-section scar also tender)"
+     ]
+    },
+    "negatives": [
+     "No previous similar episode",
+     "No sputum",
+     "No chest pain with the breathlessness",
+     "No other medical problems"
+    ],
+    "pmh": [
+     "Caesarean section 4 weeks ago"
+    ],
+    "medications": [
+     "Codeine (taken regularly after C-section, none for about a week)"
+    ],
+    "allergies": [
+     "Ibuprofen (reaction unknown)"
+    ],
+    "family_history": [
+     "Mother had clots in her legs"
+    ],
+    "social": {
+     "living": "At home with baby; partner at work",
+     "other": [
+      "4 weeks postpartum",
+      "baby well with no coughs or colds",
+      "gets frequent coughs and colds, last a few months ago"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {
+     "heart_rate": "About 120 bpm by telephone estimate; patient counted 30 beats during brief count"
+    },
+    "findings": [
+     "Tachycardic",
+     "Regular rhythm by telephone assessment"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Pulmonary embolism"
+  },
+  {
+   "case_id": "primock_day4_consultation04",
+   "age_range": [
+    40,
+    40
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Wheeze and shortness of breath",
+    "hpi": {
+     "onset": "2 days ago, about an hour after cleaning a dusty carpet",
+     "character": "Wheeze with shortness of breath",
+     "duration": "2 days, getting worse",
+     "severity": "At times unable to complete sentences; can get really bad",
+     "triggers": [
+      "Dust from cleaning the house",
+      "Worse at night",
+      "Prolonged running (asthma)"
+     ],
+     "associated": [
+      "Shortness of breath",
+      "Difficulty completing sentences"
+     ]
+    },
+    "negatives": [
+     "No chest pain on deep breath",
+     "No dizziness",
+     "Has not taken anything for the wheeze",
+     "Eating and drinking normally",
+     "No known allergies"
+    ],
+    "pmh": [
+     "Childhood asthma, mostly resolved, not under regular review",
+     "Hay fever in summer",
+     "Previous steroid treatment for asthma"
+    ],
+    "medications": [
+     "Asthma inhaler (has one from a couple of months ago)"
+    ],
+    "social": {
+     "other": [
+      "Dust exposure from carpet while cleaning",
+      "thinks she may be allergic to dust",
+      "no antihistamines at home",
+      "GP surgery minutes' drive away"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered"
+  },
+  {
+   "case_id": "primock_day4_consultation05",
+   "age_range": [
+    48,
+    48
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Diarrhoea for 3 days with abdominal pain and vomiting",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Diarrhoea with feeling of needing to go again after finishing; trapped-gas type abdominal pain",
+     "location": "Central abdomen, below the umbilicus",
+     "duration": "3 days, neither better nor worse",
+     "frequency": "Needs the toilet about every 10 minutes; has to stay close to a toilet",
+     "severity": "Unable to go to work",
+     "triggers": [
+      "Eating (avoids eating as it makes him go to the toilet)"
+     ],
+     "relief": [
+      "Going to the toilet eases the pain"
+     ],
+     "associated": [
+      "Abdominal pain",
+      "Vomiting this morning after breakfast",
+      "Nausea",
+      "Audible stomach noises/trapped gas",
+      "Abdominal tenderness on pressing",
+      "Mild sweating for the last 4 days",
+      "Reduced food and fluid intake"
+     ]
+    },
+    "negatives": [
+     "No blood in stool",
+     "No blood in vomit",
+     "No radiation of abdominal pain",
+     "No chest pain",
+     "No breathing problems beyond usual asthma",
+     "No definite fever",
+     "No known drug allergies"
+    ],
+    "pmh": [
+     "Asthma"
+    ],
+    "medications": [
+     "Asthma inhaler (recently changed to a new brand)"
+    ],
+    "family_history": [
+     "Father died of bowel cancer about 10 years ago"
+    ],
+    "social": {
+     "other": [
+      "Unable to work, staying at home",
+      "had fruit (strawberries) for breakfast",
+      "recently bought a new brand of inhaler abroad and uses it when anxious",
+      "worried about father's bowel cancer"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis"
+  },
+  {
+   "case_id": "primock_day4_consultation06",
+   "age_range": [
+    31,
+    31
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Severe new headache with blurred vision",
+    "hpi": {
+     "onset": "Sudden onset this morning, about 4 hours ago",
+     "character": "Severe, really painful headache",
+     "location": "Left side of the head",
+     "duration": "About 4 hours, ongoing",
+     "severity": "6/10",
+     "triggers": [
+      "Looking at screens",
+      "Moving/getting out of bed"
+     ],
+     "associated": [
+      "Dizziness",
+      "Blurred vision",
+      "Zigzag lines in vision (slightly improving)",
+      "Nausea",
+      "Vomiting twice"
+     ]
+    },
+    "negatives": [
+     "No previous headache like this",
+     "No relief from paracetamol taken 3 hours ago",
+     "No weakness in arms or legs",
+     "No problems walking",
+     "No regular medications",
+     "No known drug allergies",
+     "Pregnancy unlikely",
+     "No other relevant family history"
+    ],
+    "pmh": [
+     "Kidney stones"
+    ],
+    "family_history": [
+     "Mother has migraines",
+     "Mother has hypothyroidism"
+    ],
+    "social": {
+     "other": [
+      "Self-described hypochondriac",
+      "worried about brain tumour or stroke and whether to go to A&E"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Migraine"
+  },
+  {
+   "case_id": "primock_day4_consultation07",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Cough and sore throat",
+    "hpi": {
+     "onset": "About 8 days ago with sore throat, dry cough 1-2 days later, breathlessness 3-4 days ago",
+     "character": "Dry cough after sore throat",
+     "location": "Throat",
+     "duration": "About a week",
+     "frequency": "Cough same throughout the day; course up and down",
+     "severity": "Off work several days; breathlessness not stopping activities",
+     "triggers": [
+      "Breathlessness on walking and exercise"
+     ],
+     "associated": [
+      "Shortness of breath on exertion",
+      "Wheeze",
+      "Chest pain",
+      "Mild fever in first 3 days, now resolved",
+      "Intermittent headache",
+      "Reduced appetite"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "Cough not worse at night",
+     "No past medical history",
+     "No asthma",
+     "Non-smoker",
+     "No regular medications",
+     "No medication allergies",
+     "No other family history",
+     "No sinus congestion",
+     "No weight loss",
+     "No rash",
+     "No neck lumps"
+    ],
+    "allergies": [
+     "Peanuts"
+    ],
+    "family_history": [
+     "Mother had lung cancer"
+    ],
+    "social": {
+     "smoking": "Non-smoker; smoked once or twice in the past",
+     "other": [
+      "Off work 3-4 days, wants a sick note",
+      "unsure about asbestos exposure",
+      "born in US, moved to UK 12 years ago",
+      "recent travel to Europe only",
+      "worried about TB or cancer"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Looks well"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Viral upper respiratory tract infection"
+  },
+  {
+   "case_id": "primock_day4_consultation08",
+   "age_range": [
+    39,
+    39
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Tiredness and low energy with difficulty getting up in the morning",
+    "hpi": {
+     "onset": "Gradual, about 2 months ago, around the time of starting a new job",
+     "character": "Fatigue and low energy; difficulty getting up in the morning",
+     "duration": "About 2 months",
+     "severity": "Normally easy activities have become difficult",
+     "associated": [
+      "Reduced appetite",
+      "Difficulty sleeping",
+      "Difficulty focusing, distracted",
+      "Low mood",
+      "Reduced sex drive",
+      "Reduced enjoyment at times",
+      "Shortness of breath during sport"
+     ]
+    },
+    "negatives": [
+     "No thoughts of self-harm or suicide",
+     "No thoughts of harming others",
+     "No previous mental health diagnosis",
+     "No medication allergies",
+     "No other family history of medical or psychiatric illness",
+     "No change in vision"
+    ],
+    "pmh": [
+     "Hypothyroidism"
+    ],
+    "medications": [
+     "Thyroxine"
+    ],
+    "family_history": [
+     "Father died by suicide about 15 years ago",
+     "Mother well",
+     "Only child"
+    ],
+    "social": {
+     "living": "Married for many years",
+     "other": [
+      "Started a new job about 2 months ago, coinciding with symptom onset",
+      "wants to return to previous self"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Depression; possible undertreated hypothyroidism"
+  },
+  {
+   "case_id": "primock_day4_consultation09",
+   "age_range": [
+    26,
+    26
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Tight chest",
+    "hpi": {
+     "onset": "About 3 hours ago, following a cold last week",
+     "character": "Tightness rather than pain; cannot get a full breath in",
+     "location": "Chest",
+     "duration": "About 3 hours",
+     "severity": "Mild breathlessness; tightest in a long time",
+     "triggers": [
+      "Walking up stairs worsens breathlessness"
+     ],
+     "associated": [
+      "Mild shortness of breath",
+      "Wheeze",
+      "Dry cough, slightly worse at night, persisting since cold",
+      "Sore throat and runny nose from cold last week, improving"
+     ]
+    },
+    "negatives": [
+     "No sputum",
+     "No chest pain",
+     "No shortness of breath at rest",
+     "No drug allergies"
+    ],
+    "pmh": [
+     "Asthma",
+     "Hay fever",
+     "Eczema in childhood",
+     "Milk protein allergy in childhood",
+     "Severe asthma exacerbation aged 16-17 requiring hospital admission and intubation"
+    ],
+    "medications": [
+     "Ventolin (salbutamol) inhaler",
+     "Clenil (steroid) inhaler"
+    ],
+    "allergies": [
+     "Dust"
+    ],
+    "family_history": [
+     "Mother has eczema",
+     "Father has asthma"
+    ],
+    "social": {
+     "other": [
+      "Away at university last week",
+      "ran out of both inhalers about a week ago and not used them since",
+      "has a spacer but rarely uses it",
+      "worried about needing intubation again"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Asthma exacerbation"
+  },
+  {
+   "case_id": "primock_day4_consultation10",
+   "age_range": [
+    26,
+    26
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Lower abdominal ache with nausea for 2 days",
+    "hpi": {
+     "onset": "Gradual, over the last couple of days",
+     "character": "Dull ache",
+     "location": "Lower abdomen, just below the umbilicus",
+     "duration": "2 days",
+     "frequency": "Constant",
+     "severity": "Really horrible ache, getting uncomfortable",
+     "associated": [
+      "Nausea",
+      "Feeling hot and sweaty (temperature)",
+      "Increased urinary frequency",
+      "Pink-tinged urine/spotting for the last couple of days",
+      "Mild constipation a week ago, now resolved"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No diarrhoea",
+     "No pain or stinging on passing urine",
+     "No foul-smelling urine",
+     "No urinary urgency",
+     "No vaginal discharge",
+     "No light-headedness or feeling faint",
+     "No other medical problems",
+     "No other drug allergies",
+     "No regular medications apart from implant",
+     "Non-smoker",
+     "Pregnancy thought unlikely"
+    ],
+    "medications": [
+     "Implanon contraceptive implant"
+    ],
+    "allergies": [
+     "Amoxicillin"
+    ],
+    "family_history": [
+     "Brother has type 1 diabetes"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "living": "Lives with boyfriend",
+     "other": [
+      "Sexually active with one regular partner",
+      "LMP about 3.5 weeks ago, period due",
+      "drinks a lot of water",
+      "last bowel movement yesterday"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Lower abdominal pain: differential UTI vs PID/STI vs simple constipation"
+  },
+  {
+   "case_id": "primock_day5_consultation01",
+   "age_range": [
+    31,
+    31
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Headache",
+    "hpi": {
+     "onset": "Yesterday morning, on waking",
+     "character": "Throbbing, intense",
+     "location": "Mainly left side of head",
+     "duration": "About 1 day",
+     "frequency": "Comes and goes; fades but never fully resolves",
+     "severity": "Really bad, quite intense",
+     "triggers": [
+      "Bright light/sunlight"
+     ],
+     "relief": [
+      "Lying down"
+     ],
+     "associated": [
+      "Photophobia"
+     ]
+    },
+    "negatives": [
+     "No change in vision",
+     "No abnormal smell or taste",
+     "No nausea or vomiting",
+     "No previous headaches",
+     "No relation to menstrual cycle",
+     "No cold symptoms, runny nose or sore ears",
+     "No preceding illness",
+     "Does not feel feverish",
+     "No skin changes or rash",
+     "No weakness, tingling or numbness",
+     "Not worse with position",
+     "Not worse with cough/sneeze; no cough",
+     "No significant past medical history",
+     "No side effects from contraceptive pill"
+    ],
+    "pmh": [
+     "Blood pressure normal at pill review ~6 months ago"
+    ],
+    "medications": [
+     "Microgynon (combined oral contraceptive pill) for ~6 years",
+     "Paracetamol for headache"
+    ],
+    "allergies": [
+     "Aspirin (makes her feel sick)"
+    ],
+    "family_history": [
+     "Mother: hypertension",
+     "Mother: migraines"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A few drinks at the weekend",
+     "drugs": "None",
+     "living": "Lives with housemates (friends)",
+     "other": [
+      "Recent stress at work"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Tension headache / first episode migraine"
+  },
+  {
+   "case_id": "primock_day5_consultation02",
+   "age_range": [
+    47,
+    47
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Pain on passing urine",
+    "hpi": {
+     "onset": "6 days ago",
+     "character": "Pain on passing urine with unpleasant smell",
+     "location": "Lower central abdomen (abdominal pain)",
+     "duration": "6 days",
+     "frequency": "Abdominal pain comes and goes",
+     "severity": "Abdominal pain 7/10",
+     "associated": [
+      "Lower central abdominal pain",
+      "Unpleasant urine smell",
+      "Spots of blood in urine"
+     ]
+    },
+    "negatives": [
+     "No difficulty passing urine",
+     "No fever",
+     "No lower back or loin pain",
+     "No previous similar symptoms",
+     "No recent dehydration, exercise or sexual intercourse",
+     "No vaginal discharge",
+     "No change in bowel habit",
+     "No weight loss",
+     "No other medical problems or surgery",
+     "No family medical history"
+    ],
+    "pmh": [
+     "IBS"
+    ],
+    "medications": [
+     "Mebeverine 200 mg three times daily"
+    ],
+    "allergies": [
+     "Clindamycin"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "One glass of wine per week",
+     "occupation": "Support worker",
+     "living": "Lives with friends"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Likely UTI"
+  },
+  {
+   "case_id": "primock_day5_consultation03",
+   "age_range": [
+    27,
+    27
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Anxiety",
+    "hpi": {
+     "onset": "About 2 months ago, coinciding with starting a new job",
+     "character": "Constant anxiety and nervousness; dreads going to work",
+     "duration": "About 2 months",
+     "frequency": "Every morning; constant",
+     "severity": "Worsening over 2 months; affecting sleep and daily life",
+     "triggers": [
+      "New job / work stress (difficult boss)",
+      "Mornings before work",
+      "Public transport"
+     ],
+     "associated": [
+      "Difficulty getting to sleep",
+      "Early waking with racing heart",
+      "Shallow sleep, 3-4 hours/night",
+      "Daytime tiredness, low energy",
+      "Anhedonia",
+      "Avoiding friends and hobbies (running, tennis)",
+      "Low mood",
+      "Eating more chocolate",
+      "Palpitations: rapid, irregular, lasting a few minutes up to ~10 minutes",
+      "Chest discomfort with palpitations",
+      "Feeling on edge"
+     ]
+    },
+    "negatives": [
+     "No significant change in appetite",
+     "Has not missed work",
+     "No panic attacks",
+     "No previous similar episodes",
+     "No suicidal thoughts",
+     "No illicit drugs"
+    ],
+    "family_history": [
+     "Mother: depression"
+    ],
+    "social": {
+     "smoking": "Occasional smoker",
+     "alcohol": "Quite a lot on Fridays/Saturdays (over limit); occasional glass of wine during the week",
+     "drugs": "None",
+     "occupation": "Head office of a fashion retailer (new job, new sector)",
+     "living": "Lives with parents",
+     "other": [
+      "Good family support",
+      "has talked to mother",
+      "no previous counselling/therapy"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Work-related anxiety; insomnia"
+  },
+  {
+   "case_id": "primock_day5_consultation04",
+   "age_range": [
+    23,
+    23
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Lower abdominal pain",
+    "hpi": {
+     "onset": "A few days ago, getting much worse",
+     "character": "Bad tummy ache, constant and worsening",
+     "location": "Lower abdomen, midline, below the umbilicus",
+     "duration": "A few days",
+     "frequency": "Constant",
+     "severity": "8/10",
+     "associated": [
+      "Light pink vaginal bleeding (different from period)",
+      "Nausea",
+      "Constipation last week, now resolved",
+      "Small amount of vaginal discharge"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "Does not feel feverish",
+     "No faintness on standing",
+     "No problems passing urine",
+     "No previous operations",
+     "No previous pregnancies"
+    ],
+    "medications": [
+     "Contraceptive implant (Implanon), inserted ~1 year ago"
+    ],
+    "allergies": [
+     "Amoxicillin"
+    ],
+    "social": {
+     "drugs": "None",
+     "occupation": "School teacher",
+     "living": "Lives with husband and husband's family",
+     "other": [
+      "Sexually active, last intercourse ~4 days ago",
+      "LMP 2-3 weeks ago, irregular periods on implant",
+      "pregnancy test ~1 month ago",
+      "has travelled abroad (not recently)",
+      "continuing usual activities"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Lower abdominal pain with PV bleeding, cause unclear (differential: ectopic pregnancy, pelvic inflammatory disease, UTI)"
+  },
+  {
+   "case_id": "primock_day5_consultation05",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Lower abdominal pain",
+    "hpi": {
+     "onset": "2 days ago",
+     "location": "Lower abdomen, central",
+     "duration": "2 days",
+     "associated": [
+      "Feeling hot and sweaty",
+      "Mild nausea",
+      "Slightly increased urinary frequency",
+      "Increased thirst",
+      "Pink/slight blood in urine",
+      "Constipation last week, now resolved"
+     ]
+    },
+    "negatives": [
+     "No previous similar pain",
+     "No vomiting",
+     "No pain passing urine",
+     "No back pain",
+     "No upper abdominal pain or reflux",
+     "No vaginal discharge",
+     "No recent travel",
+     "No intermenstrual or postcoital bleeding",
+     "No significant past medical history",
+     "No regular or over-the-counter medications",
+     "Last bowel motion normal"
+    ],
+    "pmh": [
+     "Previous contraceptive implant, no longer in use"
+    ],
+    "allergies": [
+     "Amoxicillin"
+    ],
+    "family_history": [
+     "Mother: breast cancer, treated"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "About one beer, ~4 times per week",
+     "living": "Lives with parents",
+     "other": [
+      "Low fluid intake recently",
+      "regular periods"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {
+     "temperature": "~37 C (self-measured)"
+    },
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Possible urinary tract infection"
+  },
+  {
+   "case_id": "primock_day5_consultation06",
+   "age_range": [
+    36,
+    36
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Diarrhoea",
+    "hpi": {
+     "onset": "3 days ago",
+     "character": "Very loose stools, initially watery",
+     "location": "Periumbilical (abdominal pain)",
+     "duration": "3 days",
+     "frequency": "At least 4 times today (normally once daily)",
+     "severity": "Not improving; unable to keep anything down",
+     "associated": [
+      "Vomiting, cannot keep fluids down; last vomited ~2 hours ago",
+      "Subjective fever (feels very hot, not measured)",
+      "Periumbilical abdominal pain, comes and goes with urge to open bowels"
+     ]
+    },
+    "negatives": [
+     "No blood in stool or urine",
+     "No problems passing urine",
+     "No previous episodes of diarrhoea or constipation",
+     "No foreign travel",
+     "No rash",
+     "No previous abdominal pain",
+     "Not using contraception",
+     "No regular sexual intercourse"
+    ],
+    "pmh": [
+     "Menstrual cramps"
+    ],
+    "medications": [
+     "Vitamin D daily",
+     "Ibuprofen as needed for menstrual cramps",
+     "Oral rehydration salts three times daily for 2 days"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "A pint from time to time",
+     "drugs": "None",
+     "occupation": "Graphic designer",
+     "living": "Lives with mother and brother",
+     "other": [
+      "Brother has similar symptoms (illness going around his school)",
+      "working from home today due to illness",
+      "LMP 2 weeks ago",
+      "normal diet"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Gastroenteritis, ?viral / ?food poisoning"
+  },
+  {
+   "case_id": "primock_day5_consultation07",
+   "age_range": [
+    63,
+    63
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Cough and runny nose",
+    "hpi": {
+     "onset": "About 5 days ago",
+     "character": "Dry cough; constantly streaming nose",
+     "duration": "About 5 days",
+     "frequency": "Coughing every 20-30 minutes",
+     "severity": "Quite bad",
+     "relief": [
+      "Lemsip (soothes throat at night)"
+     ],
+     "associated": [
+      "Green nasal discharge",
+      "Feeling hot and sometimes chilly",
+      "Aching muscles",
+      "Diarrhoea at onset, now resolved"
+     ]
+    },
+    "negatives": [
+     "No phlegm",
+     "No chest pain",
+     "No shortness of breath or pain on deep breathing",
+     "No haemoptysis",
+     "No sinus pain",
+     "No nosebleeds",
+     "No current vomiting or diarrhoea",
+     "No rash",
+     "No headache or change in vision",
+     "No usual chest problems",
+     "No recurrent chest infections",
+     "No increased thirst or urinary frequency",
+     "No weight change",
+     "No known drug allergies"
+    ],
+    "pmh": [
+     "Type 2 diabetes",
+     "Hypertension",
+     "Hay fever",
+     "Wheeze/breathlessness only with intense exercise",
+     "Diabetes blood test ~3 weeks ago, normal; BP last checked a while ago"
+    ],
+    "medications": [
+     "Metformin",
+     "Lisinopril (dose stated as 200)",
+     "Lemsip 2-3 times daily"
+    ],
+    "social": {
+     "alcohol": "The odd sherry",
+     "occupation": "Office manager",
+     "living": "Lives with partner and dog"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "height": "5 ft 5 in (patient-reported)",
+     "weight": "65 kg (patient-reported)"
+    },
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Viral bronchitis"
+  },
+  {
+   "case_id": "primock_day5_consultation08",
+   "age_range": [
+    30,
+    30
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Wheeze and shortness of breath",
+    "hpi": {
+     "onset": "2-3 days ago",
+     "character": "Wheeze with shortness of breath; sometimes unable to finish sentences",
+     "duration": "2-3 days",
+     "frequency": "On walking/exertion, not at rest",
+     "severity": "Sometimes cannot complete sentences; no breathlessness at rest; can manage stairs",
+     "triggers": [
+      "Walking (e.g. to work)",
+      "Exercise"
+     ],
+     "associated": [
+      "Cough",
+      "Reported fever (self-measured 37)"
+     ]
+    },
+    "negatives": [
+     "No phlegm",
+     "No haemoptysis",
+     "No chest pain",
+     "No night-time waking",
+     "No shortness of breath at rest",
+     "No problems with stairs",
+     "No other medications",
+     "No known drug allergies",
+     "Never needed intensive care for asthma"
+    ],
+    "pmh": [
+     "Childhood asthma, quite bad: inhalers, occasional hospital visits, missed school; stopped regular treatment 3-4 years ago",
+     "Previous similar episode as an adult",
+     "Hay fever",
+     "Eczema"
+    ],
+    "medications": [
+     "Salbutamol inhaler, every few weeks and with exercise"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "One glass of wine every 2-3 days",
+     "occupation": "Engineer",
+     "living": "Lives with partner",
+     "other": [
+      "Usually walks to work",
+      "currently working from home or on sick leave",
+      "no peak flow meter or spacer at home"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {
+     "temperature": "37 C (self-measured)"
+    },
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Exacerbation of asthma"
+  },
+  {
+   "case_id": "primock_day5_consultation09",
+   "age_range": [
+    31,
+    31
+   ],
+   "sex": [
+    "M"
+   ],
+   "patient": {
+    "chief_complaint": "Tiredness and aching all over",
+    "hpi": {
+     "onset": "About 6 weeks ago, a couple of weeks after returning from US holiday",
+     "character": "Tired, run down, aching all over",
+     "location": "Generalised; aches in shoulders, back, hips and knees",
+     "duration": "About 6 weeks, possibly longer",
+     "associated": [
+      "Reduced appetite (smaller portions)",
+      "Low energy",
+      "Exercising less",
+      "Aching shoulders, back, hips and knees",
+      "Previous red rash on back of calf (mid-late February), not itchy, faded over ~2 weeks",
+      "Sore throat and possibly feverish around time of rash",
+      "Generally feeling unwell with vague headache"
+     ]
+    },
+    "negatives": [
+     "No infections, diarrhoea or vomiting while on holiday",
+     "No cold symptoms, earache, sore throat, cough, shortness of breath or phlegm currently",
+     "No weight change",
+     "No difficulty swallowing, reflux or abdominal pain",
+     "No change in bowel habit, diarrhoea, vomiting or blood in stool",
+     "No urinary problems or blood in urine",
+     "No current rash",
+     "No blurred vision, tingling or numbness",
+     "No joint swelling",
+     "No recent asthma flare",
+     "No current mood problems",
+     "No insect bites noticed"
+    ],
+    "pmh": [
+     "Asthma",
+     "Hay fever",
+     "Previous mental health/stress problems"
+    ],
+    "medications": [
+     "Preventer inhaler morning and night",
+     "Antihistamine (over the counter)"
+    ],
+    "social": {
+     "alcohol": "Occasional",
+     "occupation": "Works for a health technology company",
+     "living": "Lives with wife",
+     "other": [
+      "Holiday in the USA (end of January/early February) with lots of walking in shorts and boots",
+      "still going to work"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Fatigue for 6 weeks with preceding circular calf rash ? Lyme disease"
+  },
+  {
+   "case_id": "primock_day5_consultation10",
+   "age_range": [
+    18,
+    80
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Headache",
+    "hpi": {
+     "onset": "Sudden, on waking 3 days ago",
+     "character": "Blinding, constant; stabbing pain on standing quickly",
+     "location": "All over, stronger over right eye",
+     "duration": "3 days",
+     "frequency": "Constant, fluctuating in intensity",
+     "severity": "Mostly 8/10, down to 5/10",
+     "triggers": [
+      "Strong light",
+      "Standing up quickly"
+     ],
+     "relief": [
+      "Ibuprofen (eases slightly, does not resolve)"
+     ],
+     "associated": [
+      "Photophobia",
+      "Shooting lights / odd vision",
+      "Feeling a bit sick",
+      "Lack of energy",
+      "Difficulty focusing; unable to work at times",
+      "Wakes with headache in the morning"
+     ]
+    },
+    "negatives": [
+     "No vomiting",
+     "No tingling, numbness or weakness",
+     "No change in smell or taste",
+     "Not waking at night; sleeping well",
+     "Recent eye check: no change",
+     "No cold symptoms, sore throat, sore ears, sinus pain, cough or phlegm",
+     "No nosebleeds or haemoptysis",
+     "No weight change",
+     "No recent travel",
+     "No side effects from pill",
+     "No increase in headaches since starting pill",
+     "Previous headaches without visual symptoms, nausea or vomiting",
+     "No known allergies",
+     "No other drugs",
+     "Does not feel feverish",
+     "No other family history"
+    ],
+    "pmh": [
+     "Previous on-off mild headaches (pressure between eyes), recent 2-day episode settled with ibuprofen",
+     "Pain when younger, no cause found",
+     "BP normal at pharmacy check ~1 year ago"
+    ],
+    "medications": [
+     "Oral contraceptive pill, started ~1 year ago",
+     "Ibuprofen as needed"
+    ],
+    "family_history": [
+     "Mother: migraines with vomiting"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "About 3 drinks, once a week",
+     "drugs": "None",
+     "occupation": "Works from home",
+     "living": "Lives alone"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "Likely migraine (neurological examination needed to exclude other pathology)"
+  },
+  {
+   "case_id": "primock_day5_consultation11",
+   "age_range": [
+    41,
+    41
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Right knee pain with clicking",
+    "hpi": {
+     "onset": "About 2 weeks ago",
+     "character": "Pain with clicking",
+     "location": "Right knee, middle, extending to the right side",
+     "duration": "About 2 weeks",
+     "frequency": "Starts ~20 minutes into runs; clicking during ab exercises at gym",
+     "severity": "Had to stop running; feels it is getting worse",
+     "triggers": [
+      "Running (longer runs)",
+      "Flexing and straightening knee during ab exercises"
+     ],
+     "relief": [
+      "Ice (settled swelling)"
+     ],
+     "associated": [
+      "Clicking",
+      "Knee swelling after first run, settled with ice",
+      "One episode of tingling in right toes after a run",
+      "Leg/ankle swelling with sock indentation after standing"
+     ]
+    },
+    "negatives": [
+     "No giving way",
+     "No left knee pain",
+     "No locking",
+     "No problems on stairs",
+     "No problems walking normally",
+     "Can fully straighten and bend the knee",
+     "Not currently swollen or painful",
+     "No other joint pains or back pain",
+     "No change in colour or temperature of legs",
+     "No calf pain",
+     "No ongoing tingling or numbness",
+     "No foot joint or arch pain; no problems on hard floors",
+     "No stomach problems, asthma, indigestion or reflux"
+    ],
+    "pmh": [
+     "Ice hockey fall a few months ago with large bruise",
+     "LASIK surgery (long-sighted)",
+     "Previous bad UTI, ? kidney stones, ER attendance",
+     "Occasional joint issues"
+    ],
+    "medications": [
+     "Ibuprofen as needed (up to 400 mg)",
+     "Vitamin D",
+     "Melatonin",
+     "Aleve occasionally for cramps",
+     "Xanax occasionally for sleep"
+    ],
+    "social": {
+     "drugs": "Occasional cannabis joint",
+     "other": [
+      "Training for a marathon (June): runs 4-8 miles, increased ~1 month ago",
+      "gym a few times a week",
+      "plays ice hockey"
+     ]
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": [
+     "Full range of movement (reported)"
+    ]
+   },
+   "tests": {},
+   "diagnosis": "Right knee overuse injury, likely patellofemoral pain"
+  },
+  {
+   "case_id": "primock_day5_consultation12",
+   "age_range": [
+    28,
+    28
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "Headache",
+    "hpi": {
+     "onset": "Yesterday mid-morning, built up gradually",
+     "character": "Intense, throbbing",
+     "location": "Left side, back of head",
+     "duration": "Since yesterday",
+     "frequency": "Persistent; no variation with time of day",
+     "severity": "8/10",
+     "associated": [
+      "Difficulty doing work and normal activities"
+     ]
+    },
+    "negatives": [
+     "No nausea or vomiting",
+     "No tingling, numbness or weakness",
+     "No blurred vision or eye pain",
+     "No abnormal lights in vision; no photophobia",
+     "No fever or shivers",
+     "No rash",
+     "No previous headaches",
+     "No relief from Nurofen",
+     "Not disturbing sleep",
+     "Not affected by position, bending, cough or sneeze",
+     "No other medical problems",
+     "No regular medications",
+     "No known allergies",
+     "No stomach problems or asthma",
+     "No recent change in stress, diet or lifestyle"
+    ],
+    "medications": [
+     "Nurofen (ibuprofen) taken yesterday"
+    ],
+    "family_history": [
+     "Mother: hypertension",
+     "Mother: migraines"
+    ],
+    "social": {
+     "smoking": "Non-smoker",
+     "alcohol": "Does not drink regularly",
+     "drugs": "None",
+     "occupation": "Designer",
+     "living": "Lives with partner"
+    }
+   },
+   "exam": {
+    "vitals": {},
+    "findings": []
+   },
+   "tests": {},
+   "diagnosis": "New onset headache"
+  }
+ ]
+}
