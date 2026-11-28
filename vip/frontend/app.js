@@ -168,10 +168,19 @@ function sentenceCase(text) {
   return value ? value[0].toUpperCase() + value.slice(1).toLowerCase() : "";
 }
 
+// One photo per sex and age band (files in avatars/, cropped square around the face).
+function avatarFor(sex, age) {
+  const bands = sex === "F" ? [[27, "f20"], [42, "f30"], [62, "f50"]] : [[30, "m20"], [45, "m35"], [65, "m50"]];
+  const band = bands.find(([upTo]) => age < upTo);
+  return `/static/avatars/${band ? band[1] : sex === "F" ? "f70" : "m70"}.jpg`;
+}
+
 function renderPatient() {
   patientCard.innerHTML = `
-    <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
-    <span class="patient-sub">${patient.age} yrs – ${escapeHtml(sentenceCase(patient.complaint))}</span>`;
+    <img class="patient-photo" src="${avatarFor(patient.sex, Number(patient.age))}" alt="" width="72" height="72" />
+    <span class="patient-info">
+      <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
+    </span>`;
   document.querySelector("#conversation-title").textContent = `Conversation with ${patient.name.split(" ")[0]}`;
   emptyState.textContent = "Nothing said yet.";
   costElement.textContent = "0 points used";
@@ -279,14 +288,7 @@ async function submitDiagnosis() {
           <p>${result.communication ? "how you talked with " + escapeHtml(patientName) : escapeHtml(result.communication_error ?? "nothing to assess")}</p></div>
       </div>
       ${communicationFeedback(result.communication, patientName)}
-      <div class="stats">
-        <div class="stat"><b>${result.clues_found}/${result.clues_total}</b><span>clues</span></div>
-        <div class="stat"><b>${result.questions}</b><span>questions</span></div>
-        <div class="stat"><b>${result.exams}</b><span>exams & tests</span></div>
-        <div class="stat"><b>−${result.spent}</b><span>points spent</span></div>
-      </div>
-      ${result.missed_topics?.length ? `<p class="missed-title">Never came up</p><div class="missed">${
-        result.missed_topics.map((topic) => `<span>${escapeHtml(topic)}</span>`).join("")}</div>` : ""}
+      ${scoreBreakdown(result)}
       <div class="modal-actions">
         <button class="pill-button" id="review">Review conversation</button>
         <button class="primary-button" id="next-patient">Next patient</button>
@@ -304,6 +306,26 @@ async function submitDiagnosis() {
   }
 }
 
+// How each part of the consultation added to (or took from) the clinical score out of 100.
+function scoreBreakdown(result) {
+  const rows = [
+    { label: "History taking", detail: `${result.clues_found} of ${result.clues_total} key clues · ${result.questions} ${result.questions === 1 ? "question" : "questions"}`,
+      value: result.history_points, max: 60 },
+    { label: "Diagnosis", detail: result.correct ? "correct" : "missed", value: result.correct ? 40 : 0, max: 40 },
+    { label: "Exams & tests", detail: `${result.exams} done`, value: -result.spent },
+  ];
+  const sign = (value) => (value < 0 ? `−${-value}` : `+${value}`);
+  return `
+    <div class="breakdown">
+      ${rows.map((row) => `
+        <div class="bd-row${row.value < 0 ? " bd-minus" : ""}">
+          <div class="bd-label"><span>${row.label}</span><small>${escapeHtml(row.detail)}</small></div>
+          <b>${sign(row.value)}${row.max ? `<small> / ${row.max}</small>` : ""}</b>
+        </div>`).join("")}
+      <div class="bd-row bd-total"><span>Total score</span><b>${result.score}<small> / 100</small></b></div>
+    </div>`;
+}
+
 function communicationFeedback(feedback, patientName) {
   if (!feedback) return "";
   const dims = feedback.dimensions.map((dim) => `
@@ -317,8 +339,8 @@ function communicationFeedback(feedback, patientName) {
     <p class="fb-section">How you communicated</p>
     <div class="dims">${dims}</div>
     <div class="fb-lists">
-      <div><p class="fb-section">What went well</p>${list(feedback.strengths)}</div>
-      <div><p class="fb-section">Try next time</p>${list(feedback.improvements)}</div>
+      <div class="fb-card fb-good"><p class="fb-card-title"><span aria-hidden="true">✓</span>What went well</p>${list(feedback.strengths)}</div>
+      <div class="fb-card fb-next"><p class="fb-card-title"><span aria-hidden="true">→</span>Try next time</p>${list(feedback.improvements)}</div>
     </div>
     ${feedback.patient_perspective ? `<p class="fb-section">How ${escapeHtml(patientName)} felt</p>
       <p class="patient-view">“${escapeHtml(feedback.patient_perspective)}”<small>${escapeHtml(patientName)}</small></p>` : ""}
@@ -629,9 +651,19 @@ requestAnimationFrame(drawVisualizer);
 
 /* ---------- clues: what the patient gave away, highlighted as it is said ---------- */
 
+// The starting point every student gets for free: age and why the patient came. Not a found clue.
+function visitClue() {
+  const item = document.createElement("li");
+  item.className = "clue clue-visit";
+  item.innerHTML = `<span class="clue-topic">Reason for visit</span>
+    <span class="clue-phrase">${escapeHtml(sentenceCase(patient.complaint))}</span>
+    <span class="clue-meta">${escapeHtml(String(patient.age))} years old</span>`;
+  return item;
+}
+
 function resetClues() {
   cluesFound = 0;
-  cluesList.replaceChildren(cluesEmpty);
+  cluesList.replaceChildren(cluesEmpty, ...(patient ? [visitClue()] : []));
   document.querySelector("#clues-total").textContent = "0";
   document.querySelector("#clue-count-number").textContent = "0";
   openCluesButton.hidden = false;
@@ -680,7 +712,7 @@ function removeClue(id) {
   if (!item) return;
   item.remove();
   cluesFound -= 1;
-  if (cluesFound === 0) cluesList.append(cluesEmpty);
+  if (cluesFound === 0) cluesList.prepend(cluesEmpty);
   document.querySelector("#clues-total").textContent = String(cluesFound);
   document.querySelector("#clue-count-number").textContent = String(cluesFound);
 }
