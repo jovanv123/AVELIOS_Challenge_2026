@@ -247,9 +247,9 @@ def test_voice_turn_analyzes_patient_and_speaks_with_returned_style(monkeypatch)
     assert result["patient"]["voice"] == "marin"
     assert result["patient"]["audio_base64"] == base64.b64encode(b"fake-mp3").decode()
     # transcription and voice analysis run side by side, so the call order is not fixed
-    assert sorted(call["model"] for call in calls) == ["gpt-4.1-mini", "gpt-audio-1.5"]
+    assert sorted(call["model"] for call in calls) == ["gpt-4.1", "gpt-audio-1.5"]
     analysis_call = next(call for call in calls if call["model"] == "gpt-audio-1.5")
-    patient_call = next(call for call in calls if call["model"] == "gpt-4.1-mini")
+    patient_call = next(call for call in calls if call["model"] == "gpt-4.1")
     transcription = next(call["transcription"] for call in speech_calls if "transcription" in call)
     assert transcription["model"] == "gpt-4o-mini-transcribe"
     assert transcription["file"][1] == wav_data
@@ -288,7 +288,7 @@ def test_text_turn_still_uses_patient_and_tts_models(monkeypatch) -> None:
     assert response.status_code == 200
     assert response.json()["student"]["speech_analysis"] is None
     assert response.json()["patient"]["text"] == PATIENT_TEXT
-    assert [call["model"] for call in calls] == ["gpt-4.1-mini"]
+    assert [call["model"] for call in calls] == ["gpt-4.1"]
     assert speech_calls[0]["input"] == PATIENT_TEXT
 
 

@@ -89,7 +89,7 @@ exposing the API-key-backed voice-turn and text-turn endpoints publicly.
 
 2. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in the repository
    root `.env`. Model defaults are `gpt-audio-1.5` for speech transcription and
-   analysis, `gpt-4.1-mini` for the patient response, and `gpt-4o-mini-tts` for
+   analysis, `gpt-4.1` for the patient response (`gpt-5.5` for the end-of-game feedback), and `gpt-4o-mini-tts` for
    speech. Never put the key in frontend files or paste it into chat. The
    `.env` file is git-ignored. Save `.env` and any edited case, configuration,
    or persona files as UTF-8, including on Windows.
@@ -120,7 +120,7 @@ the browser.
 
 The voice turn passes through three backend stages: `gpt-audio-1.5` analyzes the
 student's WAV and produces the verbatim transcript plus observable language and
-voice metadata; `gpt-4.1-mini` receives that transcript, metadata, and
+voice metadata; `gpt-4.1` receives that transcript, metadata, and
 conversation history and returns patient text with `emotion` and `voice_style`;
 the configured TTS provider speaks the reply using the returned style. With
 the default `TTS_PROVIDER=openai`, this is `gpt-4o-mini-tts`. The analysis,
