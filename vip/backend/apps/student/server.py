@@ -1,9 +1,9 @@
 """Student preview: the consultation exactly as an app user would see it, with no debug data.
 
-    python -m backend.apps.student          # http://127.0.0.1:8766
-    python -m backend.apps.student --port 9001
+    python -m vip.backend.apps.student          # http://127.0.0.1:8766
+    python -m vip.backend.apps.student --port 9001
 
-Unlike the Patient Lab (backend/apps/lab), nothing examiner-side ever reaches the browser: each
+Unlike the Patient Lab (vip/backend/apps/lab), nothing examiner-side ever reaches the browser: each
 consultation is an opaque session token; the case, seed, persona, diagnosis and exam results stay
 on the server. The browser gets the patient's name, age, sex and presenting complaint; exam
 results arrive one at a time when the student pays for them; the diagnosis is revealed only after
@@ -26,13 +26,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from backend.cases import build_actions, load_cases
-from backend.llm import friendly_error, load_env
-from backend.llm.chat import stream_reply
-from backend.llm.usage import record_usage
-from backend.patient.distributions import load_distributions
-from backend.patient.epidemiology import match_condition
-from backend.patient.sampler import sample_persona
+from vip.backend.cases import build_actions, load_cases
+from vip.backend.llm import friendly_error, load_env
+from vip.backend.llm.chat import stream_reply
+from vip.backend.llm.usage import record_usage
+from vip.backend.patient.distributions import load_distributions
+from vip.backend.patient.epidemiology import match_condition
+from vip.backend.patient.sampler import sample_persona
 
 PAGE_FILE = Path(__file__).with_name("page.html")
 SESSION_TTL = 3 * 3600
@@ -200,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m backend.apps.student")
+    ap = argparse.ArgumentParser(prog="python -m vip.backend.apps.student")
     ap.add_argument("--port", type=int, default=8766)
     args = ap.parse_args()
     load_env()

@@ -7,7 +7,7 @@ import threading
 import time
 from typing import Any
 
-from backend.paths import LOGS_DIR
+from vip.backend.paths import LOGS_DIR
 
 from .config import model_name
 

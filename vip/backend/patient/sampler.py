@@ -30,7 +30,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from backend.paths import PERSONA_DIR
+from vip.backend.paths import PERSONA_DIR
 
 from .distributions import load_distributions
 from .epidemiology import sample_age_sex

@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from backend.paths import CONFIG_DIR
+from vip.backend.paths import CONFIG_DIR
 
 COSTS_FILE = CONFIG_DIR / "exam_costs.yaml"
 

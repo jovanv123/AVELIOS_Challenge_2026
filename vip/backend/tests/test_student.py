@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from backend.cases import load_cases
-from backend.apps.student import server as student
+from vip.backend.cases import load_cases
+from vip.backend.apps.student import server as student
 
 CASES = load_cases()
 

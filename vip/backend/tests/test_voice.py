@@ -1,11 +1,11 @@
 import copy
 import re
 
-from backend.cases import load_cases
-from backend.llm import session_config
-from backend.patient import build_patient_prompt, sample_persona
-from backend.patient.distributions import load_config
-from backend.patient.voice import presentation_cues, turn_delivery
+from vip.backend.cases import load_cases
+from vip.backend.llm import session_config
+from vip.backend.patient import build_patient_prompt, sample_persona
+from vip.backend.patient.distributions import load_config
+from vip.backend.patient.voice import presentation_cues, turn_delivery
 
 CASES = load_cases()
 VOICES = {v for sex in load_config("voices")["voices"].values() for group in sex.values() for v in group}

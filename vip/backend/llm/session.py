@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from backend.patient.prompt import build_patient_prompt
+from vip.backend.patient.prompt import build_patient_prompt
 
 
 def session_config(persona: dict[str, Any], patient_view: dict[str, Any], *, text_only: bool = False) -> dict[str, Any]:

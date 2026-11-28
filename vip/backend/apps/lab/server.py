@@ -1,11 +1,11 @@
 """Patient Lab: the debug view of the patient engine (page in page.html).
 
-    python -m backend.apps.lab              # http://127.0.0.1:8765
-    python -m backend.apps.lab --port 9000
+    python -m vip.backend.apps.lab              # http://127.0.0.1:8765
+    python -m vip.backend.apps.lab --port 9000
 
 Shows everything: the sampled persona, voice, what they'd say, a chat with the real patient
 prompt, the answer key (diagnosis, symptoms by difficulty, findings) and a story. For the
-student's view, with none of this, see backend/apps/student.
+student's view, with none of this, see vip/backend/apps/student.
 """
 
 from __future__ import annotations
@@ -17,15 +17,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from backend.cases import build_actions, load_cases
-from backend.llm import friendly_error, load_env, model_name
-from backend.llm.chat import stream_reply
-from backend.llm.story import stream_story
-from backend.llm.usage import record_usage, usage_totals
-from backend.patient.distributions import load_distributions
-from backend.patient.epidemiology import age_sex_distribution, match_condition, plausibility_warnings
-from backend.patient.prompt import build_patient_prompt, is_ice_fact
-from backend.patient.sampler import sample_persona
+from vip.backend.cases import build_actions, load_cases
+from vip.backend.llm import friendly_error, load_env, model_name
+from vip.backend.llm.chat import stream_reply
+from vip.backend.llm.story import stream_story
+from vip.backend.llm.usage import record_usage, usage_totals
+from vip.backend.patient.distributions import load_distributions
+from vip.backend.patient.epidemiology import age_sex_distribution, match_condition, plausibility_warnings
+from vip.backend.patient.prompt import build_patient_prompt, is_ice_fact
+from vip.backend.patient.sampler import sample_persona
 
 PAGE_FILE = Path(__file__).with_name("page.html")  # re-read on every request: edits show on reload
 
@@ -165,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(prog="python -m backend.apps.lab")
+    ap = argparse.ArgumentParser(prog="python -m vip.backend.apps.lab")
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
     load_env()

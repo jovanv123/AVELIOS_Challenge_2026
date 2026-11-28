@@ -11,7 +11,7 @@ from typing import Any
 
 from openai import OpenAI
 
-from backend.patient.traits_text import band
+from vip.backend.patient.traits_text import band
 
 from .config import model_name
 from .errors import RealtimeError

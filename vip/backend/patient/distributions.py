@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from backend.paths import CONFIG_DIR, DIST_DIR
+from vip.backend.paths import CONFIG_DIR, DIST_DIR
 
 
 @lru_cache(maxsize=None)
