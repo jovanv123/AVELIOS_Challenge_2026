@@ -1,0 +1,20 @@
+# The patient that showcase mode (./showcase.sh, VIP_SHOWCASE=1) starts every consultation with,
+# so a pitch demo always has something worth uncovering. Normal games ignore this file.
+#
+# case:       a case id from data/ (comment it out for a random case)
+# archetype:  anxious | chatty | downplayer | stoic | irritable | embarrassed | researcher
+#             (the rest of the person — name, age, traits, voice — is still sampled fresh each run)
+# seed:       pin one exact patient instead (overrides archetype)
+# facts:      per-fact overrides for this demo only; the case file on disk is not changed.
+#             conceal: true = they deny or play it down the first time it comes up, whatever
+#                            the question, and only admit it when asked again (needs first_answer)
+#             first_answer: the brush-off they give that first time
+#             disclosure: on_question | on_specific_probe | spontaneous
+
+case: stable_angina_01
+archetype: downplayer
+
+facts:
+  F_smoking:
+    conceal: true
+    first_answer: "Smoke? No, not really... I mean, hardly. The odd one now and then."

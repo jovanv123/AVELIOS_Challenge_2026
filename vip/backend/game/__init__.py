@@ -11,6 +11,7 @@ session also carries the live SessionState, so the patient's mood carries across
 
 from __future__ import annotations
 
+import copy
 import random
 import re
 import secrets
@@ -22,6 +23,7 @@ from typing import Any
 from vip.backend.cases import build_actions, load_cases
 from vip.backend.patient.distributions import load_distributions
 from vip.backend.patient.epidemiology import match_condition
+from vip.backend.patient.habits import hidden_habits
 from vip.backend.patient.sampler import sample_persona
 from vip.backend.patient.state import SessionState
 
@@ -46,26 +48,49 @@ class GameSession:
     clues: dict[str, dict[str, Any]] = field(default_factory=dict)  # fact id -> clue, in found order
     transcript: list[dict[str, Any]] = field(default_factory=list)   # one entry per turn, for feedback
     turn_clues: dict[int, list[str]] = field(default_factory=dict)   # turn -> fact ids first revealed then
+    turn_brushed: dict[int, list[str]] = field(default_factory=dict)  # turn -> concealed facts denied then
+    case_data: dict[str, Any] | None = None  # this session's own copy of the case, when a demo changes facts
 
     @property
     def case(self) -> dict[str, Any]:
-        return load_cases()[self.case_id]
+        return self.case_data or load_cases()[self.case_id]
 
 
 _sessions: dict[str, GameSession] = {}
 _lock = threading.Lock()
 
 
-def start(case_id: str | None = None, seed: int | None = None) -> GameSession:
+def _with_fact_changes(case: dict[str, Any], changes: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """A copy of the case with some facts' fields replaced (the cached case is left alone)."""
+    case = copy.deepcopy(case)
+    for fact in case["patient_view"].get("facts", []):
+        fact.update(changes.get(fact["id"], {}))
+    return case
+
+
+def start(case_id: str | None = None, seed: int | None = None, archetype: str | None = None,
+          fact_changes: dict[str, dict[str, Any]] | None = None) -> GameSession:
+    """A new consultation. `archetype` and `fact_changes` are for scripted demos (showcase mode)."""
     cases = load_cases()
     case_id = case_id if case_id in cases else random.choice(list(cases))
+    base = cases[case_id]
+    if seed is None and archetype:
+        # Try random seeds until one samples that personality; everything else stays random.
+        seed = next((s for s in random.sample(range(10_000), 2_000)
+                     if sample_persona(base, s)["archetype"] == archetype), None)
     seed = random.randrange(10_000) if seed is None else seed
-    case = cases[case_id]
+    # Some patients play down their smoking or drinking at first (habits.py); a demo's own
+    # changes win over that roll.
+    changes = hidden_habits(base["patient_view"], seed)
+    for fact_id, change in (fact_changes or {}).items():
+        changes[fact_id] = {**changes.get(fact_id, {}), **change}
+    case = _with_fact_changes(base, changes) if changes else base
     persona = sample_persona(case, seed)
     # Opaque action ids: internal ones like "test_trial_of_ppi" would hint at the diagnosis.
     actions = {f"x{i}": {**a, "id": f"x{i}"} for i, a in enumerate(build_actions(case["examiner_view"], persona["sex"]))}
     session = GameSession(token=secrets.token_urlsafe(16), case_id=case_id, seed=seed, persona=persona,
-                          state=SessionState(persona, case["patient_view"]), actions=actions)
+                          state=SessionState(persona, case["patient_view"]), actions=actions,
+                          case_data=case if changes else None)
     with _lock:
         now = time.time()
         for token in [t for t, s in _sessions.items() if now - s.created > SESSION_TTL_S]:
@@ -107,9 +132,42 @@ def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
     return {"result": action["result"], "spent": session.spent}
 
 
+def _brush_offs(session: GameSession, text: str, tagged: list[dict[str, Any]],
+                held_back: list[dict[str, Any]], turn: int | None) -> list[dict[str, Any]]:
+    """The first time a concealed fact comes up the patient denies it: that is not a find.
+
+    A tag counts as the brush-off when its words are the vague first answer's (or aren't in the
+    reply at all); real words from the truth still count as revealed. Returns the remaining tags.
+    """
+    state = session.state
+    concealed = {f["id"]: f for f in state.concealed() if f["id"] not in state.disclosed}
+    if not concealed:
+        return tagged
+    first_words = {fid: clues._norm(f["first_answer"]) for fid, f in concealed.items()}
+    brushed, kept = [], []
+    for tag in tagged:
+        fid = tag.get("fact_id")
+        if fid in concealed and fid not in state.brushed_off:
+            phrase = clues.find_phrase(text, str(tag.get("phrase", "")))
+            if phrase is None or clues._norm(phrase) in first_words[fid]:
+                brushed.append(fid)
+                continue
+        kept.append(tag)
+    revealed = {tag.get("fact_id") for tag in kept}
+    brushed += [h.get("fact_id") for h in held_back
+                if h.get("fact_id") in concealed and h.get("fact_id") not in revealed]
+    for fid in brushed:
+        state.brushed_off.add(fid)
+    if turn is not None and brushed:
+        session.turn_brushed[turn] = list(dict.fromkeys(brushed))
+    return kept
+
+
 def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]],
-                 volunteered: bool = False, turn: int | None = None) -> list[dict[str, Any]]:
+                 volunteered: bool = False, turn: int | None = None,
+                 held_back: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Keep the facts this reply revealed; return only the new ones, for the highlight."""
+    tagged = _brush_offs(session, text, tagged or [], held_back or [], turn)
     with _lock:
         before = set(session.clues)
         new = clues.collect(session.clues, session.case["patient_view"], text, tagged,

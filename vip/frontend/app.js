@@ -160,6 +160,7 @@ async function startGame() {
   patient = game;
   pointsSpent = 0;
   renderPatient();
+  renderHood(game.showcase);
   return game.session_id;
 }
 
@@ -359,6 +360,98 @@ function showStartScreen() {
   setStatus("Not connected");
 }
 
+/* ---------- showcase mode: the patient's hidden side, for demos (server runs with VIP_SHOWCASE=1) ---------- */
+
+const hoodBody = document.querySelector("#hood-body");
+const ARCHETYPE_LABELS = {
+  anxious: "The worrier", chatty: "The talker", downplayer: "The downplayer", stoic: "The stoic",
+  irritable: "The irritable one", embarrassed: "The embarrassed one", researcher: "The self-researcher",
+};
+// Only the traits that stand out are worth a word.
+const TRAIT_WORDS = {
+  openness: ["guarded", "opens up easily"], verbosity: ["few words", "talkative"],
+  anxiety: ["calm", "anxious"], health_literacy: ["no medical vocabulary", "medically savvy"],
+};
+let hoodHiding = new Map(); // fact id -> what they're playing down
+let hoodSecretIds = new Set();
+let hoodUncovered = new Set();
+
+function traitWords(traits) {
+  return Object.entries(TRAIT_WORDS)
+    .map(([key, [low, high]]) => (traits[key] <= 0.35 ? low : traits[key] >= 0.65 ? high : null))
+    .filter(Boolean);
+}
+
+function renderHood(hood) {
+  const on = Boolean(hood);
+  document.body.classList.toggle("showcase", on);
+  document.querySelector("#open-hood").hidden = !on;
+  hoodHiding = new Map();
+  hoodUncovered = new Set();
+  hoodSecretIds = new Set((hood?.secrets ?? []).map((secret) => secret.id));
+  if (!on) return;
+  const p = hood.persona;
+  hoodBody.innerHTML = `
+    <section class="ghost-block">
+      <p class="ghost-label">Character</p>
+      <p class="ghost-title">${escapeHtml(ARCHETYPE_LABELS[p.archetype] ?? p.archetype)}</p>
+      <p class="ghost-line">${escapeHtml([p.occupation, ...traitWords(p.traits)].join(" · "))}</p>
+      <p class="ghost-line ghost-soft">Worried: ${escapeHtml(p.worry)}</p>
+    </section>
+    <section class="ghost-block">
+      <p class="ghost-label">Mood</p>
+      <p class="ghost-line" id="hood-mood">${escapeHtml(hood.mood.text)}</p>
+    </section>
+    <section class="ghost-block" id="hood-thought-block" hidden>
+      <p class="ghost-label">Thinking, not saying</p>
+      <p class="ghost-thought" id="hood-thought"></p>
+    </section>
+    <section class="ghost-block">
+      <p class="ghost-label">Hiding</p>
+      <ul class="ghost-hiding" id="hood-hiding"><li class="ghost-soft">Nothing yet.</li></ul>
+    </section>
+    <section class="ghost-block">
+      <p class="ghost-label">Secrets <span id="hood-uncovered">0 / ${hoodSecretIds.size}</span></p>
+      <i class="ghost-progress"><b id="hood-progress"></b></i>
+      <ul class="ghost-secrets">${hood.secrets.map((secret) => `
+        <li class="ghost-secret" data-id="${escapeHtml(secret.id)}">
+          <span class="ghost-clamp"><span class="ghost-topic">${escapeHtml(secret.topic)}</span>${escapeHtml(secret.truth)}</span></li>`).join("")}</ul>
+    </section>`;
+}
+
+function updateHood(turn) {
+  if (!document.body.classList.contains("showcase")) return;
+  const reasons = turn.mood.reasons.length ? ` · because of ${turn.mood.reasons.join(", ")}` : "";
+  document.querySelector("#hood-mood").textContent = turn.mood.text + reasons;
+  const thoughtBlock = document.querySelector("#hood-thought-block");
+  thoughtBlock.hidden = !turn.thought;
+  document.querySelector("#hood-thought").textContent = turn.thought ? `“${turn.thought}”` : "";
+
+  for (const fact of turn.revealed) {
+    hoodHiding.delete(fact.id);
+    if (hoodSecretIds.has(fact.id)) hoodUncovered.add(fact.id);
+  }
+  for (const fact of turn.held_back) hoodHiding.set(fact.id, fact);
+  hoodBody.querySelectorAll(".ghost-secret").forEach((item) => {
+    const found = hoodUncovered.has(item.dataset.id);
+    if (found && !item.classList.contains("found")) {
+      item.classList.add("found", "just-found");
+      setTimeout(() => item.classList.remove("just-found"), 1800);
+    }
+    item.classList.toggle("hiding", !found && hoodHiding.has(item.dataset.id));
+  });
+  const list = document.querySelector("#hood-hiding");
+  list.innerHTML = hoodHiding.size
+    ? [...hoodHiding.values()].map((fact) => `<li>
+        <span class="ghost-topic">${escapeHtml(fact.topic)}</span>
+        ${fact.said ? `says “${escapeHtml(fact.said)}”` : "dodged the question"}
+        <small>really: ${escapeHtml(fact.truth)}</small></li>`).join("")
+    : '<li class="ghost-soft">Nothing right now.</li>';
+  const total = hoodSecretIds.size || 1;
+  document.querySelector("#hood-uncovered").textContent = `${hoodUncovered.size} / ${hoodSecretIds.size}`;
+  document.querySelector("#hood-progress").style.width = `${(hoodUncovered.size / total) * 100}%`;
+}
+
 /* ---------- calm layout: latest exchange, panels, mic pause, text toggle ---------- */
 
 // The stage shows the last few messages as a stack: the newest is big at the bottom, and each new
@@ -425,6 +518,7 @@ function openPanel(id) {
 document.querySelector("#open-exam").addEventListener("click", () => openPanel("exam-panel"));
 document.querySelector("#open-transcript").addEventListener("click", () => openPanel("transcript-panel"));
 openCluesButton.addEventListener("click", () => openPanel("clues-panel"));
+document.querySelector("#open-hood").addEventListener("click", () => openPanel("hood-panel"));
 document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", closePanels));
 scrim.addEventListener("click", closePanels);
 document.addEventListener("keydown", (event) => {
@@ -1069,6 +1163,7 @@ async function addPatientResponse(result) {
   event.clues = patient.clues ?? [];
   const message = addMessage("patient", patient.text);
   setFace(patient.face);
+  if (result.showcase) updateHood(result.showcase);
   const reply = { turn: result.turn, text: patient.text, event, message, timers: [], revealed: [] };
   const firstAudioMs = await playPatientAudio(patient, reply, (duration) =>
     revealClues(message.content, patient.text, event.clues, duration, reply));
