@@ -166,7 +166,7 @@ function sentenceCase(text) {
 function renderPatient() {
   patientCard.innerHTML = `
     <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
-    <span class="patient-sub"><span class="patient-age">${patient.age} yrs</span><span class="patient-complaint">${escapeHtml(sentenceCase(patient.complaint))}</span></span>`;
+    <span class="patient-sub">${patient.age} yrs – ${escapeHtml(sentenceCase(patient.complaint))}</span>`;
   document.querySelector("#conversation-title").textContent = `Conversation with ${patient.name.split(" ")[0]}`;
   emptyState.textContent = "Nothing said yet.";
   costElement.textContent = "0 points used";
@@ -494,8 +494,18 @@ function releaseToTalk() {
     return;
   }
   releasePending = true;
-  // A short tail, then ask the recorder for its last partial block; the turn ends when it arrives.
-  setTimeout(() => audioProcessor?.port.postMessage({ type: "flush" }), RELEASE_TAIL_MS);
+  // A short tail, then ask the recorder for its last partial block; the turn ends when it arrives,
+  // or after a moment anyway, so a recorder that never answers cannot leave the turn hanging.
+  setTimeout(() => {
+    audioProcessor?.port.postMessage({ type: "flush" });
+    setTimeout(() => endReleasedTurn(), 400);
+  }, RELEASE_TAIL_MS);
+}
+
+function endReleasedTurn() {
+  if (!releasePending) return;
+  releasePending = false;
+  void finishStudentTurn();
 }
 
 // Drop a hold without sending it (tap too short, switched to typing, session ended).
@@ -736,7 +746,7 @@ function encodeWav(chunks, captureRate) {
 
 async function startAudioCapture(stream) {
   audioContext = new AudioContext();
-  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js");
+  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js?v=12");
   await audioContext.resume();
   const source = audioContext.createMediaStreamSource(stream);
   audioProcessor = new AudioWorkletNode(audioContext, "vip-audio-capture", {
@@ -753,9 +763,8 @@ async function startAudioCapture(stream) {
       if (activeTurn) {
         speechChunks.push(chunk);
       }
-    } else if (data.type === "flushed" && releasePending) {
-      releasePending = false;
-      void finishStudentTurn();
+    } else if (data.type === "flushed") {
+      endReleasedTurn();
     }
   });
   audioProcessor.port.start();
