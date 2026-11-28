@@ -170,6 +170,9 @@ def _both(template: str, slots: dict[str, str]) -> tuple[str, str]:
 
 # --- main entry point -------------------------------------------------------
 
+STYLE_EXAMPLES = 3  # example lines of the archetype shown per patient
+
+
 def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None = None) -> Persona:
     d = dists or load_distributions()
     rng = random.Random(seed)
@@ -226,6 +229,9 @@ def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None
             inner[part] = _both(choice[0], slots)
 
     name = f"{rng.choice(_lookup(d['first_names'], sex, band))} {rng.choice(d['last_names'])}"
+    # A few of the archetype's example lines, so two patients of one type don't share the same ones.
+    examples = arch.get("examples", [])
+    style_examples = [list(pair) for pair in rng.sample(examples, k=min(STYLE_EXAMPLES, len(examples)))]
 
     persona = {
         "persona_id": f"p_{case['case_id']}_{seed:04d}",
@@ -243,6 +249,7 @@ def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None
         "visit_reason": visit,
         "chief_complaint_said": complaint,
         "opening_line": opener[0].format(**slots) if opener else "",
+        "style_examples": style_examples,
         # Ideas, concerns, expectations. These replace a case's own ICE fact (see prompt.py).
         "ice": {"idea": idea, "concern": concern, "expectation": expectation},
         # How they are in themselves; parts the case already covers are left out.

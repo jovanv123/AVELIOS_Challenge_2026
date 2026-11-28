@@ -164,3 +164,31 @@ def test_never_volunteers_specific_probe_facts():
         st = SessionState(sample_persona(CASE, s), CASE["patient_view"])
         for _ in range(30):
             assert not any(t in st.next_turn("Okay.") for t in probe)
+
+
+def test_every_archetype_is_wired_everywhere():
+    """A new archetype needs its voice, delivery, TTS style, feedback needs, demographic weights,
+    humour texts and openers; names used in pool filters must be real archetypes."""
+    import yaml
+
+    from vip.backend.app.main import ELEVENLABS_STYLE_BY_ARCHETYPE
+    from vip.backend.feedback import NEEDS
+    from vip.backend.paths import CONFIG_DIR
+    from vip.backend.patient.distributions import load_distributions
+    from vip.backend.patient.traits_text import HUMOUR_TEXT
+
+    d = load_distributions()
+    names = set(d["archetypes"])
+    voices = yaml.safe_load((CONFIG_DIR / "voices.yaml").read_text(encoding="utf-8"))
+    assert set(voices["archetype_preference"]) == names
+    assert set(voices["delivery"]["archetype"]) == names
+    assert set(ELEVENLABS_STYLE_BY_ARCHETYPE) == names
+    assert set(NEEDS) == names
+    assert all(set(weights) == names for weights in d["archetype_weights"].values())
+    for arch in d["archetypes"].values():
+        assert set(arch["humour"]) <= set(HUMOUR_TEXT)
+        assert len(arch["examples"]) >= 8  # enough for every patient to get a different few
+    for name in names:
+        assert any(name in o.get("archetype", names) for o in d["openers"]), name
+    used = {a for o in d["openers"] for a in o.get("archetype", [])}
+    assert used <= names

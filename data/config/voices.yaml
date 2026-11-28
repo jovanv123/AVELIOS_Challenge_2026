@@ -20,6 +20,8 @@ archetype_preference:
   downplayer: { cedar: 3, ash: 2, marin: 2 }
   stoic: { echo: 3, sage: 3, cedar: 1.5 }
   irritable: { ash: 3, alloy: 2, sage: 1.5 }
+  embarrassed: { shimmer: 2, echo: 2, coral: 1.5 }
+  researcher: { alloy: 3, verse: 2, marin: 1.5 }
 
 # Speaking speed (Realtime `speed`, 1.0 = normal). Kept in a narrow, natural range.
 # Base is below 1.0: at normal speed the TTS voices sounded rushed for a consultation.
@@ -40,6 +42,8 @@ delivery:
     downplayer: "Easy-going and a little flat; you shrug things off with a light, dismissive tone and dry understatement."
     stoic: "Calm, even and unhurried; a short pause before you answer; little emotion in your voice."
     irritable: "Clipped and terse; audible sighs; a sharper tone when something seems pointless."
+    embarrassed: "Quiet and a little hesitant; you trail off and drop your voice on personal things; small awkward laughs."
+    researcher: "Clear and engaged; you speak at a steady pace, a bit like you're reading from your notes, and sound keen to understand."
   age:
     young: "A casual, quick rhythm with everyday fillers."     # under 30
     older: "A little slower and more deliberate."              # 65 and over
