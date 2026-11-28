@@ -36,3 +36,7 @@
 3. `exam`, `tests`, `diagnosis`, `notes` never reach the patient model.
 4. Fields are only ever added, never renamed.
 5. New dataset → convert into this format, new `<name>_cases.json`, run `pytest eval/`.
+6. **Every case has full vitals (`temp_c`, `hr`, `bp`, `rr`, `spo2`), exam findings and tests.**
+   Exam or test not listed → the examiner answers **"normal / unremarkable"**, never invents an abnormal result.
+7. `simulated` lists values we invented (PriMock57 were video consults, so most exam/test data is simulated,
+   chosen to fit the diagnosis). `simple_cases.json` is fully simulated.
