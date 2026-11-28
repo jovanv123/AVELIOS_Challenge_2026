@@ -27,7 +27,7 @@ DRUGS = re.compile(r"cannabis|weed|marijuana|cocaine|recreational|\bdrugs?\b", r
 DENIAL = re.compile(r"^\s*(?:[\w ]{1,30}:\s*)?(no|non|never|none|not|denies|doesn't|does not)\b", re.I)
 
 BRUSH_OFFS = {
-    "smoking": ["Smoke? No, not really... the odd one now and then.",
+    "smoking": ["Smoke? No, not really... the odd one when I'm out.",
                 "Hardly. Maybe one now and again, when I'm stressed.",
                 "Not really, no. I've mostly cut down."],
     "alcohol": ["Just socially, nothing much.",

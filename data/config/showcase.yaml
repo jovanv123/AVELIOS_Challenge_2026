@@ -17,4 +17,4 @@ archetype: downplayer
 facts:
   F_smoking:
     conceal: true
-    first_answer: "Smoke? No, not really... I mean, hardly. The odd one now and then."
+    first_answer: "Smoke? No, not really... I mean, hardly. The odd one at a party, maybe."

@@ -83,11 +83,11 @@ def test_voice_turn_in_a_game_feeds_speech_analysis_into_mood(monkeypatch):
 def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
     calls, _ = install_openai_mocks(monkeypatch)
     reply = {
-        "text": "Sometimes it goes down my left arm. Smoke? Twenty a day.",
+        "text": "Sometimes it goes up into my jaw. Smoke? Fifteen a day.",
         "emotion": "concerned", "voice_style": "hesitant",
         "clues": [
-            {"fact_id": "F_radiation", "phrase": "down my left arm"},
-            {"fact_id": "F_smoking", "phrase": "twenty a day"},       # casing differs: still found
+            {"fact_id": "F_radiation", "phrase": "up into my jaw"},
+            {"fact_id": "F_smoking", "phrase": "fifteen a day"},       # casing differs: still found
             {"fact_id": "F_family", "phrase": "my dad had a heart attack"},  # misquote: no highlight
             {"fact_id": "F_allergies", "phrase": "no allergies"},      # not a key fact: no golden clue
             {"fact_id": "examiner_secret", "phrase": "arm"},           # not a case fact: dropped
@@ -102,7 +102,7 @@ def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
     tool = calls[0]["tools"][0]["function"]["parameters"]
     assert "clues" in tool["required"] and "F_radiation" in json.dumps(tool["properties"]["clues"])
     clues = response.json()["patient"]["clues"]
-    assert [c["phrase"] for c in clues] == ["down my left arm", "Twenty a day", "my dad had a heart attack"]
+    assert [c["phrase"] for c in clues] == ["up into my jaw", "Fifteen a day", "my dad had a heart attack"]
     assert [c["highlight"] for c in clues] == [True, True, False]
     assert all(c["id"].startswith("c") and "F_" not in json.dumps(c) for c in clues)  # opaque ids
 
@@ -205,7 +205,7 @@ def test_long_conversation_is_trimmed_not_rejected_and_early_answers_are_remembe
 def test_only_key_facts_become_golden_clues():
     from vip.backend.game import clues
     view = {"facts": [
-        {"id": "F_rad", "topic": "radiation", "lay_text": "Down my left arm."},
+        {"id": "F_rad", "topic": "radiation", "lay_text": "Up into my jaw."},
         {"id": "F_allergy", "topic": "allergies", "lay_text": "No allergies."},
         {"id": "F_probe", "topic": "meds", "disclosure": "on_specific_probe", "lay_text": "I stopped the statin."},
         {"id": "F_nonsmoker", "topic": "social", "first_answer": "No.", "lay_text": "Smoking: Non-smoker."},
@@ -218,10 +218,10 @@ def test_only_key_facts_become_golden_clues():
 
 def test_interrupting_the_patient_takes_back_what_was_not_said(monkeypatch):
     calls, _ = install_openai_mocks(monkeypatch)
-    text = "Sometimes it goes down my left arm. Smoke? Twenty a day."
+    text = "Sometimes it goes up into my jaw. Smoke? Fifteen a day."
     reply = {"text": text, "emotion": "concerned", "voice_style": "hesitant",
-             "clues": [{"fact_id": "F_radiation", "phrase": "down my left arm"},
-                       {"fact_id": "F_smoking", "phrase": "twenty a day"}]}
+             "clues": [{"fact_id": "F_radiation", "phrase": "up into my jaw"},
+                       {"fact_id": "F_smoking", "phrase": "fifteen a day"}]}
     monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: reply)
     body = start()
     sid = body["session_id"]
@@ -229,14 +229,14 @@ def test_interrupting_the_patient_takes_back_what_was_not_said(monkeypatch):
     clues = client.post("/api/text-turn", headers=ORIGIN, json=turn).json()["patient"]["clues"]
     smoking_id = clues[1]["id"]
 
-    cut = text.index("Smoke?")  # cut off right after "...left arm."
+    cut = text.index("Smoke?")  # cut off right after "...my jaw."
     response = client.post("/api/game/interrupt", headers=ORIGIN,
                            json={"session_id": sid, "turn": 1, "spoken_chars": cut})
     assert response.status_code == 200
     assert response.json()["removed"] == [smoking_id]  # never said: no clue
 
     session = game.get(sid)
-    assert session.transcript[-1]["patient"] == "Sometimes it goes down my left arm. —"
+    assert session.transcript[-1]["patient"] == "Sometimes it goes up into my jaw. —"
     assert "F_smoking" not in session.clues and "F_smoking" not in session.state.said
     assert "F_radiation" in session.clues  # said before the cut: stays
 
@@ -249,7 +249,7 @@ def test_interrupting_the_patient_takes_back_what_was_not_said(monkeypatch):
     # the patient learns it was cut off, once
     client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2, "text": "Sorry, go on."})
     note = json.loads(calls[-1]["messages"][1]["content"])["latest_student_turn"]["text"]
-    assert "cut you off mid-sentence" in note and "left arm." in note
+    assert "cut you off mid-sentence" in note and "my jaw." in note
     assert session.state.interrupted is None
 
 
@@ -315,8 +315,8 @@ def test_a_concealed_fact_is_denied_once_and_only_counts_when_admitted(monkeypat
     deny = {"text": "Smoke? No, not really... I mean, hardly.", "emotion": "neutral", "voice_style": "hesitant",
             "clues": [{"fact_id": "F_smoking", "phrase": "not really"}], "volunteered": False,
             "inner_thought": "I'm not telling him it's a pack a day.", "held_back": []}
-    admit = {**deny, "text": "Alright, it's about twenty a day, since I was seventeen.",
-             "clues": [{"fact_id": "F_smoking", "phrase": "about twenty a day"}]}
+    admit = {**deny, "text": "Alright, it's about fifteen a day, since my twenties.",
+             "clues": [{"fact_id": "F_smoking", "phrase": "about fifteen a day"}]}
     replies = iter([deny, admit])
     monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: next(replies))
 
@@ -331,7 +331,7 @@ def test_a_concealed_fact_is_denied_once_and_only_counts_when_admitted(monkeypat
     second = client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2, "text": "How many a day?"}).json()
     assert "You already brushed this off once" in calls[-1]["messages"][1]["content"]
     assert "F_smoking" in session.clues
-    assert any(r["phrase"].lower() == "about twenty a day" for r in second["showcase"]["revealed"])
+    assert any(r["phrase"].lower() == "about fifteen a day" for r in second["showcase"]["revealed"])
 
 
 def test_normal_games_sometimes_hide_smoking_or_heavy_drinking():

@@ -94,5 +94,5 @@ def test_converted_disclosure_rules():
     facts = {f["id"]: f for f in CASES["stable_angina"]["patient_view"]["facts"]}
     assert facts["F_radiation"]["disclosure"] == "on_specific_probe"
     assert facts["F_med_1_detail"]["disclosure"] == "on_specific_probe"  # "misses doses"
-    assert facts["F_triggers"]["first_answer"].startswith("Climbing stairs")
+    assert facts["F_triggers"]["first_answer"].startswith("Cycling uphill")
     assert facts["F_smoking"]["first_answer"] and re.search(r"\d", facts["F_smoking"]["lay_text"])
