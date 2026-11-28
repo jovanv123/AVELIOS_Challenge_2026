@@ -55,11 +55,51 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.4,
+     "hr": 92,
+     "bp": "122/78",
+     "rr": 16,
+     "spo2": 98
+    },
+    "findings": [
+     "mild dehydration: dry mucous membranes",
+     "abdomen soft, mild left lower quadrant tenderness, no guarding",
+     "bowel sounds increased",
+     "capillary refill under 2 s"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis"
+   "tests": {
+    "stool_culture": "no pathogen isolated",
+    "bloods": {
+     "wbc_10e9_l": 9.8,
+     "crp_mg_l": 14,
+     "sodium_mmol_l": 137,
+     "potassium_mmol_l": 3.6,
+     "urea_mmol_l": 7.4,
+     "creatinine_umol_l": 95
+    }
+   },
+   "diagnosis": "Gastroenteritis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild dehydration: dry mucous membranes",
+     "abdomen soft, mild left lower quadrant tenderness, no guarding",
+     "bowel sounds increased",
+     "capillary refill under 2 s"
+    ],
+    "tests": [
+     "stool_culture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation02",
@@ -118,11 +158,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "124/76",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "red, scratched, thickened patches in elbow and knee creases",
+     "no weeping, crusting or blisters (no signs of infection)",
+     "skin generally dry"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Flare-up of eczema"
+   "tests": {
+    "skin_swab": "no significant growth"
+   },
+   "diagnosis": "Flare-up of eczema",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "red, scratched, thickened patches in elbow and knee creases",
+     "no weeping, crusting or blisters (no signs of infection)",
+     "skin generally dry"
+    ],
+    "tests": [
+     "skin_swab"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation03",
@@ -193,11 +262,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 76,
+     "bp": "118/76",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness",
+     "sensitive to light during examination"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Migraine"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "Migraine",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness",
+     "sensitive to light during examination"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation04",
@@ -265,11 +365,47 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.9,
+     "hr": 94,
+     "bp": "126/80",
+     "rr": 18,
+     "spo2": 97
+    },
+    "findings": [
+     "mildly red throat, no pus on tonsils",
+     "small tender lymph nodes in front of neck",
+     "chest clear, no crackles or wheeze",
+     "ears normal"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Viral upper respiratory tract infection / influenza"
+   "tests": {
+    "covid_influenza_swab": "influenza A positive",
+    "bloods": {
+     "wbc_10e9_l": 6.1,
+     "crp_mg_l": 18
+    }
+   },
+   "diagnosis": "Viral upper respiratory tract infection / influenza",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mildly red throat, no pus on tonsils",
+     "small tender lymph nodes in front of neck",
+     "chest clear, no crackles or wheeze",
+     "ears normal"
+    ],
+    "tests": [
+     "covid_influenza_swab",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation05",
@@ -329,11 +465,44 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.6,
+     "hr": 88,
+     "bp": "118/74",
+     "rr": 16,
+     "spo2": 99
+    },
+    "findings": [
+     "suprapubic tenderness",
+     "no renal angle tenderness",
+     "abdomen soft, no guarding"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Suspected urinary tract infection (pregnancy to be excluded)"
+   "tests": {
+    "urine_dipstick": "leukocytes ++, nitrites positive, blood +",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "Suspected urinary tract infection (pregnancy to be excluded)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "suprapubic tenderness",
+     "no renal angle tenderness",
+     "abdomen soft, no guarding"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "urine_culture"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation06",
@@ -395,11 +564,55 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 104,
+     "bp": "148/92",
+     "rr": 24,
+     "spo2": 92
+    },
+    "findings": [
+     "fine crackles at both lung bases",
+     "raised jugular venous pressure (4 cm)",
+     "pitting oedema to mid-shins on both legs",
+     "third heart sound (gallop rhythm)"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Exacerbation of heart failure"
+   "tests": {
+    "ecg": "sinus tachycardia 104/min, old Q waves in II, III, aVF, no acute ST changes",
+    "chest_xray": "enlarged heart, upper lobe blood diversion, small effusions both sides",
+    "echocardiogram": "left ventricular ejection fraction 35%",
+    "bloods": {
+     "nt_probnp_pg_ml": 4200,
+     "hs_troponin_t_ng_l": 18,
+     "sodium_mmol_l": 134,
+     "potassium_mmol_l": 4.6,
+     "creatinine_umol_l": 128,
+     "hb_g_dl": 12.9
+    }
+   },
+   "diagnosis": "Exacerbation of heart failure",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "fine crackles at both lung bases",
+     "raised jugular venous pressure (4 cm)",
+     "pitting oedema to mid-shins on both legs",
+     "third heart sound (gallop rhythm)"
+    ],
+    "tests": [
+     "ecg",
+     "chest_xray",
+     "echocardiogram",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation07",
@@ -456,11 +669,47 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.8,
+     "hr": 96,
+     "bp": "132/84",
+     "rr": 20,
+     "spo2": 96
+    },
+    "findings": [
+     "hoarse voice",
+     "red throat",
+     "scattered wheeze, no focal crackles",
+     "no dullness to percussion"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Viral URTI / possible LRTI"
+   "tests": {
+    "chest_xray": "no consolidation",
+    "bloods": {
+     "wbc_10e9_l": 10.2,
+     "crp_mg_l": 22
+    }
+   },
+   "diagnosis": "Viral URTI / possible LRTI",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "hoarse voice",
+     "red throat",
+     "scattered wheeze, no focal crackles",
+     "no dullness to percussion"
+    ],
+    "tests": [
+     "chest_xray",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation08",
@@ -522,11 +771,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.6,
+     "hr": 70,
+     "bp": "114/72",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "dry, scaly red patches on forearms and backs of hands",
+     "no blisters, weeping or signs of infection",
+     "nails normal"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Dermatitis"
+   "tests": {
+    "patch_testing": "negative"
+   },
+   "diagnosis": "Dermatitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "dry, scaly red patches on forearms and backs of hands",
+     "no blisters, weeping or signs of infection",
+     "nails normal"
+    ],
+    "tests": [
+     "patch_testing"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation09",
@@ -588,11 +866,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.2,
+     "hr": 84,
+     "bp": "112/70",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "UTI / cystitis"
+   "tests": {
+    "urine_dipstick": "leukocytes +++, nitrites positive, blood ++",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "UTI / cystitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "urine_culture"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation10",
@@ -656,11 +965,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.0,
+     "hr": 80,
+     "bp": "110/68",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Urinary tract infection / cystitis"
+   "tests": {
+    "urine_dipstick": "leukocytes ++, nitrites negative, blood +",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "Staphylococcus saprophyticus >10^5 CFU/mL, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "Urinary tract infection / cystitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "urine_culture"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation11",
@@ -713,11 +1053,49 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.8,
+     "hr": 104,
+     "bp": "116/72",
+     "rr": 18,
+     "spo2": 98
+    },
+    "findings": [
+     "moderate dehydration: dry mucous membranes, capillary refill 3 s",
+     "abdomen soft, mildly tender all over, no guarding",
+     "bowel sounds increased"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis"
+   "tests": {
+    "stool_culture": "Campylobacter jejuni isolated",
+    "bloods": {
+     "wbc_10e9_l": 12.1,
+     "crp_mg_l": 38,
+     "sodium_mmol_l": 135,
+     "potassium_mmol_l": 3.4,
+     "urea_mmol_l": 8.9,
+     "creatinine_umol_l": 104
+    }
+   },
+   "diagnosis": "Gastroenteritis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "moderate dehydration: dry mucous membranes, capillary refill 3 s",
+     "abdomen soft, mildly tender all over, no guarding",
+     "bowel sounds increased"
+    ],
+    "tests": [
+     "stool_culture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation12",
@@ -777,11 +1155,47 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.3,
+     "hr": 90,
+     "bp": "128/82",
+     "rr": 16,
+     "spo2": 98
+    },
+    "findings": [
+     "mild dehydration: dry mucous membranes",
+     "abdomen soft, mild tenderness, no guarding",
+     "bowel sounds increased"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis"
+   "tests": {
+    "stool_pcr": "norovirus positive",
+    "bloods": {
+     "wbc_10e9_l": 8.4,
+     "crp_mg_l": 11,
+     "urea_mmol_l": 6.8,
+     "creatinine_umol_l": 90
+    }
+   },
+   "diagnosis": "Gastroenteritis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild dehydration: dry mucous membranes",
+     "abdomen soft, mild tenderness, no guarding",
+     "bowel sounds increased"
+    ],
+    "tests": [
+     "stool_pcr",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation13",
@@ -846,11 +1260,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "116/74",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Migraine"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "Migraine",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation14",
@@ -911,11 +1354,44 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.6,
+     "hr": 88,
+     "bp": "130/80",
+     "rr": 16,
+     "spo2": 98
+    },
+    "findings": [
+     "mildly red throat",
+     "small lymph nodes in front of neck",
+     "chest clear"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Viral URTI"
+   "tests": {
+    "covid_influenza_swab": "negative",
+    "bloods": {
+     "crp_mg_l": 8
+    }
+   },
+   "diagnosis": "Viral URTI",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mildly red throat",
+     "small lymph nodes in front of neck",
+     "chest clear"
+    ],
+    "tests": [
+     "covid_influenza_swab",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day1_consultation15",
@@ -974,11 +1450,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.6,
+     "hr": 74,
+     "bp": "128/80",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "dry, cracked, scaly skin on palms and fingers of both hands",
+     "sharp cut-off at the wrists (glove / exposure pattern)",
+     "no blisters or signs of infection"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Contact dermatitis"
+   "tests": {
+    "patch_testing": "positive to rubber accelerators (thiuram mix)",
+    "capillary_glucose_mmol_l": 7.8
+   },
+   "diagnosis": "Contact dermatitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "dry, cracked, scaly skin on palms and fingers of both hands",
+     "sharp cut-off at the wrists (glove / exposure pattern)",
+     "no blisters or signs of infection"
+    ],
+    "tests": [
+     "patch_testing",
+     "capillary_glucose_mmol_l"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation01",
@@ -1025,11 +1532,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.6,
+     "hr": 70,
+     "bp": "122/78",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "otoscopy: left ear canal blocked by impacted wax, eardrum not visible",
+     "right ear normal",
+     "Rinne negative on left, Weber lateralises to left (conductive loss)",
+     "no nystagmus, cranial nerves otherwise normal"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Possible impacted ear wax causing left-sided hearing loss and tinnitus"
+   "tests": {
+    "audiometry": "left conductive hearing loss about 30 dB, right normal"
+   },
+   "diagnosis": "Possible impacted ear wax causing left-sided hearing loss and tinnitus",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "otoscopy: left ear canal blocked by impacted wax, eardrum not visible",
+     "right ear normal",
+     "Rinne negative on left, Weber lateralises to left (conductive loss)",
+     "no nystagmus, cranial nerves otherwise normal"
+    ],
+    "tests": [
+     "audiometry"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation02",
@@ -1078,24 +1616,48 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 76,
+     "bp": "134/84",
+     "rr": 14,
+     "spo2": 98
+    },
     "findings": [
      "Looks well",
      "Not in pain",
      "Mild erythema and minimal swelling around left olecranon process",
-     "Skin dry over tip of elbow"
+     "Skin dry over tip of elbow",
+     "soft fluctuant swelling about 4 cm over left elbow tip, mildly warm, not tender",
+     "full range of elbow movement"
     ]
    },
    "tests": {
-    "planned": [
-     "ESR",
-     "CRP",
-     "FBC",
-     "Rheumatoid factor",
-     "Urate"
-    ]
+    "bloods": {
+     "esr_mm_h": 14,
+     "crp_mg_l": 9,
+     "wbc_10e9_l": 7.8,
+     "rheumatoid_factor": "negative",
+     "urate_umol_l": 340
+    }
    },
-   "diagnosis": "Possible bursitis"
+   "diagnosis": "Possible bursitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "soft fluctuant swelling about 4 cm over left elbow tip, mildly warm, not tender",
+     "full range of elbow movement"
+    ],
+    "tests": [
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation03",
@@ -1155,15 +1717,47 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "120/76",
+     "rr": 14,
+     "spo2": 99
+    },
     "findings": [
      "No facial asymmetry",
      "Looks well",
-     "Normal facial expressions and movements"
+     "Normal facial expressions and movements",
+     "reduced light-touch sensation over left cheek",
+     "otoscopy normal both ears",
+     "Rinne positive both sides, Weber lateralises to right (left sensorineural loss)",
+     "no other focal neurology"
     ]
    },
-   "tests": {},
-   "diagnosis": "Possible Bell's palsy"
+   "tests": {
+    "audiometry": "mild left sensorineural hearing loss",
+    "mri_brain_and_internal_auditory_canals": "no lesion"
+   },
+   "diagnosis": "Possible Bell's palsy",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "reduced light-touch sensation over left cheek",
+     "otoscopy normal both ears",
+     "Rinne positive both sides, Weber lateralises to right (left sensorineural loss)",
+     "no other focal neurology"
+    ],
+    "tests": [
+     "audiometry",
+     "mri_brain_and_internal_auditory_canals"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation04",
@@ -1220,18 +1814,48 @@
    },
    "exam": {
     "vitals": {
-     "pulse": "66-74 bpm (patient-measured during consultation)"
+     "temp_c": 37.9,
+     "hr": 72,
+     "bp": "118/74",
+     "rr": 20,
+     "spo2": 95
     },
     "findings": [
      "Normal capillary refill/circulation by self-check",
      "Throat inspection normal",
      "No enlarged neck glands felt by patient",
      "Not acutely short of breath during consultation",
-     "Appeared well"
+     "Appeared well",
+     "crackles at right lung base",
+     "no pleural rub"
     ]
    },
-   "tests": {},
-   "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression"
+   "tests": {
+    "chest_xray": "right lower lobe consolidation",
+    "sputum_culture": "Streptococcus pneumoniae",
+    "bloods": {
+     "wbc_10e9_l": 13.5,
+     "crp_mg_l": 96
+    }
+   },
+   "diagnosis": "Probable lower respiratory tract infection/chest infection, possibly secondary to immunosuppression",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "crackles at right lung base",
+     "no pleural rub"
+    ],
+    "tests": [
+     "chest_xray",
+     "sputum_culture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation05",
@@ -1287,11 +1911,53 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 74,
+     "bp": "138/88",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal between episodes",
+     "regular pulse, no carotid bruits",
+     "heart sounds normal"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Transient ischemic attacks (TIAs)"
+   "tests": {
+    "ecg": "sinus rhythm, normal",
+    "mri_brain": "no acute infarct",
+    "carotid_doppler": "no significant narrowing",
+    "bubble_echocardiogram": "patent foramen ovale with right-to-left shunt",
+    "bloods": {
+     "glucose_mmol_l": 5.2,
+     "total_cholesterol_mmol_l": 5.4,
+     "esr_mm_h": 8,
+     "fbc": "normal"
+    }
+   },
+   "diagnosis": "Transient ischemic attacks (TIAs)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal between episodes",
+     "regular pulse, no carotid bruits",
+     "heart sounds normal"
+    ],
+    "tests": [
+     "ecg",
+     "mri_brain",
+     "carotid_doppler",
+     "bubble_echocardiogram",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation06",
@@ -1346,17 +2012,45 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 82,
+     "bp": "124/78",
+     "rr": 15,
+     "spo2": 99
+    },
     "findings": [
      "Breathing appeared normal",
      "No lip swelling seen",
      "Speaking normally",
      "No airway compromise",
-     "No rash seen on arm"
+     "No rash seen on arm",
+     "small puncture mark with 3 cm area of mild redness on arm",
+     "chest clear, no wheeze",
+     "no stridor"
     ]
    },
-   "tests": {},
-   "diagnosis": "Localised inflammatory reaction to insect bite/sting"
+   "tests": {
+    "mast_cell_tryptase": "normal"
+   },
+   "diagnosis": "Localised inflammatory reaction to insect bite/sting",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "small puncture mark with 3 cm area of mild redness on arm",
+     "chest clear, no wheeze",
+     "no stridor"
+    ],
+    "tests": [
+     "mast_cell_tryptase"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation07",
@@ -1415,16 +2109,50 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 96,
+     "bp": "152/90",
+     "rr": 18,
+     "spo2": 96
+    },
     "findings": [
      "Haemodynamically stable",
      "At rest, seated",
      "Well perfused",
-     "Not short of breath on video inspection"
+     "Not short of breath on video inspection",
+     "pale and sweaty",
+     "heart sounds normal, no murmur",
+     "chest clear"
     ]
    },
-   "tests": {},
-   "diagnosis": "Acute cardiac event (suspected myocardial infarction)"
+   "tests": {
+    "ecg": "ST elevation in V1-V4 (anterior STEMI)",
+    "bloods": {
+     "hs_troponin_t_ng_l": 480,
+     "glucose_mmol_l": 7.9,
+     "total_cholesterol_mmol_l": 6.4
+    }
+   },
+   "diagnosis": "Acute cardiac event (suspected myocardial infarction)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "pale and sweaty",
+     "heart sounds normal, no murmur",
+     "chest clear"
+    ],
+    "tests": [
+     "ecg",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation08",
@@ -1501,11 +2229,52 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 38.9,
+     "hr": 108,
+     "bp": "108/68",
+     "rr": 20,
+     "spo2": 98
+    },
+    "findings": [
+     "flushed and sweaty",
+     "spleen just palpable",
+     "no rash, no neck stiffness",
+     "chest clear"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Pyrexia of unknown origin; malaria to be excluded"
+   "tests": {
+    "malaria_blood_films": "Plasmodium falciparum seen, parasitaemia 1.5%",
+    "pregnancy_test": "negative",
+    "bloods": {
+     "hb_g_dl": 11.2,
+     "platelets_10e9_l": 92,
+     "wbc_10e9_l": 5.4,
+     "bilirubin_umol_l": 32,
+     "crp_mg_l": 110
+    }
+   },
+   "diagnosis": "Pyrexia of unknown origin; malaria to be excluded",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "flushed and sweaty",
+     "spleen just palpable",
+     "no rash, no neck stiffness",
+     "chest clear"
+    ],
+    "tests": [
+     "malaria_blood_films",
+     "pregnancy_test",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation09",
@@ -1564,11 +2333,48 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 84,
+     "bp": "178/98",
+     "rr": 16,
+     "spo2": 97
+    },
+    "findings": [
+     "left arm power 1/5, left leg 4/5",
+     "left lower facial weakness, forehead spared",
+     "slurred speech",
+     "irregularly irregular pulse"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Possible acute stroke (CVA)"
+   "tests": {
+    "capillary_glucose_mmol_l": 6.1,
+    "ct_head": "no haemorrhage",
+    "ct_angiography": "right middle cerebral artery branch occlusion",
+    "ecg": "atrial fibrillation, rate 84/min"
+   },
+   "diagnosis": "Possible acute stroke (CVA)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "left arm power 1/5, left leg 4/5",
+     "left lower facial weakness, forehead spared",
+     "slurred speech",
+     "irregularly irregular pulse"
+    ],
+    "tests": [
+     "capillary_glucose_mmol_l",
+     "ct_head",
+     "ct_angiography",
+     "ecg"
+    ]
+   }
   },
   {
    "case_id": "primock_day2_consultation10",
@@ -1631,11 +2437,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "128/82",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness",
+     "tender scalp and neck muscles"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Tension-type headache +/- migraine"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "Tension-type headache +/- migraine",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness",
+     "tender scalp and neck muscles"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation01",
@@ -1688,14 +2525,42 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 124,
+     "bp": "86/52",
+     "rr": 26,
+     "spo2": 91
+    },
     "findings": [
      "Appeared to have breathing difficulty",
-     "Lips appeared to be increasingly swelling"
+     "Lips appeared to be increasingly swelling",
+     "audible wheeze",
+     "swollen lips (angioedema)",
+     "raised itchy rash (hives) on chest"
     ]
    },
-   "tests": {},
-   "diagnosis": "Anaphylactic reaction"
+   "tests": {
+    "mast_cell_tryptase": "raised (32 ug/L at 1 hour)"
+   },
+   "diagnosis": "Anaphylactic reaction",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "audible wheeze",
+     "swollen lips (angioedema)",
+     "raised itchy rash (hives) on chest"
+    ],
+    "tests": [
+     "mast_cell_tryptase"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation02",
@@ -1750,11 +2615,51 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 38.8,
+     "hr": 102,
+     "bp": "112/70",
+     "rr": 18,
+     "spo2": 98
+    },
+    "findings": [
+     "blanching red rash over trunk and limbs",
+     "red eyes",
+     "no neck stiffness, Kernig sign negative",
+     "tourniquet test positive"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis"
+   "tests": {
+    "malaria_blood_films": "negative x3",
+    "dengue_ns1_antigen": "positive",
+    "bloods": {
+     "platelets_10e9_l": 78,
+     "wbc_10e9_l": 2.9,
+     "alt_u_l": 110,
+     "crp_mg_l": 24
+    }
+   },
+   "diagnosis": "Febrile illness after travel to Thailand, likely viral (dengue possible); rule out malaria and meningitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "blanching red rash over trunk and limbs",
+     "red eyes",
+     "no neck stiffness, Kernig sign negative",
+     "tourniquet test positive"
+    ],
+    "tests": [
+     "malaria_blood_films",
+     "dengue_ns1_antigen",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation03",
@@ -1813,11 +2718,48 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.2,
+     "hr": 56,
+     "bp": "128/86",
+     "rr": 14,
+     "spo2": 98
+    },
+    "findings": [
+     "dry skin",
+     "slow-relaxing ankle reflexes",
+     "mild puffiness around the eyes",
+     "no goitre"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Fatigue, poor appetite and weight loss with untreated hypothyroidism (thyroxine stopped); under investigation"
+   "tests": {
+    "bloods": {
+     "tsh_mu_l": 38,
+     "free_t4_pmol_l": 5.1,
+     "hb_g_dl": 12.8,
+     "total_cholesterol_mmol_l": 6.9,
+     "sodium_mmol_l": 134
+    }
+   },
+   "diagnosis": "Fatigue, poor appetite and weight loss with untreated hypothyroidism (thyroxine stopped); under investigation",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "dry skin",
+     "slow-relaxing ankle reflexes",
+     "mild puffiness around the eyes",
+     "no goitre"
+    ],
+    "tests": [
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation04",
@@ -1877,11 +2819,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 96,
+     "bp": "120/76",
+     "rr": 20,
+     "spo2": 96
+    },
+    "findings": [
+     "scattered wheeze on breathing out",
+     "speaking in full sentences",
+     "no accessory muscle use"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Mild asthma exacerbation"
+   "tests": {
+    "peak_flow": "75% of predicted (380 L/min)"
+   },
+   "diagnosis": "Mild asthma exacerbation",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "scattered wheeze on breathing out",
+     "speaking in full sentences",
+     "no accessory muscle use"
+    ],
+    "tests": [
+     "peak_flow"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation05",
@@ -1930,11 +2901,44 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 84,
+     "bp": "122/78",
+     "rr": 16,
+     "spo2": 99
+    },
+    "findings": [
+     "horizontal nystagmus beating to the right, reduced when fixing gaze",
+     "head impulse test abnormal to the left",
+     "no skew deviation (HINTS: peripheral cause)",
+     "otoscopy normal",
+     "unsteady but able to walk, no other focal neurology"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Labyrinthitis"
+   "tests": {
+    "audiometry": "mild left sensorineural hearing loss"
+   },
+   "diagnosis": "Labyrinthitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "horizontal nystagmus beating to the right, reduced when fixing gaze",
+     "head impulse test abnormal to the left",
+     "no skew deviation (HINTS: peripheral cause)",
+     "otoscopy normal",
+     "unsteady but able to walk, no other focal neurology"
+    ],
+    "tests": [
+     "audiometry"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation06",
@@ -1983,11 +2987,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 108,
+     "bp": "104/66",
+     "rr": 22,
+     "spo2": 94
+    },
+    "findings": [
+     "widespread hives",
+     "mild wheeze on breathing out",
+     "no lip or tongue swelling",
+     "no stridor"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Possible anaphylactic reaction vs urticaria after wasp sting"
+   "tests": {
+    "mast_cell_tryptase": "raised (18 ug/L)"
+   },
+   "diagnosis": "Possible anaphylactic reaction vs urticaria after wasp sting",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "widespread hives",
+     "mild wheeze on breathing out",
+     "no lip or tongue swelling",
+     "no stridor"
+    ],
+    "tests": [
+     "mast_cell_tryptase"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation07",
@@ -2038,11 +3073,40 @@
     ]
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 74,
+     "bp": "118/74",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "widespread red, dry, scratched patches on trunk and limbs",
+     "cracks on the hands",
+     "no weeping, crusting or punched-out blisters (no infection)"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Extensive eczema flare"
+   "tests": {
+    "skin_swab": "no growth"
+   },
+   "diagnosis": "Extensive eczema flare",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "widespread red, dry, scratched patches on trunk and limbs",
+     "cracks on the hands",
+     "no weeping, crusting or punched-out blisters (no infection)"
+    ],
+    "tests": [
+     "skin_swab"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation08",
@@ -2090,7 +3154,11 @@
    },
    "exam": {
     "vitals": {
-     "blood_pressure": "Normal today"
+     "temp_c": 37.4,
+     "hr": 84,
+     "bp": "126/80",
+     "rr": 16,
+     "spo2": 98
     },
     "findings": [
      "Mild redness at the back of the throat",
@@ -2098,8 +3166,24 @@
      "No neck glands"
     ]
    },
-   "tests": {},
-   "diagnosis": "Upper respiratory tract infection"
+   "tests": {
+    "capillary_glucose_mmol_l": 6.8,
+    "covid_influenza_swab": "negative"
+   },
+   "diagnosis": "Upper respiratory tract infection",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "tests": [
+     "capillary_glucose_mmol_l",
+     "covid_influenza_swab"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation09",
@@ -2169,11 +3253,49 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "122/76",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "reduced light touch and vibration sense in left hand",
+     "brisk reflexes in left arm",
+     "left relative afferent pupillary defect",
+     "mild clumsiness of left hand"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Suspected multiple sclerosis"
+   "tests": {
+    "mri_brain_and_spine": "several white-matter lesions around the ventricles, one enhancing; lesion in the cervical cord at C3",
+    "lumbar_puncture": "oligoclonal bands in CSF, not in serum",
+    "bloods": {
+     "b12": "normal",
+     "fbc": "normal"
+    }
+   },
+   "diagnosis": "Suspected multiple sclerosis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "reduced light touch and vibration sense in left hand",
+     "brisk reflexes in left arm",
+     "left relative afferent pupillary defect",
+     "mild clumsiness of left hand"
+    ],
+    "tests": [
+     "mri_brain_and_spine",
+     "lumbar_puncture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day3_consultation10",
@@ -2225,13 +3347,43 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 37.5,
+     "hr": 88,
+     "bp": "124/80",
+     "rr": 16,
+     "spo2": 98
+    },
     "findings": [
-     "No dehydration on examination"
+     "No dehydration on examination",
+     "abdomen soft, mild tenderness all over, no guarding"
     ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis"
+   "tests": {
+    "stool_culture": "no pathogen isolated",
+    "bloods": {
+     "wbc_10e9_l": 9.1,
+     "crp_mg_l": 15,
+     "urea_mmol_l": 6.2
+    }
+   },
+   "diagnosis": "Gastroenteritis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "abdomen soft, mild tenderness all over, no guarding"
+    ],
+    "tests": [
+     "stool_culture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation01",
@@ -2290,11 +3442,45 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 98,
+     "bp": "156/94",
+     "rr": 18,
+     "spo2": 96
+    },
+    "findings": [
+     "sweaty and uncomfortable",
+     "heart sounds normal",
+     "chest clear"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Possible myocardial infarction"
+   "tests": {
+    "ecg": "ST depression and T-wave inversion in V4-V6",
+    "bloods": {
+     "hs_troponin_t_ng_l": "62 at 0 h, 148 at 1 h (rising)",
+     "total_cholesterol_mmol_l": 6.1
+    }
+   },
+   "diagnosis": "Possible myocardial infarction",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "sweaty and uncomfortable",
+     "heart sounds normal",
+     "chest clear"
+    ],
+    "tests": [
+     "ecg",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation02",
@@ -2356,11 +3542,48 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.2,
+     "hr": 112,
+     "bp": "138/76",
+     "rr": 16,
+     "spo2": 99
+    },
+    "findings": [
+     "fine tremor of outstretched hands",
+     "warm, sweaty palms",
+     "brisk reflexes",
+     "no goitre, no eye signs"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Hyperthyroidism (possible thyroxine over-replacement)"
+   "tests": {
+    "ecg": "sinus tachycardia 112/min",
+    "bloods": {
+     "tsh_mu_l": "<0.01",
+     "free_t4_pmol_l": 38,
+     "free_t3_pmol_l": 9.8
+    }
+   },
+   "diagnosis": "Hyperthyroidism (possible thyroxine over-replacement)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "fine tremor of outstretched hands",
+     "warm, sweaty palms",
+     "brisk reflexes",
+     "no goitre, no eye signs"
+    ],
+    "tests": [
+     "ecg",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation03",
@@ -2412,15 +3635,46 @@
    },
    "exam": {
     "vitals": {
-     "heart_rate": "About 120 bpm by telephone estimate; patient counted 30 beats during brief count"
+     "temp_c": 37.3,
+     "hr": 120,
+     "bp": "112/74",
+     "rr": 24,
+     "spo2": 91
     },
     "findings": [
      "Tachycardic",
-     "Regular rhythm by telephone assessment"
+     "Regular rhythm by telephone assessment",
+     "chest clear",
+     "healing caesarean section scar"
     ]
    },
-   "tests": {},
-   "diagnosis": "Pulmonary embolism"
+   "tests": {
+    "ecg": "sinus tachycardia 120/min, S1Q3T3 pattern",
+    "d_dimer": "raised",
+    "ct_pulmonary_angiogram": "bilateral segmental pulmonary emboli",
+    "bloods": {
+     "hs_troponin_t_ng_l": 25
+    }
+   },
+   "diagnosis": "Pulmonary embolism",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "chest clear",
+     "healing caesarean section scar"
+    ],
+    "tests": [
+     "ecg",
+     "d_dimer",
+     "ct_pulmonary_angiogram",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation04",
@@ -2473,11 +3727,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 112,
+     "bp": "126/80",
+     "rr": 26,
+     "spo2": 93
+    },
+    "findings": [
+     "widespread wheeze on breathing out",
+     "unable to complete sentences",
+     "using neck muscles to breathe"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered"
+   "tests": {
+    "peak_flow": "45% of best (220 L/min, best 490)"
+   },
+   "diagnosis": "Acute exacerbation of asthma, possibly allergy-triggered",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "widespread wheeze on breathing out",
+     "unable to complete sentences",
+     "using neck muscles to breathe"
+    ],
+    "tests": [
+     "peak_flow"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation05",
@@ -2541,11 +3824,44 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.6,
+     "hr": 94,
+     "bp": "130/84",
+     "rr": 16,
+     "spo2": 98
+    },
+    "findings": [
+     "abdomen soft, mild tenderness all over, no guarding",
+     "bowel sounds increased"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis"
+   "tests": {
+    "stool_culture": "Salmonella enteritidis isolated",
+    "bloods": {
+     "wbc_10e9_l": 11.4,
+     "crp_mg_l": 42,
+     "urea_mmol_l": 7.1
+    }
+   },
+   "diagnosis": "Gastroenteritis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "abdomen soft, mild tenderness all over, no guarding",
+     "bowel sounds increased"
+    ],
+    "tests": [
+     "stool_culture",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation06",
@@ -2601,11 +3917,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 78,
+     "bp": "122/78",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Migraine"
+   "tests": {
+    "ct_head": "normal"
+   },
+   "diagnosis": "Migraine",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ],
+    "tests": [
+     "ct_head"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation07",
@@ -2669,13 +4014,45 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 37.2,
+     "hr": 86,
+     "bp": "128/80",
+     "rr": 16,
+     "spo2": 97
+    },
     "findings": [
-     "Looks well"
+     "Looks well",
+     "red throat",
+     "occasional wheeze",
+     "chest wall mildly tender"
     ]
    },
-   "tests": {},
-   "diagnosis": "Viral upper respiratory tract infection"
+   "tests": {
+    "chest_xray": "clear",
+    "bloods": {
+     "crp_mg_l": 12
+    }
+   },
+   "diagnosis": "Viral upper respiratory tract infection",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "red throat",
+     "occasional wheeze",
+     "chest wall mildly tender"
+    ],
+    "tests": [
+     "chest_xray",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation08",
@@ -2731,11 +4108,46 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.4,
+     "hr": 62,
+     "bp": "124/80",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "flat mood, poor eye contact",
+     "no thyroid enlargement",
+     "dry skin"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Depression; possible undertreated hypothyroidism"
+   "tests": {
+    "phq9_score": "17 (moderately severe depression)",
+    "bloods": {
+     "tsh_mu_l": 8.9,
+     "free_t4_pmol_l": 10.5,
+     "fbc": "normal"
+    }
+   },
+   "diagnosis": "Depression; possible undertreated hypothyroidism",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "flat mood, poor eye contact",
+     "no thyroid enlargement",
+     "dry skin"
+    ],
+    "tests": [
+     "phq9_score",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation09",
@@ -2798,11 +4210,38 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 98,
+     "bp": "122/78",
+     "rr": 20,
+     "spo2": 96
+    },
+    "findings": [
+     "wheeze on breathing out",
+     "speaking in full sentences"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Asthma exacerbation"
+   "tests": {
+    "peak_flow": "65% of best"
+   },
+   "diagnosis": "Asthma exacerbation",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "wheeze on breathing out",
+     "speaking in full sentences"
+    ],
+    "tests": [
+     "peak_flow"
+    ]
+   }
   },
   {
    "case_id": "primock_day4_consultation10",
@@ -2865,11 +4304,47 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.8,
+     "hr": 92,
+     "bp": "116/72",
+     "rr": 16,
+     "spo2": 99
+    },
+    "findings": [
+     "tender in both sides of lower abdomen, no guarding",
+     "pain on moving the cervix during vaginal examination"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Lower abdominal pain: differential UTI vs PID/STI vs simple constipation"
+   "tests": {
+    "urine_dipstick": "leukocytes +, nitrites negative, blood trace",
+    "urine_pregnancy_test": "negative",
+    "chlamydia_gonorrhoea_naat": "Chlamydia trachomatis positive",
+    "bloods": {
+     "wbc_10e9_l": 11.8,
+     "crp_mg_l": 46
+    }
+   },
+   "diagnosis": "Lower abdominal pain: differential UTI vs PID/STI vs simple constipation",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "tender in both sides of lower abdomen, no guarding",
+     "pain on moving the cervix during vaginal examination"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "chlamydia_gonorrhoea_naat",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation01",
@@ -2940,11 +4415,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 74,
+     "bp": "120/78",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Tension headache / first episode migraine"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "Tension headache / first episode migraine",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation02",
@@ -2999,11 +4503,42 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.1,
+     "hr": 82,
+     "bp": "132/84",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Likely UTI"
+   "tests": {
+    "urine_dipstick": "leukocytes ++, nitrites positive, blood ++",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "Likely UTI",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "urine_culture"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation03",
@@ -3066,11 +4601,46 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 92,
+     "bp": "124/78",
+     "rr": 16,
+     "spo2": 99
+    },
+    "findings": [
+     "anxious and restless",
+     "no tremor, no goitre",
+     "heart sounds normal"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Work-related anxiety; insomnia"
+   "tests": {
+    "gad7_score": "15 (moderate-severe anxiety)",
+    "ecg": "sinus rhythm, normal",
+    "bloods": {
+     "tsh_mu_l": "normal"
+    }
+   },
+   "diagnosis": "Work-related anxiety; insomnia",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "anxious and restless",
+     "no tremor, no goitre",
+     "heart sounds normal"
+    ],
+    "tests": [
+     "gad7_score",
+     "ecg",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation04",
@@ -3125,11 +4695,44 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.9,
+     "hr": 98,
+     "bp": "110/70",
+     "rr": 18,
+     "spo2": 99
+    },
+    "findings": [
+     "left lower abdominal tenderness with guarding",
+     "pain on moving the cervix during vaginal examination",
+     "small amount of blood in the vagina"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Lower abdominal pain with PV bleeding, cause unclear (differential: ectopic pregnancy, pelvic inflammatory disease, UTI)"
+   "tests": {
+    "urine_pregnancy_test": "positive",
+    "serum_beta_hcg_iu_l": 1800,
+    "transvaginal_ultrasound": "no pregnancy in the uterus, left adnexal mass (ectopic pregnancy)"
+   },
+   "diagnosis": "Lower abdominal pain with PV bleeding, cause unclear (differential: ectopic pregnancy, pelvic inflammatory disease, UTI)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "left lower abdominal tenderness with guarding",
+     "pain on moving the cervix during vaginal examination",
+     "small amount of blood in the vagina"
+    ],
+    "tests": [
+     "urine_pregnancy_test",
+     "serum_beta_hcg_iu_l",
+     "transvaginal_ultrasound"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation05",
@@ -3189,12 +4792,40 @@
    },
    "exam": {
     "vitals": {
-     "temperature": "~37 C (self-measured)"
+     "temp_c": 37.0,
+     "hr": 86,
+     "bp": "118/76",
+     "rr": 14,
+     "spo2": 99
     },
-    "findings": []
+    "findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Possible urinary tract infection"
+   "tests": {
+    "urine_dipstick": "leukocytes ++, nitrites positive, blood +",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "E. coli >10^5 CFU/mL, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "Possible urinary tract infection",
+   "simulated": {
+    "exam.vitals": [
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "urine_pregnancy_test",
+     "urine_culture"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation06",
@@ -3253,11 +4884,47 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 37.7,
+     "hr": 108,
+     "bp": "104/66",
+     "rr": 18,
+     "spo2": 98
+    },
+    "findings": [
+     "dry mucous membranes, capillary refill 3 s (moderate dehydration)",
+     "abdomen soft, mild tenderness all over"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Gastroenteritis, ?viral / ?food poisoning"
+   "tests": {
+    "urine_dipstick": "ketones ++",
+    "stool_pcr": "norovirus positive",
+    "bloods": {
+     "sodium_mmol_l": 134,
+     "potassium_mmol_l": 3.3,
+     "urea_mmol_l": 8.2,
+     "creatinine_umol_l": 88
+    }
+   },
+   "diagnosis": "Gastroenteritis, ?viral / ?food poisoning",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "dry mucous membranes, capillary refill 3 s (moderate dehydration)",
+     "abdomen soft, mild tenderness all over"
+    ],
+    "tests": [
+     "urine_dipstick",
+     "stool_pcr",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation07",
@@ -3322,13 +4989,43 @@
    },
    "exam": {
     "vitals": {
+     "temp_c": 37.5,
+     "hr": 88,
+     "bp": "134/82",
+     "rr": 18,
+     "spo2": 96,
      "height": "5 ft 5 in (patient-reported)",
      "weight": "65 kg (patient-reported)"
     },
-    "findings": []
+    "findings": [
+     "coarse crackles that clear on coughing",
+     "no signs of consolidation"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Viral bronchitis"
+   "tests": {
+    "chest_xray": "normal",
+    "bloods": {
+     "crp_mg_l": 16
+    }
+   },
+   "diagnosis": "Viral bronchitis",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "coarse crackles that clear on coughing",
+     "no signs of consolidation"
+    ],
+    "tests": [
+     "chest_xray",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation08",
@@ -3391,12 +5088,36 @@
    },
    "exam": {
     "vitals": {
-     "temperature": "37 C (self-measured)"
+     "temp_c": 37.0,
+     "hr": 100,
+     "bp": "124/80",
+     "rr": 22,
+     "spo2": 95
     },
-    "findings": []
+    "findings": [
+     "wheeze on breathing out",
+     "speaking in full sentences"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Exacerbation of asthma"
+   "tests": {
+    "peak_flow": "60% of best"
+   },
+   "diagnosis": "Exacerbation of asthma",
+   "simulated": {
+    "exam.vitals": [
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "wheeze on breathing out",
+     "speaking in full sentences"
+    ],
+    "tests": [
+     "peak_flow"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation09",
@@ -3458,11 +5179,46 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 70,
+     "bp": "122/78",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "faded ring-shaped red patch on the calf (erythema migrans)",
+     "mild tenderness over knees, no swelling",
+     "neurological examination normal, no facial weakness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Fatigue for 6 weeks with preceding circular calf rash ? Lyme disease"
+   "tests": {
+    "lyme_serology": "Borrelia ELISA positive, confirmed by immunoblot",
+    "bloods": {
+     "crp_mg_l": 12,
+     "fbc": "normal",
+     "tsh_mu_l": "normal"
+    }
+   },
+   "diagnosis": "Fatigue for 6 weeks with preceding circular calf rash ? Lyme disease",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "faded ring-shaped red patch on the calf (erythema migrans)",
+     "mild tenderness over knees, no swelling",
+     "neurological examination normal, no facial weakness"
+    ],
+    "tests": [
+     "lyme_serology",
+     "bloods"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation10",
@@ -3537,11 +5293,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.7,
+     "hr": 72,
+     "bp": "118/74",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "Likely migraine (neurological examination needed to exclude other pathology)"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "Likely migraine (neurological examination needed to exclude other pathology)",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation11",
@@ -3613,13 +5398,41 @@
     }
    },
    "exam": {
-    "vitals": {},
+    "vitals": {
+     "temp_c": 36.6,
+     "hr": 68,
+     "bp": "118/74",
+     "rr": 14,
+     "spo2": 99
+    },
     "findings": [
-     "Full range of movement (reported)"
+     "Full range of movement (reported)",
+     "pain when pressing kneecap against the knee (patellofemoral grind)",
+     "no knee effusion",
+     "ligaments stable, McMurray test negative"
     ]
    },
-   "tests": {},
-   "diagnosis": "Right knee overuse injury, likely patellofemoral pain"
+   "tests": {
+    "knee_xray": "normal"
+   },
+   "diagnosis": "Right knee overuse injury, likely patellofemoral pain",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "pain when pressing kneecap against the knee (patellofemoral grind)",
+     "no knee effusion",
+     "ligaments stable, McMurray test negative"
+    ],
+    "tests": [
+     "knee_xray"
+    ]
+   }
   },
   {
    "case_id": "primock_day5_consultation12",
@@ -3676,11 +5489,40 @@
     }
    },
    "exam": {
-    "vitals": {},
-    "findings": []
+    "vitals": {
+     "temp_c": 36.8,
+     "hr": 74,
+     "bp": "118/76",
+     "rr": 14,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
    },
-   "tests": {},
-   "diagnosis": "New onset headache"
+   "tests": {
+    "imaging": "not indicated (normal neurological examination)"
+   },
+   "diagnosis": "New onset headache",
+   "simulated": {
+    "exam.vitals": [
+     "temp_c",
+     "hr",
+     "bp",
+     "rr",
+     "spo2"
+    ],
+    "exam.findings": [
+     "neurological examination normal: cranial nerves, power, tone, sensation, reflexes, coordination",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ],
+    "tests": [
+     "imaging"
+    ]
+   }
   }
  ]
 }

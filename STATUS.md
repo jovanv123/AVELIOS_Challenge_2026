@@ -13,10 +13,11 @@
 - PriMock57: downloaded all incl. 1.9 GB audio (`../external/primock57`). No case cards → cases rebuilt from transcripts + doctor notes.
 - First extraction used the team key → mistake, rule set. Every case then hand-reviewed: lots of invented facts removed, missing ones added, ages fixed.
 - One schema for all datasets → `data/case_schema.json` (+ `data/README.md`). Both files converted, tests pass.
+- PriMock57 exam/tests empty (video consults) → filled with simulated vitals, findings, tests for all 57; marked in `simulated`. Rule: unlisted exam/test = normal.
 
 ## Data now
 - `data/simple_cases.json` — 10 simulated (templates).
-- `data/primock_cases.json` — 57 real.
+- `data/primock_cases.json` — 57 real (exam + tests mostly simulated — video consults; see `simulated` per case).
 - `data/primock57/conversations/` — 57 real conversations = gold standard for personas.
 
 ## Parked

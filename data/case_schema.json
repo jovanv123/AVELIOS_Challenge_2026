@@ -82,6 +82,11 @@
     },
     "tests":     {"type": "object", "description": "Examiner only. Test name -> result (text, number or object)."},
     "diagnosis": {"type": "string", "description": "Examiner only. The correct diagnosis."},
-    "notes":     {"type": "string", "description": "Examiner only, optional. Teaching points."}
+    "notes":     {"type": "string", "description": "Examiner only, optional. Teaching points."},
+    "simulated": {
+      "type": "object",
+      "description": "Optional. Which values were invented (not from the source). Keys: 'exam.vitals' (vital names), 'exam.findings' (finding texts), 'tests' (test names), or any other dotted field path. Absent = nothing simulated. Whole simulated datasets (e.g. simple_cases.json) don't need it.",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    }
   }
 }
