@@ -36,13 +36,24 @@ let patientAudioUrl;
 const pendingTurns = new Set();
 let patient;            // what the student may see about the patient (from /api/game/start)
 let pointsSpent = 0;
-const FACES = { calm: "🙂", uneasy: "😕", worried: "😟", annoyed: "😒", angry: "😠" };
+const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "impatient", angry: "irritated" };
+let micPaused = false;
 const AUDIO_BLOCK_SAMPLES = 2048;
 const VAD_SILENCE_MS = 650;
 
 function setStatus(message, state = "idle") {
   statusElement.textContent = message;
   statusElement.dataset.state = state;
+  const phase = /listening/i.test(message) ? "listening"
+    : /speaking/i.test(message) ? "speaking"
+    : /analyzing|preparing|transcribing/i.test(message) ? "thinking"
+    : "idle";
+  document.body.dataset.phase = phase;
+  const label = document.querySelector("#phase-label");
+  if (label) {
+    label.textContent = { listening: "Listening…", speaking: "Speaking", thinking: "Thinking…" }[phase]
+      ?? (state === "error" ? message : micPaused ? "Microphone paused" : isVoiceSession ? "Speak when you're ready" : "Type your question");
+  }
 }
 
 function nowMs() {
@@ -168,16 +179,16 @@ async function startGame() {
 }
 
 function renderPatient() {
-  const initials = patient.name.split(" ").map((word) => word[0]).slice(0, 2).join("");
   patientCard.innerHTML = `
-    <div class="avatar" id="avatar">${escapeHtml(initials)}<span class="face" id="face">${FACES.calm}</span></div>
-    <p class="name">${escapeHtml(patient.name)}</p>
-    <p class="sub">${patient.age} · ${patient.sex === "M" ? "male" : "female"}</p>
-    <div class="complaint"><small>Presenting complaint</small>${escapeHtml(patient.complaint)}</div>`;
-  document.querySelector("#conversation-title").textContent = `Consultation with ${patient.name.split(" ")[0]}`;
-  emptyState.textContent = `Introduce yourself to ${patient.name.split(" ")[0]}`;
-  costElement.textContent = "0 pts";
+    <span class="patient-name">${escapeHtml(patient.name)}<span class="face" id="face">${FACES.calm}</span></span>
+    <span class="patient-sub">${patient.age} · ${escapeHtml(patient.complaint.toLowerCase())}</span>`;
+  document.querySelector("#conversation-title").textContent = `Conversation with ${patient.name.split(" ")[0]}`;
+  emptyState.textContent = "Nothing said yet.";
+  costElement.textContent = "0 points used";
   costElement.hidden = false;
+  document.querySelector("#open-transcript").hidden = false;
+  updateLatest();
+  applyDock();
   const groups = [...new Set(patient.actions.map((action) => action.group))];
   actionsElement.innerHTML = groups.map((group) => `<div class="tgroup">${escapeHtml(group)}</div><div class="tiles">${
     patient.actions.filter((action) => action.group === group).map((action) =>
@@ -207,7 +218,7 @@ async function examine(tile) {
     tile.classList.add("done");
     tile.insertAdjacentHTML("beforeend", `<span class="res">${result.result.map(escapeHtml).join(" · ")}</span>`);
     pointsSpent = result.spent;
-    costElement.textContent = `−${pointsSpent} pts`;
+    costElement.textContent = `${pointsSpent} points used`;
   } catch (error) {
     setStatus(error instanceof Error ? error.message : String(error), "error");
   } finally {
@@ -223,8 +234,8 @@ function openFinish() {
     <p>You can't ask ${escapeHtml(patient?.name.split(" ")[0] ?? "the patient")} anything else after this.</p>
     <textarea id="diagnosis-input" placeholder="The most likely diagnosis"></textarea>
     <div class="modal-actions">
-      <button class="button button-secondary" id="keep-going">Keep going</button>
-      <button class="button button-finish" id="submit-diagnosis">Submit</button>
+      <button class="pill-button" id="keep-going">Keep going</button>
+      <button class="primary-button" id="submit-diagnosis">Submit</button>
     </div>`;
   document.querySelector("#diagnosis-input").focus();
   document.querySelector("#keep-going").addEventListener("click", () => {
@@ -246,10 +257,10 @@ async function submitDiagnosis() {
   cleanupSession();
   try {
     const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
-    scoreSummary.textContent = result.correct ? "Correct ✓" : "Missed";
+    scoreSummary.textContent = result.correct ? "diagnosis correct" : "diagnosis missed";
     setStatus("Session finished");
     modal.innerHTML = `
-      <div class="verdict">${result.correct ? "🎉" : "🤔"}</div>
+      <div class="verdict" aria-hidden="true">${result.correct ? "✓" : "?"}</div>
       <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
       <p>${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
       <div class="answer">${escapeHtml(result.diagnosis)}</div>
@@ -259,28 +270,86 @@ async function submitDiagnosis() {
         <div class="stat"><b>−${result.spent}</b><span>points spent</span></div>
       </div>
       <div class="modal-actions">
-        <button class="button button-secondary" id="review">Review conversation</button>
-        <button class="button button-primary button-big" id="next-patient">Next patient</button>
+        <button class="pill-button" id="review">Review conversation</button>
+        <button class="primary-button" id="next-patient">Next patient</button>
       </div>`;
-    document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; });
+    document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; openPanel("transcript-panel"); });
     document.querySelector("#next-patient").addEventListener("click", () => {
       overlay.hidden = true;
       showStartScreen();
     });
   } catch (error) {
     modal.innerHTML = `<h2>Something went wrong</h2><p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>
-      <button class="button button-primary" id="close-modal">Close</button>`;
+      <button class="primary-button" id="close-modal">Close</button>`;
     document.querySelector("#close-modal").addEventListener("click", () => { overlay.hidden = true; showStartScreen(); });
   }
 }
 
 function showStartScreen() {
+  closePanels();
+  document.body.classList.remove("docked");
   consultView.hidden = true;
   startScreen.hidden = false;
   costElement.hidden = true;
+  document.querySelector("#open-transcript").hidden = true;
   patient = undefined;
   setStatus("Not connected");
 }
+
+/* ---------- calm layout: latest exchange, panels, mic pause, text toggle ---------- */
+
+function updateLatest() {
+  const last = (speaker) => [...transcriptList.querySelectorAll(`.message-${speaker} .message-content`)].at(-1)?.textContent;
+  const question = last("student");
+  const answer = last("patient");
+  document.querySelector("#latest-question").textContent = question ? `You · “${question}”` : "";
+  document.querySelector("#latest-answer").textContent = answer
+    ? `“${answer}”`
+    : patient ? `Say hello to ${patient.name.split(" ")[0]}.` : "";
+}
+new MutationObserver(updateLatest).observe(transcriptList, { childList: true, subtree: true, characterData: true });
+
+const scrim = document.querySelector("#scrim");
+const wideScreen = window.matchMedia("(min-width: 1200px)");
+function applyDock() {
+  // Dock the exam panel and conversation beside the orb on wide screens, during a consultation only.
+  document.body.classList.toggle("docked", wideScreen.matches && !consultView.hidden);
+}
+wideScreen.addEventListener("change", applyDock);
+function closePanels() {
+  document.querySelectorAll(".panel").forEach((panel) => { panel.hidden = true; });
+  scrim.hidden = true;
+}
+function openPanel(id) {
+  closePanels();
+  document.querySelector(`#${id}`).hidden = false;
+  scrim.hidden = false;
+}
+document.querySelector("#open-exam").addEventListener("click", () => openPanel("exam-panel"));
+document.querySelector("#open-transcript").addEventListener("click", () => openPanel("transcript-panel"));
+document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", closePanels));
+scrim.addEventListener("click", closePanels);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !scrim.hidden) closePanels();
+});
+
+const micToggle = document.querySelector("#mic-toggle");
+micToggle.addEventListener("click", () => {
+  if (!isVoiceSession) {
+    textForm.hidden = false;
+    textInput.focus();
+    return;
+  }
+  micPaused = !micPaused;
+  micToggle.setAttribute("aria-pressed", String(micPaused));
+  micToggle.setAttribute("aria-label", micPaused ? "Resume listening" : "Pause listening");
+  muteAudioCapture(isPatientSpeaking || isTurnInProgress);
+  setStatus(micPaused ? "Microphone paused" : "Voice ready · speak when ready", "connected");
+});
+document.querySelector("#toggle-text").addEventListener("click", () => {
+  textForm.hidden = !textForm.hidden;
+  if (!textForm.hidden) textInput.focus();
+});
 
 function encodeWav(chunks, sampleRate) {
   const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
@@ -355,7 +424,7 @@ async function startAudioCapture(stream) {
 }
 
 function muteAudioCapture(muted) {
-  audioProcessor?.port.postMessage({ type: "set_muted", muted });
+  audioProcessor?.port.postMessage({ type: "set_muted", muted: muted || micPaused });
   audioRingBuffer = [];
 }
 
@@ -602,6 +671,7 @@ async function startSession(withMicrophone) {
     sessionId = await startGame();
     startScreen.hidden = true;
     consultView.hidden = false;
+    applyDock();
     if (withMicrophone) {
       microphone = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -613,8 +683,11 @@ async function startSession(withMicrophone) {
       await startAudioCapture(microphone);
     }
     setSessionControls(true);
+    micPaused = false;
+    micToggle.setAttribute("aria-pressed", "false");
+    textForm.hidden = withMicrophone;
     setStatus(withMicrophone ? "Voice ready · speak when ready" : "Text ready", "connected");
-    textInput.focus();
+    if (!withMicrophone) textInput.focus();
   } catch (error) {
     cleanupSession();
     showStartScreen();
