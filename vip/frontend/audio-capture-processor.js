@@ -1,58 +1,27 @@
+// Collects microphone samples in blocks and posts them to the page while unmuted.
+// The page decides when a turn starts and ends (push-to-talk); on "flush" the partial last
+// block is posted too, followed by "flushed", so no words at the end of a turn are lost.
 class VipAudioCaptureProcessor extends AudioWorkletProcessor {
-  constructor(options) {
+  constructor() {
     super();
     this.blockSize = 2048;
     this.samples = new Float32Array(this.blockSize);
     this.offset = 0;
-    this.muted = false;
-    this.speechActive = false;
-    this.loudBlocks = 0;
-    this.quietSamples = 0;
-    const silenceMs = options?.processorOptions?.silenceMs ?? 450;
-    this.silenceLimit = Math.round((sampleRate * silenceMs) / 1000);
+    this.muted = true;
     this.port.onmessage = ({ data }) => {
       if (data.type === "set_muted") {
         this.muted = data.muted;
-        this.speechActive = false;
-        this.loudBlocks = 0;
-        this.quietSamples = 0;
-        this.samples.fill(0);
+        this.samples = new Float32Array(this.blockSize);
         this.offset = 0;
+      } else if (data.type === "flush") {
+        if (this.offset > 0) {
+          this.port.postMessage({ type: "audio", samples: this.samples.slice(0, this.offset) });
+        }
+        this.samples = new Float32Array(this.blockSize);
+        this.offset = 0;
+        this.port.postMessage({ type: "flushed" });
       }
     };
-  }
-
-  flushBlock() {
-    const samples = this.samples;
-    this.port.postMessage({ type: "audio", samples });
-
-    let energy = 0;
-    for (const sample of samples) {
-      energy += sample * sample;
-    }
-    const loud = Math.sqrt(energy / samples.length) > 0.012;
-
-    if (loud) {
-      this.loudBlocks += 1;
-      this.quietSamples = 0;
-      if (!this.speechActive && this.loudBlocks >= 2) {
-        this.speechActive = true;
-        this.port.postMessage({ type: "speech_started" });
-      }
-    } else {
-      this.loudBlocks = 0;
-      if (this.speechActive) {
-        this.quietSamples += samples.length;
-        if (this.quietSamples >= this.silenceLimit) {
-          this.speechActive = false;
-          this.quietSamples = 0;
-          this.port.postMessage({ type: "speech_stopped" });
-        }
-      }
-    }
-
-    this.samples = new Float32Array(this.blockSize);
-    this.offset = 0;
   }
 
   process(inputs, outputs) {
@@ -62,7 +31,9 @@ class VipAudioCaptureProcessor extends AudioWorkletProcessor {
         this.samples[this.offset] = sample;
         this.offset += 1;
         if (this.offset === this.blockSize) {
-          this.flushBlock();
+          this.port.postMessage({ type: "audio", samples: this.samples });
+          this.samples = new Float32Array(this.blockSize);
+          this.offset = 0;
         }
       }
     }

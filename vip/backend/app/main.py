@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, ValidationError, field_validator
@@ -757,43 +757,48 @@ async def voice_turn(
             detail="Set OPENAI_API_KEY in the server environment",
         )
 
-    try:
-        async with shared_openai(api_key) as client:
-            # The transcript is all the patient needs to answer, so it goes first; the voice
-            # analysis (tone, pace, warmth) runs alongside and shapes the patient's mood from the
-            # next turn on, instead of holding up this one.
-            turn_started = time.perf_counter()
-            analysis_task = asyncio.create_task(analyze_student_audio(
-                client, audio_bytes, session_id, turn, t_start_ms, t_end_ms,
-            ))
-            try:
-                text = await transcribe_student_audio(client, audio_bytes)
-            except HTTPException:
-                text = ""
-            if not text:  # transcription failed or heard nothing: fall back to the analysis' transcript
-                text = (await analysis_task)["text"]
-            transcription_ms = round((time.perf_counter() - turn_started) * 1000)
+    # The transcript is all the patient needs to answer, so it goes first; the voice analysis
+    # (tone, pace, warmth) runs alongside and shapes the patient's mood from the next turn on.
+    # The response is NDJSON: a "transcript" line as soon as the words are known, so the student
+    # sees them at once, then a "result" line (or an "error" line) once the patient has answered.
+    async with shared_openai(api_key) as client:
+        turn_started = time.perf_counter()
+        analysis_task = asyncio.create_task(analyze_student_audio(
+            client, audio_bytes, session_id, turn, t_start_ms, t_end_ms,
+        ))
+        try:
+            text = await transcribe_student_audio(client, audio_bytes)
+        except HTTPException:
+            text = ""
+        if not text:  # transcription failed or heard nothing: fall back to the analysis' transcript
+            text = (await analysis_task)["text"]
+        transcription_ms = round((time.perf_counter() - turn_started) * 1000)
+
+    async def turn_stream() -> AsyncIterator[str]:
+        yield json.dumps({"type": "transcript", "text": text,
+                          "latency_ms": {"transcription": transcription_ms}}) + "\n"
+        try:
             result = await build_turn_result(client, session_id, turn, text, None, history)
             done, _ = await asyncio.wait({analysis_task}, timeout=ANALYSIS_GRACE_SECONDS)
             if done:
-                analysis = apply_speech_analysis(analysis_task, session_id, turn)
-                result["student"]["speech_analysis"] = analysis
+                result["student"]["speech_analysis"] = apply_speech_analysis(analysis_task, session_id, turn)
                 result["latency_ms"]["speech_analysis"] = round((time.perf_counter() - turn_started) * 1000)
-            else:
+            result["latency_ms"]["transcription"] = transcription_ms
+            result["latency_ms"]["server_total"] = round((time.perf_counter() - turn_started) * 1000)
+            yield json.dumps({"type": "result", "result": result}) + "\n"
+        except HTTPException as error:
+            yield json.dumps({"type": "error", "detail": error.detail}) + "\n"
+        except APIError as error:
+            logger.exception("OpenAI voice turn failed")
+            yield json.dumps({"type": "error",
+                              "detail": f"OpenAI voice turn failed (HTTP {error.status_code or 502})"}) + "\n"
+        finally:
+            if not analysis_task.done():  # let it finish in the background; it still moves the mood
                 _background.add(analysis_task)
                 analysis_task.add_done_callback(_background.discard)
                 analysis_task.add_done_callback(lambda task: apply_speech_analysis(task, session_id, turn))
-            result["latency_ms"]["transcription"] = transcription_ms
-            result["latency_ms"]["server_total"] = round(
-                (time.perf_counter() - turn_started) * 1000
-            )
-    except APIError as error:
-        logger.exception("OpenAI voice turn failed")
-        raise HTTPException(
-            status_code=502,
-            detail=f"OpenAI voice turn failed (HTTP {error.status_code or 502})",
-        ) from error
-    return JSONResponse(content=result)
+
+    return StreamingResponse(turn_stream(), media_type="application/x-ndjson")
 
 
 @app.post("/api/text-turn")
