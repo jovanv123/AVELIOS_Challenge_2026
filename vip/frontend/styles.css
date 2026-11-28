@@ -399,3 +399,58 @@ body:not(.showcase) #hood-panel { display: none !important; }
 .hood-button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .hood-button[hidden] { display: none; }
 @media (max-width: 640px) { .hood-button { padding: 9px 11px; } .hood-button span { display: none; } }
+
+/* ---------- showcase: run diagnostics ---------- */
+.diag-button { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 8px; font: inherit; font-size: 12px; font-weight: 600;
+  color: var(--accent); background: var(--surface); border: 1px solid var(--ring-2); border-radius: var(--r-card); padding: 6px 10px; cursor: pointer; }
+.diag-button:hover { border-color: var(--accent); }
+.hood .panel-head { gap: 8px; }
+.modal.diag { width: min(1080px, 100%); max-height: 92vh; padding: 24px 26px; text-align: left; }
+.diag-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.diag-head h2 { margin: 0; font-size: 22px; }
+.diag-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.diag-actions { display: flex; gap: 8px; flex: none; }
+.diag-actions button { padding: 8px 14px; font-size: 14px; }
+.diag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.diag-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 18px; min-width: 0; }
+.diag-wide { grid-column: 1 / -1; }
+.diag-kicker { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.diag-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.diag-big b { font-size: 34px; line-height: 1; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.diag-big span { font-size: 13px; color: var(--muted); }
+.diag-sub { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.diag-empty { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.diag-stack { display: flex; height: 10px; margin: 14px 0 10px; border-radius: var(--r-chip); overflow: hidden; background: var(--ring-1); }
+.diag-stack i, .diag-legend i, .diag-turn i { display: block; }
+.s0 { background: #8cb8d8; } .s1 { background: var(--accent); } .s2 { background: var(--gold); } .s3 { background: var(--dot-off); }
+.diag-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; font-size: 13px; }
+.diag-legend li { display: flex; align-items: center; gap: 7px; }
+.diag-legend li i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.diag-legend b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.diag-legend-inline { display: flex; gap: 16px; margin-top: 6px; }
+.diag-turns { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin-top: 14px; padding-bottom: 16px; }
+.diag-turn { flex: 1; max-width: 26px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.diag-turn span { display: flex; flex-direction: column-reverse; border-radius: 2px 2px 0 0; overflow: hidden; min-height: 2px; }
+.diag-turn small { position: absolute; bottom: -16px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--muted); }
+.diag-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.diag-stat b { display: block; font-size: 24px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.diag-stat b small { font-size: 14px; font-weight: 500; color: var(--muted); }
+.diag-stat span { font-size: 12.5px; color: var(--muted); }
+.diag-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
+.diag-checks li { display: flex; gap: 10px; align-items: flex-start; }
+.diag-checks li > span { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.diag-checks li.ok > span { background: var(--ring-1); color: var(--accent); }
+.diag-checks li.bad > span { background: var(--cost-bg); color: var(--cost); }
+.diag-checks small { display: block; font-size: 12px; color: var(--muted); }
+.diag-person { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.diag-mood { width: 100%; height: 90px; background: linear-gradient(var(--ring-1) 1px, transparent 1px) 0 0 / 100% 33.3%; border-bottom: 1px solid var(--line); }
+.diag-mood polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.diag-mood .anx, .diag-legend i.anx { stroke: #5b8fc0; background: #5b8fc0; }
+.diag-mood .irr, .diag-legend i.irr { stroke: var(--cost); background: var(--cost); }
+.diag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.diag-chips span { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: var(--r-chip); }
+@media (max-width: 760px) {
+  .diag-grid, .diag-person, .diag-legend { grid-template-columns: 1fr; }
+  .diag-head { flex-direction: column; }
+  .modal.diag { padding: 18px; }
+}

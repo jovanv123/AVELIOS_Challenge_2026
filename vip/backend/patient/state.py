@@ -16,6 +16,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from .habits import habit_kind
+from .prompt import TOPIC_LABELS
 from .voice import turn_delivery
 
 JARGON = re.compile(
@@ -217,13 +219,15 @@ class SessionState:
         for fact in self.concealed():
             if fact["id"] in self.disclosed:
                 continue
+            about = habit_kind(fact) or TOPIC_LABELS.get(fact.get("topic", ""), "this")  # name it: never mix two up
             if fact["id"] in self.brushed_off:
-                lines.append(f'You already brushed this off once ("{fact["first_answer"]}"). If the doctor asks '
-                             f"about it again or follows up, now admit the truth: {fact['lay_text']}")
+                lines.append(f'Your {about}: you already brushed it off once ("{fact["first_answer"]}"). If the '
+                             f"doctor asks about your {about} again or follows up on it, now admit the truth: "
+                             f"{fact['lay_text']}")
             else:
-                lines.append(f'If the doctor asks about this now, do NOT admit it yet: say only something like '
-                             f'"{fact["first_answer"]}" (the truth, which you keep to yourself for now: '
-                             f"{fact['lay_text']})")
+                lines.append(f'Your {about}: if the doctor asks about it now, do NOT admit it yet; say only '
+                             f'something like "{fact["first_answer"]}" (the truth, which you keep to yourself '
+                             f"for now: {fact['lay_text']}). This is only about your {about}.")
         return lines
 
     # --- improvisation ----------------------------------------------------

@@ -156,6 +156,10 @@ class GameInterruptRequest(BaseModel):
     spoken_chars: int = Field(ge=0, le=MAX_TEXT_CHARS)
 
 
+class SessionRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+
+
 class GameFinishRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=128)
     diagnosis: str = Field(min_length=1, max_length=500)
@@ -768,6 +772,18 @@ async def game_interrupt(request: Request, payload: GameInterruptRequest) -> JSO
     if removed is None:
         raise HTTPException(status_code=409, detail="Only the patient's latest reply can be interrupted")
     return JSONResponse(content={"removed": removed})
+
+
+@app.post("/api/showcase/diagnostics")
+async def showcase_diagnostics(request: Request, payload: SessionRequest) -> JSONResponse:
+    """Showcase mode only: behaviour checks for the current consultation (latency comes from the browser)."""
+    require_allowed_origin(request)
+    if not showcase.enabled():
+        raise HTTPException(status_code=404, detail="Not found")
+    session = game.get(payload.session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
+    return JSONResponse(content=showcase.diagnostics(session))
 
 
 @app.post("/api/game/finish")
