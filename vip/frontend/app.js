@@ -22,6 +22,25 @@ const modal = document.querySelector("#modal");
 const cluesList = document.querySelector("#clues");
 const cluesEmpty = document.querySelector("#clues-empty");
 const openCluesButton = document.querySelector("#open-clues");
+const settingsButton = document.querySelector("#open-settings");
+const darkModeToggle = document.querySelector("#dark-mode-toggle");
+const automaticVoiceToggle = document.querySelector("#automatic-voice-toggle");
+let voiceInputMode = localStorage.getItem("vip-voice-input-mode") === "automatic" ? "automatic" : "push-to-talk";
+automaticVoiceToggle.checked = voiceInputMode === "automatic";
+document.body.dataset.voiceInput = voiceInputMode;
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  darkModeToggle.checked = theme === "dark";
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#151d1a" : "#f3f7f4";
+}
+
+applyTheme(localStorage.getItem("vip-theme") === "dark" ? "dark" : "light");
+darkModeToggle.addEventListener("change", () => {
+  const theme = darkModeToggle.checked ? "dark" : "light";
+  applyTheme(theme);
+  localStorage.setItem("vip-theme", theme);
+});
 
 let microphone;
 let audioContext;
@@ -42,13 +61,17 @@ const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "im
 let micPaused = false;
 let cluesFound = 0;
 let dailyStatus;
-// Push-to-talk: the student holds the Talk button (or Space) while speaking. Recording stops on
-// release, so no silence has to pass before the turn is sent.
-// Keep recording this long after release: people let go as the last word ends, not after it.
+// Push-to-talk sends on release; automatic mode sends after a detected pause.
+// The short tail catches the last word when push-to-talk is released.
 const RELEASE_TAIL_MS = 120;
 // Shorter holds are treated as an accidental tap, not a question.
 const MIN_HOLD_MS = 250;
-const READY_STATUS = "Hold to talk · or hold Space";
+const READY_STATUS = "Hold Talk or Space to speak";
+const AUTOMATIC_READY_STATUS = "Speak naturally to start a turn";
+const VAD_START_THRESHOLD = 0.015;
+const VAD_START_MS = 120;
+const VAD_END_SILENCE_MS = 800;
+const VAD_PREROLL_BLOCKS = 4;
 let isHolding = false;
 // While Space or the talk button is held, the orb's cross stays turned (see .core-cross in styles.css).
 function setHolding(value) {
@@ -56,6 +79,12 @@ function setHolding(value) {
   document.body.dataset.holding = value ? "on" : "off";
 }
 let releasePending = false;
+let vadNoiseFloor = 0.002;
+let vadSpeechMs = 0;
+let vadSilenceMs = 0;
+let vadPreRoll = [];
+let turnFlushTimer;
+let turnFlushFallbackTimer;
 // Barge-in: the reply now playing (so the student can cut it off) and a promise that settles
 // once the current turn has fully wound down.
 let playback = null;
@@ -835,12 +864,15 @@ wideScreen.addEventListener("change", applyDock);
 function closePanels() {
   document.querySelectorAll(".panel").forEach((panel) => { panel.hidden = true; });
   scrim.hidden = true;
+  settingsButton.setAttribute("aria-expanded", "false");
 }
 function openPanel(id) {
   closePanels();
   document.querySelector(`#${id}`).hidden = false;
   scrim.hidden = false;
+  settingsButton.setAttribute("aria-expanded", String(id === "settings-panel"));
 }
+settingsButton.addEventListener("click", () => openPanel("settings-panel"));
 document.querySelector("#open-exam").addEventListener("click", () => openPanel("exam-panel"));
 document.querySelector("#open-transcript").addEventListener("click", () => openPanel("transcript-panel"));
 openCluesButton.addEventListener("click", () => openPanel("clues-panel"));
@@ -888,9 +920,10 @@ async function switchToTalk() {
   }
   isVoiceSession = true;
   micPaused = false;
-  muteAudioCapture(true);
   setMode("talk");
-  setStatus(READY_STATUS, "connected");
+  audioProcessor?.port.postMessage({ type: "set_vad_enabled", enabled: voiceInputMode === "automatic" });
+  muteAudioCapture(voiceInputMode !== "automatic");
+  setStatus(readyStatus(), "connected");
 }
 
 function switchToType() {
@@ -906,13 +939,108 @@ function switchToType() {
 
 function updateMicLabel() {
   micToggle.classList.toggle("holding", isHolding);
-  document.querySelector("#mic-label").textContent =
-    inputMode !== "talk" ? "Talk" : isHolding ? "Release to send" : "Hold to talk";
+  const label = inputMode !== "talk" ? "Talk"
+    : isHolding ? "Release to send"
+    : releasePending ? "Sending…"
+    : isPatientSpeaking ? "Hold to interrupt"
+    : voiceInputMode === "automatic" ? "Speak naturally" : "Hold to talk";
+  document.querySelector("#mic-label").textContent = label;
+  micToggle.setAttribute("aria-label", inputMode !== "talk" ? "Switch to talking" : label);
 }
+
+function readyStatus() {
+  return voiceInputMode === "automatic" ? AUTOMATIC_READY_STATUS : READY_STATUS;
+}
+
+function resetAutomaticVad() {
+  vadNoiseFloor = 0.002;
+  vadSpeechMs = 0;
+  vadSilenceMs = 0;
+  vadPreRoll = [];
+}
+
+function cancelCurrentAudioTurn() {
+  clearTimeout(turnFlushTimer);
+  clearTimeout(turnFlushFallbackTimer);
+  turnFlushTimer = undefined;
+  turnFlushFallbackTimer = undefined;
+  if (activeTurn) turnNumber = Math.max(0, turnNumber - 1);
+  activeTurn = undefined;
+  speechChunks = [];
+  releasePending = false;
+  setHolding(false);
+  resetAutomaticVad();
+  muteAudioCapture(true);
+  updateMicLabel();
+}
+
+automaticVoiceToggle.addEventListener("change", () => {
+  cancelCurrentAudioTurn();
+  voiceInputMode = automaticVoiceToggle.checked ? "automatic" : "push-to-talk";
+  localStorage.setItem("vip-voice-input-mode", voiceInputMode);
+  document.body.dataset.voiceInput = voiceInputMode;
+  audioProcessor?.port.postMessage({ type: "set_vad_enabled", enabled: voiceInputMode === "automatic" });
+  updateMicLabel();
+  if (isVoiceSession && inputMode === "talk") {
+    muteAudioCapture(voiceInputMode !== "automatic");
+    if (!isTurnInProgress) setStatus(readyStatus(), "connected");
+  }
+});
 
 function canHold() {
   return inputMode === "talk" && isVoiceSession && audioProcessor && !consultView.hidden && overlay.hidden
     && (isPatientSpeaking || !isTurnInProgress) && !activeTurn && !releasePending;
+}
+
+function startAutomaticTurn() {
+  const preRoll = vadPreRoll.slice();
+  vadPreRoll = [];
+  beginStudentTurn("automatic");
+  if (activeTurn) {
+    speechChunks = preRoll;
+    vadSilenceMs = 0;
+  }
+}
+
+function finishAutomaticTurn() {
+  if (activeTurn?.source !== "automatic" || releasePending || isHolding) return;
+  scheduleTurnFlush();
+}
+
+function scheduleTurnFlush() {
+  if (releasePending) return;
+  releasePending = true;
+  updateMicLabel();
+  turnFlushTimer = setTimeout(() => {
+    audioProcessor?.port.postMessage({ type: "flush" });
+    turnFlushFallbackTimer = setTimeout(endReleasedTurn, 400);
+  }, RELEASE_TAIL_MS);
+}
+
+function handleAutomaticVad({ rms, durationMs }) {
+  if (voiceInputMode !== "automatic" || inputMode !== "talk" || !isVoiceSession
+    || micPaused || isHolding || isPatientSpeaking || isTurnInProgress || releasePending
+    || consultView.hidden || !overlay.hidden) {
+    return;
+  }
+  const threshold = Math.max(VAD_START_THRESHOLD, vadNoiseFloor * 3);
+  const voiced = rms >= threshold;
+  const frameMs = durationMs || 40;
+  if (activeTurn) {
+    vadSilenceMs = voiced ? 0 : vadSilenceMs + frameMs;
+    if (vadSilenceMs >= VAD_END_SILENCE_MS) finishAutomaticTurn();
+    return;
+  }
+  if (voiced) {
+    vadSpeechMs += frameMs;
+    if (vadSpeechMs >= VAD_START_MS) {
+      vadSpeechMs = 0;
+      startAutomaticTurn();
+    }
+  } else {
+    vadSpeechMs = 0;
+    vadNoiseFloor = Math.min(0.01, vadNoiseFloor * 0.96 + rms * 0.04);
+  }
 }
 
 function pressToTalk() {
@@ -938,35 +1066,28 @@ function releaseToTalk() {
   }
   if (nowMs() - activeTurn.startMs < MIN_HOLD_MS) {
     cancelHold();
-    setStatus(READY_STATUS, "connected");
+    setStatus(readyStatus(), "connected");
     return;
   }
-  releasePending = true;
   // A short tail, then ask the recorder for its last partial block; the turn ends when it arrives,
   // or after a moment anyway, so a recorder that never answers cannot leave the turn hanging.
-  setTimeout(() => {
-    audioProcessor?.port.postMessage({ type: "flush" });
-    setTimeout(() => endReleasedTurn(), 400);
-  }, RELEASE_TAIL_MS);
+  scheduleTurnFlush();
 }
 
 function endReleasedTurn() {
   if (!releasePending) return;
+  clearTimeout(turnFlushTimer);
+  clearTimeout(turnFlushFallbackTimer);
+  turnFlushTimer = undefined;
+  turnFlushFallbackTimer = undefined;
   releasePending = false;
+  updateMicLabel();
   void finishStudentTurn();
 }
 
 // Drop a hold without sending it (tap too short, switched to typing, session ended).
 function cancelHold() {
-  setHolding(false);
-  releasePending = false;
-  if (activeTurn) {
-    turnNumber -= 1;
-    activeTurn = undefined;
-  }
-  speechChunks = [];
-  muteAudioCapture(true);
-  updateMicLabel();
+  cancelCurrentAudioTurn();
 }
 
 micToggle.addEventListener("click", () => {
@@ -1058,7 +1179,7 @@ function drawVisualizer() {
   if (consultView.hidden) return;
   let analyser;
   if (isPatientSpeaking) analyser = outputAnalyser;
-  else if (inputMode === "talk" && isHolding) analyser = inputAnalyser;
+  else if (inputMode === "talk" && (isHolding || voiceInputMode === "automatic") && !micPaused) analyser = inputAnalyser;
   const { bands, level } = analyser ? audioBands(analyser) : { bands: barElements.map(() => 0), level: 0 };
   smoothedLevel = smoothedLevel * 0.7 + level * 0.3;
   orbElement.style.setProperty("--lvl", Math.min(1, smoothedLevel * 2.2).toFixed(3));
@@ -1253,7 +1374,7 @@ function encodeWav(chunks, captureRate) {
 
 async function startAudioCapture(stream) {
   audioContext = new AudioContext();
-  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js?v=13");
+  await audioContext.audioWorklet.addModule("/static/audio-capture-processor.js?v=14");
   await audioContext.resume();
   const source = audioContext.createMediaStreamSource(stream);
   audioProcessor = new AudioWorkletNode(audioContext, "vip-audio-capture", {
@@ -1269,29 +1390,37 @@ async function startAudioCapture(stream) {
       const chunk = new Float32Array(data.samples);
       if (activeTurn) {
         speechChunks.push(chunk);
+      } else if (voiceInputMode === "automatic" && inputMode === "talk" && !micPaused) {
+        vadPreRoll.push(chunk);
+        if (vadPreRoll.length > VAD_PREROLL_BLOCKS) vadPreRoll.shift();
       }
+    } else if (data.type === "level") {
+      handleAutomaticVad(data);
     } else if (data.type === "flushed") {
       endReleasedTurn();
     }
   });
   audioProcessor.port.start();
+  audioProcessor.port.postMessage({ type: "set_vad_enabled", enabled: voiceInputMode === "automatic" });
   source.connect(audioProcessor);
   audioProcessor.connect(silentGain);
   silentGain.connect(audioContext.destination);
 }
 
-// The recorder only runs while the Talk button is held (or its release tail is being caught).
+// Automatic mode records locally while idle; only completed turns are uploaded.
 function muteAudioCapture(muted) {
-  const recording = (isHolding || releasePending) && !muted;
+  const automaticListening = voiceInputMode === "automatic" && inputMode === "talk" && isVoiceSession
+    && !micPaused && !isPatientSpeaking && !isTurnInProgress && !consultView.hidden && overlay.hidden;
+  const recording = !muted && (isHolding || releasePending || automaticListening);
   audioProcessor?.port.postMessage({ type: "set_muted", muted: !recording || micPaused });
 }
 
-function beginStudentTurn() {
+function beginStudentTurn(source = "push-to-talk") {
   if (!isVoiceSession || isPatientSpeaking || isTurnInProgress || activeTurn) {
     return;
   }
   turnNumber += 1;
-  activeTurn = { number: turnNumber, startMs: nowMs() };
+  activeTurn = { number: turnNumber, startMs: nowMs(), source };
   speechChunks = [];
   setStatus("Listening…", "connected");
 }
@@ -1315,11 +1444,11 @@ async function finishStudentTurn() {
     turn.number,
     turn.startMs,
     endMs,
-    { vad_end_ms: RELEASE_TAIL_MS },
+    { vad_end_ms: voiceInputMode === "automatic" ? VAD_END_SILENCE_MS + RELEASE_TAIL_MS : RELEASE_TAIL_MS },
   );
   const message = addMessage("student", event.text);
-  muteAudioCapture(true);
   isTurnInProgress = true;
+  muteAudioCapture(true);
   setSessionControls(true);
   setStatus("Analyzing speech and preparing the patient reply…", "connected");
   let settle;
@@ -1513,6 +1642,7 @@ async function playPatientAudio(patient, reply, onStart) {
   patientAudioUrl = URL.createObjectURL(audioBlob);
   audioElement.src = patientAudioUrl;
   isPatientSpeaking = true;
+  updateMicLabel();
   muteAudioCapture(true);
   setSessionControls(true);
   document.querySelector("#avatar")?.classList.add("speaking");
@@ -1545,6 +1675,7 @@ async function playPatientAudio(patient, reply, onStart) {
   } finally {
     if (playback === reply) playback = null;
     isPatientSpeaking = false;
+    updateMicLabel();
     document.querySelector("#avatar")?.classList.remove("speaking");
     muteAudioCapture(false);
     setSessionControls(true);
@@ -1554,7 +1685,7 @@ async function playPatientAudio(patient, reply, onStart) {
       setStatus("Patient reply ready · press play to hear it", "error");
     } else {
       audioElement.controls = false;
-      setStatus(inputMode === "talk" && isVoiceSession ? READY_STATUS : "Ready for your next question", "connected");
+      setStatus(inputMode === "talk" && isVoiceSession ? readyStatus() : "Ready for your next question", "connected");
     }
   }
   return playbackStartedMs;
@@ -1571,6 +1702,7 @@ async function startSession(withMicrophone) {
   transcriptEvents = [];
   firstAudioLatencies = [];
   turnNumber = 0;
+  resetAutomaticVad();
 
   ensureVisualizer();
   try {
@@ -1592,7 +1724,10 @@ async function startSession(withMicrophone) {
     setSessionControls(true);
     micPaused = false;
     setMode(withMicrophone ? "talk" : "type");
-    setStatus(withMicrophone ? READY_STATUS : "Text ready", "connected");
+    if (withMicrophone) {
+      muteAudioCapture(voiceInputMode !== "automatic");
+    }
+    setStatus(withMicrophone ? readyStatus() : "Text ready", "connected");
     if (!withMicrophone) textInput.focus();
   } catch (error) {
     cleanupSession();
@@ -1602,6 +1737,10 @@ async function startSession(withMicrophone) {
 }
 
 function cleanupSession() {
+  clearTimeout(turnFlushTimer);
+  clearTimeout(turnFlushFallbackTimer);
+  turnFlushTimer = undefined;
+  turnFlushFallbackTimer = undefined;
   audioProcessor?.port.close();
   audioProcessor?.disconnect();
   if (audioContext && audioContext.state !== "closed") {
@@ -1617,6 +1756,7 @@ function cleanupSession() {
   playback = null;
   activeTurn = undefined;
   speechChunks = [];
+  resetAutomaticVad();
   isPatientSpeaking = false;
   isTurnInProgress = false;
   audioElement.pause();
