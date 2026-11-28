@@ -11,6 +11,13 @@ const statusElement = document.querySelector("#connection-status");
 const audioElement = document.querySelector("#remote-audio");
 const latencySummary = document.querySelector("#latency-summary");
 const scoreSummary = document.querySelector("#score-summary");
+const startScreen = document.querySelector("#start-screen");
+const consultView = document.querySelector("#consult");
+const patientCard = document.querySelector("#patient-card");
+const actionsElement = document.querySelector("#actions");
+const costElement = document.querySelector("#cost");
+const overlay = document.querySelector("#overlay");
+const modal = document.querySelector("#modal");
 
 let microphone;
 let audioContext;
@@ -27,6 +34,9 @@ let transcriptEvents = [];
 let firstAudioLatencies = [];
 let patientAudioUrl;
 const pendingTurns = new Set();
+let patient;            // what the student may see about the patient (from /api/game/start)
+let pointsSpent = 0;
+const FACES = { calm: "🙂", uneasy: "😕", worried: "😟", annoyed: "😒", angry: "😠" };
 const AUDIO_BLOCK_SAMPLES = 2048;
 const VAD_SILENCE_MS = 650;
 
@@ -61,7 +71,7 @@ function addMessage(speaker, text) {
   item.className = `message message-${speaker}`;
   const label = document.createElement("span");
   label.className = "message-label";
-  label.textContent = speaker === "student" ? "You" : "Patient";
+  label.textContent = speaker === "student" ? "You" : patient?.name.split(" ")[0] ?? "Patient";
   const content = document.createElement("span");
   content.className = "message-content";
   content.textContent = text;
@@ -114,10 +124,162 @@ function updateLatencySummary() {
 
 function resetSessionView() {
   transcriptList.replaceChildren(emptyState);
-  emptyState.textContent = "Start a session to begin. Your transcript will appear here.";
+  emptyState.textContent = "Start a session to begin.";
   downloadButton.disabled = true;
-  latencySummary.textContent = "No measurements yet";
-  scoreSummary.textContent = "Not scored";
+  latencySummary.textContent = "–";
+  scoreSummary.textContent = "–";
+}
+
+/* ---------- game: patient card, examinations, finish ---------- */
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+function actionIcon(label) {
+  const text = label.toLowerCase();
+  const icons = [[/pressure/, "🩺"], [/pulse/, "💓"], [/respirat|breathe|peak/, "🌬️"], [/temp/, "🌡️"], [/oxygen|lung/, "🫁"],
+    [/weight|bmi/, "⚖️"], [/heart/, "❤️"], [/abdomen|pubic|kidney/, "🤲"], [/ankle|feet|foot|leg/, "🦶"], [/eye/, "👁️"],
+    [/neuro|alert/, "🧠"], [/back|spine/, "🧍"], [/neck/, "🧣"], [/hand|nail/, "✋"], [/chest wall|percuss/, "👆"],
+    [/ecg/, "📈"], [/blood|hba1c|glucose/, "🩸"], [/urine|pregnan|dipstick/, "🧪"], [/culture/, "🧫"],
+    [/x-ray|ct |ultrasound|imaging|angiograph/, "🩻"], [/trial/, "💊"], [/score/, "🧮"]];
+  return (icons.find(([pattern]) => pattern.test(text)) || [null, "🔍"])[1];
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.detail ?? "Request failed");
+  }
+  return data;
+}
+
+async function startGame() {
+  const game = await postJson("/api/game/start", {});
+  patient = game;
+  pointsSpent = 0;
+  renderPatient();
+  return game.session_id;
+}
+
+function renderPatient() {
+  const initials = patient.name.split(" ").map((word) => word[0]).slice(0, 2).join("");
+  patientCard.innerHTML = `
+    <div class="avatar" id="avatar">${escapeHtml(initials)}<span class="face" id="face">${FACES.calm}</span></div>
+    <p class="name">${escapeHtml(patient.name)}</p>
+    <p class="sub">${patient.age} · ${patient.sex === "M" ? "male" : "female"}</p>
+    <div class="complaint"><small>Presenting complaint</small>${escapeHtml(patient.complaint)}</div>`;
+  document.querySelector("#conversation-title").textContent = `Consultation with ${patient.name.split(" ")[0]}`;
+  emptyState.textContent = `Introduce yourself to ${patient.name.split(" ")[0]}`;
+  costElement.textContent = "0 pts";
+  costElement.hidden = false;
+  const groups = [...new Set(patient.actions.map((action) => action.group))];
+  actionsElement.innerHTML = groups.map((group) => `<div class="tgroup">${escapeHtml(group)}</div><div class="tiles">${
+    patient.actions.filter((action) => action.group === group).map((action) =>
+      `<button class="tile" data-id="${escapeHtml(action.id)}"><span class="ico">${actionIcon(action.label)}</span>${escapeHtml(action.label)}<span class="pts">−${action.cost}</span></button>`,
+    ).join("")
+  }</div>`).join("") || '<p class="summary-note">No examinations for this patient.</p>';
+  actionsElement.querySelectorAll(".tile").forEach((tile) => tile.addEventListener("click", () => void examine(tile)));
+}
+
+function setFace(face) {
+  const element = document.querySelector("#face");
+  if (!element || !face) {
+    return;
+  }
+  element.textContent = FACES[face] ?? FACES.calm;
+  element.classList.add("pop");
+  setTimeout(() => element.classList.remove("pop"), 250);
+}
+
+async function examine(tile) {
+  if (tile.classList.contains("done") || tile.dataset.busy || !sessionId) {
+    return;
+  }
+  tile.dataset.busy = "1";
+  try {
+    const result = await postJson("/api/game/exam", { session_id: sessionId, action: tile.dataset.id });
+    tile.classList.add("done");
+    tile.insertAdjacentHTML("beforeend", `<span class="res">${result.result.map(escapeHtml).join(" · ")}</span>`);
+    pointsSpent = result.spent;
+    costElement.textContent = `−${pointsSpent} pts`;
+  } catch (error) {
+    setStatus(error instanceof Error ? error.message : String(error), "error");
+  } finally {
+    delete tile.dataset.busy;
+  }
+}
+
+function openFinish() {
+  muteAudioCapture(true);
+  overlay.hidden = false;
+  modal.innerHTML = `
+    <h2>What's your diagnosis?</h2>
+    <p>You can't ask ${escapeHtml(patient?.name.split(" ")[0] ?? "the patient")} anything else after this.</p>
+    <textarea id="diagnosis-input" placeholder="The most likely diagnosis"></textarea>
+    <div class="modal-actions">
+      <button class="button button-secondary" id="keep-going">Keep going</button>
+      <button class="button button-finish" id="submit-diagnosis">Submit</button>
+    </div>`;
+  document.querySelector("#diagnosis-input").focus();
+  document.querySelector("#keep-going").addEventListener("click", () => {
+    overlay.hidden = true;
+    muteAudioCapture(false);
+  });
+  document.querySelector("#submit-diagnosis").addEventListener("click", () => void submitDiagnosis());
+}
+
+async function submitDiagnosis() {
+  const input = document.querySelector("#diagnosis-input");
+  const answer = input.value.trim();
+  if (!answer) {
+    input.focus();
+    return;
+  }
+  document.querySelector("#submit-diagnosis").disabled = true;
+  const finishedSession = sessionId;
+  cleanupSession();
+  try {
+    const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
+    scoreSummary.textContent = result.correct ? "Correct ✓" : "Missed";
+    setStatus("Session finished");
+    modal.innerHTML = `
+      <div class="verdict">${result.correct ? "🎉" : "🤔"}</div>
+      <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
+      <p>${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
+      <div class="answer">${escapeHtml(result.diagnosis)}</div>
+      <div class="stats">
+        <div class="stat"><b>${result.questions}</b><span>questions</span></div>
+        <div class="stat"><b>${result.exams}</b><span>exams & tests</span></div>
+        <div class="stat"><b>−${result.spent}</b><span>points spent</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="button button-secondary" id="review">Review conversation</button>
+        <button class="button button-primary button-big" id="next-patient">Next patient</button>
+      </div>`;
+    document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; });
+    document.querySelector("#next-patient").addEventListener("click", () => {
+      overlay.hidden = true;
+      showStartScreen();
+    });
+  } catch (error) {
+    modal.innerHTML = `<h2>Something went wrong</h2><p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>
+      <button class="button button-primary" id="close-modal">Close</button>`;
+    document.querySelector("#close-modal").addEventListener("click", () => { overlay.hidden = true; showStartScreen(); });
+  }
+}
+
+function showStartScreen() {
+  consultView.hidden = true;
+  startScreen.hidden = false;
+  costElement.hidden = true;
+  patient = undefined;
+  setStatus("Not connected");
 }
 
 function encodeWav(chunks, sampleRate) {
@@ -363,11 +525,8 @@ async function addPatientResponse(result) {
     voice_style: patient.voice_style,
     voice: patient.voice,
   };
-  const message = addMessage("patient", patient.text);
-  const label = document.createElement("span");
-  label.className = "message-analysis";
-  label.textContent = `Patient delivery: ${patient.emotion} · ${patient.voice_style}`;
-  message.item.append(label);
+  addMessage("patient", patient.text);
+  setFace(patient.face);
   const firstAudioMs = await playPatientAudio(patient);
   if (studentEvent && firstAudioMs !== undefined) {
     latency.e2e_ms = Math.max(0, firstAudioMs - studentEvent.t_end_ms);
@@ -390,6 +549,7 @@ async function playPatientAudio(patient) {
   audioElement.src = patientAudioUrl;
   isPatientSpeaking = true;
   muteAudioCapture(true);
+  document.querySelector("#avatar")?.classList.add("speaking");
   setStatus("Patient speaking…", "connected");
 
   let playbackFailed = false;
@@ -413,6 +573,7 @@ async function playPatientAudio(patient) {
     playbackFailed = true;
   } finally {
     isPatientSpeaking = false;
+    document.querySelector("#avatar")?.classList.remove("speaking");
     muteAudioCapture(false);
     if (playbackFailed) {
       setStatus("Patient reply ready · press play to hear it", "error");
@@ -436,9 +597,11 @@ async function startSession(withMicrophone) {
   firstAudioLatencies = [];
   audioRingBuffer = [];
   turnNumber = 0;
-  sessionId = crypto.randomUUID();
 
   try {
+    sessionId = await startGame();
+    startScreen.hidden = true;
+    consultView.hidden = false;
     if (withMicrophone) {
       microphone = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -451,8 +614,10 @@ async function startSession(withMicrophone) {
     }
     setSessionControls(true);
     setStatus(withMicrophone ? "Voice ready · speak when ready" : "Text ready", "connected");
+    textInput.focus();
   } catch (error) {
     cleanupSession();
+    showStartScreen();
     setStatus(error instanceof Error ? error.message : String(error), "error");
   }
 }
@@ -501,11 +666,7 @@ function downloadDialogue() {
 
 startVoiceButton.addEventListener("click", () => void startSession(true));
 startTextButton.addEventListener("click", () => void startSession(false));
-endSessionButton.addEventListener("click", () => {
-  cleanupSession();
-  setStatus("Session ended");
-  scoreSummary.textContent = "Scoring integration pending";
-});
+endSessionButton.addEventListener("click", () => openFinish());
 
 textForm.addEventListener("submit", (event) => {
   event.preventDefault();

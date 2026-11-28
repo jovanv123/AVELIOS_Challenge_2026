@@ -3,84 +3,81 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f7f4" />
-    <title>Virtual Interview Patient</title>
+    <meta name="theme-color" content="#2350d8" />
+    <title>VIP · Virtual Interview Patient</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/styles.css" />
     <script src="/static/app.js" defer></script>
   </head>
   <body>
-    <main class="shell">
-      <header class="page-header">
-        <div>
-          <p class="eyebrow">Clinical communication practice</p>
-          <h1>Virtual Interview Patient</h1>
-          <p class="intro">
-            Practise taking a history with a voice or text conversation.
-          </p>
-        </div>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="logo"><span class="mark" aria-hidden="true"></span>VIP</div>
         <span id="connection-status" class="status" role="status">Not connected</span>
-      </header>
+        <span id="cost" class="pill pill-cost" hidden>0 pts</span>
+        <button id="end-session" class="button button-finish" disabled>Finish</button>
+      </div>
+    </header>
 
-      <section class="session-controls" aria-label="Session controls">
-        <button id="start-voice" class="button button-primary">Start voice session</button>
-        <button id="start-text" class="button button-secondary">Start text session</button>
-        <button id="end-session" class="button button-secondary" disabled>End session</button>
-        <audio id="remote-audio" autoplay></audio>
-      </section>
-
-      <section class="conversation-panel" aria-labelledby="conversation-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Session transcript</p>
-            <h2 id="conversation-title">Conversation</h2>
+    <main class="shell">
+      <section id="start-screen" class="start" aria-labelledby="start-title">
+        <div class="hero">
+          <div class="hero-icon" aria-hidden="true">🩺</div>
+          <h1 id="start-title">Your next patient is waiting</h1>
+          <p class="intro">Take a history by voice or text, examine, and make your diagnosis. Every test costs points.</p>
+          <div class="session-controls">
+            <button id="start-voice" class="button button-primary button-big">Start voice consultation</button>
+            <button id="start-text" class="button button-secondary button-big">Text only</button>
           </div>
-          <div class="transcript-actions">
-            <button id="download-transcript" class="button button-quiet" disabled>
-              Download dialogue JSON
-            </button>
-          </div>
+          <p class="notice">Your voice is analysed by OpenAI; the patient is AI-generated.</p>
         </div>
-
-        <ol id="transcript" class="transcript" aria-live="polite">
-          <li id="empty-state" class="empty-state">
-            Start a session to begin. Your transcript will appear here.
-          </li>
-        </ol>
-
-        <form id="text-form" class="text-form">
-          <label class="sr-only" for="text-input">Your question</label>
-          <input
-            id="text-input"
-            name="message"
-            type="text"
-            placeholder="Type a question for the patient…"
-            autocomplete="off"
-            disabled
-          />
-          <button id="send-text" class="button button-primary" type="submit" disabled>
-            Send
-          </button>
-        </form>
       </section>
 
-      <section class="summary-grid" aria-label="Session results">
-        <article class="summary-card">
-          <p class="eyebrow">First patient audio</p>
-          <p id="latency-summary" class="summary-value">No measurements yet</p>
-          <p class="summary-note">End of student turn to first patient audio</p>
-        </article>
-        <article class="summary-card">
-          <p class="eyebrow">Post-session score</p>
-          <p id="score-summary" class="summary-value">Not scored</p>
-          <p class="summary-note">Scoring connects to the grading module when available.</p>
-        </article>
+      <section id="consult" class="consult" hidden>
+        <aside class="side">
+          <article id="patient-card" class="card who"></article>
+          <article class="card">
+            <h3 class="card-title">Examine</h3>
+            <div id="actions"></div>
+          </article>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <p class="eyebrow">Response time</p>
+              <p id="latency-summary" class="summary-value">–</p>
+              <p class="summary-note">End of your question to the patient's voice</p>
+            </article>
+            <article class="summary-card">
+              <p class="eyebrow">Result</p>
+              <p id="score-summary" class="summary-value">–</p>
+              <p class="summary-note">After you finish</p>
+            </article>
+          </div>
+        </aside>
+
+        <section class="card conversation-panel" aria-labelledby="conversation-title">
+          <div class="section-heading">
+            <h2 id="conversation-title">Consultation</h2>
+            <div class="transcript-actions">
+              <button id="download-transcript" class="button button-quiet" disabled>Download JSON</button>
+            </div>
+          </div>
+
+          <ol id="transcript" class="transcript" aria-live="polite">
+            <li id="empty-state" class="empty-state">Start a session to begin.</li>
+          </ol>
+
+          <form id="text-form" class="text-form">
+            <label class="sr-only" for="text-input">Your question</label>
+            <input id="text-input" name="message" type="text" placeholder="Type a question, or just speak…" autocomplete="off" disabled />
+            <button id="send-text" class="button button-primary" type="submit" disabled>Send</button>
+          </form>
+        </section>
       </section>
 
-      <p class="notice">
-        The patient case is not wired in yet. Until case and persona data are
-        integrated, the patient is instructed not to invent a medical history.
-        Student audio is analyzed by OpenAI; patient speech is AI-generated.
-      </p>
+      <audio id="remote-audio" autoplay></audio>
     </main>
+
+    <div id="overlay" class="overlay" hidden><div id="modal" class="modal" role="dialog" aria-modal="true"></div></div>
   </body>
 </html>

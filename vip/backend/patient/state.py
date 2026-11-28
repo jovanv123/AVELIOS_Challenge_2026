@@ -76,6 +76,31 @@ class SessionState:
             self.irritation -= 0.03  # cools off slowly when nothing provokes it
         self.anxiety, self.irritation = _clamp(self.anxiety), _clamp(self.irritation)
 
+    def update_from_speech(self, analysis: dict[str, Any] | None) -> None:
+        """How the student SOUNDED (from the voice app's speech analysis), not just what they said."""
+        if not analysis:
+            return
+        audio = analysis.get("audio_observations") or {}
+        language = analysis.get("language_observations") or {}
+        if audio.get("perceived_warmth") == "high":
+            self.anxiety -= 0.06
+            self.irritation -= 0.06
+        elif audio.get("perceived_warmth") == "low":
+            self.irritation += 0.08
+        if audio.get("pace") == "fast":
+            self.anxiety += 0.04  # feels rushed
+        if language.get("jargon") == "frequent":
+            self.irritation += 0.1 * (1 - self.persona["traits"]["health_literacy"])
+        self.anxiety, self.irritation = _clamp(self.anxiety), _clamp(self.irritation)
+
+    def face(self) -> str:
+        """What the student can read off the patient's face: calm, uneasy, worried, annoyed or angry."""
+        mood = self.mood_text()
+        for word, face in (("irritated", "angry"), ("impatient", "annoyed"), ("anxious", "worried"), ("uneasy", "uneasy")):
+            if word in mood:
+                return face
+        return "calm"
+
     def mood_text(self) -> str:
         if self.anxiety < 0.35:
             parts = ["relaxed"]
@@ -116,9 +141,10 @@ class SessionState:
             self.improv_memory.append(note)
 
     # --- per-turn output --------------------------------------------------
-    def next_turn(self, student_text: str) -> str:
-        """Update state from the student's words and return the dynamic suffix."""
+    def next_turn(self, student_text: str, speech: dict[str, Any] | None = None) -> str:
+        """Update state from the student's words (and voice, if known) and return the dynamic suffix."""
         self.turn += 1
+        self.update_from_speech(speech)
         self.update_from_student(student_text)
         lines = [f"Current mood: {self.mood_text()}. Your voice right now: {turn_delivery(self.mood_text())}."]
         cue = self._volunteer_cue()
@@ -128,5 +154,5 @@ class SessionState:
             lines.append("Things you've already said (stay consistent): " + "; ".join(self.improv_memory) + ".")
         return "\n".join(lines)
 
-    def wrap_student_turn(self, student_text: str) -> str:
-        return f"{student_text}\n\n<patient_state>\n{self.next_turn(student_text)}\n</patient_state>"
+    def wrap_student_turn(self, student_text: str, speech: dict[str, Any] | None = None) -> str:
+        return f"{student_text}\n\n<patient_state>\n{self.next_turn(student_text, speech)}\n</patient_state>"
