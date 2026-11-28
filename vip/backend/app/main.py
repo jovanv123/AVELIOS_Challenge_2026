@@ -605,11 +605,19 @@ async def build_turn_result(
     tts_started = time.perf_counter()
     audio_bytes, voice_used = await synthesize_patient_response(client, patient_response, session)
     tts_ms = round((time.perf_counter() - tts_started) * 1000)
+    offered = session.state.offered if session else None
     new_clues = (
         game.record_clues(session, patient_response["text"], patient_response.get("clues", []),
                           bool(patient_response.get("volunteered", False)))
         if session else []
     )
+    if session and os.getenv("VIP_DEBUG_PATIENT") == "1":
+        # Local testing only: what the hidden note offered and what the model did with it.
+        print(f"\n--- turn {turn} | student: {student_text!r}\n"
+              f"    patient: {patient_response['text']!r}\n"
+              f"    clues: {[c.get('fact_id') for c in patient_response.get('clues', [])]}\n"
+              f"    afterthought offered: {offered or '-'} | volunteered: {patient_response.get('volunteered')}"
+              f" | next topic groups: {sorted(session.state.last_groups) or '-'}", flush=True)
     if session:
         game.record_turn(session, turn, student_text, speech_analysis,
                          patient_response["text"], patient_response["emotion"])
