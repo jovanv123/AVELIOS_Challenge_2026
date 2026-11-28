@@ -3,16 +3,16 @@
 # the patient's sampled personality, mood, secrets, what they hold back and what they think.
 # For demos and pitches only: it shows case facts in the browser.
 #
-#   ./showcase.sh            # http://127.0.0.1:8000
-#   PORT=8010 ./showcase.sh
+#   scripts/showcase.sh            # http://127.0.0.1:8000
+#   PORT=8010 scripts/showcase.sh
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."  # scripts/ lives in the repo root
 PORT="${PORT:-8000}"
 PY=".venv/bin/python"
 [ -x "$PY" ] || { echo "No .venv found. Run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }
 [ -f .env ] || { echo "No .env found. Copy .env.example to .env and add OPENAI_API_KEY."; exit 1; }
 if command -v lsof >/dev/null && lsof -ti "tcp:$PORT" -sTCP:LISTEN >/dev/null; then
-  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 ./showcase.sh"; exit 1
+  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 scripts/showcase.sh"; exit 1
 fi
 URL="http://127.0.0.1:$PORT"
 echo "VIP showcase → $URL  (Ctrl+C to stop)"

@@ -1,6 +1,6 @@
 """Showcase mode: what happens under the hood, for demos and pitches.
 
-Turned on with VIP_SHOWCASE=1 (see showcase.sh). The game then sends the browser the patient's
+Turned on with VIP_SHOWCASE=1 (see scripts/showcase.sh). The game then sends the browser the patient's
 hidden side: the sampled personality, the facts they keep back, how their mood moves and why, the
 private note each turn, and (asked from the model only in this mode) what they think but don't say
 and what they deliberately played down.

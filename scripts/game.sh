@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Launch VIP as the normal game (no "Under the hood" panel; see showcase.sh for the demo version).
+# Launch VIP as the normal game (no "Under the hood" panel; see scripts/showcase.sh for the demo version).
 #
-#   ./game.sh            # http://127.0.0.1:8000
-#   PORT=8010 ./game.sh
+#   scripts/game.sh            # http://127.0.0.1:8000
+#   PORT=8010 scripts/game.sh
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."  # scripts/ lives in the repo root
 PORT="${PORT:-8000}"
 PY=".venv/bin/python"
 [ -x "$PY" ] || { echo "No .venv found. Run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; exit 1; }
 [ -f .env ] || { echo "No .env found. Copy .env.example to .env and add OPENAI_API_KEY."; exit 1; }
 if command -v lsof >/dev/null && lsof -ti "tcp:$PORT" -sTCP:LISTEN >/dev/null; then
-  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 ./game.sh"; exit 1
+  echo "Port $PORT is already in use. Stop that server first, or run: PORT=8010 scripts/game.sh"; exit 1
 fi
 URL="http://127.0.0.1:$PORT"
 echo "VIP → $URL  (Ctrl+C to stop)"

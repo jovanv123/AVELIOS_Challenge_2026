@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "description": "Synthetic peer results for the scripted stable-angina downplayer showcase patient. These are demo data, not real users.",
-  "case_id": "stable_angina_01",
+  "description": "Synthetic peer results for the scripted cough-and-cold downplayer showcase patient. These are demo data, not real users.",
+  "case_id": "primock_day1_consultation07",
   "peer_results": [
     {
       "patient_mood": "calm",

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Android Preview</title>
-    <!-- Dev preview only (android.sh): the real app at "/" inside an Android-phone-sized frame. -->
+    <!-- Dev preview only (scripts/android.sh): the real app at "/" inside an Android-phone-sized frame. -->
     <style>
       :root { --bg: #1b1f1e; --ink: #e8efec; --muted: #9aa8a3; --line: #343b39; --accent: #5fd6b3; color-scheme: dark; }
       * { box-sizing: border-box; }
@@ -40,7 +40,7 @@
         <div class="navbar"><i></i></div>
       </div>
     </div>
-    <p class="note">Same app and server as on a phone, at phone width. Touch is simulated by the mouse; for a real device run <code>./android.sh</code> with a phone on USB (adb) or <code>--wifi</code>.</p>
+    <p class="note">Same app and server as on a phone, at phone width. Touch is simulated by the mouse; for a real device run <code>scripts/android.sh</code> with a phone on USB (adb) or <code>--wifi</code>.</p>
     <script>
       const phone = document.querySelector("#phone");
       const screen = document.querySelector("#screen");
