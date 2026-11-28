@@ -53,6 +53,7 @@ class GameSession:
     case_data: dict[str, Any] | None = None  # this session's own copy of the case, when a demo changes facts
     device_id: str | None = None
     challenge_date: str | None = None
+    showcase_scripted: bool = False
     practice: bool = False  # extra game after the daily one (or a showcase run): no streak
 
     @property

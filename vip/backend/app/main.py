@@ -772,7 +772,9 @@ async def game_start(request: Request, payload: GameStartRequest) -> JSONRespons
         raise HTTPException(status_code=409, detail="Today's game is already complete. Come back tomorrow.")
     if showcase.enabled() and not payload.case_id:
         # first patient of the run: the scripted demo one; after that, normal random patients
-        session = game.start(**showcase.next_scenario())
+        scenario, scripted = showcase.next_scenario()
+        session = game.start(**scenario)
+        session.showcase_scripted = scripted
     else:
         session = game.start(payload.case_id)
     session.device_id = device_id
@@ -901,6 +903,17 @@ async def game_statistics(request: Request, payload: GameStatisticsRequest) -> J
     if not session.finished or "streak" not in session.finished:
         raise HTTPException(status_code=409, detail="Finish the game before viewing statistics.")
     try:
+        if showcase.enabled() and session.showcase_scripted:
+            if session.challenge_date is None:
+                raise HTTPException(status_code=409, detail="The showcase challenge date is unavailable.")
+            current_result = {
+                "case_id": session.case_id,
+                "challenge_date": session.challenge_date,
+                "patient_mood": session.state.face(),
+                "score_report": session.finished,
+            }
+            peers = showcase.statistics_peers(session.case_id, session.challenge_date)
+            return JSONResponse(content=daily.statistics_for_results(current_result, peers))
         if session.finished.get("practice"):  # compared with the other practice runs
             return JSONResponse(content=daily.statistics(practice_player(device_id, session), session.token,
                                                          store=PRACTICE_GAMES_FILE))
