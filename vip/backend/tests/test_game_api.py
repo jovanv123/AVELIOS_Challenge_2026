@@ -73,3 +73,61 @@ def test_voice_turn_in_a_game_feeds_speech_analysis_into_mood(monkeypatch):
     assert session.persona["name"] in calls[1]["messages"][0]["content"]
     assert session.state.turn == 1
     assert session.state.anxiety < before  # a warm voice calms the patient
+
+
+def test_elevenlabs_tts_uses_patient_demographics_and_style(monkeypatch):
+    install_openai_mocks(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "test-elevenlabs-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fallback-voice")
+    body = start("stable_angina_01")
+    session = game.get(body["session_id"])
+    session.persona["archetype"] = "chatty"
+    age_band = "OLDER" if session.persona["age"] >= 55 else "YOUNGER"
+    voice_key = f"ELEVENLABS_VOICE_ID_{session.persona['sex']}_{age_band}"
+    monkeypatch.setenv(voice_key, "demographic-voice")
+    calls = []
+
+    class FakeResponse:
+        content = b"elevenlabs-mp3"
+
+        def raise_for_status(self):
+            return None
+
+    class FakeHttpClient:
+        def __init__(self, *, timeout):
+            assert timeout == 30.0
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, url, **kwargs):
+            calls.append({"url": url, **kwargs})
+            return FakeResponse()
+
+    monkeypatch.setattr("vip.backend.app.main.httpx.AsyncClient", FakeHttpClient)
+    response = client.post(
+        "/api/text-turn",
+        headers=ORIGIN,
+        json={
+            "session_id": body["session_id"],
+            "turn": 1,
+            "text": "What brings you in today?",
+            "history": [],
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["patient"]["voice"] == "demographic-voice"
+    assert response.json()["patient"]["audio_base64"] == "ZWxldmVubGFicy1tcDM="
+    assert calls[0]["url"].endswith("/demographic-voice")
+    assert calls[0]["headers"] == {"xi-api-key": "test-elevenlabs-key"}
+    assert calls[0]["params"] == {"output_format": "mp3_44100_128"}
+    assert calls[0]["json"]["text"] == response.json()["patient"]["text"]
+    settings = calls[0]["json"]["voice_settings"]
+    assert settings["speed"] == session.persona["voice"]["rate"]
+    assert settings["stability"] == 0.32
+    assert settings["style"] == 0.38
