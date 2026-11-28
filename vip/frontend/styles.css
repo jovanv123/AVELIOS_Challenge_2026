@@ -72,7 +72,7 @@ h1, h2, p { margin-top: 0; }
 .finish-button { display: inline-flex; align-items: center; white-space: nowrap; padding: 0.42em 0.9em; font: inherit;
   font-weight: 700; font-size: clamp(14px, 0.95vw, 20px); line-height: inherit; border-radius: var(--r-chip);
   border: 1px solid var(--accent); background: var(--ring-1); color: var(--accent); cursor: pointer;
-  transition: background 0.15s, color 0.15s; }
+  transition: background 0.15s, color 0.15s, scale 0.12s ease; }
 .finish-button:hover:not(:disabled), .finish-button:focus-visible { background: var(--accent); color: var(--accent-ink); }
 .finish-button:disabled { opacity: 0.5; cursor: default; }
 body:not(:has(#consult:not([hidden]))) .finish-button { display: none; }
@@ -540,4 +540,48 @@ body:not(.showcase) #hood-panel { display: none !important; }
   .diag-grid, .diag-person, .diag-legend { grid-template-columns: 1fr; }
   .diag-head { flex-direction: column; }
   .modal.diag { padding: 18px; }
+}
+
+/* ---------- motion: small transitions so nothing just blinks into place ----------
+   Uses the separate `scale` / `translate` properties where elements already have a transform. */
+button { transition: scale 0.12s ease, background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+button:active:not(:disabled) { scale: 0.95; }
+.tile:active:not(.done) { scale: 0.985; }
+
+/* screens: the start screen and the interview fade and rise in when shown */
+.start:not([hidden]), .consult:not([hidden]) { animation: screen-in 0.42s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes screen-in { from { opacity: 0; translate: 0 14px; } }
+
+/* slide-over panels come in from their side; the conversation from the left */
+body:not(.docked) .panel:not([hidden]) { animation: panel-from-right 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+body:not(.docked) #transcript-panel:not([hidden]) { animation-name: panel-from-left; }
+@keyframes panel-from-right { from { translate: 100% 0; } }
+@keyframes panel-from-left { from { translate: -100% 0; } }
+@media (max-width: 640px) {
+  body:not(.docked) .panel:not([hidden]):not(#transcript-panel) { animation-name: panel-from-bottom; }
+}
+@keyframes panel-from-bottom { from { translate: 0 100%; } }
+.scrim:not([hidden]) { animation: fade-in 0.25s ease both; }
+
+/* dialogs: the backdrop fades, the box rises and scales up; content appears in sequence */
+.overlay:not([hidden]) { animation: fade-in 0.22s ease both; }
+.overlay:not([hidden]) .modal { animation: modal-in 0.32s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes modal-in { from { opacity: 0; scale: 0.96; translate: 0 10px; } }
+.modal > * { animation: fade-up 0.4s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.modal > :nth-child(2) { animation-delay: 0.04s; }
+.modal > :nth-child(3) { animation-delay: 0.08s; }
+.modal > :nth-child(4) { animation-delay: 0.12s; }
+.modal > :nth-child(5) { animation-delay: 0.16s; }
+.modal > :nth-child(6) { animation-delay: 0.2s; }
+.modal > :nth-child(n+7) { animation-delay: 0.24s; }
+@keyframes fade-up { from { opacity: 0; translate: 0 8px; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* an exam result folds in under its check */
+.tile .res { animation: fade-up 0.3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  button, .tile { transition: none; }
+  button:active:not(:disabled), .tile:active:not(.done) { scale: none; }
+  .start, .consult, .panel, .scrim, .overlay, .modal, .modal > *, .tile .res { animation: none !important; }
 }

@@ -73,17 +73,55 @@ def _with_fact_changes(case: dict[str, Any], changes: dict[str, dict[str, Any]])
     return case
 
 
+# Patient photos by sex and age band (vip/frontend/avatars/<key>.jpg). Back-to-back patients never
+# share a photo, an age group or a surname: on a pitch two look-alike patients in a row look broken.
+AVATAR_BANDS = {"F": ((27, "f20"), (42, "f30"), (62, "f50"), (200, "f70")),
+                "M": ((30, "m20"), (45, "m35"), (65, "m50"), (200, "m70"))}
+AGE_GROUPS = (30, 45, 65)  # under 30 · 30-44 · 45-64 · 65+
+LOOK_TRIES = 40
+_last_look: tuple[str, int, str] | None = None
+
+
+def avatar(sex: str, age: int) -> str:
+    return next(key for upto, key in AVATAR_BANDS.get(sex, AVATAR_BANDS["M"]) if age < upto)
+
+
+def _look(persona: dict[str, Any]) -> tuple[str, int, str]:
+    """Photo, age group and surname: none of them may repeat from one patient to the next."""
+    return (avatar(persona["sex"], persona["age"]), sum(persona["age"] >= edge for edge in AGE_GROUPS),
+            persona["name"].split()[-1])
+
+
+def _looks_like_last(persona: dict[str, Any]) -> bool:
+    if _last_look is None:
+        return False
+    return any(now == before for now, before in zip(_look(persona), _last_look))
+
+
+def _remember_look(persona: dict[str, Any]) -> None:
+    global _last_look
+    _last_look = _look(persona)
+
+
 def start(case_id: str | None = None, seed: int | None = None, archetype: str | None = None,
           fact_changes: dict[str, dict[str, Any]] | None = None, random_habits: bool = True) -> GameSession:
     """A new consultation. `archetype` and `fact_changes` are for scripted demos (showcase mode)."""
     cases = load_cases()
-    case_id = case_id if case_id in cases else random.choice(list(cases))
-    base = cases[case_id]
-    if seed is None and archetype:
-        # Try random seeds until one samples that personality; everything else stays random.
-        seed = next((s for s in random.sample(range(10_000), 2_000)
-                     if sample_persona(base, s)["archetype"] == archetype), None)
-    seed = random.randrange(10_000) if seed is None else seed
+    fixed_case, fixed_seed = case_id in cases, seed is not None
+    for _ in range(LOOK_TRIES):
+        # Pick a case and a patient; re-pick if they'd look like the previous patient. If nothing
+        # else fits (a fixed seed, or a case that only allows one look), the last pick stands.
+        picked_case = case_id if fixed_case else random.choice(list(cases))
+        base = cases[picked_case]
+        pick = seed
+        if pick is None and archetype:
+            # Try random seeds until one samples that personality; everything else stays random.
+            pick = next((s for s in random.sample(range(10_000), 2_000)
+                         if sample_persona(base, s)["archetype"] == archetype), None)
+        pick = random.randrange(10_000) if pick is None else pick
+        if fixed_seed or not _looks_like_last(sample_persona(base, pick)):
+            break
+    case_id, seed = picked_case, pick
     # Some patients play down their smoking or drinking at first (habits.py); a demo's own
     # changes win over that roll.
     changes = hidden_habits(base["patient_view"], seed) if random_habits else {}
@@ -93,6 +131,7 @@ def start(case_id: str | None = None, seed: int | None = None, archetype: str | 
     persona = sample_persona(case, seed)
     # Opaque action ids: internal ones like "test_trial_of_ppi" would hint at the diagnosis.
     actions = {f"x{i}": {**a, "id": f"x{i}"} for i, a in enumerate(build_actions(case["examiner_view"], persona["sex"]))}
+    _remember_look(persona)
     session = GameSession(token=secrets.token_urlsafe(16), case_id=case_id, seed=seed, persona=persona,
                           state=SessionState(persona, case["patient_view"]), actions=actions,
                           case_data=case if changes else None)
@@ -119,7 +158,7 @@ def public(session: GameSession) -> dict[str, Any]:
     case, p = session.case, session.persona
     complaint = case.get("title") or case["patient_view"]["chief_complaint_lay"]
     return {
-        "name": p["name"], "age": p["age"], "sex": p["sex"],
+        "name": p["name"], "age": p["age"], "sex": p["sex"], "avatar": avatar(p["sex"], p["age"]),
         "complaint": complaint[0].upper() + complaint[1:],
         "actions": [{"id": a["id"], "group": a["group"], "label": a["label"], "cost": a["cost"]}
                     for a in session.actions.values()],

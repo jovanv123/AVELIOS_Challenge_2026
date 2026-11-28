@@ -28,7 +28,7 @@ def start(case_id="stable_angina_01"):
 
 def test_start_returns_only_what_a_student_sees():
     body = start()
-    assert set(body) == {"session_id", "name", "age", "sex", "complaint", "actions"}
+    assert set(body) == {"session_id", "name", "age", "sex", "avatar", "complaint", "actions"}
     session = game.get(body["session_id"])
     assert session.case["examiner_view"]["diagnosis"].lower() not in json.dumps(body).lower()
 
@@ -571,3 +571,19 @@ def test_eleven_v4_acts_out_the_reply_emotion_with_a_tag_but_the_transcript_stay
     assert elevenlabs_text({"text": "Hi.", "emotion": "neutral", "voice_style": "calm"}, "eleven_v4_turbo") == "Hi."
     # older models would read a tag out loud, so they never get one
     assert elevenlabs_text(worried, "eleven_flash_v2_5") == "Is it my heart?"
+
+
+def test_back_to_back_patients_never_share_a_photo_or_an_age_group():
+    looks = []
+    for _ in range(40):
+        p = game.start().persona
+        looks.append((game.avatar(p["sex"], p["age"]), sum(p["age"] >= edge for edge in game.AGE_GROUPS),
+                      p["name"].split()[-1]))
+    for before, now in zip(looks, looks[1:]):
+        assert all(a != b for a, b in zip(before, now)), (before, now)   # photo, age group, surname
+    assert len({photo for photo, _, _ in looks}) >= 5   # still a good mix of faces
+    # a fixed case still varies its look when it can (angina: 55-68, men only)
+    angina = [game.start("stable_angina_01").persona["age"] for _ in range(6)]
+    groups = [age >= 65 for age in angina]
+    assert all(a != b for a, b in zip(groups, groups[1:]))
+    assert game.avatar("F", 26) == "f20" and game.avatar("M", 64) == "m50" and game.avatar("M", 70) == "m70"
