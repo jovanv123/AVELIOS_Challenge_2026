@@ -309,7 +309,8 @@ async function submitDiagnosis() {
     <p>Checking your history, your diagnosis and how you communicated.</p></div>`;
   try {
     const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
-    renderDailyStatus({ ...dailyStatus, played_today: true, streak: result.streak });
+    // a showcase (practice) run doesn't use up today's game
+    renderDailyStatus({ ...dailyStatus, played_today: !result.practice, streak: result.streak });
     scoreSummary.textContent = result.correct ? "diagnosis correct" : "diagnosis missed";
     setStatus("Session finished");
     renderResultScreen(result, answer, patientName, finishedSession);
