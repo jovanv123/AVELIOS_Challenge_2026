@@ -11,6 +11,7 @@ diagnosis is still not sent: the patient model never has it either.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from typing import Any
@@ -18,7 +19,7 @@ from typing import Any
 import yaml
 
 from vip.backend.cases import load_cases
-from vip.backend.paths import CONFIG_DIR
+from vip.backend.paths import CONFIG_DIR, SHOWCASE_STATISTICS_FILE
 
 from vip.backend.patient.prompt import build_patient_prompt
 from vip.backend.patient.state import JARGON, OPENING_TURNS, SETTLING_TURNS
@@ -61,14 +62,46 @@ def reset() -> None:
     _scripted_done = False
 
 
-def next_scenario() -> dict[str, Any]:
+def next_scenario() -> tuple[dict[str, Any], bool]:
     """game.start() arguments for the next showcase consultation: the scripted demo patient the
-    first time, then {} so every later patient is generated normally (the panel still shows them)."""
+    first time, then {} so every later patient is generated normally (the panel still shows them).
+    The boolean marks whether this is the scripted patient."""
     global _scripted_done
     if _scripted_done:
-        return {}
+        return {}, False
     _scripted_done = True
-    return scenario()
+    return scenario(), True
+
+
+def statistics_peers(case_id: str, challenge_date: str) -> list[dict[str, Any]]:
+    """Load synthetic peer games for the scripted showcase patient, dated for this run."""
+    try:
+        fixture = json.loads(SHOWCASE_STATISTICS_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError("The showcase statistics fixture could not be read.") from error
+    if (
+        not isinstance(fixture, dict)
+        or fixture.get("schema_version") != 1
+        or fixture.get("case_id") != case_id
+        or not isinstance(fixture.get("peer_results"), list)
+    ):
+        raise RuntimeError("The showcase statistics fixture has an invalid format or case.")
+
+    peers = []
+    for result in fixture["peer_results"]:
+        if (
+            not isinstance(result, dict)
+            or not isinstance(result.get("patient_mood"), str)
+            or not isinstance(result.get("score_report"), dict)
+        ):
+            raise RuntimeError("The showcase statistics fixture has an invalid peer result.")
+        peers.append({
+            "case_id": case_id,
+            "challenge_date": challenge_date,
+            "patient_mood": result["patient_mood"],
+            "score_report": result["score_report"],
+        })
+    return peers
 
 
 def scenario() -> dict[str, Any]:

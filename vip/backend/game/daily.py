@@ -204,6 +204,20 @@ def statistics(device_id: str, session_id: str, store: Path | None = None) -> di
                 and result.get("challenge_date") == current["challenge_date"]
             )
 
+    return statistics_for_results(current, peers)
+
+
+def statistics_for_results(current: dict[str, Any], peers: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate one completed result with a same-case, same-date peer cohort."""
+    if not current.get("case_id") or not current.get("challenge_date"):
+        raise DailyResultNotFound
+    peers = [
+        result
+        for result in peers
+        if result.get("case_id") == current["case_id"]
+        and result.get("challenge_date") == current["challenge_date"]
+    ]
+
     own_report = current.get("score_report")
     own_report = own_report if isinstance(own_report, dict) else {}
     peer_reports = [
