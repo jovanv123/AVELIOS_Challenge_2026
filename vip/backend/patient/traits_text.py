@@ -24,7 +24,7 @@ TRAIT_TEXT: dict[str, dict[str, str]] = {
         "high": "Answer in two or three sentences; you tend to add a small personal detail or side remark.",
     },
     "anxiety": {
-        "low": "You're fairly relaxed about this and think it's probably nothing.",
+        "low": "You're fairly relaxed about this and expect it'll sort itself out.",
         "mid": "You're a bit uneasy about this, but you're keeping it together.",
         "high": "You're scared it's something serious. Now and then you ask things like \"Is it serious?\" and you respond well to reassurance.",
     },

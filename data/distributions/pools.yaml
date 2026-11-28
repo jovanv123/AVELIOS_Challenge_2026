@@ -647,10 +647,10 @@ grandkid_names:
 lay_ideas:
   - text: "No idea. That's why I'm here."
     boost: {stoic: 3, irritable: 3, anxious: 0.5}
-  - text: "Probably nothing. Just getting older."
+  - text: "Getting older, I suppose. Things wear out."
     age: [55, 120]
     boost: {downplayer: 4, stoic: 2, anxious: 0}
-  - text: "Probably nothing. I'm sure it'll pass."
+  - text: "It'll sort itself out. It usually does."
     boost: {downplayer: 5, anxious: 0}
   - text: "Stress, maybe. It's been a lot lately."
     boost: {irritable: 3, chatty: 2, anxious: 1.5}

@@ -33,7 +33,7 @@ def _brief(persona: dict[str, Any]) -> str:
     describe = {
         "openness": {"low": "guarded, keeps things to themselves", "mid": "fairly ordinary about sharing", "high": "open and forthcoming"},
         "verbosity": {"low": "a person of few words", "mid": "talks a normal amount", "high": "a big talker"},
-        "anxiety": {"low": "unbothered, thinks it's probably nothing", "mid": "a little uneasy", "high": "frightened it's serious"},
+        "anxiety": {"low": "unbothered, expects it'll sort itself out", "mid": "a little uneasy", "high": "frightened it's serious"},
         "health_literacy": {"low": "knows nothing about medicine", "mid": "knows the everyday basics about health", "high": "fairly medically savvy"},
     }
     ice = persona.get("ice") or {}

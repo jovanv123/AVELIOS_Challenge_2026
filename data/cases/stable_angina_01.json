@@ -1,6 +1,6 @@
 {
   "case_id": "stable_angina_01",
-  "title": "Exertional chest tightness",
+  "title": "Chest pressure on exertion",
   "age_range": [
     55,
     68
@@ -9,7 +9,7 @@
     "M"
   ],
   "patient_view": {
-    "chief_complaint_lay": "My chest gets tight when I go up the stairs or walk fast, and it goes away when I stop.",
+    "chief_complaint_lay": "My chest goes heavy when I'm cycling uphill or rushing about, and it eases off when I stop.",
     "facts": [
       {
         "id": "F_chief",
@@ -28,7 +28,7 @@
       {
         "id": "F_radiation",
         "topic": "radiation",
-        "lay_text": "Sometimes it goes down my left arm, and a couple of times up into my jaw.",
+        "lay_text": "Sometimes it spreads up into my neck and jaw, and once or twice between my shoulder blades.",
         "disclosure": "on_specific_probe",
         "first_answer": "Mostly it just stays in the chest.",
         "probe_hint": "asked specifically about the arm, neck, jaw, back or shoulder"
@@ -36,7 +36,7 @@
       {
         "id": "F_onset",
         "topic": "onset",
-        "lay_text": "It started about three months ago, at the end of the summer. First time was carrying shopping up to the flat.",
+        "lay_text": "It started about three months ago, at the end of the summer. First time was cycling home from work against the wind.",
         "disclosure": "on_question",
         "first_answer": "A while now.",
         "probe_hint": "asked exactly when it first started"
@@ -52,15 +52,15 @@
         "topic": "timing",
         "lay_text": "Two or three times a week. It's about the same as when it started, not more often and not worse.",
         "disclosure": "on_question",
-        "first_answer": "Every now and then.",
+        "first_answer": "Here and there.",
         "probe_hint": "asked how often, or whether it is getting worse / more frequent"
       },
       {
         "id": "F_triggers",
         "topic": "triggers",
-        "lay_text": "Climbing stairs, two flights up to my flat does it every time. Walking fast, especially out in the cold. Sometimes after a big meal, or when I get worked up and angry.",
+        "lay_text": "The hill on my way to work on the bike does it nearly every time. Carrying the crates at work, rushing for the tram, especially out in the cold. Sometimes after a big meal, or when I get worked up and angry.",
         "disclosure": "on_question",
-        "first_answer": "When I'm on the stairs, mostly.",
+        "first_answer": "When I'm on the bike, mostly.",
         "probe_hint": "asked whether anything else brings it on (cold, meals, stress)"
       },
       {
@@ -78,7 +78,7 @@
       {
         "id": "F_breathless_exertion",
         "topic": "assoc_symptoms",
-        "lay_text": "I get a bit short of breath with it, when I'm on the stairs. But that goes too when I stop.",
+        "lay_text": "I get a bit short of breath with it, when I'm pushing up the hill. But that goes too when I stop.",
         "disclosure": "on_question",
         "first_answer": "Not really.",
         "probe_hint": "asked specifically about breathlessness during the episodes"
@@ -122,7 +122,7 @@
       {
         "id": "F_adherence",
         "topic": "meds",
-        "lay_text": "To be honest I forget the blood pressure pill maybe two or three days a week.",
+        "lay_text": "The blood pressure one I take every morning, I keep it next to the kettle so I don't forget.",
         "disclosure": "on_specific_probe",
         "probe_hint": "asked whether they actually take it every day / miss doses"
       },
@@ -156,7 +156,7 @@
       {
         "id": "F_smoking",
         "topic": "social",
-        "lay_text": "About a pack a day, 20 cigarettes, since I was 17. I've tried to stop a few times.",
+        "lay_text": "About fifteen roll-ups a day, since my early twenties. I cut down once but it crept back up.",
         "disclosure": "on_question",
         "first_answer": "I smoke a bit.",
         "probe_hint": "asked how many per day and for how long"
@@ -642,7 +642,7 @@
         "routine troponin with no recent or ongoing pain"
       ]
     },
-    "author_notes": "Onset set to ~3 months with an unchanged pattern: new-onset angina within the last few weeks would count as unstable angina (ACS) under ESC/NICE definitions, which changes the correct management. Father's MI at 52 = premature CAD in a first-degree male relative (<55). Smoking: 20/day since age 17 ≈ (age − 17) pack-years, i.e. 38–51 across the 55–68 age range. Alcohol ≈ 20–25 beers/week ≈ 40–50 UK units. Statin intolerance (myalgia) is a realistic adherence trap. Medical content to be reviewed by an Avelios mentor.",
+    "author_notes": "Onset set to ~3 months with an unchanged pattern: new-onset angina within the last few weeks would count as unstable angina (ACS) under ESC/NICE definitions, which changes the correct management. Father's MI at 52 = premature CAD in a first-degree male relative (<55). Smoking: ~15 roll-ups/day since the early twenties ≈ 0.75 × (age − 22) pack-years, i.e. roughly 25–35 across the 55–68 age range. Alcohol ≈ 20–25 beers/week ≈ 40–50 UK units. Statin intolerance (myalgia) is a realistic adherence trap; the blood-pressure tablet itself is taken reliably. Medical content to be reviewed by an Avelios mentor.",
     "exam": {
       "vitals": {
         "bp": "152/94",
