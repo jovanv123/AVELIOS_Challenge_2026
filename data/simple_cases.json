@@ -1,340 +1,766 @@
 {
-  "_about": "Simulated starter cases (not real patients). Common presentations only. Facts are short; the patient model turns them into speech and Jovan's persona adds personality. Layers: everything under 'patient' = what the patient knows and can say; 'exam', 'tests', 'diagnosis' = examiner only, never sent to the patient model.",
-  "cases": [
-    {
-      "case_id": "stable_angina",
-      "age_range": [50, 80],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "chest tightness on exertion",
-        "hpi": {
-          "onset": "3 months ago",
-          "character": "tight, heavy pressure",
-          "location": "central chest, behind breastbone",
-          "radiation": "sometimes left arm and jaw",
-          "duration": "2-5 minutes per episode",
-          "frequency": "2-3 times a week, unchanged",
-          "severity": "4/10",
-          "triggers": ["climbing stairs", "walking fast in the cold", "heavy meals", "anger"],
-          "relief": ["rest, within a few minutes"],
-          "associated": ["mild breathlessness during episodes"]
-        },
-        "negatives": ["no pain at rest or at night", "not getting worse", "no fainting", "no sweating or nausea", "no palpitations", "no ankle swelling", "not worse with breathing or movement", "no heartburn"],
-        "pmh": ["hypertension (5 years)", "high cholesterol"],
-        "medications": ["ramipril 5 mg once daily (misses doses)", "atorvastatin - stopped 18 months ago due to muscle aches"],
-        "allergies": [],
-        "family_history": ["father died of heart attack at 52", "brother had a stent at 60"],
-        "social": { "smoking": "20/day since age 17", "alcohol": "20-25 beers/week", "drugs": "none", "activity": "sedentary" }
-      },
-      "exam": {
-        "vitals": { "bp": "152/94", "hr": 78, "rr": 15, "temp_c": 36.8, "spo2": 97, "bmi": 30.5 },
-        "findings": ["heart sounds normal, no murmur", "chest clear", "no ankle oedema", "chest wall not tender"]
-      },
-      "tests": {
-        "ecg_rest": "sinus rhythm, no ischaemic changes",
-        "bloods": { "total_cholesterol_mmol_l": 6.9, "ldl_mmol_l": 4.6, "hba1c_percent": 6.1, "hb_g_dl": 14.8, "creatinine_umol_l": 88, "tsh": "normal" },
-        "ct_coronary_angiography": "60-70% stenosis of proximal LAD"
-      },
-      "diagnosis": "Stable angina pectoris"
+ "_about": "10 simulated common cases (not real patients). Format: data/case_schema.json.",
+ "cases": [
+  {
+   "case_id": "stable_angina",
+   "age_range": [
+    50,
+    80
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "chest tightness on exertion",
+    "hpi": {
+     "onset": "3 months ago",
+     "character": "tight, heavy pressure",
+     "location": "central chest, behind breastbone",
+     "radiation": "sometimes left arm and jaw",
+     "duration": "2-5 minutes per episode",
+     "frequency": "2-3 times a week, unchanged",
+     "severity": "4/10",
+     "triggers": [
+      "climbing stairs",
+      "walking fast in the cold",
+      "heavy meals",
+      "anger"
+     ],
+     "relief": [
+      "rest, within a few minutes"
+     ],
+     "associated": [
+      "mild breathlessness during episodes"
+     ]
     },
-
-    {
-      "case_id": "community_acquired_pneumonia",
-      "age_range": [30, 85],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "cough and fever",
-        "hpi": {
-          "onset": "4 days ago, started like a cold",
-          "character": "cough with yellow-green phlegm",
-          "location": "right side of chest hurts when breathing in",
-          "severity": "feels very unwell, stayed in bed 2 days",
-          "triggers": ["deep breaths and coughing make the chest pain worse"],
-          "relief": ["paracetamol helps the fever a little"],
-          "associated": ["fever and shivers", "short of breath walking around the house", "tired", "poor appetite"]
-        },
-        "negatives": ["no coughing up blood", "no leg swelling or calf pain", "no recent travel or surgery", "no confusion"],
-        "pmh": ["none significant"],
-        "medications": ["paracetamol as needed"],
-        "allergies": ["penicillin - rash"],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "ex-smoker, quit 10 years ago", "alcohol": "a glass of wine at weekends", "drugs": "none", "activity": "normally walks daily" }
-      },
-      "exam": {
-        "vitals": { "bp": "128/78", "hr": 102, "rr": 24, "temp_c": 38.7, "spo2": 93 },
-        "findings": ["crackles and bronchial breathing at right lower zone", "dull to percussion right base", "alert and oriented"]
-      },
-      "tests": {
-        "chest_xray": "right lower lobe consolidation",
-        "bloods": { "wbc_10e9_l": 16.2, "crp_mg_l": 180, "urea_mmol_l": 6.1 },
-        "curb65": 1
-      },
-      "diagnosis": "Community-acquired pneumonia (right lower lobe)"
-    },
-
-    {
-      "case_id": "gerd",
-      "age_range": [25, 67],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "burning feeling in the chest",
-        "hpi": {
-          "onset": "about 2 months, getting more frequent",
-          "character": "burning, rises up from the stomach",
-          "location": "behind the breastbone, upper stomach",
-          "duration": "30 minutes to a couple of hours",
-          "frequency": "most evenings",
-          "severity": "5/10",
-          "triggers": ["large or late meals", "lying down after eating", "coffee", "spicy food", "wine"],
-          "relief": ["antacids from the pharmacy help quickly"],
-          "associated": ["sour taste in the mouth", "occasional dry cough at night"]
-        },
-        "negatives": ["not related to exertion", "no difficulty swallowing", "no weight loss", "no vomiting blood", "no black stools", "no breathlessness"],
-        "pmh": ["none"],
-        "medications": ["over-the-counter antacids", "ibuprofen for back pain, a few times a week"],
-        "allergies": [],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "non-smoker", "alcohol": "1-2 glasses of wine most evenings", "drugs": "none", "activity": "desk job, little exercise", "diet": "late dinners, lots of coffee" }
-      },
-      "exam": {
-        "vitals": { "bp": "126/80", "hr": 72, "rr": 14, "temp_c": 36.6, "spo2": 99, "bmi": 28.9 },
-        "findings": ["mild epigastric tenderness", "no masses", "heart and lungs normal"]
-      },
-      "tests": {
-        "ecg_rest": "normal",
-        "bloods": { "hb_g_dl": 13.9 },
-        "trial_of_ppi": "symptoms resolve on omeprazole 20 mg"
-      },
-      "diagnosis": "Gastro-oesophageal reflux disease"
-    },
-
-    {
-      "case_id": "migraine",
-      "age_range": [18, 50],
-      "sex": ["F"],
-      "patient": {
-        "chief_complaint": "recurring bad headaches",
-        "hpi": {
-          "onset": "since teenage years, worse over the last 6 months",
-          "character": "throbbing",
-          "location": "one side of the head, usually the left, behind the eye",
-          "duration": "several hours up to a day",
-          "frequency": "2-3 per month",
-          "severity": "8/10, has to lie down in a dark room",
-          "triggers": ["stress", "lack of sleep", "skipping meals", "around her period"],
-          "relief": ["sleep", "dark quiet room", "ibuprofen helps if taken early"],
-          "associated": ["nausea", "light hurts the eyes", "noise bothers her", "zig-zag lights in vision 20 minutes before some headaches"]
-        },
-        "negatives": ["no sudden 'worst ever' headache", "no fever or stiff neck", "no weakness or numbness", "no headache on waking that worsens lying down", "no head injury"],
-        "pmh": ["none"],
-        "medications": ["ibuprofen 400 mg as needed (about 6 days a month)", "combined oral contraceptive pill"],
-        "allergies": [],
-        "family_history": ["mother has migraines"],
-        "social": { "smoking": "non-smoker", "alcohol": "occasional", "drugs": "none", "activity": "works long shifts" }
-      },
-      "exam": {
-        "vitals": { "bp": "118/74", "hr": 68, "rr": 14, "temp_c": 36.7, "spo2": 99 },
-        "findings": ["neurological exam normal", "fundoscopy normal, no papilloedema", "no neck stiffness"]
-      },
-      "tests": {
-        "imaging": "not indicated"
-      },
-      "diagnosis": "Migraine with aura",
-      "notes": "Combined pill is contraindicated in migraine with aura - a point the student should catch."
-    },
-
-    {
-      "case_id": "cystitis",
-      "age_range": [18, 50],
-      "sex": ["F"],
-      "patient": {
-        "chief_complaint": "burning when passing urine",
-        "hpi": {
-          "onset": "2 days ago",
-          "character": "stinging and burning when peeing",
-          "location": "lower tummy, above the pubic bone",
-          "frequency": "needs to go every hour, only small amounts",
-          "severity": "uncomfortable, 4/10",
-          "associated": ["urgency", "cloudy, smelly urine", "mild lower tummy ache"]
-        },
-        "negatives": ["no fever or shivers", "no back or flank pain", "no vomiting", "no blood in urine", "no vaginal discharge", "not pregnant, period was 2 weeks ago"],
-        "pmh": ["one similar episode 2 years ago"],
-        "medications": ["none"],
-        "allergies": ["trimethoprim - rash"],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "non-smoker", "alcohol": "occasional", "drugs": "none", "sexual_history": "one regular partner" }
-      },
-      "exam": {
-        "vitals": { "bp": "116/72", "hr": 80, "rr": 14, "temp_c": 37.1, "spo2": 99 },
-        "findings": ["mild suprapubic tenderness", "no renal angle tenderness"]
-      },
-      "tests": {
-        "urine_dipstick": "nitrites positive, leukocytes positive, blood trace",
-        "urine_pregnancy_test": "negative",
-        "urine_culture": "E. coli, sensitive to nitrofurantoin"
-      },
-      "diagnosis": "Uncomplicated lower urinary tract infection (cystitis)"
-    },
-
-    {
-      "case_id": "type2_diabetes_new",
-      "age_range": [40, 67],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "always thirsty and tired",
-        "hpi": {
-          "onset": "gradually over 3-4 months",
-          "character": "very thirsty, drinking a lot",
-          "frequency": "getting up 2-3 times a night to pass urine",
-          "severity": "tiredness affecting work",
-          "associated": ["passing a lot of urine", "blurry vision at times", "a cut on the foot that was slow to heal", "repeated thrush"]
-        },
-        "negatives": ["no vomiting or tummy pain", "no fast breathing", "weight stable or slightly down", "no chest pain"],
-        "pmh": ["high blood pressure", "overweight"],
-        "medications": ["amlodipine 5 mg once daily"],
-        "allergies": [],
-        "family_history": ["mother has type 2 diabetes", "father had a stroke at 70"],
-        "social": { "smoking": "non-smoker", "alcohol": "a few beers at weekends", "drugs": "none", "activity": "sedentary", "diet": "lots of sugary drinks and bread" }
-      },
-      "exam": {
-        "vitals": { "bp": "146/90", "hr": 76, "rr": 14, "temp_c": 36.6, "spo2": 98, "bmi": 33.1 },
-        "findings": ["central obesity", "reduced sensation to monofilament on both soles", "foot pulses present"]
-      },
-      "tests": {
-        "capillary_glucose_mmol_l": 15.8,
-        "hba1c_mmol_mol": 72,
-        "urine_dipstick": "glucose +++, ketones negative",
-        "bloods": { "egfr": 82, "total_cholesterol_mmol_l": 5.9 }
-      },
-      "diagnosis": "Type 2 diabetes mellitus (new diagnosis)"
-    },
-
-    {
-      "case_id": "asthma_exacerbation",
-      "age_range": [18, 50],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "wheezy and short of breath",
-        "hpi": {
-          "onset": "3 days, after a cold",
-          "character": "tight chest, whistling breathing",
-          "frequency": "worse at night and early morning, waking up coughing",
-          "severity": "can talk in full sentences but out of breath on stairs",
-          "triggers": ["cold air", "the recent cold", "cat at a friend's house"],
-          "relief": ["blue inhaler helps for 2-3 hours, used it 6-8 times today"],
-          "associated": ["dry cough"]
-        },
-        "negatives": ["no chest pain", "no fever now", "no leg swelling", "never been in intensive care"],
-        "pmh": ["asthma since childhood", "hay fever", "eczema as a child"],
-        "medications": ["salbutamol inhaler as needed", "beclometasone inhaler twice daily (often forgets)"],
-        "allergies": ["cats", "pollen"],
-        "family_history": ["father has asthma"],
-        "social": { "smoking": "non-smoker, partner smokes", "alcohol": "occasional", "drugs": "none" }
-      },
-      "exam": {
-        "vitals": { "bp": "122/76", "hr": 104, "rr": 22, "temp_c": 37.2, "spo2": 95 },
-        "findings": ["widespread expiratory wheeze", "speaking in full sentences", "no accessory muscle use"]
-      },
-      "tests": {
-        "peak_flow": "60% of best (best 500, now 300 L/min)",
-        "chest_xray": "not needed / hyperinflated, no pneumothorax"
-      },
-      "diagnosis": "Moderate acute asthma exacerbation (viral trigger, poor inhaler adherence)"
-    },
-
-    {
-      "case_id": "acute_appendicitis",
-      "age_range": [18, 45],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "tummy pain",
-        "hpi": {
-          "onset": "yesterday evening",
-          "character": "started dull around the belly button, now sharp",
-          "location": "moved to the lower right side of the tummy",
-          "severity": "7/10, getting worse",
-          "triggers": ["walking", "coughing", "bumps in the car"],
-          "relief": ["lying still with knees up"],
-          "associated": ["off food", "felt sick, vomited once", "slight fever"]
-        },
-        "negatives": ["no diarrhoea", "no burning when passing urine", "no blood in stools", "not pregnant / no missed period (if female)"],
-        "pmh": ["none"],
-        "medications": ["none"],
-        "allergies": [],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "non-smoker", "alcohol": "at parties", "drugs": "none" }
-      },
-      "exam": {
-        "vitals": { "bp": "124/76", "hr": 98, "rr": 16, "temp_c": 37.9, "spo2": 99 },
-        "findings": ["tender with guarding in right iliac fossa", "rebound tenderness", "pain in RIF when pressing left side (Rovsing positive)"]
-      },
-      "tests": {
-        "bloods": { "wbc_10e9_l": 14.1, "crp_mg_l": 65 },
-        "urine_dipstick": "normal",
-        "pregnancy_test": "negative (if female)",
-        "ultrasound": "non-compressible appendix, 9 mm"
-      },
-      "diagnosis": "Acute appendicitis"
-    },
-
-    {
-      "case_id": "iron_deficiency_anaemia",
-      "age_range": [18, 50],
-      "sex": ["F"],
-      "patient": {
-        "chief_complaint": "tired all the time",
-        "hpi": {
-          "onset": "about 6 months, gradually worse",
-          "character": "exhausted, no energy",
-          "severity": "struggling to get through work, needs naps",
-          "associated": ["breathless on stairs", "looks pale (friends say)", "hair falling out more", "cold hands and feet", "craving ice"]
-        },
-        "negatives": ["no weight loss", "no change in bowel habit", "no black or bloody stools", "mood ok", "no fever or night sweats"],
-        "pmh": ["heavy periods for 2 years, 7-8 days, changing pads every 1-2 hours on heavy days, clots"],
-        "medications": ["none"],
-        "allergies": [],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "non-smoker", "alcohol": "rarely", "drugs": "none", "diet": "vegetarian" }
-      },
-      "exam": {
-        "vitals": { "bp": "108/68", "hr": 92, "rr": 14, "temp_c": 36.5, "spo2": 99 },
-        "findings": ["pale conjunctivae", "spoon-shaped nails", "soft flow murmur", "abdomen normal"]
-      },
-      "tests": {
-        "bloods": { "hb_g_dl": 9.1, "mcv_fl": 72, "ferritin_ug_l": 6, "tsh": "normal", "coeliac_screen": "negative" }
-      },
-      "diagnosis": "Iron deficiency anaemia due to heavy menstrual bleeding"
-    },
-
-    {
-      "case_id": "mechanical_low_back_pain",
-      "age_range": [25, 65],
-      "sex": ["M", "F"],
-      "patient": {
-        "chief_complaint": "lower back pain",
-        "hpi": {
-          "onset": "5 days ago, after lifting heavy boxes when moving house",
-          "character": "aching, stiff, sometimes a spasm",
-          "location": "lower back, both sides, does not go below the knee",
-          "severity": "6/10, worse in the morning",
-          "triggers": ["bending", "sitting for long", "getting out of bed"],
-          "relief": ["moving around gently", "ibuprofen", "hot shower"]
-        },
-        "negatives": ["no numbness around the bottom or genitals", "no problems controlling bladder or bowels", "no leg weakness", "no fever", "no weight loss", "no history of cancer", "pain not worse at night at rest"],
-        "pmh": ["similar episode 3 years ago, settled in 2 weeks"],
-        "medications": ["ibuprofen 400 mg three times daily for 3 days"],
-        "allergies": [],
-        "family_history": ["nothing relevant"],
-        "social": { "smoking": "non-smoker", "alcohol": "moderate", "drugs": "none", "activity": "desk job, worried about getting back to work" }
-      },
-      "exam": {
-        "vitals": { "bp": "130/82", "hr": 74, "rr": 14, "temp_c": 36.6, "spo2": 99 },
-        "findings": ["paraspinal muscle tenderness", "reduced forward bending due to pain", "straight leg raise negative", "normal power, sensation and reflexes in legs"]
-      },
-      "tests": {
-        "imaging": "not indicated"
-      },
-      "diagnosis": "Acute mechanical (non-specific) low back pain"
+    "negatives": [
+     "no pain at rest or at night",
+     "not getting worse",
+     "no fainting",
+     "no sweating or nausea",
+     "no palpitations",
+     "no ankle swelling",
+     "not worse with breathing or movement",
+     "no heartburn",
+     "no known allergies"
+    ],
+    "pmh": [
+     "hypertension (5 years)",
+     "high cholesterol"
+    ],
+    "medications": [
+     "ramipril 5 mg once daily (misses doses)",
+     "atorvastatin - stopped 18 months ago due to muscle aches"
+    ],
+    "family_history": [
+     "father died of heart attack at 52",
+     "brother had a stent at 60"
+    ],
+    "social": {
+     "smoking": "20/day since age 17",
+     "alcohol": "20-25 beers/week",
+     "drugs": "none",
+     "activity": "sedentary"
     }
-  ]
+   },
+   "exam": {
+    "vitals": {
+     "bp": "152/94",
+     "hr": 78,
+     "rr": 15,
+     "temp_c": 36.8,
+     "spo2": 97,
+     "bmi": 30.5
+    },
+    "findings": [
+     "heart sounds normal, no murmur",
+     "chest clear",
+     "no ankle oedema",
+     "chest wall not tender"
+    ]
+   },
+   "tests": {
+    "ecg_rest": "sinus rhythm, no ischaemic changes",
+    "bloods": {
+     "total_cholesterol_mmol_l": 6.9,
+     "ldl_mmol_l": 4.6,
+     "hba1c_percent": 6.1,
+     "hb_g_dl": 14.8,
+     "creatinine_umol_l": 88,
+     "tsh": "normal"
+    },
+    "ct_coronary_angiography": "60-70% stenosis of proximal LAD"
+   },
+   "diagnosis": "Stable angina pectoris"
+  },
+  {
+   "case_id": "community_acquired_pneumonia",
+   "age_range": [
+    30,
+    85
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "cough and fever",
+    "hpi": {
+     "onset": "4 days ago, started like a cold",
+     "character": "cough with yellow-green phlegm",
+     "location": "right side of chest hurts when breathing in",
+     "severity": "feels very unwell, stayed in bed 2 days",
+     "triggers": [
+      "deep breaths and coughing make the chest pain worse"
+     ],
+     "relief": [
+      "paracetamol helps the fever a little"
+     ],
+     "associated": [
+      "fever and shivers",
+      "short of breath walking around the house",
+      "tired",
+      "poor appetite"
+     ]
+    },
+    "negatives": [
+     "no coughing up blood",
+     "no leg swelling or calf pain",
+     "no recent travel or surgery",
+     "no confusion",
+     "no significant past medical history",
+     "no relevant family history"
+    ],
+    "medications": [
+     "paracetamol as needed"
+    ],
+    "allergies": [
+     "penicillin - rash"
+    ],
+    "social": {
+     "smoking": "ex-smoker, quit 10 years ago",
+     "alcohol": "a glass of wine at weekends",
+     "drugs": "none",
+     "activity": "normally walks daily"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "128/78",
+     "hr": 102,
+     "rr": 24,
+     "temp_c": 38.7,
+     "spo2": 93
+    },
+    "findings": [
+     "crackles and bronchial breathing at right lower zone",
+     "dull to percussion right base",
+     "alert and oriented"
+    ]
+   },
+   "tests": {
+    "chest_xray": "right lower lobe consolidation",
+    "bloods": {
+     "wbc_10e9_l": 16.2,
+     "crp_mg_l": 180,
+     "urea_mmol_l": 6.1
+    },
+    "curb65": 1
+   },
+   "diagnosis": "Community-acquired pneumonia (right lower lobe)"
+  },
+  {
+   "case_id": "gerd",
+   "age_range": [
+    25,
+    67
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "burning feeling in the chest",
+    "hpi": {
+     "onset": "about 2 months, getting more frequent",
+     "character": "burning, rises up from the stomach",
+     "location": "behind the breastbone, upper stomach",
+     "duration": "30 minutes to a couple of hours",
+     "frequency": "most evenings",
+     "severity": "5/10",
+     "triggers": [
+      "large or late meals",
+      "lying down after eating",
+      "coffee",
+      "spicy food",
+      "wine"
+     ],
+     "relief": [
+      "antacids from the pharmacy help quickly"
+     ],
+     "associated": [
+      "sour taste in the mouth",
+      "occasional dry cough at night"
+     ]
+    },
+    "negatives": [
+     "not related to exertion",
+     "no difficulty swallowing",
+     "no weight loss",
+     "no vomiting blood",
+     "no black stools",
+     "no breathlessness",
+     "no significant past medical history",
+     "no known allergies",
+     "no relevant family history"
+    ],
+    "medications": [
+     "over-the-counter antacids",
+     "ibuprofen for back pain, a few times a week"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "1-2 glasses of wine most evenings",
+     "drugs": "none",
+     "activity": "desk job, little exercise",
+     "diet": "late dinners, lots of coffee"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "126/80",
+     "hr": 72,
+     "rr": 14,
+     "temp_c": 36.6,
+     "spo2": 99,
+     "bmi": 28.9
+    },
+    "findings": [
+     "mild epigastric tenderness",
+     "no masses",
+     "heart and lungs normal"
+    ]
+   },
+   "tests": {
+    "ecg_rest": "normal",
+    "bloods": {
+     "hb_g_dl": 13.9
+    },
+    "trial_of_ppi": "symptoms resolve on omeprazole 20 mg"
+   },
+   "diagnosis": "Gastro-oesophageal reflux disease"
+  },
+  {
+   "case_id": "migraine",
+   "age_range": [
+    18,
+    50
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "recurring bad headaches",
+    "hpi": {
+     "onset": "since teenage years, worse over the last 6 months",
+     "character": "throbbing",
+     "location": "one side of the head, usually the left, behind the eye",
+     "duration": "several hours up to a day",
+     "frequency": "2-3 per month",
+     "severity": "8/10, has to lie down in a dark room",
+     "triggers": [
+      "stress",
+      "lack of sleep",
+      "skipping meals",
+      "around her period"
+     ],
+     "relief": [
+      "sleep",
+      "dark quiet room",
+      "ibuprofen helps if taken early"
+     ],
+     "associated": [
+      "nausea",
+      "light hurts the eyes",
+      "noise bothers her",
+      "zig-zag lights in vision 20 minutes before some headaches"
+     ]
+    },
+    "negatives": [
+     "no sudden 'worst ever' headache",
+     "no fever or stiff neck",
+     "no weakness or numbness",
+     "no headache on waking that worsens lying down",
+     "no head injury",
+     "no significant past medical history",
+     "no known allergies"
+    ],
+    "medications": [
+     "ibuprofen 400 mg as needed (about 6 days a month)",
+     "combined oral contraceptive pill"
+    ],
+    "family_history": [
+     "mother has migraines"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "occasional",
+     "drugs": "none",
+     "activity": "works long shifts"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "118/74",
+     "hr": 68,
+     "rr": 14,
+     "temp_c": 36.7,
+     "spo2": 99
+    },
+    "findings": [
+     "neurological exam normal",
+     "fundoscopy normal, no papilloedema",
+     "no neck stiffness"
+    ]
+   },
+   "tests": {
+    "imaging": "not indicated"
+   },
+   "diagnosis": "Migraine with aura",
+   "notes": "Combined pill is contraindicated in migraine with aura - a point the student should catch."
+  },
+  {
+   "case_id": "cystitis",
+   "age_range": [
+    18,
+    50
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "burning when passing urine",
+    "hpi": {
+     "onset": "2 days ago",
+     "character": "stinging and burning when peeing",
+     "location": "lower tummy, above the pubic bone",
+     "frequency": "needs to go every hour, only small amounts",
+     "severity": "uncomfortable, 4/10",
+     "associated": [
+      "urgency",
+      "cloudy, smelly urine",
+      "mild lower tummy ache"
+     ]
+    },
+    "negatives": [
+     "no fever or shivers",
+     "no back or flank pain",
+     "no vomiting",
+     "no blood in urine",
+     "no vaginal discharge",
+     "not pregnant, period was 2 weeks ago",
+     "no regular medications",
+     "no relevant family history"
+    ],
+    "pmh": [
+     "one similar episode 2 years ago"
+    ],
+    "allergies": [
+     "trimethoprim - rash"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "occasional",
+     "drugs": "none",
+     "sexual_history": "one regular partner"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "116/72",
+     "hr": 80,
+     "rr": 14,
+     "temp_c": 37.1,
+     "spo2": 99
+    },
+    "findings": [
+     "mild suprapubic tenderness",
+     "no renal angle tenderness"
+    ]
+   },
+   "tests": {
+    "urine_dipstick": "nitrites positive, leukocytes positive, blood trace",
+    "urine_pregnancy_test": "negative",
+    "urine_culture": "E. coli, sensitive to nitrofurantoin"
+   },
+   "diagnosis": "Uncomplicated lower urinary tract infection (cystitis)"
+  },
+  {
+   "case_id": "type2_diabetes_new",
+   "age_range": [
+    40,
+    67
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "always thirsty and tired",
+    "hpi": {
+     "onset": "gradually over 3-4 months",
+     "character": "very thirsty, drinking a lot",
+     "frequency": "getting up 2-3 times a night to pass urine",
+     "severity": "tiredness affecting work",
+     "associated": [
+      "passing a lot of urine",
+      "blurry vision at times",
+      "a cut on the foot that was slow to heal",
+      "repeated thrush"
+     ]
+    },
+    "negatives": [
+     "no vomiting or tummy pain",
+     "no fast breathing",
+     "weight stable or slightly down",
+     "no chest pain",
+     "no known allergies"
+    ],
+    "pmh": [
+     "high blood pressure",
+     "overweight"
+    ],
+    "medications": [
+     "amlodipine 5 mg once daily"
+    ],
+    "family_history": [
+     "mother has type 2 diabetes",
+     "father had a stroke at 70"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "a few beers at weekends",
+     "drugs": "none",
+     "activity": "sedentary",
+     "diet": "lots of sugary drinks and bread"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "146/90",
+     "hr": 76,
+     "rr": 14,
+     "temp_c": 36.6,
+     "spo2": 98,
+     "bmi": 33.1
+    },
+    "findings": [
+     "central obesity",
+     "reduced sensation to monofilament on both soles",
+     "foot pulses present"
+    ]
+   },
+   "tests": {
+    "capillary_glucose_mmol_l": 15.8,
+    "hba1c_mmol_mol": 72,
+    "urine_dipstick": "glucose +++, ketones negative",
+    "bloods": {
+     "egfr": 82,
+     "total_cholesterol_mmol_l": 5.9
+    }
+   },
+   "diagnosis": "Type 2 diabetes mellitus (new diagnosis)"
+  },
+  {
+   "case_id": "asthma_exacerbation",
+   "age_range": [
+    18,
+    50
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "wheezy and short of breath",
+    "hpi": {
+     "onset": "3 days, after a cold",
+     "character": "tight chest, whistling breathing",
+     "frequency": "worse at night and early morning, waking up coughing",
+     "severity": "can talk in full sentences but out of breath on stairs",
+     "triggers": [
+      "cold air",
+      "the recent cold",
+      "cat at a friend's house"
+     ],
+     "relief": [
+      "blue inhaler helps for 2-3 hours, used it 6-8 times today"
+     ],
+     "associated": [
+      "dry cough"
+     ]
+    },
+    "negatives": [
+     "no chest pain",
+     "no fever now",
+     "no leg swelling",
+     "never been in intensive care"
+    ],
+    "pmh": [
+     "asthma since childhood",
+     "hay fever",
+     "eczema as a child"
+    ],
+    "medications": [
+     "salbutamol inhaler as needed",
+     "beclometasone inhaler twice daily (often forgets)"
+    ],
+    "allergies": [
+     "cats",
+     "pollen"
+    ],
+    "family_history": [
+     "father has asthma"
+    ],
+    "social": {
+     "smoking": "non-smoker, partner smokes",
+     "alcohol": "occasional",
+     "drugs": "none"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "122/76",
+     "hr": 104,
+     "rr": 22,
+     "temp_c": 37.2,
+     "spo2": 95
+    },
+    "findings": [
+     "widespread expiratory wheeze",
+     "speaking in full sentences",
+     "no accessory muscle use"
+    ]
+   },
+   "tests": {
+    "peak_flow": "60% of best (best 500, now 300 L/min)",
+    "chest_xray": "hyperinflated lungs, no pneumothorax, no consolidation"
+   },
+   "diagnosis": "Moderate acute asthma exacerbation (viral trigger, poor inhaler adherence)"
+  },
+  {
+   "case_id": "acute_appendicitis",
+   "age_range": [
+    18,
+    45
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "tummy pain",
+    "hpi": {
+     "onset": "yesterday evening",
+     "character": "started dull around the belly button, now sharp",
+     "location": "moved to the lower right side of the tummy",
+     "severity": "7/10, getting worse",
+     "triggers": [
+      "walking",
+      "coughing",
+      "bumps in the car"
+     ],
+     "relief": [
+      "lying still with knees up"
+     ],
+     "associated": [
+      "off food",
+      "felt sick, vomited once",
+      "slight fever"
+     ]
+    },
+    "negatives": [
+     "no diarrhoea",
+     "no burning when passing urine",
+     "no blood in stools",
+     "not pregnant / no missed period (if female)",
+     "no significant past medical history",
+     "no regular medications",
+     "no known allergies",
+     "no relevant family history"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "at parties",
+     "drugs": "none"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "124/76",
+     "hr": 98,
+     "rr": 16,
+     "temp_c": 37.9,
+     "spo2": 99
+    },
+    "findings": [
+     "tender with guarding in right iliac fossa",
+     "rebound tenderness",
+     "pain in RIF when pressing left side (Rovsing positive)"
+    ]
+   },
+   "tests": {
+    "bloods": {
+     "wbc_10e9_l": 14.1,
+     "crp_mg_l": 65
+    },
+    "urine_dipstick": "normal",
+    "pregnancy_test": "negative",
+    "ultrasound": "non-compressible appendix, 9 mm"
+   },
+   "diagnosis": "Acute appendicitis"
+  },
+  {
+   "case_id": "iron_deficiency_anaemia",
+   "age_range": [
+    18,
+    50
+   ],
+   "sex": [
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "tired all the time",
+    "hpi": {
+     "onset": "about 6 months, gradually worse",
+     "character": "exhausted, no energy",
+     "severity": "struggling to get through work, needs naps",
+     "associated": [
+      "breathless on stairs",
+      "looks pale (friends say)",
+      "hair falling out more",
+      "cold hands and feet",
+      "craving ice"
+     ]
+    },
+    "negatives": [
+     "no weight loss",
+     "no change in bowel habit",
+     "no black or bloody stools",
+     "mood ok",
+     "no fever or night sweats",
+     "no regular medications",
+     "no known allergies",
+     "no relevant family history"
+    ],
+    "pmh": [
+     "heavy periods for 2 years, 7-8 days, changing pads every 1-2 hours on heavy days, clots"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "rarely",
+     "drugs": "none",
+     "diet": "vegetarian"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "108/68",
+     "hr": 92,
+     "rr": 14,
+     "temp_c": 36.5,
+     "spo2": 99
+    },
+    "findings": [
+     "pale conjunctivae",
+     "spoon-shaped nails",
+     "soft flow murmur",
+     "abdomen normal"
+    ]
+   },
+   "tests": {
+    "bloods": {
+     "hb_g_dl": 9.1,
+     "mcv_fl": 72,
+     "ferritin_ug_l": 6,
+     "tsh": "normal",
+     "coeliac_screen": "negative"
+    }
+   },
+   "diagnosis": "Iron deficiency anaemia due to heavy menstrual bleeding"
+  },
+  {
+   "case_id": "mechanical_low_back_pain",
+   "age_range": [
+    25,
+    65
+   ],
+   "sex": [
+    "M",
+    "F"
+   ],
+   "patient": {
+    "chief_complaint": "lower back pain",
+    "hpi": {
+     "onset": "5 days ago, after lifting heavy boxes when moving house",
+     "character": "aching, stiff, sometimes a spasm",
+     "location": "lower back, both sides, does not go below the knee",
+     "severity": "6/10, worse in the morning",
+     "triggers": [
+      "bending",
+      "sitting for long",
+      "getting out of bed"
+     ],
+     "relief": [
+      "moving around gently",
+      "ibuprofen",
+      "hot shower"
+     ]
+    },
+    "negatives": [
+     "no numbness around the bottom or genitals",
+     "no problems controlling bladder or bowels",
+     "no leg weakness",
+     "no fever",
+     "no weight loss",
+     "no history of cancer",
+     "pain not worse at night at rest",
+     "no known allergies",
+     "no relevant family history"
+    ],
+    "pmh": [
+     "similar episode 3 years ago, settled in 2 weeks"
+    ],
+    "medications": [
+     "ibuprofen 400 mg three times daily for 3 days"
+    ],
+    "social": {
+     "smoking": "non-smoker",
+     "alcohol": "moderate",
+     "drugs": "none",
+     "activity": "desk job, worried about getting back to work"
+    }
+   },
+   "exam": {
+    "vitals": {
+     "bp": "130/82",
+     "hr": 74,
+     "rr": 14,
+     "temp_c": 36.6,
+     "spo2": 99
+    },
+    "findings": [
+     "paraspinal muscle tenderness",
+     "reduced forward bending due to pain",
+     "straight leg raise negative",
+     "normal power, sensation and reflexes in legs"
+    ]
+   },
+   "tests": {
+    "imaging": "not indicated"
+   },
+   "diagnosis": "Acute mechanical (non-specific) low back pain"
+  }
+ ]
 }
