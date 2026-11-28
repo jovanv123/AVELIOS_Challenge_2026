@@ -17,7 +17,7 @@ A daily clinical-interview game where a medical student **talks (voice) to an LL
 
 **Judging:** Naturalness · Medical consistency · Personality (*two patients with the same disease feel different*) · Working demo.
 
-**MVP:** one local user, one daily patient-interview experience, responsive browser UI, and a one-time post-session result. No account system or database. A daily streak may be kept locally in a cookie or browser storage; do not build cloud user statistics for the MVP.
+**MVP:** one local user, one daily patient-interview experience, responsive browser UI, a one-time post-session result, and a local daily statistics view. No account system or remote database. Keep completed results and per-device streaks in a local JSON file keyed by a persistent browser-generated device ID; do not build cloud user statistics for the MVP.
 
 **MVP personality flow:** a single local user supplies a personality `.txt` file and a prompt. The personality-generation integration owned by Jovan/the teammate uses those inputs with their OpenAI PI model and returns patient-personality data for the interview. The app should expose this as a replaceable integration, not implement a second personality-generation model. The exact model API/schema is owned by that teammate and must be agreed before wiring the call.
 
@@ -30,7 +30,7 @@ A daily clinical-interview game where a medical student **talks (voice) to an LL
 - **One responsive web app:** serve the same UI on desktop and mobile browsers. Mobile support means a usable touch-first, narrow-screen web experience; native iOS/Android apps are not required for the MVP.
 - Keep game rules, session/scoring data, and presentation separate. The UI should render from stable session/result data rather than contain case or scoring logic. A visual redesign or a future shell should not require rewriting patient generation or scoring.
 - Use reusable UI regions and CSS design tokens for visual styling. Keep responsive behavior in the frontend so the same app adapts across screen sizes.
-- The MVP presents a completed run's result once. Persist only the minimal daily streak locally if needed; do not imply that local browser data is a cross-device user account.
+- The MVP presents a completed run's result once. Persist its date-keyed result and streak in the local JSON store; do not imply that this browser-scoped data is a cross-device user account.
 - For future game modes, store results under a stable `game_id` and `challenge_date`; aggregate statistics by mode. Do not couple the patient interview result format to Wordle/Connections/FourByThree-specific rules.
 - The generated personality file and user prompt are personality inputs only. Clinical ground truth remains separately authored in the case file, and `examiner_view` must never be sent to the patient model.
 - Personality-generation handoff: `generate_persona(personality_text, user_prompt) -> Persona`. The app may collect the `.txt` and prompt, but should call a replaceable backend adapter once the model owner confirms its API. Keep uploaded file contents out of logs and do not treat them as clinical ground truth.
@@ -57,7 +57,8 @@ flowchart LR
     FILE[Personality .txt + user prompt] --> FORM[Session setup]
     MIC[Microphone + local VAD] -->|per-turn WAV| API
     API --> UI[Transcript + post-session result]
-    UI --> LOCAL[Optional local daily streak]
+    UI --> LOCAL[Browser device UUID]
+    API --> STORE[Local JSON results + streaks]
   end
   FORM --> API[FastAPI]
   API --> GEN[Personality-generation adapter]
@@ -198,7 +199,7 @@ score_session(transcript: list[Event], examiner_view: dict) -> ScoreReport
 
 ### 4.6 Daily game result (shared)
 
-The patient interview should produce a game-mode-neutral result that can be shown once after a run and later aggregated into daily statistics:
+The patient interview produces a game-mode-neutral result shown once after a run and aggregated into a local daily statistics view:
 
 ```jsonc
 {
@@ -211,10 +212,11 @@ The patient interview should produce a game-mode-neutral result that can be show
 }
 ```
 
-- The MVP may keep only the current result in memory and an optional date-based streak in local browser storage/cookie.
-- `challenge_date` is an ISO calendar date; choose one canonical timezone for a deployed daily challenge and use it consistently for result aggregation and streak calculations. The local MVP may use the browser's local date.
+- The MVP keeps date-keyed results and per-device streaks in a local JSON file; a browser-generated device ID in local storage identifies that browser profile, not hardware or a user account. It can be reset by clearing browser data.
+- The statistics view compares only completed results with the same `case_id` and `challenge_date`, and exposes aggregate metrics rather than individual device records.
+- `challenge_date` is an ISO calendar date; choose one canonical timezone for a deployed daily challenge and use it consistently for result aggregation and streak calculations. The local MVP uses the server's local date.
 - Future Wordle, Connections, and FourByThree modes should use the same outer identity (`game_id`, `challenge_date`) while keeping their game-specific result payload separate.
-- Do not add a user ID, authentication, server-side history, or database to satisfy this MVP contract. Add those only when cross-device/user statistics are explicitly scheduled.
+- Do not add a user ID, authentication, or account-backed cross-device history to satisfy this MVP contract. Add those only when cross-device/user statistics are explicitly scheduled.
 
 ### 4.7 Personality generation handoff (Jovan / model owner + Luka)
 

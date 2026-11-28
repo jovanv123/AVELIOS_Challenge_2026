@@ -1,16 +1,24 @@
 import asyncio
 import json
 
+import pytest
+
 from vip.backend import feedback, game
+from vip.backend.game import daily
 from vip.backend.tests.test_main import LOCAL_ORIGIN, client, install_openai_mocks
 
-ORIGIN = {"origin": LOCAL_ORIGIN}
+ORIGIN = {"origin": LOCAL_ORIGIN, "X-Device-ID": "e03abcc2-e8fa-4288-83c0-5725b36c3878"}
 TRANSCRIPT = [
     {"turn": 1, "student": "Hello, I'm Anna, one of the medical students. What brings you in today?",
      "speech": None, "patient": "My chest goes heavy.", "patient_emotion": "concerned", "patient_mood": "a little uneasy"},
     {"turn": 2, "student": "That sounds worrying. Does it spread anywhere?",
      "speech": None, "patient": "Into my arm.", "patient_emotion": "concerned", "patient_mood": "relaxed"},
 ]
+
+
+@pytest.fixture(autouse=True)
+def isolate_daily_game_database(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, "DAILY_GAMES_FILE", tmp_path / "daily_games.json")
 
 
 def raw(**overrides):
