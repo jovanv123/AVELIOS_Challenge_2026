@@ -8,12 +8,12 @@
     <title>VIP · Virtual Interview Patient</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/styles.css?v=44" />
+    <link rel="stylesheet" href="/static/styles.css?v=54" />
     <script src="/static/app.js?v=44" defer></script>
   </head>
   <body data-phase="idle">
     <header class="topbar">
-      <button id="open-transcript" class="round" aria-label="Show conversation" hidden>
+      <button id="open-transcript" class="round transcript-button" aria-label="Show conversation" hidden>
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
       </button>
       <div class="brand-block">
@@ -21,6 +21,7 @@
           <span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 1h4v4h4v4H9v4H5V9H1V5h4z" fill="currentColor" /></svg></span>
           VIP
         </span>
+        <span id="streak-display" class="streak-display" aria-live="polite"></span>
         <button id="open-settings" class="pill-button settings-button" aria-label="Settings" aria-controls="settings-panel" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.58-.22l-2.39.96a7.3 7.3 0 0 0-1.66-.96l-.36-2.55A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.55a7.3 7.3 0 0 0-1.66.96l-2.39-.96a.5.5 0 0 0-.58.22L2.72 8.51a.5.5 0 0 0 .12.61l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32a.5.5 0 0 0 .58.22l2.39-.96a7.3 7.3 0 0 0 1.66.96l.36 2.55a.5.5 0 0 0 .49.42h3.76a.5.5 0 0 0 .49-.42l.36-2.55a7.3 7.3 0 0 0 1.66-.96l2.39.96a.5.5 0 0 0 .58-.22l1.92-3.32a.5.5 0 0 0-.12-.61z"/><circle cx="12" cy="12" r="2.8" fill="var(--surface)"/></svg>
         </button>
@@ -35,7 +36,6 @@
         <span>Under the hood</span>
       </button>
       <span id="cost" hidden>0 points used</span>
-      <span id="streak-display" class="streak-display" aria-live="polite"></span>
       <button id="end-session" class="finish-button" disabled>Finish</button>
     </header>
 
