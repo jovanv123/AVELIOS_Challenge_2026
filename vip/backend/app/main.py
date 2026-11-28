@@ -735,7 +735,8 @@ async def game_start(request: Request, payload: GameStartRequest) -> JSONRespons
     """Start a consultation with a hidden case and patient. Use the returned session_id for turns."""
     require_allowed_origin(request)
     if showcase.enabled() and not payload.case_id:
-        session = game.start(**showcase.scenario())  # the scripted demo patient
+        # first patient of the run: the scripted demo one; after that, normal random patients
+        session = game.start(**showcase.next_scenario())
     else:
         session = game.start(payload.case_id)
     content = {"session_id": session.token, **game.public(session)}
