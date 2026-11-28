@@ -3,10 +3,10 @@ import re
 
 import pytest
 
-from backend.cases import build_actions, load_cases
-from backend.patient import build_patient_prompt, sample_persona
-from backend.patient.epidemiology import match_condition, plausibility_warnings
-from backend.patient.distributions import load_distributions
+from vip.backend.cases import build_actions, load_cases
+from vip.backend.patient import build_patient_prompt, sample_persona
+from vip.backend.patient.epidemiology import match_condition, plausibility_warnings
+from vip.backend.patient.distributions import load_distributions
 
 CASES = load_cases()
 SIMPLE = [cid for cid, c in CASES.items() if c.get("source") == "simple_cases.json"]

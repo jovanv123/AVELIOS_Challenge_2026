@@ -5,6 +5,6 @@ description = "VIP – Virtual Interview Patient: a voice-first virtual patient 
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "eval"]
+testpaths = ["vip/backend/tests", "eval"]
 pythonpath = ["."]
 addopts = "-q -p no:cacheprovider"

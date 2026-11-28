@@ -12,7 +12,7 @@ from typing import Any
 
 from openai import OpenAI
 
-from backend.patient.state import SessionState
+from vip.backend.patient.state import SessionState
 
 from .config import model_name
 from .errors import RealtimeError

@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from backend.paths import ENV_FILE
+from vip.backend.paths import ENV_FILE
 
 DEFAULT_MODEL = "gpt-realtime-2.1"
 

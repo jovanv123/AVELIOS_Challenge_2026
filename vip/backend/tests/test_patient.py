@@ -5,11 +5,11 @@ from statistics import mean
 
 import pytest
 
-from backend.patient import SessionState, build_patient_prompt, sample_persona
-from backend.patient.epidemiology import age_sex_distribution, match_condition, plausibility_warnings
-from backend.patient.prompt import is_ice_fact
-from backend.cases import load_cases
-from backend.patient.distributions import load_distributions
+from vip.backend.patient import SessionState, build_patient_prompt, sample_persona
+from vip.backend.patient.epidemiology import age_sex_distribution, match_condition, plausibility_warnings
+from vip.backend.patient.prompt import is_ice_fact
+from vip.backend.cases import load_cases
+from vip.backend.patient.distributions import load_distributions
 
 CASES = load_cases()
 CASE = CASES["stable_angina_01"]

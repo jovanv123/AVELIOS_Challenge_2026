@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from backend.paths import CASES_DIR, SIMPLE_CASES_FILE
+from vip.backend.paths import CASES_DIR, SIMPLE_CASES_FILE
 
 from .actions import build_actions
 from .simple import convert
