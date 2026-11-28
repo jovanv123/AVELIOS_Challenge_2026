@@ -544,7 +544,7 @@
    },
    "tests": {
     "peak_flow": "60% of best (best 500, now 300 L/min)",
-    "chest_xray": "not needed / hyperinflated, no pneumothorax"
+    "chest_xray": "hyperinflated lungs, no pneumothorax, no consolidation"
    },
    "diagnosis": "Moderate acute asthma exacerbation (viral trigger, poor inhaler adherence)"
   },
@@ -615,7 +615,7 @@
      "crp_mg_l": 65
     },
     "urine_dipstick": "normal",
-    "pregnancy_test": "negative (if female)",
+    "pregnancy_test": "negative",
     "ultrasound": "non-compressible appendix, 9 mm"
    },
    "diagnosis": "Acute appendicitis"

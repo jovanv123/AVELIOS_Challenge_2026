@@ -14,6 +14,7 @@
 - First extraction used the team key → mistake, rule set. Every case then hand-reviewed: lots of invented facts removed, missing ones added, ages fixed.
 - One schema for all datasets → `data/case_schema.json` (+ `data/README.md`). Both files converted, tests pass.
 - PriMock57 exam/tests empty (video consults) → filled with simulated vitals, findings, tests for all 57; marked in `simulated`. Rule: unlisted exam/test = normal.
+- Every case now has one concrete final diagnosis matching its tests (vague doctor impressions replaced, originals kept in `simulated.diagnosis`). Checked by `pytest eval/`.
 
 ## Data now
 - `data/simple_cases.json` — 10 simulated (templates).
