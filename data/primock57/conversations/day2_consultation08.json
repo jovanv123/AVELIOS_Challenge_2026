@@ -1,0 +1,775 @@
+{
+ "consultation_id": "day2_consultation08",
+ "presenting_complaint": "I've been feeling very hot and sweaty for the past week",
+ "doctor_note": "Hx of fever for a week with associated sweatiness, body/muscle aches, nausea, fatigue, night sweats, hot/cold episodes\nDrinking less cf normal\n Taking ibuprofen and paracetamol otc- not helping, helps with temp slightly\nNo cough, sore throat, runny nose, ear pain.\nNo diarrhea, no neck stiffness, no headache (no more than usual- normal headache on top of head through looking at screen). No rash, no joint swelling (ongoing back pain), no dysuria or frequency.\nRecent foreign travel- returned from Vietnam, took malaria prevention daily- cant remember medication, present there for a few weeks, rural and urban tourism, trekking and cycling.\nPmhx: nil of note, back pain- under physiotherapy, working diagnosis ? muscular/ posture\nFh: father has MI at age 68\nDH: on cerazette\nNil allergies, hayfever\nSH: works as a nurse, UTD with hep B etc, non smoker, moderate alcohol intake, moderate physical exercise\nImp: PUO, need to exclude malaria\nPlan: for f2f appointment with GP today\nThereafter, for blood tests including crp, esr, thick and thin blood films (possibly routine, possibly via a/e- depending on second GP's assessment)\n",
+ "audio": {
+  "doctor": "audio/day2_consultation08_doctor.wav",
+  "patient": "audio/day2_consultation08_patient.wav"
+ },
+ "duration_s": 632.07,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hi, good morning!",
+   "t_start": 2.46,
+   "t_end": 3.92,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello there!",
+   "t_start": 4.27,
+   "t_end": 5.28,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi there, this is uh this is Doctor Dean from <INAUDIBLE_SPEECH/> .",
+   "t_start": 5.16,
+   "t_end": 8.32,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello there? Um, I'm wondering if you can help me today.",
+   "t_start": 8.9,
+   "t_end": 12.41,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, sure, I'll try. Before we start, could I please confirm your full name and date of birth?",
+   "t_start": 9.88,
+   "t_end": 19.09,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, it's Sarah Smith, and it's the second of November, um, nineteen ninety two.",
+   "t_start": 19.63,
+   "t_end": 26.5,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's great! Thank you, sir. So are you in a private place where you are OK to speak at the moment?",
+   "t_start": 26.66,
+   "t_end": 30.64,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "I am indeed, yes.",
+   "t_start": 30.82,
+   "t_end": 32.5,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so tell me what's been going on.",
+   "t_start": 32.21,
+   "t_end": 34.32,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. I, I've really not been feeling so well at all recently. I, I've been struggling with fever for the past week. Yeah, I would say it's about seven days ago. I'm just, I'm really hot and sweaty all the time, and just generally not feeling good.",
+   "t_start": 34.91,
+   "t_end": 49.04,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright, sorry to hear that. Now, um, uh, along with this fever and this any other symptoms at all?",
+   "t_start": 49.49,
+   "t_end": 56.0,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I'd say that I'm aching all over really, my muscles are really aching. I'm feeling quite nauseous, uh, so I've not been able to eat very much, and I have been drinking but it's been quite a small amount. Um, and, yeah, just generally quite tired and unwell. I'm sweating during the the the night, I'm quite cold.",
+   "t_start": 56.78,
+   "t_end": 79.9,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, all right. Um, and um, so you're having periods of when you're feeling hot, and also periods when you're feeling cold as well.",
+   "t_start": 72.58,
+   "t_end": 88.62,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yes, quite interchangeable, not really a pattern to it.",
+   "t_start": 88.9,
+   "t_end": 92.64,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, uh, and have you been taking your medication?",
+   "t_start": 92.88,
+   "t_end": 96.03,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I've been trying to, like, take ibuprofen and paracetamol just to from over the counter, but it's not really helping, just been taking the recommended dose every day of those.",
+   "t_start": 96.82,
+   "t_end": 107.29,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure, and when you say it's not helping, is it bringing the temperature down at all?",
+   "t_start": 107.61,
+   "t_end": 111.34,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Perhaps slightly, yes, but I'm still experiencing these symptoms, so, it does take the edge off a bit.",
+   "t_start": 111.86,
+   "t_end": 117.97,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright. And can I just double check have you gotten any cough or cold or sore throat or anything like that?",
+   "t_start": 118.08,
+   "t_end": 124.72,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, not those sort of symptoms, really. Um",
+   "t_start": 124.77,
+   "t_end": 129.36,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "But which <INAUDIBLE_SPEECH/> are you getting, other than the ones you've already mentioned to me?",
+   "t_start": 128.46,
+   "t_end": 132.04,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so, I have a habit that it's mainly just the sweating, really, and the and the nausea, uh, that's overtaking all all day and, uh, the aching muscles all over.",
+   "t_start": 132.82,
+   "t_end": 147.19,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. Have you have you had any ear pain ?",
+   "t_start": 147.05,
+   "t_end": 149.66,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, no, my ears are fine, actually. I haven't had any problems with my ears.",
+   "t_start": 150.4,
+   "t_end": 155.29,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, um, just, I just need to check for any other causes of infection in the body. So I'm gonna go through some, um, kind of systemic questions. Have you had any diarrhoea?",
+   "t_start": 155.4,
+   "t_end": 164.0,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "And not, not really no, not that I can find.",
+   "t_start": 164.91,
+   "t_end": 170.52,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you got any neck stiffness at all?",
+   "t_start": 170.48,
+   "t_end": 173.06,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no. My neck's, my neck's been fine.",
+   "t_start": 173.99,
+   "t_end": 179.09,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Alright. Um, do you have any headache?",
+   "t_start": 176.93,
+   "t_end": 181.68,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Not more than usual, no. Just like the, general headaches but not, just from staring at the screen. No migraines, or anything.",
+   "t_start": 184.2,
+   "t_end": 194.33,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, so, you know your normal headache, where is that, in the back of your head or the front of the head?",
+   "t_start": 187.6,
+   "t_end": 198.24,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Uum, it's quite centralized over, over the head.",
+   "t_start": 199.13,
+   "t_end": 203.34,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. and how long have you been having that for?",
+   "t_start": 204.18,
+   "t_end": 206.88,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> It's something that I've struggled with through, years really, just related to a screen use, or, uum, like changes in weather patterns. Yeah, high pressure days, sometimes I struggle with migraines, and headaches.",
+   "t_start": 204.58,
+   "t_end": 220.63,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Um, have you got any rash on your body anywhere at all?",
+   "t_start": 213.73,
+   "t_end": 224.34,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I haven't noticed any rashes, no.",
+   "t_start": 225.23,
+   "t_end": 228.51,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, any joints swollen or tender or sore?",
+   "t_start": 228.52,
+   "t_end": 231.56,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, not really. I mean, I, I often have problems with back pain but not really any other joints.",
+   "t_start": 231.97,
+   "t_end": 240.89,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, alright.",
+   "t_start": 240.92,
+   "t_end": 242.06,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Any problems?",
+   "t_start": 241.93,
+   "t_end": 242.98,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright, and, um, have you got any kind of symptoms down below when you're passing urine?",
+   "t_start": 243.43,
+   "t_end": 249.4,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, there's been no problems there.",
+   "t_start": 250.51,
+   "t_end": 252.55,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any painful urination at all?",
+   "t_start": 252.7,
+   "t_end": 255.31,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not at all, no.",
+   "t_start": 255.95,
+   "t_end": 257.77,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you passing urine more often than normal?",
+   "t_start": 257.71,
+   "t_end": 260.14,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I don't think so, no it's been fairly regular.",
+   "t_start": 261.19,
+   "t_end": 265.64,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you been abroad anywhere recently?",
+   "t_start": 265.63,
+   "t_end": 268.35,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I have actually.",
+   "t_start": 269.26,
+   "t_end": 270.9,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Where have you been?",
+   "t_start": 271.4,
+   "t_end": 272.3,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "I went to Vietnam. Uh, I came back four weeks ago now.",
+   "t_start": 271.75,
+   "t_end": 277.02,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, and, um, uh, did you take malaria preventative medication when you went out there?",
+   "t_start": 278.07,
+   "t_end": 285.54,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "I did, yes.",
+   "t_start": 286.2,
+   "t_end": 287.6,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Which one did you take?",
+   "t_start": 287.66,
+   "t_end": 288.99,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Ooo, I can't remember now, off the top of my head.",
+   "t_start": 290.71,
+   "t_end": 293.55,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Was it a weekly tablet or a daily tablet?",
+   "t_start": 293.26,
+   "t_end": 295.59,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it was daily.",
+   "t_start": 295.88,
+   "t_end": 297.43,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, um, and was it one tablet or was it another one that you would take on top of the first one?",
+   "t_start": 298.42,
+   "t_end": 304.64,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it was, uh another one that I took on top of the first one.",
+   "t_start": 305.95,
+   "t_end": 309.67,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, and what were you doing out in Vietnam? Was it just seeing the cities or going through villages or hiking? What what kind of activities were you doing?",
+   "t_start": 309.92,
+   "t_end": 318.64,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "It was quite really, 'cause we were there for a few weeks, and we toured to, uh, several different parts of the country, and uh, the countryside and some cities as well.",
+   "t_start": 317.96,
+   "t_end": 327.27,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, and um, did you do any kind of, were you in rivers or things like that? Were you, you know, how adventurous were you?",
+   "t_start": 327.92,
+   "t_end": 335.2,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm sorry, could you repeat that? I missed that.",
+   "t_start": 336.16,
+   "t_end": 338.49,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Where you going out into the rivers? Were you going on beaches? I mean how adventurous was your trip?",
+   "t_start": 337.88,
+   "t_end": 344.05,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, it was quite adventurous. We were sort of trekking and, um, cycling, uh, through the farmland and, um, seeing how people lived in a day-to-day life in, in, in farmland.",
+   "t_start": 343.68,
+   "t_end": 355.23,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Um, thank you for sharing that with me. Now, do you have, um, any other illnesses at all, in the past?",
+   "t_start": 355.09,
+   "t_end": 361.81,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, as I said I've, I've been struggling with back pain for quite a while, but I haven't really had any, uh, major illnesses in the past, I can think of.",
+   "t_start": 362.89,
+   "t_end": 373.11,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "And that back pain have you, um, have you seen anyone about that?",
+   "t_start": 373.08,
+   "t_end": 376.61,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yeah, I'm under a physiotherapist at the moment for that.",
+   "t_start": 377.75,
+   "t_end": 381.39,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have they, have they give you any kind of diagnosis at all?",
+   "t_start": 381.8,
+   "t_end": 384.7,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, they've said that it's, u,h related to long periods of time sitting at a desk, and just, uh, bad posture. So mainly the exercises are focused on improving posture and, and to strengthen the muscles in the back.",
+   "t_start": 386.33,
+   "t_end": 399.55,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright um, are there any illnesses in your family at all?",
+   "t_start": 399.91,
+   "t_end": 403.56,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Hmm, the main one would be, um, heart attack. My, my father passed away of that.",
+   "t_start": 405.05,
+   "t_end": 411.37,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "I'm sorry to hear that. Um, how old was he when that happened?",
+   "t_start": 412.42,
+   "t_end": 416.38,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "in his sixties. Um, sixty eight, I think. Yeah.",
+   "t_start": 412.68,
+   "t_end": 420.73,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, are you on any medication at all?",
+   "t_start": 421.53,
+   "t_end": 424.65,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, just Seroxat.",
+   "t_start": 426.36,
+   "t_end": 428.68,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, do you have any allergies at all? medication?",
+   "t_start": 429.77,
+   "t_end": 434.21,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I've just really pollen allergy. That's all I have.",
+   "t_start": 435.26,
+   "t_end": 438.32,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so hay fever.",
+   "t_start": 439.31,
+   "t_end": 440.66,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yeah, just hay fever.",
+   "t_start": 441.22,
+   "t_end": 442.69,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright. Um, are you, um, you're working at the moment?",
+   "t_start": 443.05,
+   "t_end": 447.31,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I am, yes.",
+   "t_start": 449.25,
+   "t_end": 450.96,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "What do you work at?",
+   "t_start": 450.61,
+   "t_end": 451.9,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "I work as a nurse.",
+   "t_start": 453.21,
+   "t_end": 455.4,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Um, and, um, you're up to date with all the vaccinations, Hepatitis B, and that kind of thing?",
+   "t_start": 455.98,
+   "t_end": 462.59,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, indeed. Yeah.",
+   "t_start": 462.9,
+   "t_end": 464.21,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 464.13,
+   "t_end": 465.13,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "But I'm, I'm really struggling quite a lot at work at the moment. It's been quite difficult, feeling so, uh, tired all the time.",
+   "t_start": 466.29,
+   "t_end": 473.26,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, I can . Sure, OK. Um, and, are you a, uh, are you a smoker at all?",
+   "t_start": 468.91,
+   "t_end": 477.97,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I'm not.",
+   "t_start": 478.29,
+   "t_end": 479.64,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and ohh do you drink much alcohol?",
+   "t_start": 479.48,
+   "t_end": 482.4,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm, moderate alcohol intake. Yeah, I don't drink too much.",
+   "t_start": 482.76,
+   "t_end": 487.96,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and how much kind of physical exercise do you do normally?",
+   "t_start": 486.17,
+   "t_end": 490.39,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "I try and do, uh, some moderate physical exercise a few times a week.",
+   "t_start": 491.5,
+   "t_end": 496.55,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, that's good, alright, um, so, um What, uh, I think we're gonna need to do is we're gonna need to bring you into one of our clinics. Examine , and we're gonna need to arrange some blood tests as well.",
+   "t_start": 496.74,
+   "t_end": 509.72,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 506.15,
+   "t_end": 507.01,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, um, so, what what I want to do is, the first question I have in my mind is that we need to find a reason for why you've got this fever and these symptoms, because there's no apparent reason from what you've told me.",
+   "t_start": 509.72,
+   "t_end": 522.91,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 510.72,
+   "t_end": 511.53,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "There's no, uh, when someone has got fever and sweats, we want to find out have they got chest infection, have they got a throat infection? Um, and if we can't find a focus of infection, then that's something, that, that's an outstanding question that needs to be answered, OK? Um, the second thing, second factor, is that you've recently come from, uh, Vietnam.",
+   "t_start": 522.91,
+   "t_end": 541.75,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 536.86,
+   "t_end": 537.84,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you've had exposure to rural areas. And we need to think about things like malaria or other exotic infections as well. So, um, you're probably gonna need some blood tests. After you've been seen by somebody. Um, now, the urgency of those blood tests depends partly on what we find when we examine you, which is why we're going to go, go for the examination first. You come into one of our clinics in central London, that's one option, and then the the GP there who examines you can then decide on how urgent the blood tests and things are going to be.",
+   "t_start": 541.75,
+   "t_end": 573.13,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 562.58,
+   "t_end": 563.47,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "Or, if it's inconvenient for you to come into central London because you you're living further out, you could actually just attend a local A and E. I'm going to type up what my thought process is and what kind of test I think you need in the notes for this appointment, so you could show that to them at reception. Um, I'll be asking for something called thick and thin blood films, to check for malaria. And inflammatory markers and things like those, technical terms, but they'll understand what that, what I'm talking about. But, um, I, I don't think you can go into work, uh, until we've sorted this out. And we, we, we need to sort this out sooner rather than later.",
+   "t_start": 573.13,
+   "t_end": 605.69,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. That sounds great. Thank you so much for your help. I, I think, yeah, I can come straight into central London today to get that sorted.",
+   "t_start": 605.93,
+   "t_end": 613.7,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, fine, so what I'm going to do is I will send a message to one of our admin team members asking them to book you in. And if you can ring the number that I leave in your consultation notes, after a few minutes, and then they'll slot you in, and then we can sort things out from there. OK?",
+   "t_start": 607.04,
+   "t_end": 626.11,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "That's brilliant. Thank you very much.",
+   "t_start": 626.53,
+   "t_end": 628.54,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright then, OK. Take care then. All the best.",
+   "t_start": 628.36,
+   "t_end": 630.75,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Goodbye.",
+   "t_start": 630.79,
+   "t_end": 631.65,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye.",
+   "t_start": 631.52,
+   "t_end": 632.07,
+   "turn": 108
+  }
+ ]
+}

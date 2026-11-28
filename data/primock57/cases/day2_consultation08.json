@@ -1,0 +1,188 @@
+{
+ "case_id": "day2_consultation08",
+ "age": 29,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Fever for one week with sweating and generalized aches after recent travel to Vietnam.",
+  "hpi": {
+   "onset": "About 7 days ago",
+   "character": "Persistent fever with hot and cold episodes, marked sweating, generalized myalgias, nausea, fatigue, and reduced appetite",
+   "location": "Generalized",
+   "radiation": null,
+   "duration": "One week",
+   "frequency": "Ongoing daily symptoms",
+   "severity": "Significant enough to feel unwell and struggle at work",
+   "triggers": [],
+   "relief": [
+    "Ibuprofen and paracetamol slightly reduce temperature / take the edge off"
+   ],
+   "associated": [
+    "Sweating",
+    "Night sweats",
+    "Body aches",
+    "Muscle aches",
+    "Nausea",
+    "Fatigue",
+    "Reduced oral intake",
+    "Drinking less than normal",
+    "Hot/cold episodes"
+   ]
+  },
+  "negatives": [
+   "No cough",
+   "No sore throat",
+   "No runny nose",
+   "No ear pain",
+   "No diarrhea",
+   "No neck stiffness",
+   "No headache more than usual",
+   "No rash",
+   "No joint swelling",
+   "No dysuria",
+   "No urinary frequency"
+  ],
+  "pmh": [
+   "Back pain under physiotherapy",
+   "Hay fever"
+  ],
+  "medications": [
+   "Cerazette",
+   "Ibuprofen OTC",
+   "Paracetamol OTC",
+   "Recent malaria prophylaxis during travel (name not recalled)"
+  ],
+  "allergies": [
+   "Pollen allergy"
+  ],
+  "family_history": [
+   "Father had myocardial infarction at age 68"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Moderate alcohol intake",
+   "drugs": null,
+   "occupation": "Nurse",
+   "living": null,
+   "other": "Recent travel to Vietnam, returned 4 weeks ago; traveled for a few weeks in rural and urban areas, including trekking and cycling; took daily malaria prevention but cannot recall the medication; up to date with vaccinations including hepatitis B; moderate physical exercise a few times per week"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Pyrexia of unknown origin; malaria to be excluded",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5
+  ],
+  "sex": [
+   5
+  ],
+  "patient.chief_complaint": [
+   9,
+   103
+  ],
+  "patient.hpi.onset": [
+   9
+  ],
+  "patient.hpi.character": [
+   9,
+   11,
+   13,
+   21
+  ],
+  "patient.hpi.location": [
+   21
+  ],
+  "patient.hpi.duration": [
+   9,
+   49
+  ],
+  "patient.hpi.frequency": [
+   13
+  ],
+  "patient.hpi.severity": [
+   87
+  ],
+  "patient.hpi.relief": [
+   15,
+   17
+  ],
+  "patient.hpi.associated": [
+   11,
+   21
+  ],
+  "patient.negatives": [
+   19,
+   23,
+   25,
+   27,
+   29,
+   35,
+   37,
+   41,
+   43,
+   45
+  ],
+  "patient.pmh": [
+   65,
+   67,
+   69,
+   77,
+   79
+  ],
+  "patient.medications": [
+   51,
+   53,
+   55,
+   57,
+   75
+  ],
+  "patient.allergies": [
+   77,
+   79
+  ],
+  "patient.family_history": [
+   71,
+   73
+  ],
+  "patient.social.smoking": [
+   88,
+   89
+  ],
+  "patient.social.alcohol": [
+   90,
+   91
+  ],
+  "patient.social.occupation": [
+   80,
+   83
+  ],
+  "patient.social.other": [
+   49,
+   51,
+   53,
+   55,
+   57,
+   59,
+   63,
+   85,
+   93
+  ],
+  "diagnosis": [
+   96,
+   98,
+   100,
+   102
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation08",
+  "conversation_file": "data/primock57/conversations/day2_consultation08.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

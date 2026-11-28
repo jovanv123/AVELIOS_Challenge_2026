@@ -1,0 +1,134 @@
+{
+ "case_id": "day3_consultation07",
+ "age": 34,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Red, sore, itchy rash",
+  "hpi": {
+   "onset": "Past few days",
+   "character": "Sore, red, dry, very itchy rash; worsening eczema",
+   "location": "Chest, hands, arms, especially inside of the elbows",
+   "radiation": null,
+   "duration": "Few days",
+   "frequency": "Persistent over the past few days",
+   "severity": "Way worse; worst in the inside of the elbows",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Dry skin",
+    "Cracked areas"
+   ]
+  },
+  "negatives": [
+   "No fever",
+   "No joint pains",
+   "No weeping",
+   "No scratch marks",
+   "No thickened skin",
+   "No medication allergies"
+  ],
+  "pmh": [
+   "Asthma",
+   "Eczema"
+  ],
+  "medications": [
+   "Diprobase",
+   "Dermol",
+   "Hydrocortisone",
+   "Salbutamol",
+   "Cetirizine tried but not helping"
+  ],
+  "allergies": [],
+  "family_history": [
+   "Hypothyroidism in mother",
+   "Migraine in mother"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "Lives in London",
+   "other": "Uses Boots pharmacy; rash not linked to any change in emollients or other routine skin care"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Extensive eczema",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   6
+  ],
+  "sex": [
+   1
+  ],
+  "patient.chief_complaint": [
+   12
+  ],
+  "patient.hpi.onset": [
+   12
+  ],
+  "patient.hpi.character": [
+   12,
+   20,
+   24
+  ],
+  "patient.hpi.location": [
+   14,
+   16,
+   18
+  ],
+  "patient.hpi.duration": [
+   12,
+   24
+  ],
+  "patient.hpi.severity": [
+   18,
+   24
+  ],
+  "patient.hpi.associated": [
+   20,
+   28
+  ],
+  "patient.negatives": [
+   26,
+   30,
+   32,
+   53,
+   58
+  ],
+  "patient.pmh": [
+   60,
+   68,
+   70
+  ],
+  "patient.medications": [
+   34,
+   36,
+   44,
+   50,
+   54,
+   56,
+   68
+  ],
+  "patient.family_history": [
+   60,
+   62,
+   64
+  ],
+  "patient.social.living": [
+   10
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation07",
+  "conversation_file": "data/primock57/conversations/day3_consultation07.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

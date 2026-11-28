@@ -1,0 +1,169 @@
+{
+ "case_id": "day1_consultation08",
+ "age": 26,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Dry itchy skin rash, mainly on the hands and arms",
+  "hpi": {
+   "onset": "A few days ago",
+   "character": "Dry, itchy, red rash",
+   "location": "Mainly hands and arms",
+   "radiation": null,
+   "duration": "3/7 history",
+   "frequency": null,
+   "severity": null,
+   "triggers": [
+    "Swimming"
+   ],
+   "relief": [
+    "Coconut butter did not help"
+   ],
+   "associated": [
+    "Red skin",
+    "Tiredness"
+   ]
+  },
+  "negatives": [
+   "No spread elsewhere",
+   "No bleeding or discharge",
+   "No cracked skin",
+   "No spots",
+   "No fever",
+   "No vomiting",
+   "No nausea",
+   "No loose stools",
+   "No urinary symptoms",
+   "No previous skin problems"
+  ],
+  "pmh": [
+   "Lactose intolerance"
+  ],
+  "medications": [
+   "Microgynon"
+  ],
+  "allergies": [
+   "Lactose intolerance"
+  ],
+  "family_history": [
+   "Father with asthma",
+   "Mother with hayfever"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Does not drink alcohol",
+   "drugs": "No recreational drug use",
+   "occupation": "Primary school teacher",
+   "living": "Lives alone",
+   "other": "Recent work stress; long hours; annoyed by children; symptoms started after swimming"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Dermatitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   4
+  ],
+  "patient.chief_complaint": [
+   6,
+   8
+  ],
+  "patient.hpi.onset": [
+   12
+  ],
+  "patient.hpi.character": [
+   6,
+   8,
+   16
+  ],
+  "patient.hpi.location": [
+   8
+  ],
+  "patient.hpi.duration": [
+   12
+  ],
+  "patient.hpi.triggers": [
+   28,
+   32
+  ],
+  "patient.hpi.relief": [
+   16,
+   20
+  ],
+  "patient.hpi.associated": [
+   16,
+   38
+  ],
+  "patient.negatives": [
+   10,
+   14,
+   18,
+   34,
+   42,
+   44,
+   46,
+   60,
+   72,
+   78,
+   80,
+   82,
+   88
+  ],
+  "patient.pmh": [
+   68
+  ],
+  "patient.medications": [
+   48,
+   50,
+   56,
+   58
+  ],
+  "patient.allergies": [
+   68
+  ],
+  "patient.family_history": [
+   70,
+   72
+  ],
+  "patient.social.smoking": [
+   77,
+   78
+  ],
+  "patient.social.alcohol": [
+   79,
+   80
+  ],
+  "patient.social.drugs": [
+   81,
+   82
+  ],
+  "patient.social.occupation": [
+   22,
+   84
+  ],
+  "patient.social.living": [
+   73,
+   74,
+   76
+  ],
+  "patient.social.other": [
+   6,
+   24,
+   26,
+   28,
+   32,
+   86
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation08",
+  "conversation_file": "data/primock57/conversations/day1_consultation08.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

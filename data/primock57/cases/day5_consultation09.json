@@ -1,0 +1,162 @@
+{
+ "case_id": "day5_consultation09",
+ "age": 34,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Tired all the time",
+  "hpi": {
+   "onset": "About 6 weeks ago, possibly slightly longer; after returning from holiday in the United States",
+   "character": "Feeling tired, run down, aching all over",
+   "location": "Generalised aches; back of calf rash previously",
+   "radiation": null,
+   "duration": "Persistent for 6 weeks",
+   "frequency": "Ongoing daily",
+   "severity": null,
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Reduced energy",
+    "Reduced exercise tolerance",
+    "Mild loss of appetite",
+    "Generalised aches in shoulders, back, hips and knees",
+    "Prior red circular rash on back of calf that faded after a couple of weeks",
+    "Possible feverish feeling / sore throat when rash was present"
+   ]
+  },
+  "negatives": [
+   "No weight loss",
+   "No cough",
+   "No sputum",
+   "No shortness of breath",
+   "No chest pain",
+   "No current rash",
+   "No abdominal pain",
+   "No dyspepsia",
+   "No change in bowel habit",
+   "No diarrhoea",
+   "No vomiting",
+   "No blood in stool",
+   "No urinary symptoms",
+   "No blood in urine",
+   "No headache",
+   "No blurred vision",
+   "No tingling",
+   "No numbness",
+   "No weakness",
+   "No joint swelling",
+   "No significant mood symptoms"
+  ],
+  "pmh": [
+   "Asthma",
+   "Hay fever"
+  ],
+  "medications": [
+   "Preventer inhaler",
+   "Antihistamine"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Occasional alcohol",
+   "drugs": "No illicit drugs reported",
+   "occupation": "Works for a health technology company; works from home",
+   "living": "Lives with wife",
+   "other": "Recent holiday in the United States; did a lot of walking in shorts and boots in Yosemite; no noticed tick bite"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Possible Lyme disease causing fatigue after rash",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   7
+  ],
+  "patient.hpi.onset": [
+   7,
+   9,
+   11
+  ],
+  "patient.hpi.character": [
+   7,
+   49,
+   55
+  ],
+  "patient.hpi.location": [
+   33,
+   55
+  ],
+  "patient.hpi.duration": [
+   7,
+   35
+  ],
+  "patient.hpi.frequency": [
+   7
+  ],
+  "patient.hpi.associated": [
+   19,
+   21,
+   31,
+   35,
+   37,
+   49,
+   51,
+   55
+  ],
+  "patient.negatives": [
+   15,
+   17,
+   19,
+   23,
+   25,
+   27,
+   29,
+   37,
+   42,
+   55,
+   57,
+   59,
+   65
+  ],
+  "patient.pmh": [
+   63
+  ],
+  "patient.medications": [
+   67,
+   69,
+   71
+  ],
+  "patient.social.smoking": [
+   73
+  ],
+  "patient.social.alcohol": [
+   75
+  ],
+  "patient.social.drugs": [
+   74
+  ],
+  "patient.social.occupation": [
+   47
+  ],
+  "patient.social.living": [
+   77
+  ],
+  "patient.social.other": [
+   9,
+   13,
+   39,
+   80
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation09",
+  "conversation_file": "data/primock57/conversations/day5_consultation09.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

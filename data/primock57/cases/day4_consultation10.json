@@ -1,0 +1,151 @@
+{
+ "case_id": "day4_consultation10",
+ "age": 30,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Lower abdominal ache with nausea for 2 days",
+  "hpi": {
+   "onset": "2 days",
+   "character": "Aching, dull lower abdominal pain with nausea; hot and sweaty",
+   "location": "Lower tummy, below belly button",
+   "radiation": null,
+   "duration": "Constant over the last 2 days",
+   "frequency": "Constant",
+   "severity": "Uncomfortable",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Nausea",
+    "Hot and sweaty",
+    "Increased urinary frequency",
+    "Constipation last week",
+    "Spotting"
+   ]
+  },
+  "negatives": [
+   "No vomiting",
+   "No dysuria",
+   "No urinary urgency",
+   "No discharge",
+   "No light-headedness or fainting"
+  ],
+  "pmh": [],
+  "medications": [
+   "Implanon"
+  ],
+  "allergies": [
+   "Amoxicillin"
+  ],
+  "family_history": [
+   "Brother with type 1 diabetes"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "With boyfriend",
+   "other": "Sexually active; regular boyfriend; uses contraceptive implant; LMP around 3.5 weeks ago"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Simple constipation",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   4
+  ],
+  "sex": [
+   37,
+   38,
+   46
+  ],
+  "patient.chief_complaint": [
+   8,
+   10,
+   12
+  ],
+  "patient.hpi.onset": [
+   8,
+   12,
+   54
+  ],
+  "patient.hpi.character": [
+   10,
+   30,
+   78
+  ],
+  "patient.hpi.location": [
+   8,
+   30
+  ],
+  "patient.hpi.duration": [
+   8,
+   12,
+   32,
+   54
+  ],
+  "patient.hpi.frequency": [
+   32
+  ],
+  "patient.hpi.severity": [
+   8,
+   82
+  ],
+  "patient.hpi.associated": [
+   8,
+   14,
+   16,
+   20,
+   40,
+   58,
+   76
+  ],
+  "patient.negatives": [
+   12,
+   22,
+   24,
+   26,
+   28,
+   90,
+   96
+  ],
+  "patient.medications": [
+   46,
+   70
+  ],
+  "patient.allergies": [
+   64,
+   68
+  ],
+  "patient.family_history": [
+   76
+  ],
+  "patient.social.smoking": [
+   72
+  ],
+  "patient.social.living": [
+   74
+  ],
+  "patient.social.other": [
+   38,
+   44,
+   46,
+   48,
+   58,
+   60,
+   70
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation10",
+  "conversation_file": "data/primock57/conversations/day4_consultation10.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

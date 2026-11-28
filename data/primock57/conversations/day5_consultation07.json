@@ -1,0 +1,740 @@
+{
+ "consultation_id": "day5_consultation07",
+ "presenting_complaint": "Cough and a cold",
+ "doctor_note": "PC: Cough and cold.\nHPC: 4-5 day hx runny nose, dry cough. No sputum/haemoptysis. No epistaxis/sinus pain. Feels hot, hasn't measured temperature. No SOB/inspiratory pain/wheeze. Aches and pains. No vomiting. E&D ok. PUing ok. \nNo hx chest problems/recurrent chest infections/wt loss.\nThinks last BP was fine, can't remember when last BP/DM check up was. Doesn't check blood sugars/urine at home. \nNo increased thirst/urinary freq.\nTaking 2-3 lemsips a day which eases sx.\n\nPMH: Hypertension\nT2 DM\n\nDH: Lisinopril \nMetformin\n\nHeight- 5ft 5in\nWeight - 65kg\n\nSH: Non smoker, odd sherry. Lives with partner and dog. Office manager.\n\nImp: Viral bronchitis.\n\nPlan: Advised continue lemsips but no other paracetamol containing products. Avoid cough syrup but can take if unable to sleep at night. \nMay take 1-2 weeks to settle and cough can persist for up to a month but to contact us if symptoms not worse/fever persists - check with thermometer/coughing up phlegm/blood in sputum/nose bleeds.\n",
+ "audio": {
+  "doctor": "audio/day5_consultation07_doctor.wav",
+  "patient": "audio/day5_consultation07_patient.wav"
+ },
+ "duration_s": 489.18,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hi there, it's Doctor Smith from Babylon.",
+   "t_start": 1.24,
+   "t_end": 3.12,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 3.36,
+   "t_end": 4.06,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. Can you confirm you name, date of birth and your home address, please?",
+   "t_start": 4.34,
+   "t_end": 7.49,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, Sandra Bullock, uh, twentieth of February, nineteen fifty eight.",
+   "t_start": 7.79,
+   "t_end": 13.35,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello. <INAUDIBLE_SPEECH/> And your home address?",
+   "t_start": 8.43,
+   "t_end": 16.63,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, seven three four, court in St. .",
+   "t_start": 17.6,
+   "t_end": 22.29,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, that's fine. Uh, are you in a private place that you can have a consultation at the moment?",
+   "t_start": 22.13,
+   "t_end": 26.88,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, I am.",
+   "t_start": 27.07,
+   "t_end": 28.23,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, what can I do for you today?",
+   "t_start": 28.6,
+   "t_end": 30.37,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well, like five days ago I started having problems like a cough, and my nose is just constantly streaming.",
+   "t_start": 30.94,
+   "t_end": 36.84,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, and are you normally fit and well?",
+   "t_start": 37.57,
+   "t_end": 41.52,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, normally I'm diabetic, but other than that, like, generally pretty good.",
+   "t_start": 42.13,
+   "t_end": 47.36,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. So, just tell me about the last, did you say five days?",
+   "t_start": 47.51,
+   "t_end": 51.33,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, five days or so ago.",
+   "t_start": 51.61,
+   "t_end": 53.22,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. How about your cough at the moment?",
+   "t_start": 53.17,
+   "t_end": 55.45,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, it's quite bad. It's kind of quite dry, um. I'm coughing maybe every twenty, thirty minutes or so.",
+   "t_start": 56.12,
+   "t_end": 64.56,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, you bringing up any phlegm at all?",
+   "t_start": 64.61,
+   "t_end": 66.9,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 67.75,
+   "t_end": 68.75,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. Any chest pain?",
+   "t_start": 69.17,
+   "t_end": 71.3,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Chest what, sorry?",
+   "t_start": 70.24,
+   "t_end": 73.24,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any pain in your chest?",
+   "t_start": 72.91,
+   "t_end": 74.61,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 74.84,
+   "t_end": 75.78,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any difficulty breathing, feeling short of breath or any pain when you take a deep breath?",
+   "t_start": 75.99,
+   "t_end": 81.01,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "No, that's all fine.",
+   "t_start": 81.42,
+   "t_end": 82.66,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you coughed up any blood or anything like that?",
+   "t_start": 82.64,
+   "t_end": 85.0,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Nope.",
+   "t_start": 85.55,
+   "t_end": 86.06,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "And what about your nose symptoms? Are you <INAUDIBLE_SPEECH/> front of your sinuses or anything?",
+   "t_start": 86.32,
+   "t_end": 92.97,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, just . Uh, nothing up in here but just constant streaming, like, using a million tissues.",
+   "t_start": 89.73,
+   "t_end": 99.2,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And any blood coming from the nose?",
+   "t_start": 98.87,
+   "t_end": 101.49,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it's pretty green.",
+   "t_start": 101.77,
+   "t_end": 103.5,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. Any other symptoms, like sore ears? Sore throat?",
+   "t_start": 103.86,
+   "t_end": 107.89,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I I've been feeling really hot, um, I don't know if it's fever as such, but, like, to touch I'm quite hot but sometimes I'm feeling really chilly, needing to be under a blanket, that sort of thing.",
+   "t_start": 108.1,
+   "t_end": 119.61,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you checked your temperature with a thermometer?",
+   "t_start": 119.23,
+   "t_end": 121.82,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Uhh, no, I haven't.",
+   "t_start": 122.26,
+   "t_end": 123.62,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and are you eating and drinking normally?",
+   "t_start": 123.87,
+   "t_end": 128.1,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Uhh, yes. Um, kind of around when it started, I had some diarrhoea, but I don't know if that was associated. But since then it's all been pretty fine.",
+   "t_start": 128.88,
+   "t_end": 138.61,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you're drinking well, holding down fluids OK?",
+   "t_start": 138.8,
+   "t_end": 142.6,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 143.24,
+   "t_end": 143.79,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "And passing water OK?",
+   "t_start": 143.81,
+   "t_end": 145.5,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, that's fine.",
+   "t_start": 146.05,
+   "t_end": 147.1,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "No vomiting, diarrhoea now?",
+   "t_start": 146.63,
+   "t_end": 148.39,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 148.66,
+   "t_end": 149.23,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, that's fine. Um, any rashes that you've noticed?",
+   "t_start": 149.64,
+   "t_end": 154.37,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Rashes? Uhh, no, nothing like that.",
+   "t_start": 154.74,
+   "t_end": 157.83,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Any headaches or change in your vision?",
+   "t_start": 155.52,
+   "t_end": 160.16,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "No, um, I've had quite achy muscles, but that's pretty much it.",
+   "t_start": 160.42,
+   "t_end": 164.77,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And normally, do you have any chest problems?",
+   "t_start": 165.38,
+   "t_end": 169.35,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 170.13,
+   "t_end": 171.19,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you ever get wheezing, short of breath?",
+   "t_start": 171.14,
+   "t_end": 173.97,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I mean, like, if I do intense exercise, then yes. But not .",
+   "t_start": 175.0,
+   "t_end": 178.88,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": ". And, do you regularly have any infections in your chest, or anything that needs treatment, normally?",
+   "t_start": 177.95,
+   "t_end": 185.41,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "No, uh, I've got hypertension, um, so I'm on some drugs for that, um, but that's it, really.",
+   "t_start": 185.92,
+   "t_end": 191.9,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, any other medical problems?",
+   "t_start": 191.8,
+   "t_end": 195.24,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, just the hypertension and the diabetes.",
+   "t_start": 196.79,
+   "t_end": 200.08,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and what type of drugs are you on?",
+   "t_start": 199.83,
+   "t_end": 202.14,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think something called metformin, and lisinopril I think is the other one.",
+   "t_start": 202.76,
+   "t_end": 208.76,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and when did you last have your blood pressure checked?",
+   "t_start": 209.21,
+   "t_end": 211.7,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, ooh, uh, a while ago. Um, <INAUDIBLE_SPEECH/>.",
+   "t_start": 213.03,
+   "t_end": 220.51,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you know if it, do you know if it's been stable?",
+   "t_start": 217.96,
+   "t_end": 221.28,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I can't remember.",
+   "t_start": 221.93,
+   "t_end": 223.33,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And with your blood, with your diabetes, have you had a blood test recently?",
+   "t_start": 223.24,
+   "t_end": 230.58,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah. Like. Yeah, it was normal. It was around three weeks ago.",
+   "t_start": 231.47,
+   "t_end": 240.33,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and do you know what dose of the lisinopril you're taking?",
+   "t_start": 240.81,
+   "t_end": 244.2,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, two hundred.",
+   "t_start": 244.89,
+   "t_end": 247.49,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you been able to pass water normally? Any increase in in frequency that you're passing water or any increased thirst?",
+   "t_start": 248.37,
+   "t_end": 256.41,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, not particularly.",
+   "t_start": 257.17,
+   "t_end": 259.63,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "And has your weight been stable?",
+   "t_start": 259.76,
+   "t_end": 261.87,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 262.72,
+   "t_end": 263.47,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "What is your weight and height?",
+   "t_start": 263.48,
+   "t_end": 265.58,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my height is five foot five, and my weight is sixty five kilograms.",
+   "t_start": 265.86,
+   "t_end": 272.52,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And do you smoke at all?",
+   "t_start": 272.87,
+   "t_end": 275.58,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 275.93,
+   "t_end": 276.68,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "You drink any alcohol?",
+   "t_start": 276.66,
+   "t_end": 278.22,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, the odd cherry.",
+   "t_start": 278.72,
+   "t_end": 280.75,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.Um, who do you live with at home?",
+   "t_start": 281.42,
+   "t_end": 284.12,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my partner and my dog.",
+   "t_start": 284.52,
+   "t_end": 286.59,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "And do you work?",
+   "t_start": 288.13,
+   "t_end": 289.71,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes. I'm an office manager.",
+   "t_start": 290.28,
+   "t_end": 293.31,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And have you been doing anything yourself to help with the symptoms? Anything that you've bought in the chemist?",
+   "t_start": 293.22,
+   "t_end": 301.0,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, uh, a quite a few lemon sips. Um, they seems to be helping.",
+   "t_start": 302.02,
+   "t_end": 308.5,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Do you, what, what do you mean by quite a few? How many in, in a day do you normally take?",
+   "t_start": 306.97,
+   "t_end": 312.38,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, maybe two or three. Maybe, like, at the start of the day and at the end of the day.",
+   "t_start": 312.75,
+   "t_end": 316.59,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you noticed any improvement in that?",
+   "t_start": 316.89,
+   "t_end": 319.45,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. It tends to soothe my throat a bit for when I'm going to sleep.",
+   "t_start": 320.32,
+   "t_end": 323.72,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, do you have any allergies to anything?",
+   "t_start": 324.47,
+   "t_end": 328.32,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I sometimes suffer from some, like, hay fever. But, um, but it's not bad <INAUDIBLE_SPEECH/>",
+   "t_start": 329.14,
+   "t_end": 333.64,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any <INAUDIBLE_SPEECH/>. Any allergies to any medications at all?",
+   "t_start": 332.24,
+   "t_end": 335.81,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Not that I'm aware of, no.",
+   "t_start": 336.05,
+   "t_end": 337.61,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, what you've described to me, it sounds like you, you probably have got an infection in the chest, um, because it's, it, you know, you're obviously getting symptoms of from your nose and your chest. Um, it sounds like you might have a high temperature, it's definitely worth getting a thermometer and checking your temperature.",
+   "t_start": 337.83,
+   "t_end": 358.22,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. I can just get one of those at a pharmacy or something?",
+   "t_start": 358.5,
+   "t_end": 361.58,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, and most of the time, these infections are caused by viruses, so they do normally settle by themselves. But it can take, you know, a week or two, um, and you can persistently have the cough ongoing longer than that. Um, the important thing to do would be to take your temperature. Um, and if you feel like, if the temperature's ongoing, above thirty seven point five, thirty eight, um, and you keep spiking temperatures and that's not settling down, or your cough's getting worse, you're coughing up lots of nasty phlegm or you cough up any blood or get blood coming out your nose, um, or any shortness of breath, chest pain, then we certainly would need to speak to you again. With the diabetes you are a bit more likely to get a bacterial infection than if you didn't have the diabetes, so it's something we do need to be careful of.",
+   "t_start": 361.9,
+   "t_end": 419.58,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK. So, then we would at potentially antibiotics at that time, perhaps?",
+   "t_start": 411.11,
+   "t_end": 424.97,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, potentially. If it is, if it's not settling or the temperature's ongoing, getting worse, then we definitely need to talk to you again.",
+   "t_start": 424.75,
+   "t_end": 430.77,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 430.93,
+   "t_end": 431.72,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, have you got any other questions?",
+   "t_start": 431.77,
+   "t_end": 435.02,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no, that's all fine.",
+   "t_start": 435.64,
+   "t_end": 438.05,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "It's fine to carry on what you're doing at the moment, with the lemsip. I wouldn't take, and that, that contains paracetamol so don't take any other paracetamol containing products, um, with that at the same time.",
+   "t_start": 437.96,
+   "t_end": 451.29,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 445.79,
+   "t_end": 446.33,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, the cough syrup isn't advisable in the daytime because it's best for your body if you just keep coughing. But if you're kept up all night and you can't sleep at all, then it, it's OK to have a little bit of cough syrup, just to settle that down.",
+   "t_start": 451.29,
+   "t_end": 464.64,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Cool.",
+   "t_start": 465.35,
+   "t_end": 466.51,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? Do you have blood sugar checking equipment? Do you check? No, OK. Well, if you make sure that you have the regular diabetes and blood pressure checkups that your GP has asked you for?",
+   "t_start": 467.22,
+   "t_end": 483.12,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. I'm not at home. Yeah.",
+   "t_start": 468.56,
+   "t_end": 483.95,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. Alright then, take care. Bye.",
+   "t_start": 484.32,
+   "t_end": 489.24,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Alright. Thanks so much. Bye.",
+   "t_start": 485.06,
+   "t_end": 489.18,
+   "turn": 103
+  }
+ ]
+}

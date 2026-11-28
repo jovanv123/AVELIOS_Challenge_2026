@@ -1,0 +1,156 @@
+{
+ "case_id": "day4_consultation06",
+ "age": 35,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Severe new headache with blurred vision",
+  "hpi": {
+   "onset": "This morning",
+   "character": "Severe, sudden-onset headache with blurred vision and zigzag/funny lines",
+   "location": "Left side of head, behind the eye",
+   "radiation": null,
+   "duration": "About 4 hours at time of call",
+   "frequency": "First episode",
+   "severity": "6/10",
+   "triggers": [
+    "Screens",
+    "Movement"
+   ],
+   "relief": [
+    "Paracetamol: no relief",
+    "Keeping head still"
+   ],
+   "associated": [
+    "Dizziness",
+    "Blurred vision",
+    "Zigzag/funny lines in vision",
+    "Nausea",
+    "Vomiting x2"
+   ]
+  },
+  "negatives": [
+   "No previous similar headache",
+   "No arm or leg weakness",
+   "No abnormal gait",
+   "No neurological symptoms",
+   "No medication allergies",
+   "Unlikely pregnant"
+  ],
+  "pmh": [
+   "Renal stones"
+  ],
+  "medications": [
+   "No regular medications"
+  ],
+  "allergies": [
+   "NKDA"
+  ],
+  "family_history": [
+   "Mother with migraines",
+   "Hypothyroidism in family"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": null,
+   "other": "Concerned about possible brain tumour or stroke; wondered if needed A&E"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Migraine",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   3,
+   9
+  ],
+  "sex": [
+   3,
+   9
+  ],
+  "patient.chief_complaint": [
+   11
+  ],
+  "patient.hpi.onset": [
+   11,
+   13,
+   15
+  ],
+  "patient.hpi.character": [
+   11,
+   29,
+   37,
+   39
+  ],
+  "patient.hpi.location": [
+   27,
+   69
+  ],
+  "patient.hpi.duration": [
+   35
+  ],
+  "patient.hpi.frequency": [
+   23,
+   25
+  ],
+  "patient.hpi.severity": [
+   17
+  ],
+  "patient.hpi.triggers": [
+   37,
+   11
+  ],
+  "patient.hpi.relief": [
+   33,
+   37
+  ],
+  "patient.hpi.associated": [
+   11,
+   29,
+   37,
+   39,
+   41
+  ],
+  "patient.negatives": [
+   23,
+   57,
+   59,
+   63,
+   65,
+   75,
+   79
+  ],
+  "patient.pmh": [
+   17,
+   42
+  ],
+  "patient.medications": [
+   55
+  ],
+  "patient.allergies": [
+   57
+  ],
+  "patient.family_history": [
+   45,
+   49,
+   51,
+   53
+  ],
+  "patient.social.other": [
+   61
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation06",
+  "conversation_file": "data/primock57/conversations/day4_consultation06.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

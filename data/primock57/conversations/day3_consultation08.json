@@ -1,0 +1,446 @@
+{
+ "consultation_id": "day3_consultation08",
+ "presenting_complaint": "I have a cough and a cold",
+ "doctor_note": "History : \nCough and cold for 5 days \nCough is dry, no sputum , no blood\nNo wheeze \nNo breathlessness \nUsed paracetamol \nDiabetic and high blood pressure since 5-6 years\nMedication: metformin, lisinopril\nSugar levels and BP normal today \nDiagnosis: Upper respiratory tract infection\nPlan : . advised to use night and day nurse. If there is breathlessness, wheezying or cough more than 3 weeks to call back\n",
+ "audio": {
+  "doctor": "audio/day3_consultation08_doctor.wav",
+  "patient": "audio/day3_consultation08_patient.wav"
+ },
+ "duration_s": 343.45,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello?",
+   "t_start": 2.37,
+   "t_end": 3.17,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi there!",
+   "t_start": 3.43,
+   "t_end": 4.41,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, hi, I'm doctor Jacob and welcome to Babylon. Hello.",
+   "t_start": 4.15,
+   "t_end": 8.8,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "I, uh",
+   "t_start": 8.84,
+   "t_end": 10.39,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. So just before we start, is it alright if you could confirm your full name for me please?",
+   "t_start": 9.37,
+   "t_end": 15.28,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, <INAUDIBLE_SPEECH/>, that's, uh, John Jones.",
+   "t_start": 15.66,
+   "t_end": 19.34,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your date of birth.",
+   "t_start": 19.19,
+   "t_end": 21.01,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, that's, uh, the, twenty ninth of September, nineteen eighty.",
+   "t_start": 21.77,
+   "t_end": 28.26,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "K. And your email address for me please?",
+   "t_start": 28.5,
+   "t_end": 31.64,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, that's, uh, John Jones, at, John Jones dot net.",
+   "t_start": 32.11,
+   "t_end": 36.9,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And just to confirm that you're in a secure location, and we can have a confidential conversation.",
+   "t_start": 37.07,
+   "t_end": 43.07,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. That's absolutely fine.",
+   "t_start": 43.25,
+   "t_end": 44.55,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you've mentioned on our notes that you're having a bit of a cough and a cold. Is that correct?",
+   "t_start": 44.52,
+   "t_end": 49.93,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, it's just it's been going on for, like a few days now. Um, sort of like, coughing, and like, <INAUDIBLE_SPEECH/> general runny nose, and stuff, and, like <INAUDIBLE_SPEECH/>",
+   "t_start": 50.49,
+   "t_end": 61.61,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> is it two to three days, or longer?",
+   "t_start": 60.35,
+   "t_end": 64.41,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Little bit, uh about like five days around that, uh, yeah it started like, what day is it today? Uh, yeah the week, it started with the start of the weekend, so.",
+   "t_start": 64.56,
+   "t_end": 74.67,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Fine. OK. So, so it started off with a cold, did it?",
+   "t_start": 67.17,
+   "t_end": 77.01,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah just like coughing, and like running nose, and like kind of muscles aching and stuff, like occasional feeling like headache, cold, chills, and things like that.",
+   "t_start": 77.62,
+   "t_end": 90.44,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Important cold, yeah? And, so about your cough, are you bringing up any phlegm at all?",
+   "t_start": 88.79,
+   "t_end": 96.16,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. No, no, it's like a, it's like a dry cough Sort of like like, almost hacking, hacking kind of like .",
+   "t_start": 92.29,
+   "t_end": 102.95,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You're not bringing up any blood, are you?",
+   "t_start": 100.94,
+   "t_end": 104.13,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 105.01,
+   "t_end": 105.69,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you feeling short of breath at all?",
+   "t_start": 105.23,
+   "t_end": 108.79,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, no shortness , like yeah, I'm breathing fine.",
+   "t_start": 109.78,
+   "t_end": 113.38,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So you're not wheezy or rattly noises in your chest.",
+   "t_start": 113.18,
+   "t_end": 116.72,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 117.1,
+   "t_end": 117.98,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, right. So what have you taken so far?",
+   "t_start": 118.0,
+   "t_end": 123.63,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, so, uh, just like pain killers and such. I mean that I, I, um, in addition to like my normal medication and such. Um, but like",
+   "t_start": 124.52,
+   "t_end": 135.04,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "Well you mentioned, uh, you've come to your normal medications but you've mentioned you've taken some painkillers like, would you tell me the names please?",
+   "t_start": 133.87,
+   "t_end": 141.82,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "I'll just like pass it along.",
+   "t_start": 141.6,
+   "t_end": 143.07,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Paracetamol, OK. Any Ibuprofen at all?",
+   "t_start": 143.11,
+   "t_end": 146.09,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "No",
+   "t_start": 146.23,
+   "t_end": 147.03,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. And also um you mentioned some regular medication. Unfortunately I don't have your medical, complete medical history. So if you could tell me what your medications are, and what you use them for?",
+   "t_start": 146.78,
+   "t_end": 161.22,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so I take, um, uh, what's it called, it's like metformin. I'm a diabetic, so. And, um, I also, like have, uh, lisinopril .",
+   "t_start": 161.61,
+   "t_end": 172.1,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "Lisonopril, OK.",
+   "t_start": 171.93,
+   "t_end": 173.81,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, but the like slight blood pressure.",
+   "t_start": 173.36,
+   "t_end": 175.92,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, OK. And, how long have you been a diabetic for?",
+   "t_start": 175.78,
+   "t_end": 180.22,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, like a, a few years, maybe five or six years.",
+   "t_start": 180.69,
+   "t_end": 185.44,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Five six years, OK. OK. Do you monitor your blood sugars at home?",
+   "t_start": 185.2,
+   "t_end": 191.44,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 192.38,
+   "t_end": 193.18,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And how have they been doing at the moment?",
+   "t_start": 193.04,
+   "t_end": 195.8,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no issues nothing like out of the ordinary there.",
+   "t_start": 196.18,
+   "t_end": 200.29,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So there's no problems with your blood pressure control at the moment, even though you're not, OK so that's fine. That's absolutely fine. And when was the last time you took your blood pressure?",
+   "t_start": 199.82,
+   "t_end": 209.26,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I've been this morning.",
+   "t_start": 210.4,
+   "t_end": 213.0,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "This morning. And what was it? What was the readings like?",
+   "t_start": 212.7,
+   "t_end": 215.82,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "I can't remember off the top of my head, but it was within the normal range.",
+   "t_start": 215.73,
+   "t_end": 219.85,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Cool, 'cause there's nothing alarming yeah? No more. OK. That's fine. OK. So that seems all right. OK. So, um, can I, hypothetically, look into your mouth here?",
+   "t_start": 219.16,
+   "t_end": 234.17,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure.",
+   "t_start": 234.42,
+   "t_end": 235.11,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah? <INAUDIBLE_SPEECH/> Yeah, so, uh, looking into your mouth",
+   "t_start": 234.99,
+   "t_end": 241.76,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 238.28,
+   "t_end": 239.54,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, you know, there's just a bit mild redness at the back of your throat. Um, there's no enlarged tonsils. Can you feel any glands around your neck, at all? No. No.",
+   "t_start": 241.76,
+   "t_end": 254.98,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I haven't had anything like that.",
+   "t_start": 253.19,
+   "t_end": 256.07,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, it looks like, it's just a viral infection. Um, because it's just a cold and a cough. There's nothing there. And generally if you have things like a chest infection, you would have a bit like a wheeze or shortness of breath. So, um, things that we would recommend is you can use the, you know, Night Nurse, Day Nurse. It's still OK with your medications, yeah. So I'm, I'm sure that you are a bit wary to use them. But it's still OK with your current medication. You can still use that. Might be able to make you feel a bit more better quickly.",
+   "t_start": 256.15,
+   "t_end": 292.56,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 283.31,
+   "t_end": 283.96,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "If there's any change, like you're feeling short of breath or be your symptoms are lasting more than three weeks or something Or you're becoming poorly, uh, things like that, then you need to get in touch with us, then probably we might need to examine you and especially your chest. But I don't think so, that's necessary at this point in time",
+   "t_start": 292.56,
+   "t_end": 313.7,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, that sounds good.",
+   "t_start": 314.22,
+   "t_end": 315.89,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any questions at all ?",
+   "t_start": 315.48,
+   "t_end": 317.73,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I I think that's been very helpful thank you.",
+   "t_start": 318.04,
+   "t_end": 322.53,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So just to round up, just use the night, Night Nurse, Day Nurse, if any change in your symptoms, like shortness of breath, wheezy, or symptoms are lasting more than three weeks, then get in touch with us.",
+   "t_start": 322.19,
+   "t_end": 335.69,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, so I don't need any prescription, or anything like that.",
+   "t_start": 335.27,
+   "t_end": 338.29,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, no you don't need anything at the moment. OK. Take care, then. Bye. <INAUDIBLE_SPEECH/> Bye bye.",
+   "t_start": 337.2,
+   "t_end": 344.46,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Thank you very much, bye!",
+   "t_start": 339.81,
+   "t_end": 343.45,
+   "turn": 61
+  }
+ ]
+}

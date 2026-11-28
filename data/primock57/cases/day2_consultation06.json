@@ -1,0 +1,149 @@
+{
+ "case_id": "day2_consultation06",
+ "age": 27,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Difficulty breathing, lip swelling, and localized rash after insect sting/bite.",
+  "hpi": {
+   "onset": "A few minutes after a wasp/bee sting or bite.",
+   "character": "Difficulty breathing with concern for lip swelling; localized itchy-looking rash/redness and mild soreness at sting site; felt anxious/panicked.",
+   "location": "Right arm sting site; right side of lips.",
+   "radiation": null,
+   "duration": "Started a few minutes before the consultation and was ongoing at the time of the call.",
+   "frequency": "Single acute episode.",
+   "severity": "Mild to moderate concern; breathing difficulty felt not particularly acute.",
+   "triggers": [
+    "Bee/wasp sting or bite"
+   ],
+   "relief": [],
+   "associated": [
+    "Slightly red blotchy rash at sting site",
+    "Mild lip soreness/swelling concern",
+    "Tongue felt weird",
+    "Anxiety/panic"
+   ]
+  },
+  "negatives": [
+   "No known history of anaphylaxis",
+   "No prior EpiPen use",
+   "No significant swelling seen by doctor at the time",
+   "No rash elsewhere",
+   "No known food allergies"
+  ],
+  "pmh": [
+   "Eczema",
+   "Occasional anxiety/panic"
+  ],
+  "medications": [],
+  "allergies": [
+   "Penicillin"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Computer scientist",
+   "living": "Lives alone",
+   "other": "Has a cat at home"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": [
+   "Breathing appeared normal during consultation",
+   "No lip swelling seen",
+   "No airway compromise",
+   "Localized rash on arm; no concerning swelling seen"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Localized inflammatory/allergic reaction to insect bite; no evidence of acute anaphylaxis or cellulitis.",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5
+  ],
+  "sex": [
+   5
+  ],
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   11
+  ],
+  "patient.hpi.character": [
+   9,
+   13,
+   19,
+   31,
+   33,
+   49
+  ],
+  "patient.hpi.location": [
+   27,
+   13
+  ],
+  "patient.hpi.duration": [
+   11
+  ],
+  "patient.hpi.frequency": [
+   11
+  ],
+  "patient.hpi.severity": [
+   19
+  ],
+  "patient.hpi.triggers": [
+   9,
+   25
+  ],
+  "patient.hpi.associated": [
+   9,
+   13,
+   19,
+   31,
+   49
+  ],
+  "patient.negatives": [
+   21,
+   23,
+   47
+  ],
+  "patient.pmh": [
+   37,
+   49
+  ],
+  "patient.allergies": [
+   41
+  ],
+  "patient.family_history": [
+   43
+  ],
+  "patient.social.occupation": [
+   57
+  ],
+  "patient.social.living": [
+   59
+  ],
+  "patient.social.other": [
+   61
+  ],
+  "exam.findings": [
+   16,
+   30,
+   68
+  ],
+  "diagnosis": [
+   68,
+   80
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation06",
+  "conversation_file": "data/primock57/conversations/day2_consultation06.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

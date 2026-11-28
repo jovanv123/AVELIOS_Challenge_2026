@@ -1,0 +1,139 @@
+{
+ "case_id": "day3_consultation05",
+ "age": 40,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Dizziness with spinning sensation and ear buzzing",
+  "hpi": {
+   "onset": "Started about 2 hours before the consultation; similar brief episode about a month earlier",
+   "character": "Room spinning, feels like being in a boat, fuzzy, shaky, unsteady",
+   "location": "Head/inner ear sensation",
+   "radiation": null,
+   "duration": "Continuous for about 2 hours; prior episode lasted 5-10 minutes",
+   "frequency": "Current episode ongoing continuously; previous similar episode once about a month ago",
+   "severity": null,
+   "triggers": [
+    "Started while making breakfast"
+   ],
+   "relief": [],
+   "associated": [
+    "Nausea",
+    "Buzzing in ears",
+    "Unsteady walking",
+    "Feeling very sick"
+   ]
+  },
+  "negatives": [
+   "No recent viral illness",
+   "No ear pain",
+   "No ear discharge",
+   "No hearing problems",
+   "No weakness of arms or legs",
+   "No vomiting"
+  ],
+  "pmh": [
+   "Premature ovarian failure"
+  ],
+  "medications": [
+   "HRT"
+  ],
+  "allergies": [
+   "No known allergies"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "Lives with husband",
+   "other": "Was making husband breakfast when symptoms started"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Labyrinthitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   4,
+   6
+  ],
+  "sex": [
+   4
+  ],
+  "patient.chief_complaint": [
+   2,
+   11,
+   12,
+   14
+  ],
+  "patient.hpi.onset": [
+   16,
+   18
+  ],
+  "patient.hpi.character": [
+   12,
+   14,
+   20,
+   34,
+   36
+  ],
+  "patient.hpi.duration": [
+   16,
+   22,
+   24,
+   40
+  ],
+  "patient.hpi.frequency": [
+   16,
+   39,
+   40
+  ],
+  "patient.hpi.triggers": [
+   18
+  ],
+  "patient.hpi.associated": [
+   12,
+   14,
+   36,
+   42,
+   44
+  ],
+  "patient.negatives": [
+   26,
+   30,
+   38,
+   42,
+   44,
+   50
+  ],
+  "patient.pmh": [
+   46
+  ],
+  "patient.medications": [
+   46,
+   48
+  ],
+  "patient.allergies": [
+   49,
+   50
+  ],
+  "patient.social.living": [
+   18
+  ],
+  "patient.social.other": [
+   18
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation05",
+  "conversation_file": "data/primock57/conversations/day3_consultation05.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "case_id": "day5_consultation11",
+ "age": 40,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Right knee pain",
+  "hpi": {
+   "onset": "About 2 weeks ago",
+   "character": "Pain with clicking; worse with running and knee flexion/extension",
+   "location": "Right knee, mainly anterior with some right-sided pain",
+   "radiation": null,
+   "duration": "Intermittent over 2 weeks",
+   "frequency": "Occurs with exercise/running and sometimes gym exercises",
+   "severity": "Pain enough to stop running; getting worse",
+   "triggers": [
+    "Running",
+    "Flexing and extending the knee during abs exercises",
+    "Exercise"
+   ],
+   "relief": [
+    "Ice"
+   ],
+   "associated": [
+    "Clicking",
+    "Transient puffiness/swelling after exercise",
+    "Transient tingling in right toes/forefoot"
+   ]
+  },
+  "negatives": [
+   "No giving way",
+   "No locking",
+   "No problems going up or down stairs",
+   "No problems walking normally",
+   "No inability to fully flex or extend the knee",
+   "No left knee pain",
+   "No other joint pains",
+   "No fever or feeling unwell",
+   "No change in colour or temperature of the leg",
+   "No calf pain",
+   "No ongoing numbness or tingling",
+   "No foot arch or sole pain",
+   "No stomach problems",
+   "No asthma",
+   "No indigestion or acid reflux"
+  ],
+  "pmh": [
+   "LASIK surgery",
+   "Possible kidney stones",
+   "Remote ice hockey injury with bruising"
+  ],
+  "medications": [
+   "Ibuprofen",
+   "Vitamin D",
+   "Melatonin",
+   "Occasional Xanax",
+   "Aleve/naproxen"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Occasional cannabis joint",
+   "alcohol": null,
+   "drugs": "Occasional cannabis use",
+   "occupation": null,
+   "living": null,
+   "other": "Training for marathon; runs 7-8 miles a few times a week and goes to the gym a few times a week"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Right knee pain, likely overuse injury/patellofemoral or soft tissue strain",
+ "diagnosis_source": "inferred",
+ "evidence": {
+  "age": [
+   2
+  ],
+  "sex": [
+   2
+  ],
+  "patient.chief_complaint": [
+   8
+  ],
+  "patient.hpi.onset": [
+   10
+  ],
+  "patient.hpi.character": [
+   8,
+   24,
+   30
+  ],
+  "patient.hpi.location": [
+   34,
+   38
+  ],
+  "patient.hpi.duration": [
+   10
+  ],
+  "patient.hpi.frequency": [
+   24,
+   46
+  ],
+  "patient.hpi.severity": [
+   28
+  ],
+  "patient.hpi.triggers": [
+   14,
+   16,
+   18,
+   24,
+   30
+  ],
+  "patient.hpi.relief": [
+   44,
+   81
+  ],
+  "patient.hpi.associated": [
+   8,
+   30,
+   44,
+   60,
+   62
+  ],
+  "patient.negatives": [
+   22,
+   36,
+   48,
+   50,
+   52,
+   54,
+   56,
+   59,
+   66,
+   70,
+   72,
+   73,
+   74,
+   79,
+   80
+  ],
+  "patient.pmh": [
+   12,
+   76
+  ],
+  "patient.medications": [
+   58,
+   78
+  ],
+  "patient.social.smoking": [
+   58
+  ],
+  "patient.social.drugs": [
+   58
+  ],
+  "patient.social.other": [
+   14,
+   16,
+   18
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation11",
+  "conversation_file": "data/primock57/conversations/day5_consultation11.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

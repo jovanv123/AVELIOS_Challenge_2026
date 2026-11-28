@@ -1,0 +1,183 @@
+{
+ "case_id": "day5_consultation07",
+ "age": 58,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Cough and runny nose",
+  "hpi": {
+   "onset": "About 5 days ago",
+   "character": "Dry cough with constant runny nose/nasal discharge",
+   "location": "Nose and chest",
+   "radiation": null,
+   "duration": "5 days",
+   "frequency": "Cough every 20-30 minutes",
+   "severity": "Quite bad",
+   "triggers": [],
+   "relief": [
+    "Lemsip",
+    "Lemsips 2-3 times daily",
+    "Soothes throat and helps at night"
+   ],
+   "associated": [
+    "Feeling hot/chilly",
+    "Aches and pains",
+    "Green nasal discharge",
+    "Previous diarrhoea at onset"
+   ]
+  },
+  "negatives": [
+   "No sputum",
+   "No haemoptysis",
+   "No chest pain",
+   "No shortness of breath",
+   "No inspiratory pain",
+   "No wheeze",
+   "No epistaxis",
+   "No sinus pain",
+   "No vomiting",
+   "No current diarrhoea",
+   "No rash",
+   "No headache",
+   "No vision change",
+   "No chest problems",
+   "No recurrent chest infections",
+   "No increased thirst",
+   "No urinary frequency",
+   "No medication allergies"
+  ],
+  "pmh": [
+   "Hypertension",
+   "Type 2 diabetes"
+  ],
+  "medications": [
+   "Metformin",
+   "Lisinopril",
+   "Lemsip"
+  ],
+  "allergies": [
+   "Hay fever"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Odd sherry",
+   "drugs": null,
+   "occupation": "Office manager",
+   "living": "Lives with partner and dog",
+   "other": "Has not checked blood sugars at home; last diabetes blood test around 3 weeks ago and normal; last blood pressure check a while ago and cannot remember if stable"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Viral bronchitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   3
+  ],
+  "sex": [
+   3
+  ],
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   9,
+   13
+  ],
+  "patient.hpi.character": [
+   9,
+   15,
+   27
+  ],
+  "patient.hpi.location": [
+   9,
+   27
+  ],
+  "patient.hpi.duration": [
+   9,
+   13
+  ],
+  "patient.hpi.frequency": [
+   15
+  ],
+  "patient.hpi.severity": [
+   15
+  ],
+  "patient.hpi.relief": [
+   79,
+   81,
+   83
+  ],
+  "patient.hpi.associated": [
+   31,
+   35,
+   45
+  ],
+  "patient.negatives": [
+   17,
+   21,
+   23,
+   25,
+   29,
+   33,
+   37,
+   39,
+   41,
+   43,
+   45,
+   47,
+   49,
+   50,
+   65,
+   87
+  ],
+  "patient.pmh": [
+   11,
+   51,
+   53
+  ],
+  "patient.medications": [
+   55,
+   79,
+   81,
+   96
+  ],
+  "patient.allergies": [
+   85,
+   87
+  ],
+  "patient.social.smoking": [
+   70,
+   71
+  ],
+  "patient.social.alcohol": [
+   72,
+   73
+  ],
+  "patient.social.occupation": [
+   76,
+   77
+  ],
+  "patient.social.living": [
+   74,
+   75
+  ],
+  "patient.social.other": [
+   61,
+   63,
+   100,
+   101
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation07",
+  "conversation_file": "data/primock57/conversations/day5_consultation07.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

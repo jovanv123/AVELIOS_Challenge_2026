@@ -1,0 +1,817 @@
+{
+ "consultation_id": "day5_consultation04",
+ "presenting_complaint": "Lower stomach pain",
+ "doctor_note": "PC: Abdominal pain. HPC: Periumbilical pain, constant getting worse. Severity 8/10. Has had some light PV bleeding. No dysuria/frequency but some difficulty PUing. BO daily, normal stool. Constipation for a week last week. LMP 2 weeks ago. No other PV discharge. E&D ok. Not checked temp. Does not feel feverish. Not feeling faint. No DIB/shoulder tip pain. Nausea. No vomiting/diarrhoea. Last foreign travel 1 yr ago. \nImplanon 1 yr ago. \nPMH: Nil significant\nDH: Nil. Allergic to amoxicillin\nSH; Teacher, has been able to work as usual. Lives with parents. No smoker/alcohol/drugs.\nImp: Abdominal pain ? cause. Needs to check preg test today and contact us immediately if pos. Urgent examination booked with Dr. To get in touch before if pain worse/new sx. \n",
+ "audio": {
+  "doctor": "audio/day5_consultation04_doctor.wav",
+  "patient": "audio/day5_consultation04_patient.wav"
+ },
+ "duration_s": 541.53,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello. Hello, I'm Doctor Smith from Babylon.",
+   "t_start": 0.67,
+   "t_end": 3.63,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello. Hello, I'm .",
+   "t_start": 0.69,
+   "t_end": 5.75,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Hi there. Can you confirm your full name, date of birth, and the first line of your address please?",
+   "t_start": 4.72,
+   "t_end": 11.11,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Okay.",
+   "t_start": 11.56,
+   "t_end": 12.4,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 11.76,
+   "t_end": 12.41,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "My, my name is and I'm twenty, twenty three years old.",
+   "t_start": 13.67,
+   "t_end": 19.86,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/> Can you confirm your date of birth, and first line",
+   "t_start": 13.92,
+   "t_end": 24.22,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> nineteen ninety-six.",
+   "t_start": 23.33,
+   "t_end": 26.77,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And your address?",
+   "t_start": 26.85,
+   "t_end": 28.15,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "And my address is, um, sixty .",
+   "t_start": 28.7,
+   "t_end": 33.09,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yep. OK. And are you in a , are you in a private place where you can have a consultation?",
+   "t_start": 34.16,
+   "t_end": 39.8,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, definitely. Yes.",
+   "t_start": 39.88,
+   "t_end": 42.01,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. What can I do for you today?",
+   "t_start": 41.24,
+   "t_end": 43.22,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "yeah. Sorry, I, I, I can't hear you.",
+   "t_start": 43.71,
+   "t_end": 46.66,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "What can I do for you today?",
+   "t_start": 46.46,
+   "t_end": 48.07,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I'm having really bad tummy ache. Like, at the bottom. At the lower bottom of my belly.",
+   "t_start": 49.0,
+   "t_end": 58.64,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Right, OK. And when did it start?",
+   "t_start": 53.87,
+   "t_end": 61.06,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Few days ago, I was all well, was being well. Everything was O. K. <INAUDIBLE_SPEECH/> Kind of, really, getting worse big time.",
+   "t_start": 61.5,
+   "t_end": 69.74,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And whereabouts in your, in your abdomen do you think it is? Can you just explain to me whereabouts it is?",
+   "t_start": 63.11,
+   "t_end": 75.84,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. It's like, lower. In my lower abdomen. Yeah.",
+   "t_start": 75.64,
+   "t_end": 79.38,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And is it in the middle, or to one side?",
+   "t_start": 79.95,
+   "t_end": 83.6,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "No. It's, It's in the middle. Yeah.",
+   "t_start": 84.03,
+   "t_end": 87.78,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, is it around your belly button, or above or below that?",
+   "t_start": 87.12,
+   "t_end": 91.95,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Below. Mainly below.",
+   "t_start": 91.94,
+   "t_end": 93.97,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "And is it there all the time, or does it come and go?",
+   "t_start": 94.62,
+   "t_end": 97.52,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "It's there all the time.",
+   "t_start": 98.62,
+   "t_end": 99.99,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And what would you say it is on a scale of one to ten, with ten being the worst pain you've ever had?",
+   "t_start": 100.76,
+   "t_end": 106.28,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "It may be a eight.",
+   "t_start": 106.63,
+   "t_end": 108.5,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and have you, are you having any other symptoms with it?",
+   "t_start": 108.9,
+   "t_end": 113.96,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, like. As in, like. I have, like, vaginal sometime bleeding. But, it's like light colour, and sometimes I'm constipated. Like <INAUDIBLE_SPEECH/>",
+   "t_start": 114.66,
+   "t_end": 128.65,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "K. So when, when was your last period?",
+   "t_start": 127.06,
+   "t_end": 130.38,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "My um, last month , two weeks ago. I'm sorry. About two weeks, two or three weeks ago.",
+   "t_start": 131.03,
+   "t_end": 137.16,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And are you having sexual intercourse regularly?",
+   "t_start": 137.06,
+   "t_end": 142.07,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. Yes, I do. Four weeks ago. <INAUDIBLE_SPEECH/> four days ago, sorry. I just had",
+   "t_start": 142.0,
+   "t_end": 147.2,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you using any contraception?",
+   "t_start": 146.42,
+   "t_end": 149.32,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I am. I usuallycome last one year. And <INAUDIBLE_SPEECH/> it's called implant.",
+   "t_start": 149.32,
+   "t_end": 157.72,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, do you have your , do you have your periods when you, since you've been using the , Implanon? Do you have periods? regularly, or are they sporadic?",
+   "t_start": 157.67,
+   "t_end": 169.81,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I do. Close, they, they are spreading like, not the time. It changes. Yeah.",
+   "t_start": 167.06,
+   "t_end": 175.38,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. OK. And was your last period normal?",
+   "t_start": 175.58,
+   "t_end": 179.94,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 180.71,
+   "t_end": 181.85,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, any problems with nausea or vomiting?",
+   "t_start": 183.28,
+   "t_end": 187.56,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I feel like , I feel like vomiting, but I, I get nauseated, but I don't vomit.",
+   "t_start": 187.73,
+   "t_end": 194.82,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. And have you been eating and drinking OK?",
+   "t_start": 195.18,
+   "t_end": 197.89,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah, my regular activities <INAUDIBLE_SPEECH/> OK, yeah, but it's just very uncomfortable at times and <INAUDIBLE_SPEECH/>.",
+   "t_start": 198.72,
+   "t_end": 207.8,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And, have you opened your bowels normally?",
+   "t_start": 201.06,
+   "t_end": 210.44,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 210.89,
+   "t_end": 211.89,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you opened your bowels normally?",
+   "t_start": 211.74,
+   "t_end": 213.91,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, last week, last week I had problems, but this week it seems to be.",
+   "t_start": 215.13,
+   "t_end": 220.24,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "You've been to the toilet? What problems did you have last week?",
+   "t_start": 215.99,
+   "t_end": 221.77,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Like, I was constipated for a week. Like, I was having problem.",
+   "t_start": 222.12,
+   "t_end": 227.38,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And what about this week?",
+   "t_start": 227.51,
+   "t_end": 229.52,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, that seems to be OK. It's, it's fine now, yeah.",
+   "t_start": 229.84,
+   "t_end": 233.39,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you going to the toilet every day? Um, is the stool normal, or diarrhea, or hard stool?",
+   "t_start": 232.67,
+   "t_end": 242.29,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. It's . No, it's, it's. <INAUDIBLE_SPEECH/> now, yeah, not like .",
+   "t_start": 234.68,
+   "t_end": 246.24,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and you said you'd had some vaginal bleeding?",
+   "t_start": 247.87,
+   "t_end": 251.86,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yes, I did.",
+   "t_start": 252.09,
+   "t_end": 253.93,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that, is your period stopped?",
+   "t_start": 253.01,
+   "t_end": 255.26,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. My period stopped, like, last two weeks ago, but, and this is different, I can, I can see, because it's not really, like, dark, it's just light pink colour. So, I don't know what is it, I cannot say what exactly what it is but I <INAUDIBLE_SPEECH/>.",
+   "t_start": 256.56,
+   "t_end": 272.42,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any abnormal discharge, other discharge, or just the slight bleeding?",
+   "t_start": 259.83,
+   "t_end": 276.78,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Just very small, extra, like, a vaginal discharge, just.",
+   "t_start": 277.19,
+   "t_end": 282.14,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any difficulty breathing, or pain in your shoulders, or anything like that? No. And have you had a high temperature? Have you got a thermometer?",
+   "t_start": 281.8,
+   "t_end": 294.1,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I don't. I, I should be OK .",
+   "t_start": 294.3,
+   "t_end": 299.04,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you feel feverish?",
+   "t_start": 299.05,
+   "t_end": 300.54,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 301.29,
+   "t_end": 302.13,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "And do you feel faint when you stand up?",
+   "t_start": 303.22,
+   "t_end": 305.74,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 306.5,
+   "t_end": 307.18,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "What have you been doing for the last few days? Have you been at work as normal, or, have to stay at home?",
+   "t_start": 308.08,
+   "t_end": 313.22,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, I have . I'm doing, I work <INAUDIBLE_SPEECH/> regular other activities, like cooking and stuff, everything, but it seems OK when I get the pain. It's just very bad.",
+   "t_start": 312.12,
+   "t_end": 324.3,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. But you said the pain's constant, there all the time? Or is it getting worse from time to time?",
+   "t_start": 324.78,
+   "t_end": 330.62,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "It is getting worse. <INAUDIBLE_SPEECH/>",
+   "t_start": 330.71,
+   "t_end": 332.65,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, have you had any other um, medical problems in the past?",
+   "t_start": 333.77,
+   "t_end": 340.03,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I have allergy, I have amoxicillin . Amoxicillin allergy.",
+   "t_start": 340.04,
+   "t_end": 347.65,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Pardon? OK. Anything else? Have you had any operations?",
+   "t_start": 343.37,
+   "t_end": 352.16,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> No.",
+   "t_start": 348.89,
+   "t_end": 353.54,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you had any pregnancies?",
+   "t_start": 353.63,
+   "t_end": 355.79,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 356.03,
+   "t_end": 356.66,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you taken a pregnancy test this time? when was that?",
+   "t_start": 357.28,
+   "t_end": 363.06,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I did. Yeah. Yeah, around like a month ago, yeah.",
+   "t_start": 360.66,
+   "t_end": 367.52,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. But not since you've had the abdominal pain? OK. And, any surgery in the past? Um, and what's your job day to day?",
+   "t_start": 367.53,
+   "t_end": 384.02,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I'm a teacher. School teacher.",
+   "t_start": 384.73,
+   "t_end": 387.02,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And who do you live with at home?",
+   "t_start": 386.29,
+   "t_end": 389.94,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "My husband, and my husband's family.",
+   "t_start": 390.48,
+   "t_end": 392.94,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And do you smoke or drink alcohol?",
+   "t_start": 394.06,
+   "t_end": 397.4,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't know.",
+   "t_start": 397.47,
+   "t_end": 398.35,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "You take any other drugs?",
+   "t_start": 398.26,
+   "t_end": 399.97,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 400.65,
+   "t_end": 401.31,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you been abroad recently?",
+   "t_start": 401.32,
+   "t_end": 403.22,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 403.62,
+   "t_end": 404.14,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "Whereabouts to?",
+   "t_start": 404.17,
+   "t_end": 405.47,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Out in the air.",
+   "t_start": 405.88,
+   "t_end": 407.14,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "Pardon?",
+   "t_start": 407.28,
+   "t_end": 408.78,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 408.59,
+   "t_end": 409.59,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "A year ago, not recently. No. Um, and any problems passing water?",
+   "t_start": 409.85,
+   "t_end": 418.44,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 419.28,
+   "t_end": 419.9,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any pain, or strong smell, or having to go more often than normal?",
+   "t_start": 420.09,
+   "t_end": 424.13,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "So, I, I, I don't really, I have noticed that I don't really go up that high before, so, yeah, I do drink a lot though.",
+   "t_start": 424.52,
+   "t_end": 432.89,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And any , any weight loss or blood in the stool, or urine?",
+   "t_start": 433.31,
+   "t_end": 438.96,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. I have . As I said, I have some, I guess, discharge and pain. But, then I there's isn't a lot of discharge.",
+   "t_start": 439.79,
+   "t_end": 449.61,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/>. OK. Fine. Um, I think with the abdominal pain, as it's getting worse, and it's been going on for the last few days, um, it would be very helpful to be able to examine you properly. Would you be happy to have an examination with a doctor?",
+   "t_start": 440.06,
+   "t_end": 465.34,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, .",
+   "t_start": 465.55,
+   "t_end": 466.32,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, so what we can do, is we can arrange a face to face examination where they can um, see you in a clinic and do a abdominal examination, and advise further from there when we got more of an idea what's causing the problem. Um, would you be happy to call the support line and arrange that appointment?",
+   "t_start": 466.66,
+   "t_end": 486.07,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 486.59,
+   "t_end": 487.26,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. That's fine. So we'll, we'll do that. In the meantime, if it gets a lot worse, um, or you, you're not holding any fluids down, um, then we should see you before then. Um, did you say your pregnancy test was a month ago?",
+   "t_start": 488.16,
+   "t_end": 507.63,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 507.73,
+   "t_end": 508.63,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, um, your Implanon was just put in a year ago?",
+   "t_start": 508.72,
+   "t_end": 512.53,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 513.35,
+   "t_end": 514.06,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "The other thing we would need to do is to, to do a pregnancy test today, if possible.",
+   "t_start": 514.18,
+   "t_end": 519.94,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "I will do it.",
+   "t_start": 521.23,
+   "t_end": 522.14,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "So if you can do that today, and if it's positive we need to see you straight away, so give us a call back.",
+   "t_start": 522.04,
+   "t_end": 526.61,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 526.94,
+   "t_end": 527.48,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? Have you got any other questions?",
+   "t_start": 529.18,
+   "t_end": 532.19,
+   "turn": 110
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 532.43,
+   "t_end": 535.16,
+   "turn": 111
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. So, if you call the support line and make an appointment, we'll go from there.",
+   "t_start": 534.3,
+   "t_end": 538.81,
+   "turn": 112
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Thank you, thank you, thank you very.",
+   "t_start": 535.73,
+   "t_end": 541.4,
+   "turn": 113
+  },
+  {
+   "speaker": "doctor",
+   "text": "Thanks. Bye.",
+   "t_start": 539.76,
+   "t_end": 541.53,
+   "turn": 114
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "case_id": "day4_consultation03",
+ "age": 43,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Shortness of breath",
+  "hpi": {
+   "onset": "Acute onset over the last hour",
+   "character": "Shortness of breath with associated palpitations and cough",
+   "location": "Chest",
+   "radiation": null,
+   "duration": "About 1 hour",
+   "frequency": "Constant since onset",
+   "severity": null,
+   "triggers": [
+    "While sitting watching TV"
+   ],
+   "relief": [],
+   "associated": [
+    "Dry cough since yesterday",
+    "Palpitations",
+    "Chest soreness/tenderness with deep breath"
+   ]
+  },
+  "negatives": [
+   "No previous similar episode",
+   "No cough or cold in baby",
+   "No sputum",
+   "No chest pain",
+   "No fever",
+   "No chills",
+   "No positional component",
+   "No recent use of codeine for about a week",
+   "No other medical problems"
+  ],
+  "pmh": [
+   "C-section 4 weeks ago"
+  ],
+  "medications": [
+   "Codeine (post-C-section, now stopped for about a week)"
+  ],
+  "allergies": [
+   "Ibuprofen"
+  ],
+  "family_history": [
+   "Mother had leg clots"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": "At home with baby; partner at work",
+   "other": "Postpartum 4 weeks after C-section; taking care of baby"
+  }
+ },
+ "exam": {
+  "vitals": {
+   "heart_rate": "About 120 bpm by telephone estimate; patient counted 30 beats during brief count"
+  },
+  "findings": [
+   "Tachycardic",
+   "Regular rhythm by telephone assessment"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Pulmonary embolism",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   7
+  ],
+  "sex": [
+   7
+  ],
+  "patient.chief_complaint": [
+   12,
+   13
+  ],
+  "patient.hpi.onset": [
+   15,
+   21,
+   25
+  ],
+  "patient.hpi.character": [
+   15,
+   43,
+   49
+  ],
+  "patient.hpi.location": [
+   49
+  ],
+  "patient.hpi.duration": [
+   15,
+   74
+  ],
+  "patient.hpi.frequency": [
+   15
+  ],
+  "patient.hpi.triggers": [
+   15,
+   17
+  ],
+  "patient.hpi.associated": [
+   21,
+   43,
+   47,
+   49
+  ],
+  "patient.negatives": [
+   19,
+   31,
+   39,
+   41,
+   47,
+   57,
+   59,
+   65,
+   85
+  ],
+  "patient.pmh": [
+   23,
+   25,
+   56,
+   57
+  ],
+  "patient.medications": [
+   51,
+   53,
+   55,
+   82
+  ],
+  "patient.allergies": [
+   59
+  ],
+  "patient.family_history": [
+   95
+  ],
+  "patient.social.living": [
+   27,
+   85
+  ],
+  "patient.social.other": [
+   23,
+   25,
+   27
+  ],
+  "exam.vitals.heart_rate": [
+   63,
+   71,
+   72
+  ],
+  "exam.findings": [
+   72
+  ],
+  "diagnosis": [
+   88
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation03",
+  "conversation_file": "data/primock57/conversations/day4_consultation03.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

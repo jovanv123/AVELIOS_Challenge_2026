@@ -1,0 +1,160 @@
+{
+ "case_id": "day4_consultation08",
+ "age": 39,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Fatigue with difficulty getting up in the morning and low energy",
+  "hpi": {
+   "onset": "Over the last few weeks, likely about 2 months",
+   "character": "Marked fatigue, difficulty getting up in the morning, low energy, reduced appetite, difficulty sleeping, distractibility, low mood, reduced sex drive, and shortness of breath with sport",
+   "location": null,
+   "radiation": null,
+   "duration": "About 2 months",
+   "frequency": "Persistent daily symptoms",
+   "severity": "Significant enough to make ordinary activities difficult",
+   "triggers": [
+    "New job"
+   ],
+   "relief": [],
+   "associated": [
+    "Reduced appetite",
+    "Difficulty sleeping",
+    "Difficulty focusing",
+    "Low mood",
+    "Decreased sex drive",
+    "Shortness of breath on exertion"
+   ]
+  },
+  "negatives": [
+   "No suicidal ideation",
+   "No self-harm thoughts",
+   "No homicidal thoughts",
+   "No medication allergies",
+   "No vision change"
+  ],
+  "pmh": [
+   "Hypothyroidism"
+  ],
+  "medications": [
+   "Thyroxine"
+  ],
+  "allergies": [
+   "NKDA"
+  ],
+  "family_history": [
+   "Father died by suicide",
+   "Mother well",
+   "No siblings"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Started new job 2 months ago",
+   "living": "Married",
+   "other": "Symptoms may have coincided with starting a new job"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Depression; hypothyroidism",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   9
+  ],
+  "sex": [
+   5
+  ],
+  "patient.hpi.onset": [
+   15,
+   21,
+   25
+  ],
+  "patient.hpi.character": [
+   15,
+   19,
+   33,
+   37,
+   39,
+   53,
+   93
+  ],
+  "patient.hpi.duration": [
+   21,
+   24,
+   25
+  ],
+  "patient.hpi.frequency": [
+   15,
+   19,
+   33
+  ],
+  "patient.hpi.severity": [
+   15,
+   19,
+   27
+  ],
+  "patient.hpi.triggers": [
+   21,
+   22,
+   23
+  ],
+  "patient.hpi.associated": [
+   19,
+   33,
+   37,
+   39,
+   53,
+   93
+  ],
+  "patient.negatives": [
+   41,
+   47,
+   79,
+   87,
+   89,
+   91
+  ],
+  "patient.pmh": [
+   57,
+   59,
+   65
+  ],
+  "patient.medications": [
+   71,
+   75,
+   77
+  ],
+  "patient.allergies": [
+   79
+  ],
+  "patient.family_history": [
+   69,
+   81,
+   85
+  ],
+  "patient.social.occupation": [
+   21,
+   22,
+   23
+  ],
+  "patient.social.living": [
+   51
+  ],
+  "patient.social.other": [
+   21,
+   27
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation08",
+  "conversation_file": "data/primock57/conversations/day4_consultation08.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

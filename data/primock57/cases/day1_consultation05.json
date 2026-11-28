@@ -1,0 +1,146 @@
+{
+ "case_id": "day1_consultation05",
+ "age": null,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Lower abdominal/suprapubic pain with feeling hot and sweaty",
+  "hpi": {
+   "onset": "About 2 days ago",
+   "character": "Gradual onset, burning, constant, progressively worsening",
+   "location": "Lower abdomen, below the belly button/suprapubic area",
+   "radiation": "None",
+   "duration": "Persistent over 2 days",
+   "frequency": "Constant",
+   "severity": "Not severe enough to stop walking or moving, but worsening",
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Hot and sweaty",
+    "Pink urine",
+    "Urinary frequency",
+    "Mild nausea",
+    "Recent constipation now improved"
+   ]
+  },
+  "negatives": [
+   "No diarrhea or loose stools",
+   "No dysuria",
+   "No vomiting",
+   "No chest pain",
+   "No shortness of breath",
+   "No palpitations",
+   "No headaches",
+   "No visual symptoms",
+   "No cough"
+  ],
+  "pmh": [],
+  "medications": [
+   "Implanon"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "No smoking",
+   "alcohol": "Social alcohol use",
+   "drugs": null,
+   "occupation": "Accountant",
+   "living": "Shares house with two flatmates",
+   "other": "Currently sexually active with same partner; last sexual activity 4 days ago; no barrier contraception; last STI screen normal about 6 months ago; LMP about 2 weeks ago"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "?UTI; pregnancy to be excluded",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [],
+  "sex": [
+   2
+  ],
+  "patient.chief_complaint": [
+   3
+  ],
+  "patient.hpi.onset": [
+   5
+  ],
+  "patient.hpi.character": [
+   9,
+   11,
+   15
+  ],
+  "patient.hpi.location": [
+   3,
+   7,
+   11
+  ],
+  "patient.hpi.radiation": [
+   11
+  ],
+  "patient.hpi.duration": [
+   5,
+   15
+  ],
+  "patient.hpi.frequency": [
+   15
+  ],
+  "patient.hpi.severity": [
+   15
+  ],
+  "patient.hpi.associated": [
+   3,
+   17,
+   21,
+   25,
+   27,
+   29,
+   31,
+   37,
+   39
+  ],
+  "patient.negatives": [
+   19,
+   25,
+   27,
+   65,
+   67,
+   69
+  ],
+  "patient.medications": [
+   35,
+   47
+  ],
+  "patient.social.smoking": [
+   59
+  ],
+  "patient.social.alcohol": [
+   61
+  ],
+  "patient.social.occupation": [
+   57
+  ],
+  "patient.social.living": [
+   53
+  ],
+  "patient.social.other": [
+   31,
+   35,
+   39,
+   41
+  ],
+  "diagnosis": [
+   70,
+   72,
+   78
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation05",
+  "conversation_file": "data/primock57/conversations/day1_consultation05.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

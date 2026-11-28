@@ -1,0 +1,649 @@
+{
+ "consultation_id": "day5_consultation12",
+ "presenting_complaint": "Headache",
+ "doctor_note": "PC: Headache\n\nHPC L sided posterior headache. Started mid morning. 8/10 severity. No visual disturbance/visual floaters/tingling/numbness/weakness/nausea/vomiting/fever/neck stiffness. \nNo worse cough/sneeze/bending. Did not wake her up in the night, slept ok . E&D fine. Finding it hard to concentrate on work.\n\nNo headaches in the past. \nNo change in diet/liestyle/increased stress.\n\nDH: Nil\n\nFMH: Mother hypertension\n\nSH: Lives with partner. Designer. \n\nImp: New onset headache.\n\nPlan: Advised prescribed naproxen to take instead of ibuprofen. Can take alongside paracetmol. If pain not settling/worse or new symptoms to contact dr asap. If recurring episodes of same to have further assessment with GP.\n",
+ "audio": {
+  "doctor": "audio/day5_consultation12_doctor.wav",
+  "patient": "audio/day5_consultation12_patient.wav"
+ },
+ "duration_s": 324.56,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 0.0,
+   "t_end": 1.71,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi there. It's Doctor Smith from Babylon.",
+   "t_start": 2.05,
+   "t_end": 4.44,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hey. How are you?",
+   "t_start": 4.31,
+   "t_end": 6.21,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "How are you doing? <INAUDIBLE_SPEECH/>. Good thank you. Can you confirm your name, date of birth, and your, home address please?",
+   "t_start": 4.44,
+   "t_end": 10.21,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yes I can. Uh, it's, Mary Smith.",
+   "t_start": 10.67,
+   "t_end": 15.85,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 10.93,
+   "t_end": 11.86,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I'm twenty eight, and I live at apartment four oh five, nine C, Clerkenwell Road.",
+   "t_start": 16.71,
+   "t_end": 24.07,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK that's fine. Are you in a private place so you can have a consultation today?",
+   "t_start": 24.08,
+   "t_end": 27.73,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes I am.",
+   "t_start": 27.97,
+   "t_end": 29.11,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "What can I do for you?",
+   "t_start": 29.14,
+   "t_end": 30.49,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I keep having a headache.",
+   "t_start": 30.77,
+   "t_end": 32.91,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and when did it start?",
+   "t_start": 33.83,
+   "t_end": 35.8,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "It started yesterday, um. Uh, it's unusual for me, to have a headache.",
+   "t_start": 36.1,
+   "t_end": 42.26,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Can you just tell me whereabouts in your head it is?",
+   "t_start": 42.24,
+   "t_end": 45.18,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "It's on the left side at the back, sort of here.",
+   "t_start": 44.47,
+   "t_end": 48.96,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": ". OK. Just on the left side.",
+   "t_start": 47.93,
+   "t_end": 50.99,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 51.13,
+   "t_end": 52.02,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, when did it start? What time of day did it start yesterday?",
+   "t_start": 51.93,
+   "t_end": 55.31,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "About mid-morning.",
+   "t_start": 55.22,
+   "t_end": 56.81,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "And how did it feel when it first started?",
+   "t_start": 57.35,
+   "t_end": 59.64,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, just quite, intense, and kinda quite throbbing. It kind of built up gradually after, over. A short period of time.",
+   "t_start": 60.12,
+   "t_end": 71.14,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And did you get uh, have you got any other symptoms along with that? Any nausea, vomiting, tingling, numbness, weakness, anywhere?",
+   "t_start": 71.32,
+   "t_end": 78.72,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "No, nothing.",
+   "t_start": 78.98,
+   "t_end": 80.22,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, uh. Sorry <INAUDIBLE_SPEECH/>. Um, any blurred vision, or any pain over your eyes?",
+   "t_start": 80.93,
+   "t_end": 88.17,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. No.",
+   "t_start": 88.67,
+   "t_end": 91.68,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any , any funny lights or, anything like that in your vision area? Any problems when you look into the light?",
+   "t_start": 92.81,
+   "t_end": 99.72,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "No, <INAUDIBLE_SPEECH/>. No.",
+   "t_start": 92.98,
+   "t_end": 101.26,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and have you been eating and drinking OK?",
+   "t_start": 102.33,
+   "t_end": 104.79,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, yes, like normal.",
+   "t_start": 104.96,
+   "t_end": 107.33,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": ". Are you feeling sick, or vomiting, or anything?",
+   "t_start": 106.26,
+   "t_end": 109.54,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "No, nothing like that, <INAUDIBLE_SPEECH/>.",
+   "t_start": 109.45,
+   "t_end": 112.46,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any high fevers? Are you feeling shivery? Sweaty?",
+   "t_start": 110.83,
+   "t_end": 114.22,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no fever, no .",
+   "t_start": 114.35,
+   "t_end": 116.35,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any , any rashes at all?",
+   "t_start": 115.56,
+   "t_end": 117.86,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 117.94,
+   "t_end": 118.78,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, in the past, have you had any headache before?",
+   "t_start": 119.09,
+   "t_end": 122.11,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Not really.",
+   "t_start": 122.87,
+   "t_end": 124.11,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. How bad would you say the headache is from, zero to ten, if ten is the worst pain that you could have, and zero is nothing?",
+   "t_start": 124.41,
+   "t_end": 131.78,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "I'd say about eight.",
+   "t_start": 131.66,
+   "t_end": 133.9,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And have you taken any pain killers?",
+   "t_start": 133.84,
+   "t_end": 137.29,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I took some, um, um, Nurofen, yesterday.",
+   "t_start": 137.59,
+   "t_end": 145.85,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and did that make any difference?",
+   "t_start": 145.96,
+   "t_end": 148.05,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Not really.",
+   "t_start": 148.01,
+   "t_end": 149.11,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "And last night, did you manage to sleep through the night OK?",
+   "t_start": 149.81,
+   "t_end": 153.43,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes I did.",
+   "t_start": 153.94,
+   "t_end": 155.87,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Has it been worse at any particular time of the day?",
+   "t_start": 155.77,
+   "t_end": 158.71,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it hasn't made any difference, the time of the day.",
+   "t_start": 158.92,
+   "t_end": 161.84,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any difference if you lie down, stand up, bend over, cough or sneeze, or anything like that?",
+   "t_start": 161.78,
+   "t_end": 167.84,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no.",
+   "t_start": 168.07,
+   "t_end": 169.35,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, have you got any other medical problems?",
+   "t_start": 169.9,
+   "t_end": 172.84,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no I haven't.",
+   "t_start": 173.56,
+   "t_end": 176.72,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Anything you take medication for?",
+   "t_start": 176.81,
+   "t_end": 178.98,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "No I don't.",
+   "t_start": 178.92,
+   "t_end": 180.1,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, any over-the-counter medications or allergies?",
+   "t_start": 180.38,
+   "t_end": 183.55,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "No, only the, Nurofen I took yesterday, Ibuprofen.",
+   "t_start": 184.09,
+   "t_end": 188.59,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's fine. And any stomach problems, or asthma at all?",
+   "t_start": 189.03,
+   "t_end": 191.81,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 191.86,
+   "t_end": 192.68,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "Anyone in your family got any medical problems?",
+   "t_start": 192.79,
+   "t_end": 195.29,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my mother's had hypertension, and she does get migraines.",
+   "t_start": 195.1,
+   "t_end": 200.08,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": ". And, have you had your blood pressure checked ?",
+   "t_start": 200.53,
+   "t_end": 204.05,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no, not recently.",
+   "t_start": 204.49,
+   "t_end": 206.88,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "And who do you live with at home?",
+   "t_start": 207.55,
+   "t_end": 209.17,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 209.42,
+   "t_end": 210.42,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "Who do you live with at home?",
+   "t_start": 210.29,
+   "t_end": 211.8,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "My partner.",
+   "t_start": 212.02,
+   "t_end": 213.2,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "And what's your job, day-to-day?",
+   "t_start": 213.64,
+   "t_end": 215.95,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm a designer.",
+   "t_start": 215.88,
+   "t_end": 217.24,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you had to miss any work at all?",
+   "t_start": 217.2,
+   "t_end": 219.69,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, but I don't feel that, I'm finding it really hard to , to do any of, my work, or, normal things.",
+   "t_start": 219.8,
+   "t_end": 228.57,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and do you smoke at all normally?",
+   "t_start": 228.38,
+   "t_end": 231.69,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "No I don't.",
+   "t_start": 231.73,
+   "t_end": 232.98,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you drink any alcohol regularly?",
+   "t_start": 232.88,
+   "t_end": 234.87,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 234.87,
+   "t_end": 235.73,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and any other drugs?",
+   "t_start": 236.22,
+   "t_end": 237.93,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 238.82,
+   "t_end": 239.82,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Um, I mean the fact that you haven't had headaches before, um, is, is unusual the fact that they've developed. Is there anything you think's changed? Any increased stress, , change in your diet or lifestyle?",
+   "t_start": 239.45,
+   "t_end": 253.85,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "Not that I can, not that I can think of.",
+   "t_start": 254.86,
+   "t_end": 258.99,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, what we would suggest is, trying a slightly stronger, pain relief. Uh, so, similar to Ibuprofen, but taking instead of Ibuprofen not at the same time, and taking that regularly with food.",
+   "t_start": 259.35,
+   "t_end": 272.41,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 265.38,
+   "t_end": 266.25,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, hopefully that will settle it down. You can take Paracetamol along with that.",
+   "t_start": 272.41,
+   "t_end": 278.04,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 272.62,
+   "t_end": 273.62,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": "Try and um, take rest, have lots of good hydration.Um, but if the pain's getting worse, or you get new symptoms, fever, rash, vomiting, neck stiffness. Um, or you keep getting episodes of the same type of thing, then we need to speak to you, and, and make a plan for, for what we can do next.",
+   "t_start": 278.04,
+   "t_end": 299.71,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Thank you.",
+   "t_start": 299.75,
+   "t_end": 302.52,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you got any other questions?",
+   "t_start": 301.69,
+   "t_end": 303.76,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "How long do you think it will last for?",
+   "t_start": 303.6,
+   "t_end": 305.94,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "Well I should think it should down, if it's getting worse or not settling in the next day or two. Then certainly give us a call back, if, when you've tried the medication that I've prescribed from the pharmacy.",
+   "t_start": 306.3,
+   "t_end": 318.11,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> OK.",
+   "t_start": 314.26,
+   "t_end": 319.43,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK?",
+   "t_start": 319.83,
+   "t_end": 320.83,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you.",
+   "t_start": 320.77,
+   "t_end": 321.89,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right then. Thanks a lot. Bye.",
+   "t_start": 321.67,
+   "t_end": 324.36,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": ", bye.",
+   "t_start": 322.78,
+   "t_end": 324.56,
+   "turn": 90
+  }
+ ]
+}

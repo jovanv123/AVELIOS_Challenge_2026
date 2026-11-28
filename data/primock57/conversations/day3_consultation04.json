@@ -1,0 +1,572 @@
+{
+ "consultation_id": "day3_consultation04",
+ "presenting_complaint": "my chest feels very tight",
+ "doctor_note": "History: Having breathlessness for 3-4 days \nHaving to use the blue inhalers twice a day \nYou normally use it only as and when \nYou are also on the clenil and taking it everyday 2 puff twice a day \nYou are having a cough but no sputum \nThere is some wheezing \nMedical history : you had asthma since your childhood\nYou suffer from eczema . your last asthma attack was 3 years ago \nYou have never needed anitibiotics or steroids \nYou have never been hospitalized because of your asthma \nYour normal peak flow reading is 380\nYou don't have any allergies \nMedication : you also use hydrocortisone and cetraban for eczema\nPlan : you have been advised to increase you brown inhaler to 4 puffs twice daily and can use the blue inhalers upto every 2-4 hrs \nYou will need your chest reviewed by a doctor in the next 2 days \nIf you were to get increasingly breathless with the treatment that has been advised and not seen a doctor yet, please go to A & E\n",
+ "audio": {
+  "doctor": "audio/day3_consultation04_doctor.wav",
+  "patient": "audio/day3_consultation04_patient.wav"
+ },
+ "duration_s": 431.92,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 2.05,
+   "t_end": 2.8,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi, hello. I'm Doctor Jacob and welcome to Babylon. Hello. Hi. So just before we start, is it alright if you could confirm your name for me please?",
+   "t_start": 2.77,
+   "t_end": 12.71,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi there. get to my name <INAUDIBLE_SPEECH/>",
+   "t_start": 6.17,
+   "t_end": 14.76,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. And your date of birth?",
+   "t_start": 13.09,
+   "t_end": 17.53,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Fourteenth November nineteen ninety six.",
+   "t_start": 16.57,
+   "t_end": 18.68,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your address for me please?",
+   "t_start": 18.88,
+   "t_end": 20.69,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "And twenty eight Great Road SW nineteen one EZ.",
+   "t_start": 20.68,
+   "t_end": 24.2,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "That's correct. And just to confirm that you're in a secure location, and we can have a confidential conversation.",
+   "t_start": 24.21,
+   "t_end": 30.03,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you.",
+   "t_start": 30.62,
+   "t_end": 31.44,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you've mentioned in in our notes that you've got some tightness. If you'd like to tell me a bit more about it please.",
+   "t_start": 31.4,
+   "t_end": 39.42,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah about two to three days ago, I was running with a friend. And usually I can talk to her whilst I run, but I found myself actually short of breath. I'm not really sure of that when I'm walking. Um, but definitely um, if I'm walking briskly now. Um, and I've used my blue inhaler but to no avail. It hasn't really helped me.",
+   "t_start": 39.88,
+   "t_end": 59.37,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": ". OK.",
+   "t_start": 59.3,
+   "t_end": 61.57,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, ohh yeah, so I'm having, I'm just wheezing a bit, and coughing and just generally a bit short of breath",
+   "t_start": 60.65,
+   "t_end": 66.8,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "Wheezing and coughing, OK. And you've mentioned you're using the blue inhaler. So, how often are you using the blue inhaler?",
+   "t_start": 67.02,
+   "t_end": 74.14,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I think I'm just using that as and when I have symptoms.",
+   "t_start": 74.85,
+   "t_end": 78.05,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So, um, at the moment you are having shortness of breath. So, are you using it every day at the moment?",
+   "t_start": 77.85,
+   "t_end": 84.25,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, and morning or evening to kinda prevent it as well.",
+   "t_start": 84.96,
+   "t_end": 89.14,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and um what, which colour? What's the name of your preventor?",
+   "t_start": 89.19,
+   "t_end": 93.27,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's blue. Um, I think, in totality, I'm <INAUDIBLE_SPEECH/> Salbutamol, Flanel Bactroban and Hydrocortisone that I'm taking as well.",
+   "t_start": 94.01,
+   "t_end": 105.11,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. OK. So could you repeat that? <INAUDIBLE_SPEECH/>",
+   "t_start": 101.62,
+   "t_end": 108.78,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "Er, Cetraben and Hydrocortisone.",
+   "t_start": 109.94,
+   "t_end": 112.43,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "And hydrocortisone. So you'd have eczema also, yeah?",
+   "t_start": 112.96,
+   "t_end": 116.28,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "What's that, sorry?",
+   "t_start": 117.91,
+   "t_end": 118.91,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "You do have a history of eczema, ?",
+   "t_start": 118.83,
+   "t_end": 120.99,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "Em, my brother is asthmatic and my sister has eczema. Em, and I've got a few issues, um, that I think could be eczema as well.",
+   "t_start": 121.75,
+   "t_end": 130.99,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, right. So coming back to your, um, you know your shortness of breath. You've mentioned you're wheezy, and you're coughing. Are you bringing up any phlegm at all?",
+   "t_start": 131.04,
+   "t_end": 141.32,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no I don't, um, I'm not covering up much .",
+   "t_start": 141.61,
+   "t_end": 145.73,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, no sputum, OK. Right . And um, how are you using your, um, your ? So are you using it every day?",
+   "t_start": 145.5,
+   "t_end": 156.89,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I think I'm using that every day and the Salbutamol just like as and when",
+   "t_start": 157.6,
+   "t_end": 162.66,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, how are you using the ? Is it twice a day?",
+   "t_start": 162.56,
+   "t_end": 165.73,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yes <INAUDIBLE_SPEECH/>",
+   "t_start": 166.38,
+   "t_end": 168.68,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "twice OK. And have you ever been admitted in hospital because your was so bad?",
+   "t_start": 167.56,
+   "t_end": 175.43,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no, I haven't.",
+   "t_start": 177.33,
+   "t_end": 179.2,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Righty-ho. When was the last time you had an asthma attack?",
+   "t_start": 179.26,
+   "t_end": 183.96,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, about three to four years ago.",
+   "t_start": 185.35,
+   "t_end": 187.64,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "Three to four years ago. And what, what did the GP do at that time?",
+   "t_start": 187.89,
+   "t_end": 192.26,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, just, um, encourage me to carry on using my inhalers as a preventative.",
+   "t_start": 193.41,
+   "t_end": 199.32,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you didn't have any oral steroids or antibiotics?",
+   "t_start": 199.19,
+   "t_end": 204.03,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "Not that I can remember.",
+   "t_start": 204.07,
+   "t_end": 205.46,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, OK. Right, have you ever had oral steroids in the past?",
+   "t_start": 205.24,
+   "t_end": 211.64,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no.",
+   "t_start": 213.16,
+   "t_end": 214.27,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "When was the last time you had an asthma review with our nurse?",
+   "t_start": 214.61,
+   "t_end": 218.53,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, about two years ago.",
+   "t_start": 219.6,
+   "t_end": 221.24,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Two years ago. OK. But, your asthma was pretty under control till, till now, isn't it?",
+   "t_start": 220.91,
+   "t_end": 228.2,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes, just in the last two to three days .",
+   "t_start": 228.91,
+   "t_end": 231.9,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. So do you do a peak flow meter at home? Peak flow reading? Where you blow into, you know Do you do that? No?",
+   "t_start": 229.57,
+   "t_end": 240.0,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, just every now and then. I haven't done overlap since I've has symptoms.",
+   "t_start": 241.87,
+   "t_end": 246.67,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, what was what's your peak flow reading when you're good? Like normally peak flow reading.",
+   "t_start": 246.44,
+   "t_end": 257.66,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "Um Um, I think <INAUDIBLE_SPEECH/>",
+   "t_start": 254.8,
+   "t_end": 263.49,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Let's see it's about, um, three eighty, yeah? Yeah? three . OK.",
+   "t_start": 264.34,
+   "t_end": 270.37,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 268.69,
+   "t_end": 269.33,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. So that's your normal, yeah? Righty-ho, OK. So what we need",
+   "t_start": 270.37,
+   "t_end": 276.84,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 273.93,
+   "t_end": 274.75,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you have any allergies at all?",
+   "t_start": 278.71,
+   "t_end": 281.21,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "Erm, I have a fever.",
+   "t_start": 282.56,
+   "t_end": 284.53,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry, could you repeat that please?",
+   "t_start": 284.72,
+   "t_end": 286.46,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry, I have hay fever.",
+   "t_start": 287.25,
+   "t_end": 288.96,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Now any allergies to medication?",
+   "t_start": 288.91,
+   "t_end": 292.7,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh no <INAUDIBLE_SPEECH/>",
+   "t_start": 293.82,
+   "t_end": 295.27,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you're not allergic to anything? OK. So no allergies. OK, excellent. Righty-ho. So what we need to do that obviously we you haven't had an asthma check for sometime and it looks like you can be having a small, small exacerbation. So what, I would like you to be seen by one of our GP's in the next few days.",
+   "t_start": 295.7,
+   "t_end": 319.68,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 314.42,
+   "t_end": 314.93,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "In the interim, what I'd like you to do is you can use your blue inhaler as and when. OK. You can use it maximum about every two to four, four hours, but if you're using it that often that means pretty much that, you know, your asthma is really bad. You can use it, but that's not ideal.",
+   "t_start": 319.68,
+   "t_end": 338.93,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 325.64,
+   "t_end": 326.22,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "But uh, the brown your Clenil. The brown inhaler.",
+   "t_start": 338.93,
+   "t_end": 343.21,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 339.06,
+   "t_end": 339.55,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "You can up the dose. If you're using just three puffs twice a day, you can increase it to four puffs twice a day. Yeah. And while, this is to do while you're waiting to see us.",
+   "t_start": 343.21,
+   "t_end": 356.04,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 351.47,
+   "t_end": 352.22,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Now, I've mentioned, you know, you're doing you know, increase the, uh, Clenil to four puffs twice a day and you're using the asthma, you know, the blue inhalers every two to four hours.",
+   "t_start": 356.04,
+   "t_end": 368.83,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 356.82,
+   "t_end": 357.48,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "And your breathing is getting really worse, then you would need to take yourself to A and E. You shouldn't wait for our appointment. OK. So, when you'd opt to sneeze you, what we're going to do is we're gonna examine your chest, yeah.",
+   "t_start": 368.83,
+   "t_end": 381.53,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 376.96,
+   "t_end": 377.44,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Make you do the peak flow reading. So depending on what we find, you might need some antibiotics and some steroids.",
+   "t_start": 381.53,
+   "t_end": 388.74,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 382.64,
+   "t_end": 383.14,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "But anyway, while you're at home, we're going to by increasing your Clenil, we are increasing your steroid intake anyway.",
+   "t_start": 388.74,
+   "t_end": 396.69,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 397.11,
+   "t_end": 397.8,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, yeah. So, any questions you wanted to ask me? <INAUDIBLE_SPEECH/>",
+   "t_start": 398.01,
+   "t_end": 403.76,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "No, that's <INAUDIBLE_SPEECH/> thanks.",
+   "t_start": 402.57,
+   "t_end": 404.46,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So, book an call support, book an appointment to see and I will recommend that meet her face to face. In the interim, increase your brown inhaler to four puffs twice a day, and your salbutamol inhalers up to every two hourly. But, if you breathing's getting worse and you've not seen us, do take your puffs to A and E. All right?",
+   "t_start": 404.62,
+   "t_end": 426.6,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "Great, OK. Thank you so much for your time. Thank you.",
+   "t_start": 426.41,
+   "t_end": 431.11,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're welcome. You take care then, bye, bye now, bye. Bye.",
+   "t_start": 428.6,
+   "t_end": 431.92,
+   "turn": 79
+  }
+ ]
+}

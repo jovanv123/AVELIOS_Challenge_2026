@@ -1,0 +1,137 @@
+{
+ "case_id": "day1_consultation11",
+ "age": 27,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Watery diarrhea for 3 days",
+  "hpi": {
+   "onset": "About 3 days ago",
+   "character": "Watery stools, frequent loose bowel motions, crampy abdominal pain, nausea, occasional vomiting",
+   "location": "Central lower abdomen",
+   "radiation": null,
+   "duration": "Symptoms present for 3 days",
+   "frequency": "Opening bowels almost every hour when awake",
+   "severity": "Abdominal pain 6/10",
+   "triggers": [
+    "Milk worsens nausea/vomiting"
+   ],
+   "relief": [],
+   "associated": [
+    "Nausea",
+    "Occasional vomiting",
+    "Feeling feverish/hot",
+    "Passing urine less frequently",
+    "Brother with similar illness"
+   ]
+  },
+  "negatives": [
+   "No blood in stool",
+   "No weight loss",
+   "No urinary symptoms other than passing less urine"
+  ],
+  "pmh": [],
+  "medications": [
+   "Paracetamol"
+  ],
+  "allergies": [
+   "No known drug allergies"
+  ],
+  "family_history": [
+   "Father with colon cancer"
+  ],
+  "social": {
+   "smoking": "Social smoker",
+   "alcohol": "Social alcohol use",
+   "drugs": null,
+   "occupation": "Office work in government",
+   "living": "Lives with mum and sister",
+   "other": "Brother had similar gastrointestinal symptoms and is improving"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Gastroenteritis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   9
+  ],
+  "sex": [
+   9
+  ],
+  "patient.chief_complaint": [
+   11
+  ],
+  "patient.hpi.onset": [
+   13
+  ],
+  "patient.hpi.character": [
+   11,
+   21,
+   33
+  ],
+  "patient.hpi.location": [
+   23,
+   25
+  ],
+  "patient.hpi.duration": [
+   13
+  ],
+  "patient.hpi.frequency": [
+   15
+  ],
+  "patient.hpi.severity": [
+   31
+  ],
+  "patient.hpi.triggers": [
+   33
+  ],
+  "patient.hpi.associated": [
+   33,
+   41,
+   43,
+   45,
+   47
+  ],
+  "patient.negatives": [
+   19,
+   53
+  ],
+  "patient.medications": [
+   55
+  ],
+  "patient.allergies": [
+   57
+  ],
+  "patient.family_history": [
+   61
+  ],
+  "patient.social.smoking": [
+   75
+  ],
+  "patient.social.alcohol": [
+   79,
+   83
+  ],
+  "patient.social.occupation": [
+   73
+  ],
+  "patient.social.living": [
+   67
+  ],
+  "patient.social.other": [
+   45,
+   47
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation11",
+  "conversation_file": "data/primock57/conversations/day1_consultation11.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

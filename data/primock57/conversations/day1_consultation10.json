@@ -1,0 +1,782 @@
+{
+ "consultation_id": "day1_consultation10",
+ "presenting_complaint": "It hurts when I pee",
+ "doctor_note": "1/52 hx of dysuria, frequency and suprapubic pain. Noticed urine today was pink, nil frank haematuria. \nSuprapubic pain on PU - aching pain, nil radiating \nNil nausea/vomiting \nNil fevers \nNil new bowel sx \nCurrently sexually active - long-term partner. Nil PV discharge. LMP 2/52 \nE+D well \n\nPMH: IBS\nDH: COCP, mebeverine \nAllergic to clindamycin \nFH: nil\nSH: lives in student halls, nil smoking, social EtOH\n\nImp: UTI\n\nPlan:\n1.\tUrine dip and MSU\n2.\tStart abx - nitrofurantoin abx for 3/7 \n3.\tPush fluids \n4.\tSimple analgesia\n5.\tReview in 1/52 INB, or earlier if worsening sx (fever, back pain, vomiting)\n",
+ "audio": {
+  "doctor": "audio/day1_consultation10_doctor.wav",
+  "patient": "audio/day1_consultation10_patient.wav"
+ },
+ "duration_s": 616.68,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "hello can you hear me ok?",
+   "t_start": 0.0,
+   "t_end": 5.19,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello. Hi.",
+   "t_start": 2.36,
+   "t_end": 4.0,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right excellent, before I go any further, can I confirm your name and your age please?",
+   "t_start": 5.19,
+   "t_end": 10.93,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah I can hear you, hi. Sure, um, I'm Amanda Jackson and I'm nineteen years old.",
+   "t_start": 5.47,
+   "t_end": 16.06,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Nineteen years old OK Amanda, and how can I help you this afternoon?",
+   "t_start": 16.07,
+   "t_end": 19.41,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so it's being going on for a few days now. Um, it's not happened before and I'm bit worried. I've uh it quite hurts when I kind of pee.",
+   "t_start": 20.3,
+   "t_end": 28.16,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 28.08,
+   "t_end": 29.08,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and yeah it's like I'm going to the toilet a lot more, um. And it's really, like I can't, like go to uni properly. I'm just like constantly looking for the toilet.",
+   "t_start": 28.16,
+   "t_end": 39.92,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 39.5,
+   "t_end": 40.59,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and it kind of hurts sometimes when I'm, like in at the bottom of my tummy as well.",
+   "t_start": 39.92,
+   "t_end": 45.99,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right OK. I'm sorry to hear there's a lot going on there and I can, see why it's affecting you. Um, so you mentioned it's been going on for last three days, mainly the burning pain when you pass urine. Um, you said you're going to the toilet more often as well, that right?",
+   "t_start": 45.62,
+   "t_end": 57.78,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah it's been going on for a little bit longer than three days I think actually, maybe just under a week. Um.",
+   "t_start": 58.56,
+   "t_end": 64.71,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh and a week, sorry my . OK, uh.",
+   "t_start": 63.08,
+   "t_end": 66.8,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry no I didn't explain it properly before, um yeah no I it's been going on for about just under a week.",
+   "t_start": 66.19,
+   "t_end": 71.54,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 68.17,
+   "t_end": 72.23,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and yeah I notice a sort of burning, stinging, when I when I go to the toilet, yeah.",
+   "t_start": 71.54,
+   "t_end": 76.91,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Are you noticing any, anything in your urine, predominantly blood or um, discolouration of urine?",
+   "t_start": 75.95,
+   "t_end": 83.01,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I think, well today I noticed, um, that it was like a bit pink. The, the urine.",
+   "t_start": 83.48,
+   "t_end": 90.85,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, uh <INAUDIBLE_SPEECH/> of any kind of frank blood? I mean red blood at all, in your urine? <INAUDIBLE_SPEECH/>",
+   "t_start": 88.94,
+   "t_end": 101.57,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I think just today . Um, I think it was probably but I don't know it was pink so.",
+   "t_start": 91.85,
+   "t_end": 104.12,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, fine we'll we'll have to definitely explore that in a little bit or detail later on. Um, you also mentioned some tummy pain as well, can you tell me a bit more about that pain?",
+   "t_start": 103.78,
+   "t_end": 113.68,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah it's kind of at the bottom of my tummy, um, uh mainly when I go to the loo, I think that's when it's worse.",
+   "t_start": 114.71,
+   "t_end": 122.13,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, can you describe it crampy pain? Is it more of a burning pain?",
+   "t_start": 121.81,
+   "t_end": 127.15,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I wouldn't describe it as crampy I don't think it's like a period pain, it's a bit different, it's, it's hard to say, an achey pain I suppose.",
+   "t_start": 128.98,
+   "t_end": 138.75,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. An aching pain, OK. And does the pain move anywhere else? Does it move towards your back? Towards your sides?",
+   "t_start": 133.66,
+   "t_end": 143.51,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, no.",
+   "t_start": 143.46,
+   "t_end": 145.73,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Um, any other symptoms? <INAUDIBLE_SPEECH/> Nausea? Vomiting?",
+   "t_start": 144.76,
+   "t_end": 151.26,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no nausea vomiting.",
+   "t_start": 153.02,
+   "t_end": 155.38,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Any temperatures or fevers?",
+   "t_start": 155.26,
+   "t_end": 158.47,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Um no, no not that I've noticed.",
+   "t_start": 159.97,
+   "t_end": 162.92,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. And how are your bowels at the moment? Are your bowels working OK?",
+   "t_start": 162.73,
+   "t_end": 166.47,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh I, I usually have a bit of problems with my bowels anyway, so I don't think it's any, different, from what it usually is.",
+   "t_start": 168.75,
+   "t_end": 176.3,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and when, when when you say you have problems, what kind of problems do you normally have?",
+   "t_start": 174.27,
+   "t_end": 179.31,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I think I have, um, IBS, um, so I just kinda pass, uh, my bowels like quite, quite a lot.",
+   "t_start": 180.04,
+   "t_end": 189.15,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right.",
+   "t_start": 185.58,
+   "t_end": 186.58,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and sometimes it's quite, it's quite variable like sometimes it's a bit softer, sometimes it's a bit, sorry if it's a bit disgusting but like, sometimes it's a bit uh harder and kind of hard to predict.",
+   "t_start": 189.15,
+   "t_end": 199.94,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, all right but, and you've noticed no new symptoms? No, no, no new symptoms in your bowels?",
+   "t_start": 195.77,
+   "t_end": 205.51,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Like, yeah OK.",
+   "t_start": 200.74,
+   "t_end": 202.58,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh. OK, all right. Um, and Amanda sometimes we have to ask quite sensitive questions as you can imagine. Um, uh, can I ask? Are you currently uh, are you currently sexually active? At the moment?",
+   "t_start": 205.51,
+   "t_end": 218.51,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, not <INAUDIBLE_SPEECH/> Uh uh yeah um, I have a, a long-term, um, boyfriend.",
+   "t_start": 206.34,
+   "t_end": 225.28,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and um, have you noticed any other discharge from down below? So, from from the front passage?",
+   "t_start": 224.95,
+   "t_end": 233.73,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Hmm no I don't think so. Nothing unusual.",
+   "t_start": 234.45,
+   "t_end": 239.77,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you, do you use any form of contraception?",
+   "t_start": 238.42,
+   "t_end": 243.34,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh yeah, uh I'm um on the pill.",
+   "t_start": 244.14,
+   "t_end": 247.76,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "The pill. What kind of pill is it? Is it combined pill or the mini-pill?",
+   "t_start": 247.69,
+   "t_end": 250.89,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, combined pill.",
+   "t_start": 251.26,
+   "t_end": 252.71,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine. Um, when was the last time you had um, unprotected sex? If you don't want me asking.",
+   "t_start": 252.55,
+   "t_end": 262.74,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, uh, I mean, mean unprotected as in like no, no condoms or anything?",
+   "t_start": 261.93,
+   "t_end": 267.82,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, exactly.",
+   "t_start": 267.13,
+   "t_end": 268.67,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I, I guess 'cause, um, I don't really use condoms with my boyfriend, like. I dunno we've just kind of agreed, uh, so um I guess, a week ago, two weeks ago , quite quite .",
+   "t_start": 268.56,
+   "t_end": 281.45,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yep, a week ago, OK all right. What I'm trying get at is whether um, uh there's any chance you could be pregnant at all. Uh, I know you're on the pill, but um we're we, nonetheless we do have to ask. Um when was your last, when was your last period?",
+   "t_start": 277.71,
+   "t_end": 292.28,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/> Um, two weeks ago.",
+   "t_start": 287.78,
+   "t_end": 295.53,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Two weeks ago OK, all right. Just something for us, to bear in mind, if your symptoms don't get any better OK, um. Fine, in terms of your general health otherwise at the moment are you, uh eating and drinking OK?",
+   "t_start": 295.61,
+   "t_end": 309.31,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, yeah eating drinking OK. Um, I did have one kinda concern I dunno <INAUDIBLE_SPEECH/>",
+   "t_start": 310.68,
+   "t_end": 316.67,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 316.25,
+   "t_end": 317.02,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "So I I smoked, uh this is quite bad, but I smoked weed for the first time. Uh, like a week and a half ago, I I just wondered whether it's related at all, probably not but I just thought I'd get some advice from you.",
+   "t_start": 317.45,
+   "t_end": 329.77,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure, well thanks for sharing with me. Um, so, I, I don't think it's is related to your symptoms, I think it probably just pure pure coincidence, um.",
+   "t_start": 328.69,
+   "t_end": 340.25,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure OK. Sure.",
+   "t_start": 336.75,
+   "t_end": 339.9,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "But, uh, you know I do strongly advise you to you know, um, make it a regular habit if you can. Um, just for your, just for your general health moving forwards, OK?",
+   "t_start": 340.25,
+   "t_end": 350.42,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 347.27,
+   "t_end": 348.11,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, fine. Moving on, in terms of your health otherwise, do you have any other medical conditions , apart from the IBS, is there anything else I should be aware of?",
+   "t_start": 350.42,
+   "t_end": 358.63,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure . No, nope.",
+   "t_start": 350.59,
+   "t_end": 360.82,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK great. And what about any medications that you take on a regular basis, apart from the, um, combined pill?",
+   "t_start": 360.01,
+   "t_end": 367.22,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Apart from the pill, um, I take, um, something for the IBS as well. Um it begins with an M, it's pretty hard to pronounce like something , maybe.",
+   "t_start": 368.02,
+   "t_end": 377.86,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> was it, yeah OK.",
+   "t_start": 375.2,
+   "t_end": 379.34,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah that's it. Yeah, yeah that's right.",
+   "t_start": 378.8,
+   "t_end": 381.05,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and is that for the cramps, the crampy pain?",
+   "t_start": 380.51,
+   "t_end": 383.54,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah.",
+   "t_start": 384.04,
+   "t_end": 385.38,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah OK, and do you have any allergy to any medications?",
+   "t_start": 384.54,
+   "t_end": 387.8,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah I think there was an antibiotic, um, called Clindamycin mycin .",
+   "t_start": 389.0,
+   "t_end": 396.82,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, OK, OK.",
+   "t_start": 394.51,
+   "t_end": 397.78,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Then I took like something and yeah that, that didn't, go too well, with me.",
+   "t_start": 396.82,
+   "t_end": 403.08,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ritib, OK sure, I'll make a note of that. Um, in terms of family history, any history of problems with the bladder or the kidneys?",
+   "t_start": 401.95,
+   "t_end": 410.62,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no.",
+   "t_start": 411.96,
+   "t_end": 413.47,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, or generally anything else, good. And socially, tell me a bit more about your home situation, who's at home with you?",
+   "t_start": 412.37,
+   "t_end": 418.68,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so I am living in halls at the moment, uh at uni um, so uh, uh, I'm just living with a flatmate I suppose, um.",
+   "t_start": 419.99,
+   "t_end": 430.18,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 429.23,
+   "t_end": 429.86,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "But my family, uh, live kind of outside of London not too far away. Um, so yeah the my family are fine and I see them now and then. Uh, yeah things I think, I think they're OK generally.",
+   "t_start": 430.18,
+   "t_end": 440.37,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Very good. Great, and what are you studying at university?",
+   "t_start": 436.42,
+   "t_end": 442.01,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm studying, uh, English.",
+   "t_start": 442.94,
+   "t_end": 444.99,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "English, OK good, and how are you enjoying your course?",
+   "t_start": 444.81,
+   "t_end": 447.58,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah it's it's going well thanks. Just kind of started a few months ago, a few months ago and yeah I, I really enjoy it. Yeah, yeah it's really fun.",
+   "t_start": 448.4,
+   "t_end": 455.73,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "Good. Very good, very good, good. Um, in terms of smoking and alcohol, do you, do you participate in either?",
+   "t_start": 450.69,
+   "t_end": 461.3,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, as I admitted before I tried weed for the first time, uh, but, uh, I don't smoke. Uh ,I drink occasionally, um, kind of socially, um, with friends .",
+   "t_start": 462.19,
+   "t_end": 473.17,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> O K OK, what, what's made you have your first joint last week? Was",
+   "t_start": 469.38,
+   "t_end": 478.96,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I it was just a party,.Um, there were other people doing it, um.",
+   "t_start": 478.45,
+   "t_end": 484.73,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 481.67,
+   "t_end": 482.67,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "I kind of was a little bit tipsy so, probably wasn't thinking quite straight. Um, but yeah I, I completely agree it's not something I wanna get into on a regular basis.",
+   "t_start": 484.73,
+   "t_end": 494.77,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Sure, uh, and obviously as your doctor I'm here to look after you so yeah I I would strongly recommend you, you know, to avoid if you can. Great, um, fine so, at this stage I wouldn't normally examine you, but I think based on your story I think, um, you know, uh, I'm reassured.",
+   "t_start": 488.14,
+   "t_end": 508.76,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Sure.",
+   "t_start": 499.17,
+   "t_end": 499.96,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "But the fact that I, I I think it's, um, probably just a simple what we'd say a UTI or a cystitis, bladder infection.",
+   "t_start": 508.76,
+   "t_end": 516.15,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 515.55,
+   "t_end": 517.23,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, you know you haven't got any other symptoms that, suggest to me that there's anything to worry about, so things like fevers and back pain. Um, would be more worrying for me to hear. Um, so it's something we can treat quite readily with antibiotics. Um, so we've got a choice of two antibiotics something called Trimethoprim or, Nitrofurantoin which is a three day course.",
+   "t_start": 516.15,
+   "t_end": 537.3,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/> Mm-hmm. Mm-hmm.",
+   "t_start": 523.92,
+   "t_end": 537.83,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "And normally they're usually quite effective, um, for your symptoms. It's probably worth giving us a urine sample today as well if you can, so we can send it off to the lab.",
+   "t_start": 537.3,
+   "t_end": 546.02,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 543.14,
+   "t_end": 543.9,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "And see exactly what's going on there. Um, start the antibiotics, make sure you're well hydrated, drink plenty of fluids.",
+   "t_start": 546.02,
+   "t_end": 553.83,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. <INAUDIBLE_SPEECH/>",
+   "t_start": 546.83,
+   "t_end": 550.63,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, if you are having some pain, simple Paracetamol, um, would probably be advisable.",
+   "t_start": 553.83,
+   "t_end": 559.57,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 554.64,
+   "t_end": 555.2,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, we'll see what the urine sample shows. Um, and if it is indeed positive, we'll know which antibiotics are the right ones.",
+   "t_start": 559.57,
+   "t_end": 568.29,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 560.1,
+   "t_end": 560.7,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, but if things still are still not getting any better next week come back and see me, and we can have another look again.",
+   "t_start": 568.29,
+   "t_end": 574.54,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, OK uh great. Um, with, with the urine sample, um, uh, how do I go about doing that, do you know? Is it through the app?",
+   "t_start": 575.3,
+   "t_end": 584.44,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "So if I'll give yeah no it's a well uh so yeah good question, so I will give you I will organise uh for you to come in, and drop off a sample at one of our practices, um which we can test there and then, at the urine and send it off to the lab uh we can back in touch with you with the results.",
+   "t_start": 582.61,
+   "t_end": 600.14,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK perfect. Great.",
+   "t_start": 596.79,
+   "t_end": 602.9,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, do bear in mind those symptoms I mentioned about the fever and the back pain and vomiting. If you have any of those give me a call, OK?",
+   "t_start": 602.07,
+   "t_end": 608.4,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Either back pain, vomiting, great OK. Yeah, I'll watch out for those.",
+   "t_start": 609.3,
+   "t_end": 612.43,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right, OK. Have a good day. Thank you, bye bye.",
+   "t_start": 611.48,
+   "t_end": 616.42,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, great thank you. You too, have a good day, bye bye.",
+   "t_start": 613.83,
+   "t_end": 616.68,
+   "turn": 109
+  }
+ ]
+}

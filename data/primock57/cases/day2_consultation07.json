@@ -1,0 +1,158 @@
+{
+ "case_id": "day2_consultation07",
+ "age": 58,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Chest discomfort",
+  "hpi": {
+   "onset": "Earlier today, a couple of hours before the call",
+   "character": "Central chest pressure/tightness, like someone sitting on chest; diffuse pain",
+   "location": "Middle of chest",
+   "radiation": "Left arm, shoulder, neck",
+   "duration": "Persistent since onset",
+   "frequency": "Constant",
+   "severity": null,
+   "triggers": [
+    "Gardening",
+    "Mild physical exertion"
+   ],
+   "relief": [],
+   "associated": [
+    "Nausea",
+    "Sweating",
+    "Palpitations",
+    "Shortness of breath"
+   ]
+  },
+  "negatives": [
+   "No vomiting",
+   "No previous similar episodes",
+   "No diabetes"
+  ],
+  "pmh": [
+   "Hypertension",
+   "Overweight"
+  ],
+  "medications": [],
+  "allergies": [
+   "Aspirin allergy",
+   "Mild allergic reaction with swelling"
+  ],
+  "family_history": [
+   "Father died of heart attack around age 60",
+   "Mother had heart problems"
+  ],
+  "social": {
+   "smoking": "Smokes about 10 cigarettes/day for 15 years",
+   "alcohol": "About 7-8 pints/week",
+   "drugs": null,
+   "occupation": "Restaurant owner; owns a sushi shop",
+   "living": "Lives alone",
+   "other": "Front door open; was gardening when symptoms started"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": [
+   "Haemodynamically stable",
+   "At rest, seated",
+   "Well perfused",
+   "Not short of breath on video inspection"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Acute cardiac event, concern for myocardial infarction",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5,
+   9
+  ],
+  "sex": [
+   5
+  ],
+  "patient.chief_complaint": [
+   13
+  ],
+  "patient.hpi.onset": [
+   13,
+   27
+  ],
+  "patient.hpi.character": [
+   13,
+   23
+  ],
+  "patient.hpi.location": [
+   23
+  ],
+  "patient.hpi.radiation": [
+   25
+  ],
+  "patient.hpi.duration": [
+   13,
+   15,
+   17
+  ],
+  "patient.hpi.frequency": [
+   15,
+   17,
+   33
+  ],
+  "patient.hpi.triggers": [
+   13,
+   27
+  ],
+  "patient.hpi.associated": [
+   13,
+   33
+  ],
+  "patient.negatives": [
+   13,
+   31,
+   45
+  ],
+  "patient.pmh": [
+   45,
+   59
+  ],
+  "patient.allergies": [
+   77,
+   81
+  ],
+  "patient.family_history": [
+   49,
+   51,
+   53
+  ],
+  "patient.social.smoking": [
+   41,
+   43
+  ],
+  "patient.social.alcohol": [
+   55,
+   57
+  ],
+  "patient.social.occupation": [
+   63,
+   65
+  ],
+  "patient.social.living": [
+   61
+  ],
+  "patient.social.other": [
+   37,
+   39,
+   61
+  ],
+  "exam.findings": [
+   18
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day2_consultation07",
+  "conversation_file": "data/primock57/conversations/day2_consultation07.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

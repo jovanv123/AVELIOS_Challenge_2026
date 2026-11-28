@@ -1,0 +1,169 @@
+{
+ "case_id": "day1_consultation15",
+ "age": 45,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Sore, cracked skin on hands with dryness and itchiness",
+  "hpi": {
+   "onset": "3-4 months ago",
+   "character": "Soreness, cracked/dry skin, itchy at times, can bleed when scratched",
+   "location": "Hands, mainly palms/fingers",
+   "radiation": null,
+   "duration": "Persistent over months",
+   "frequency": "Intermittent itchiness; ongoing daily symptoms",
+   "severity": "Severe enough to hurt and interfere with work",
+   "triggers": [
+    "Cleaning work",
+    "Not always wearing gloves"
+   ],
+   "relief": [],
+   "associated": [
+    "Dry skin",
+    "Occasional itching",
+    "Bleeding when scratched"
+   ]
+  },
+  "negatives": [
+   "No pain initially reported",
+   "No fever",
+   "No nausea or vomiting",
+   "No bowel symptoms",
+   "No urinary symptoms",
+   "No known eczema or dermatitis diagnosis",
+   "No allergies"
+  ],
+  "pmh": [
+   "Type 2 diabetes"
+  ],
+  "medications": [
+   "Metformin",
+   "E45 cream tried",
+   "Antihistamine tried"
+  ],
+  "allergies": [
+   "No known drug allergies"
+  ],
+  "family_history": [
+   "Diabetes"
+  ],
+  "social": {
+   "smoking": "Nil",
+   "alcohol": "Minimal, a couple of pints a week",
+   "drugs": null,
+   "occupation": "Housekeeper/cleaner at a hotel",
+   "living": null,
+   "other": "Recently changed jobs about 4 months ago; cleaning products exposure; not always wearing gloves; missed work for 3 days بسبب symptoms"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Contact dermatitis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   5
+  ],
+  "sex": [
+   5
+  ],
+  "patient.chief_complaint": [
+   7
+  ],
+  "patient.hpi.onset": [
+   9
+  ],
+  "patient.hpi.character": [
+   7,
+   13,
+   19,
+   23,
+   25
+  ],
+  "patient.hpi.location": [
+   7,
+   17
+  ],
+  "patient.hpi.duration": [
+   9,
+   15
+  ],
+  "patient.hpi.frequency": [
+   19
+  ],
+  "patient.hpi.severity": [
+   15,
+   77
+  ],
+  "patient.hpi.triggers": [
+   27,
+   29,
+   31,
+   73,
+   75
+  ],
+  "patient.hpi.associated": [
+   11,
+   19,
+   23,
+   25
+  ],
+  "patient.negatives": [
+   41,
+   43,
+   45,
+   47,
+   55,
+   57,
+   59,
+   63,
+   67,
+   69
+  ],
+  "patient.pmh": [
+   51,
+   53
+  ],
+  "patient.medications": [
+   61,
+   85,
+   89
+  ],
+  "patient.allergies": [
+   63
+  ],
+  "patient.family_history": [
+   65,
+   67,
+   69
+  ],
+  "patient.social.smoking": [
+   78,
+   79
+  ],
+  "patient.social.alcohol": [
+   80,
+   81,
+   83,
+   84
+  ],
+  "patient.social.occupation": [
+   27,
+   31,
+   73
+  ],
+  "patient.social.other": [
+   29,
+   77
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation15",
+  "conversation_file": "data/primock57/conversations/day1_consultation15.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

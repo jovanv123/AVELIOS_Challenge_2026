@@ -1,0 +1,163 @@
+{
+ "case_id": "day4_consultation09",
+ "age": 26,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Tight chest",
+  "hpi": {
+   "onset": "About 3 hours before consultation",
+   "character": "Chest tightness with mild shortness of breath, wheeze, and cough; non-productive; cough worse at night",
+   "location": "Chest",
+   "radiation": null,
+   "duration": "3 hours",
+   "frequency": "Persistent since onset",
+   "severity": "Mild shortness of breath; chest tightness not described as pain",
+   "triggers": [
+    "Worse with stairs",
+    "Recent cold/upper respiratory symptoms"
+   ],
+   "relief": [],
+   "associated": [
+    "Slight shortness of breath",
+    "Wheeze",
+    "Slight cough",
+    "Recent cold symptoms",
+    "Sore throat",
+    "Runny nose"
+   ]
+  },
+  "negatives": [
+   "No productive cough",
+   "No chest pain",
+   "No shortness of breath at rest",
+   "No drug allergies"
+  ],
+  "pmh": [
+   "Asthma",
+   "Hayfever",
+   "Dust allergy",
+   "Eczema in childhood",
+   "Milk protein allergy in childhood",
+   "Previous severe asthma exacerbation in high school with intubation/hospital admission"
+  ],
+  "medications": [
+   "Ventolin (salbutamol)",
+   "Clenil inhaler (Clenil Modulite)"
+  ],
+  "allergies": [
+   "Dust",
+   "Milk protein allergy in childhood",
+   "No known drug allergies"
+  ],
+  "family_history": [
+   "Mother with eczema",
+   "Father with asthma"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "University student",
+   "living": null,
+   "other": "Recently away at university and ran out of inhalers about a week ago"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Asthma exacerbation",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   6,
+   13
+  ],
+  "sex": [
+   4,
+   6,
+   13
+  ],
+  "patient.chief_complaint": [
+   10
+  ],
+  "patient.hpi.onset": [
+   12
+  ],
+  "patient.hpi.character": [
+   14,
+   16,
+   22,
+   48,
+   50
+  ],
+  "patient.hpi.location": [
+   10,
+   49,
+   50
+  ],
+  "patient.hpi.duration": [
+   12
+  ],
+  "patient.hpi.frequency": [
+   20,
+   22,
+   48
+  ],
+  "patient.hpi.severity": [
+   14,
+   64,
+   66
+  ],
+  "patient.hpi.triggers": [
+   64,
+   18
+  ],
+  "patient.hpi.associated": [
+   14,
+   16,
+   18,
+   22
+  ],
+  "patient.negatives": [
+   24,
+   42,
+   50,
+   66
+  ],
+  "patient.pmh": [
+   26,
+   44,
+   52,
+   54,
+   60
+  ],
+  "patient.medications": [
+   28,
+   30
+  ],
+  "patient.allergies": [
+   42,
+   44
+  ],
+  "patient.family_history": [
+   44
+  ],
+  "patient.social.occupation": [
+   34
+  ],
+  "patient.social.other": [
+   34,
+   36,
+   38
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation09",
+  "conversation_file": "data/primock57/conversations/day4_consultation09.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

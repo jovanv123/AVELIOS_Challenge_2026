@@ -1,0 +1,162 @@
+{
+ "case_id": "day3_consultation01",
+ "age": 26,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Lip swelling after eating prawn soup with throat tightness and breathing difficulty",
+  "hpi": {
+   "onset": "Started about 30 minutes after eating prawn soup",
+   "character": "Progressive lip swelling, weird tingling feeling around lips, throat closing sensation, chest tightness, difficulty breathing, dizziness",
+   "location": "Lips, throat, chest",
+   "radiation": null,
+   "duration": "About 1 hour at presentation",
+   "frequency": "Acute episode; similar episode once before about a year ago",
+   "severity": "Worsening; feels like it is getting bigger and worse",
+   "triggers": [
+    "Prawn soup"
+   ],
+   "relief": [],
+   "associated": [
+    "Weird feeling around lips",
+    "Throat closing sensation",
+    "Difficulty breathing",
+    "Chest tightness",
+    "Dizziness"
+   ]
+  },
+  "negatives": [],
+  "pmh": [
+   "Asthma",
+   "Peanut allergy",
+   "Possible prior allergic reaction with swelling and breathing difficulty as a child"
+  ],
+  "medications": [
+   "Salbutamol inhaler"
+  ],
+  "allergies": [
+   "Peanut allergy"
+  ],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": "Had been drinking when a similar episode occurred about a year ago",
+   "drugs": null,
+   "occupation": "Finished work earlier before symptom onset",
+   "living": "Lives with mother; was initially alone at home during episode",
+   "other": "Ate prawn soup at a restaurant with friends; mother present during call"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": [
+   "Appeared to have breathing difficulty",
+   "Lips appeared to be increasingly swelling"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Anaphylactic reaction",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   9
+  ],
+  "sex": [
+   1,
+   7
+  ],
+  "patient.chief_complaint": [
+   5,
+   15,
+   21,
+   25,
+   35,
+   37
+  ],
+  "patient.hpi.onset": [
+   21,
+   29,
+   31
+  ],
+  "patient.hpi.character": [
+   21,
+   25,
+   33,
+   35,
+   37,
+   59
+  ],
+  "patient.hpi.location": [
+   21,
+   25,
+   35,
+   37
+  ],
+  "patient.hpi.duration": [
+   27,
+   29
+  ],
+  "patient.hpi.frequency": [
+   39,
+   43
+  ],
+  "patient.hpi.severity": [
+   25,
+   33,
+   57,
+   59
+  ],
+  "patient.hpi.triggers": [
+   15,
+   19
+  ],
+  "patient.hpi.associated": [
+   21,
+   25,
+   35,
+   37,
+   59
+  ],
+  "patient.pmh": [
+   45,
+   47,
+   51,
+   55,
+   57
+  ],
+  "patient.medications": [
+   45,
+   47
+  ],
+  "patient.allergies": [
+   51,
+   53
+  ],
+  "patient.social.alcohol": [
+   41,
+   43
+  ],
+  "patient.social.occupation": [
+   27
+  ],
+  "patient.social.living": [
+   65,
+   67
+  ],
+  "patient.social.other": [
+   15,
+   19,
+   69,
+   71
+  ],
+  "exam.findings": [
+   64
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation01",
+  "conversation_file": "data/primock57/conversations/day3_consultation01.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

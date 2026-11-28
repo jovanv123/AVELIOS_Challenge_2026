@@ -1,0 +1,151 @@
+{
+ "case_id": "day5_consultation06",
+ "age": 35,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Diarrhoea",
+  "hpi": {
+   "onset": "3 days ago",
+   "character": "Initially watery diarrhoea, now very loose stools; associated vomiting and periumbilical cramping abdominal pain in waves",
+   "location": "Periumbilical/central navel area",
+   "radiation": null,
+   "duration": "Ongoing for 3 days",
+   "frequency": "At least 4 episodes today; usually once daily bowel movement at baseline",
+   "severity": "Severe enough to prevent work and keep down fluids",
+   "triggers": [
+    "Worse when needing to open bowels"
+   ],
+   "relief": [],
+   "associated": [
+    "Urgency",
+    "Vomiting",
+    "Feverish feeling",
+    "Unable to keep fluids down",
+    "Abdominal pain"
+   ]
+  },
+  "negatives": [
+   "No blood in stool",
+   "No rash",
+   "No foreign travel",
+   "No urinary blood",
+   "No regular sexual intercourse"
+  ],
+  "pmh": [],
+  "medications": [
+   "Vitamin D",
+   "Ibuprofen as needed for menstrual cramps",
+   "Oral rehydration solution"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "Drinks a pint from time to time",
+   "drugs": "No recreational drugs",
+   "occupation": "Graphic designer",
+   "living": "Lives with mother and brother",
+   "other": "Brother has similar gastrointestinal symptoms; working from home due to illness"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Gastroenteritis, likely viral vs food poisoning",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   8
+  ],
+  "sex": [
+   8
+  ],
+  "patient.chief_complaint": [
+   14
+  ],
+  "patient.hpi.onset": [
+   16
+  ],
+  "patient.hpi.character": [
+   18,
+   26,
+   56
+  ],
+  "patient.hpi.location": [
+   54
+  ],
+  "patient.hpi.duration": [
+   14,
+   16
+  ],
+  "patient.hpi.frequency": [
+   20,
+   40
+  ],
+  "patient.hpi.severity": [
+   26,
+   74,
+   84
+  ],
+  "patient.hpi.triggers": [
+   56
+  ],
+  "patient.hpi.associated": [
+   22,
+   26,
+   30,
+   52,
+   54,
+   56
+  ],
+  "patient.negatives": [
+   36,
+   44,
+   50,
+   67,
+   70
+  ],
+  "patient.medications": [
+   58,
+   64,
+   78,
+   80,
+   82
+  ],
+  "patient.social.smoking": [
+   62
+  ],
+  "patient.social.alcohol": [
+   62
+  ],
+  "patient.social.drugs": [
+   63,
+   64
+  ],
+  "patient.social.occupation": [
+   72
+  ],
+  "patient.social.living": [
+   76
+  ],
+  "patient.social.other": [
+   44,
+   74,
+   78,
+   82
+  ],
+  "diagnosis": [
+   85,
+   93
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation06",
+  "conversation_file": "data/primock57/conversations/day5_consultation06.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

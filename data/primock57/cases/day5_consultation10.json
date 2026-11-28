@@ -1,0 +1,181 @@
+{
+ "case_id": "day5_consultation10",
+ "age": null,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Headache",
+  "hpi": {
+   "onset": "Sudden onset 3 days ago on waking",
+   "character": "Constant blinding headache with pressure and stabbing pains; partial relief with ibuprofen",
+   "location": "Generalized, worse over right eye; pressure between eyes",
+   "radiation": null,
+   "duration": "Persistent for 3 days",
+   "frequency": "Continuous",
+   "severity": "5-8/10",
+   "triggers": [
+    "Bright lights",
+    "Standing up quickly"
+   ],
+   "relief": [
+    "Ibuprofen eases slightly"
+   ],
+   "associated": [
+    "Photophobia",
+    "Flashing lights/visual disturbance",
+    "Mild nausea",
+    "Lack of energy"
+   ]
+  },
+  "negatives": [
+   "No vomiting",
+   "No altered smell",
+   "No altered taste",
+   "No numbness",
+   "No tingling",
+   "No weakness",
+   "No fever",
+   "No coryzal symptoms",
+   "No rash",
+   "Not woken from sleep by headache",
+   "No weight loss",
+   "No visual loss",
+   "No cough",
+   "No sore throat",
+   "No sore ears",
+   "No sinus pain",
+   "No nosebleeds",
+   "No haemoptysis",
+   "No recent travel",
+   "No allergies",
+   "No side effects from pill",
+   "No increase in headache frequency since starting pill"
+  ],
+  "pmh": [
+   "Previous minor intermittent headaches",
+   "Unexplained pain when younger"
+  ],
+  "medications": [
+   "Combined oral contraceptive pill",
+   "Ibuprofen as needed"
+  ],
+  "allergies": [],
+  "family_history": [
+   "Mother with migraines"
+  ],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "About 3 beers/week",
+   "drugs": "No illicit drugs",
+   "occupation": "Works from home",
+   "living": "Lives by herself",
+   "other": ""
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Likely migraine",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   9
+  ],
+  "patient.hpi.onset": [
+   13
+  ],
+  "patient.hpi.character": [
+   9,
+   13,
+   15,
+   27,
+   35
+  ],
+  "patient.hpi.location": [
+   15,
+   25
+  ],
+  "patient.hpi.duration": [
+   9,
+   13,
+   27
+  ],
+  "patient.hpi.frequency": [
+   27
+  ],
+  "patient.hpi.severity": [
+   29
+  ],
+  "patient.hpi.triggers": [
+   17,
+   35
+  ],
+  "patient.hpi.relief": [
+   13,
+   27
+  ],
+  "patient.hpi.associated": [
+   17,
+   19,
+   43
+  ],
+  "patient.negatives": [
+   19,
+   21,
+   23,
+   31,
+   33,
+   37,
+   39,
+   41,
+   43,
+   49,
+   51,
+   59,
+   61,
+   63,
+   69
+  ],
+  "patient.pmh": [
+   11,
+   49
+  ],
+  "patient.medications": [
+   53,
+   81
+  ],
+  "patient.allergies": [
+   69
+  ],
+  "patient.family_history": [
+   93,
+   95
+  ],
+  "patient.social.smoking": [
+   75
+  ],
+  "patient.social.alcohol": [
+   77,
+   79
+  ],
+  "patient.social.drugs": [
+   81
+  ],
+  "patient.social.occupation": [
+   9,
+   45,
+   47
+  ],
+  "patient.social.living": [
+   73
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation10",
+  "conversation_file": "data/primock57/conversations/day5_consultation10.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

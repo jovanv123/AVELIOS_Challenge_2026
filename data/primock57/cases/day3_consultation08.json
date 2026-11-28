@@ -1,0 +1,130 @@
+{
+ "case_id": "day3_consultation08",
+ "age": 40,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Cough and cold",
+  "hpi": {
+   "onset": "About 5 days ago",
+   "character": "Dry hacking cough with runny nose, myalgias, headache, chills",
+   "location": null,
+   "radiation": null,
+   "duration": "5 days",
+   "frequency": "Persistent over several days",
+   "severity": null,
+   "triggers": [],
+   "relief": [],
+   "associated": [
+    "Runny nose",
+    "Muscle aches",
+    "Occasional headache",
+    "Chills"
+   ]
+  },
+  "negatives": [
+   "No sputum",
+   "No blood in sputum",
+   "No shortness of breath",
+   "No wheeze",
+   "No rattling in chest"
+  ],
+  "pmh": [
+   "Diabetes mellitus",
+   "Hypertension"
+  ],
+  "medications": [
+   "Metformin",
+   "Lisinopril",
+   "Paracetamol"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": null,
+   "living": null,
+   "other": "Symptoms started with the weekend"
+  }
+ },
+ "exam": {
+  "vitals": {
+   "blood_pressure": "Normal today"
+  },
+  "findings": [
+   "Mild redness at the back of the throat",
+   "No enlarged tonsils",
+   "No neck glands"
+  ]
+ },
+ "tests": {},
+ "diagnosis": "Upper respiratory tract infection",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   7
+  ],
+  "sex": [
+   5,
+   7
+  ],
+  "patient.chief_complaint": [
+   12,
+   13
+  ],
+  "patient.hpi.onset": [
+   15
+  ],
+  "patient.hpi.character": [
+   13,
+   17,
+   19
+  ],
+  "patient.hpi.duration": [
+   15
+  ],
+  "patient.hpi.frequency": [
+   13,
+   15
+  ],
+  "patient.hpi.associated": [
+   13,
+   17
+  ],
+  "patient.negatives": [
+   19,
+   21,
+   23,
+   25
+  ],
+  "patient.pmh": [
+   33,
+   35,
+   37
+  ],
+  "patient.medications": [
+   27,
+   30,
+   33
+  ],
+  "patient.social.other": [
+   15
+  ],
+  "exam.vitals.blood_pressure": [
+   43,
+   45
+  ],
+  "exam.findings": [
+   50,
+   51
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation08",
+  "conversation_file": "data/primock57/conversations/day3_consultation08.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

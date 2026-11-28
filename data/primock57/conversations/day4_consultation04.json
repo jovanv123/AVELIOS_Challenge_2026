@@ -1,0 +1,579 @@
+{
+ "consultation_id": "day4_consultation04",
+ "presenting_complaint": "I'm wheezy",
+ "doctor_note": "PC : sobar pmhx of childhood asthma and hayfever.\n\nHPC. 2 day history of wheezing and SOBAR, after cleaning dusty environment\nNo chest pain. No nausea,no vomiting, no problems e+d\nSOB worse at night\nNow having problems speaking in full sentences\n\n\nPMH: As above.\n\nDhx : allergy nils no regular medications. \n\nDDx : acute exacerbation of asthma, ?? allergy\n\nPlan : antihistamine and further examination and investigation. \n",
+ "audio": {
+  "doctor": "audio/day4_consultation04_doctor.wav",
+  "patient": "audio/day4_consultation04_patient.wav"
+ },
+ "duration_s": 393.3,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hi.",
+   "t_start": 2.94,
+   "t_end": 3.76,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 5.45,
+   "t_end": 6.23,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. How are you?",
+   "t_start": 6.16,
+   "t_end": 7.22,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, , yeah. I'm all right, thanks. Um, though, I'm actually feeling a bit wheezy.",
+   "t_start": 8.22,
+   "t_end": 13.73,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. My name is Doctor .",
+   "t_start": 13.86,
+   "t_end": 15.68,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Like <INAUDIBLE_SPEECH/>.",
+   "t_start": 15.18,
+   "t_end": 18.47,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "I'm one of <INAUDIBLE_SPEECH/> that work for Babylon. Can I confirm your name and date of birth, please?",
+   "t_start": 16.21,
+   "t_end": 22.48,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. My, my name is, um, uh, Tina Smith. And, I'm forty years old.",
+   "t_start": 23.24,
+   "t_end": 30.8,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, are you in a space that's quiet and private?",
+   "t_start": 30.67,
+   "t_end": 34.38,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, yeah, yeah. I'm just, I'm <INAUDIBLE_SPEECH/>.",
+   "t_start": 35.57,
+   "t_end": 38.3,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, you mentioned that you are wheezy.",
+   "t_start": 36.43,
+   "t_end": 41.08,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 41.38,
+   "t_end": 42.13,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can you tell me a little bit more about that?",
+   "t_start": 41.85,
+   "t_end": 44.38,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. So, um, it started, like, about two days ago. Um, I don't know if it's because, you know, I was, like, cleaning the house. And, like, um, all this dust came out of the, the carpet. And, you know, I've always thought that maybe I've got, uh, an allergy to, like, dust. Um, I think so. So, if it was triggered by Um, you know, two days later. Still not gonna be better. So. Um, just getting a little bit worried about it now.",
+   "t_start": 44.99,
+   "t_end": 72.58,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you were cleaning the house two days ago. And, that's when it first started?",
+   "t_start": 73.68,
+   "t_end": 78.35,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. That's right.",
+   "t_start": 79.33,
+   "t_end": 80.69,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "Did the wheezing start suddenly, or was it gradual?",
+   "t_start": 80.63,
+   "t_end": 83.22,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, so, it started after maybe, uh, an hour or so .",
+   "t_start": 85.48,
+   "t_end": 89.97,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, has it got worse over the past two days?",
+   "t_start": 91.28,
+   "t_end": 94.28,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. So, it get's a bit worse, um, at night, I find.",
+   "t_start": 96.42,
+   "t_end": 100.01,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, have you taken anything for the wheeze?",
+   "t_start": 99.91,
+   "t_end": 103.32,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. No, I haven't actually.",
+   "t_start": 105.83,
+   "t_end": 108.18,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And so, and the wheeze has been getting worse. And, today you're particularly worried. Is it because you're finding it hard to breathe or finding it hard to talk?",
+   "t_start": 108.84,
+   "t_end": 117.41,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah. A bit of both actually. So, um, I'm feeling like a little bit, uh, uh, short of breath.",
+   "t_start": 118.03,
+   "t_end": 122.91,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 122.96,
+   "t_end": 123.71,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and, actually, when I'm, you know, talking, um, to my friends, I start finding that, uh, sometimes, um, I'm unable to , complete my sentences.",
+   "t_start": 124.09,
+   "t_end": 134.24,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 134.19,
+   "t_end": 134.8,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it can, it can get really bad, yeah.",
+   "t_start": 134.24,
+   "t_end": 136.74,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, when you can breathe, and you take a deep breath, do you notice any pain?",
+   "t_start": 137.01,
+   "t_end": 141.85,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Mmm, no, no. No pain.",
+   "t_start": 144.6,
+   "t_end": 149.4,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, have you noticed yourself feeling dizzy or the rooms spinning more than normal?",
+   "t_start": 149.19,
+   "t_end": 153.67,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. No dizziness. Uh, none of that.",
+   "t_start": 155.0,
+   "t_end": 157.82,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, have you been eating and drinking OK, particularly water?",
+   "t_start": 157.65,
+   "t_end": 161.59,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah. I think I'm having, like, you know, four or five glasses a day. Yeah.",
+   "t_start": 162.7,
+   "t_end": 166.84,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, are you normally fit and well? Or do you have any other medical problems?",
+   "t_start": 167.19,
+   "t_end": 171.75,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Well, actually, uh, I used to have, like, a bit of, um, asthma, uh, as a child. Um, and, also in the summer I sometimes get, um, hay fever.",
+   "t_start": 172.61,
+   "t_end": 183.37,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, when you get hay fever, do you take any medications for it?",
+   "t_start": 184.4,
+   "t_end": 187.37,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh. Not really.",
+   "t_start": 189.29,
+   "t_end": 191.82,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, your asthma, did it resolve when you were a child?",
+   "t_start": 191.96,
+   "t_end": 196.44,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I think mostly, yeah. I mean, sometimes when I, um, run for, like, long periods, it can, it can start up a bit. But, um, I have, uh, I have, like, an asthma inhaler. I use that.",
+   "t_start": 198.25,
+   "t_end": 212.1,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, do you still have your inhalers?",
+   "t_start": 212.45,
+   "t_end": 214.65,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I think I might have one from, like, a couple of months ago.",
+   "t_start": 215.83,
+   "t_end": 220.25,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 221.02,
+   "t_end": 221.72,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Um.",
+   "t_start": 221.03,
+   "t_end": 221.87,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "But, you don't see your doctor regularly for asthma?",
+   "t_start": 223.04,
+   "t_end": 225.48,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I don't.",
+   "t_start": 226.78,
+   "t_end": 227.62,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, apart from this, do you know if you're allergic to anything?",
+   "t_start": 227.51,
+   "t_end": 232.22,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, not that I know of.",
+   "t_start": 234.27,
+   "t_end": 236.5,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, how far are you away from a doctor's surgery at the moment?",
+   "t_start": 239.4,
+   "t_end": 243.29,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry, could you repeat that?",
+   "t_start": 245.49,
+   "t_end": 246.8,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "How far are you away from a doctor's surgery at the moment?",
+   "t_start": 246.64,
+   "t_end": 249.84,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, they may be minutes' drive away.",
+   "t_start": 252.04,
+   "t_end": 255.95,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, good. So, given that you've had a history of asthma when you were a child, And, you get hay fever sometimes in the summer. Your shortness of breath. Hi. I've lost, um, video signal. Can you still hear me?",
+   "t_start": 255.75,
+   "t_end": 273.36,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah. We just turned off.",
+   "t_start": 274.45,
+   "t_end": 276.52,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> So, given you've got a history of asthma and hay fever. This could be one of two things. But, we want to rule out asthma or an allergy first. So, what you'll need <INAUDIBLE_SPEECH/> is visit one of our clinics, so we can do some more tests.",
+   "t_start": 276.52,
+   "t_end": 295.47,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 290.7,
+   "t_end": 291.65,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "Such as check your .",
+   "t_start": 297.43,
+   "t_end": 299.03,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Well what sort?",
+   "t_start": 297.92,
+   "t_end": 299.39,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, the first thing we would do, is use a small device on your finger, to check the amount of oxygen in your blood.",
+   "t_start": 299.65,
+   "t_end": 305.31,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 307.63,
+   "t_end": 308.39,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, from that we can tell if it's asthma or something else.",
+   "t_start": 308.09,
+   "t_end": 310.94,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Right, OK.",
+   "t_start": 311.99,
+   "t_end": 313.24,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Before this happens, if you've got something, like an antihistamine, which you normally take for hay fever at home, I would take one, just in case it is an allergy you've had from the dust.",
+   "t_start": 312.69,
+   "t_end": 323.08,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Uh, yeah. I don't have any antihistamines at home, unfortunately.",
+   "t_start": 324.32,
+   "t_end": 327.77,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "You might be able to get one on your way to the doctor's surgery. If not, they can prescribe you one.",
+   "t_start": 326.94,
+   "t_end": 331.8,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, OK. So, I can just get it over the counter then?",
+   "t_start": 332.79,
+   "t_end": 335.48,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. And it, they're normally about four to six pounds.",
+   "t_start": 335.31,
+   "t_end": 338.07,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Great.",
+   "t_start": 339.07,
+   "t_end": 339.68,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is there anything else that you're particularly worried about, you want to ask me?",
+   "t_start": 340.24,
+   "t_end": 343.16,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, um, not really. I mean. I have, before, taken steroids for asthma. Um, I don't know if that's relevant.",
+   "t_start": 345.15,
+   "t_end": 353.91,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes, that is. And, you may need to take some steroids now. But, we cannot, we, we won't be able to know until we've done those tests first.",
+   "t_start": 354.22,
+   "t_end": 360.64,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, OK.",
+   "t_start": 361.67,
+   "t_end": 363.67,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Cool. So, I'm gonna write a letter for your GP, just to let him know what's happened. And, the consultation with the GP in person shouldn't take too long.",
+   "t_start": 362.85,
+   "t_end": 371.96,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "All right. How long do you think it will take?",
+   "t_start": 374.24,
+   "t_end": 375.9,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Probably ten minutes.",
+   "t_start": 376.0,
+   "t_end": 377.39,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, that's great.",
+   "t_start": 378.74,
+   "t_end": 380.36,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Cool. Um, you should get the letter over the app. And then, we can, you can take yourself to the GP.",
+   "t_start": 380.33,
+   "t_end": 385.16,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "All right. Thank you very much.",
+   "t_start": 387.06,
+   "t_end": 388.87,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Cool. OK, bye.",
+   "t_start": 387.66,
+   "t_end": 390.77,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Thank you. Bye bye.",
+   "t_start": 391.26,
+   "t_end": 393.3,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 392.82,
+   "t_end": 393.3,
+   "turn": 80
+  }
+ ]
+}

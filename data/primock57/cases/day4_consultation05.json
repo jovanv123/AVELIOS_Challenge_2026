@@ -1,0 +1,177 @@
+{
+ "case_id": "day4_consultation05",
+ "age": 48,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Diarrhoea with central abdominal pain and vomiting for 3 days",
+  "hpi": {
+   "onset": "3 days",
+   "character": "Frequent watery diarrhoea with cramping central abdominal pain and nausea/vomiting; sensation of incomplete evacuation and gas",
+   "location": "Central abdomen, below the umbilicus",
+   "radiation": "None",
+   "duration": "Persistent over 3 days",
+   "frequency": "Diarrhoea 5-6 times per day, needing the toilet every few minutes",
+   "severity": "Causing inability to work and poor oral intake",
+   "triggers": [
+    "Eating"
+   ],
+   "relief": [
+    "Going to the toilet"
+   ],
+   "associated": [
+    "Nausea",
+    "Vomiting",
+    "Bloating/gas",
+    "Reduced oral intake",
+    "Possible dehydration",
+    "Sweating"
+   ]
+  },
+  "negatives": [
+   "No blood in stool",
+   "No chest pain",
+   "No significant breathing problems beyond baseline asthma",
+   "No headache",
+   "No clear fever",
+   "No blood in vomit"
+  ],
+  "pmh": [
+   "Asthma"
+  ],
+  "medications": [
+   "Inhaler"
+  ],
+  "allergies": [
+   "NKDA"
+  ],
+  "family_history": [
+   "Father died of bowel cancer"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": null,
+   "drugs": null,
+   "occupation": "Unable to go to work due to frequent bowel movements",
+   "living": null,
+   "other": "Concerned new inhaler brand may be related; recent reduced drinking and difficulty tolerating fluids/solids"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Gastroenteritis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   6,
+   8,
+   9
+  ],
+  "sex": [
+   6,
+   9
+  ],
+  "patient.chief_complaint": [
+   12,
+   14,
+   23
+  ],
+  "patient.hpi.onset": [
+   12,
+   20,
+   23
+  ],
+  "patient.hpi.character": [
+   12,
+   14,
+   26,
+   38,
+   42,
+   48
+  ],
+  "patient.hpi.location": [
+   38,
+   41
+  ],
+  "patient.hpi.radiation": [
+   38,
+   41
+  ],
+  "patient.hpi.duration": [
+   12,
+   20,
+   23,
+   26
+  ],
+  "patient.hpi.frequency": [
+   28,
+   30,
+   40
+  ],
+  "patient.hpi.severity": [
+   28,
+   40,
+   74
+  ],
+  "patient.hpi.triggers": [
+   40,
+   52,
+   54
+  ],
+  "patient.hpi.relief": [
+   42
+  ],
+  "patient.hpi.associated": [
+   14,
+   34,
+   38,
+   40,
+   44,
+   48,
+   56,
+   60,
+   62,
+   72
+  ],
+  "patient.negatives": [
+   36,
+   50,
+   56,
+   58
+  ],
+  "patient.pmh": [
+   16
+  ],
+  "patient.medications": [
+   16,
+   18,
+   52
+  ],
+  "patient.allergies": [
+   18
+  ],
+  "patient.family_history": [
+   20,
+   76
+  ],
+  "patient.social.occupation": [
+   28
+  ],
+  "patient.social.other": [
+   52,
+   54,
+   60,
+   74,
+   76
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day4_consultation05",
+  "conversation_file": "data/primock57/conversations/day4_consultation05.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

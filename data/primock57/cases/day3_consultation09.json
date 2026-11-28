@@ -1,0 +1,160 @@
+{
+ "case_id": "day3_consultation09",
+ "age": 39,
+ "sex": "F",
+ "patient": {
+  "chief_complaint": "Left arm numbness with tingling and mild weakness",
+  "hpi": {
+   "onset": "At least 2 weeks ago",
+   "character": "Numbness with tingling in the left arm and fingertips, with mild weakness",
+   "location": "Left arm, elbow, hand, second to fourth fingers, sometimes shoulder",
+   "radiation": null,
+   "duration": "Persistent for about 2 weeks; visual episode lasted about 20 minutes",
+   "frequency": "Ongoing",
+   "severity": "Mild weakness; worsening numbness",
+   "triggers": [
+    "Started after beginning boxing lessons",
+    "Worse with boxing movements"
+   ],
+   "relief": [],
+   "associated": [
+    "Tingling in fingertips",
+    "Difficulty holding things",
+    "Difficulty playing piano",
+    "Left peripheral visual disturbance lasting about 20 minutes",
+    "Fatigue",
+    "Headaches",
+    "Recent vomiting illness"
+   ]
+  },
+  "negatives": [
+   "No neck pain",
+   "No fits",
+   "No weakness elsewhere",
+   "Gait normal",
+   "No glasses or contact lenses",
+   "No seizure history"
+  ],
+  "pmh": [],
+  "medications": [
+   "Ibuprofen",
+   "Vitamin D",
+   "Iron supplements",
+   "Melatonin"
+  ],
+  "allergies": [],
+  "family_history": [
+   "Father with hypothyroidism",
+   "Father with autoimmune problems",
+   "Mother with type 2 diabetes",
+   "Mother with hypertension",
+   "Mother with hypercholesterolemia"
+  ],
+  "social": {
+   "smoking": null,
+   "alcohol": "Drinks socially; had heavy drinking at a party recently",
+   "drugs": null,
+   "occupation": "Works a lot; exercises",
+   "living": null,
+   "other": "Recently started boxing lessons; had an illness with vomiting for about 2 weeks after a party about a month ago"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Multiple sclerosis",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "age": [
+   2
+  ],
+  "sex": [
+   2
+  ],
+  "patient.chief_complaint": [
+   8
+  ],
+  "patient.hpi.onset": [
+   12
+  ],
+  "patient.hpi.character": [
+   8,
+   12,
+   14,
+   26
+  ],
+  "patient.hpi.location": [
+   14,
+   26,
+   28,
+   30
+  ],
+  "patient.hpi.duration": [
+   12,
+   44,
+   60
+  ],
+  "patient.hpi.frequency": [
+   16,
+   26
+  ],
+  "patient.hpi.severity": [
+   12,
+   24,
+   32,
+   36
+  ],
+  "patient.hpi.triggers": [
+   10,
+   26
+  ],
+  "patient.associated": [
+   32,
+   44,
+   50,
+   42
+  ],
+  "patient.negatives": [
+   38,
+   56,
+   58,
+   52
+  ],
+  "patient.medications": [
+   18,
+   20,
+   62,
+   64
+  ],
+  "patient.family_history": [
+   66,
+   68,
+   70
+  ],
+  "patient.social.alcohol": [
+   42,
+   70
+  ],
+  "patient.social.occupation": [
+   48,
+   50
+  ],
+  "patient.social.other": [
+   10,
+   42
+  ],
+  "diagnosis": [
+   77,
+   79
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day3_consultation09",
+  "conversation_file": "data/primock57/conversations/day3_consultation09.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

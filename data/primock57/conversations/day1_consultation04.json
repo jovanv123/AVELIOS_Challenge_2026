@@ -1,0 +1,712 @@
+{
+ "consultation_id": "day1_consultation04",
+ "presenting_complaint": "I don't feel well, I have a cough and runny nose",
+ "doctor_note": "4/7 hx of generally unwell, mainly sore throat, runny nose, fatigue, myalgia and general joint pain. Sore throat is improving. Also has nasal congestion. Now developed a cough -mainly dry, constant. Night sweats for the past 4/7. Initially had fever, but now settling with paracetamol/ibuprofen. \nNo chest pain. Feels more SOB on exertion. \nAssociated headaches - generalized, intermittent. No visual sx/photophobia. No nausea/vomiting. No bowel or urinary sx. Drinking fluids, reduced appetite. No rashes\n\nPMH: Nil \nDH: nil \nNKDA\nFH: Grandmother - type 2 diabetes\nSH: lives alone, works as an accountant. Occasional smoker/etOH. Finding work slightly stressful. No mood sx. \n\nImp: viral URTI/influenza \n\nPlan:\n1.\tConservative mx - rest, push fluids, regular paracetamol/ibuprofen, monitor temp\n2.\tReview in 5-7d INB\n3.\tDiscussed red flag sx (SOB, chest pain, fevers)- if present, for urgent review with Dr \n",
+ "audio": {
+  "doctor": "audio/day1_consultation04_doctor.wav",
+  "patient": "audio/day1_consultation04_patient.wav"
+ },
+ "duration_s": 613.84,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Alex. Ohh. Hello? Hi, can you hear me?",
+   "t_start": 0.0,
+   "t_end": 3.68,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah.",
+   "t_start": 2.06,
+   "t_end": 4.85,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK great. Um how can I help you this morning, sir?",
+   "t_start": 5.0,
+   "t_end": 8.55,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Alright, so I've been feeling, I've been feeling kind of uh under the weather for the past four days.",
+   "t_start": 10.03,
+   "t_end": 16.13,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 10.44,
+   "t_end": 11.72,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Um it started with the um, uh sore throat and runny nose, and It's sort of, um, it's sort of going into a cough now. Um, the sort throat is kind of going away, but, um, I'm starting to cough.",
+   "t_start": 16.13,
+   "t_end": 33.47,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm. OK.",
+   "t_start": 33.83,
+   "t_end": 35.3,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "And uh <INAUDIBLE_SPEECH/> kind of uh bad and tired.",
+   "t_start": 34.75,
+   "t_end": 40.57,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry to hear that . Mm. OK. I'm sorry to hear that. Seems like there's a lot going on there. Um so let's start with your, your sore throat first. Um tell me a bit more about that, if you can.",
+   "t_start": 35.97,
+   "t_end": 50.22,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Um ,so I, I , you know I think I, it all started with, uh, this colleague of mine, she just kept sneezing next to me, all the time. I think her kids are catching something from the uh from their kindergarten or something. And uh, you know the it it started as normal sore throat, and uh was quite painful for a couple days, but then it was past.",
+   "t_start": 51.45,
+   "t_end": 77.08,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. OK. And did you have any uh difficulty or pain on swallowing?",
+   "t_start": 72.86,
+   "t_end": 81.32,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Um yeah. Yeah it was uh, it was quite painful to swallow, for one or two days.",
+   "t_start": 83.04,
+   "t_end": 88.92,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You , did you manage to have a look at the back of your throat in the mirror?",
+   "t_start": 87.14,
+   "t_end": 92.53,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Um no, not really.",
+   "t_start": 93.52,
+   "t_end": 95.27,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. OK you didn't, you didn't notice any abnormal white spots, redness at the back of your throat?",
+   "t_start": 95.04,
+   "t_end": 100.17,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um No. Um I I didn't think about uh <INAUDIBLE_SPEECH/>.",
+   "t_start": 101.43,
+   "t_end": 108.89,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> that's OK. That's OK. And you mentioned a runny nose. Um again what kind of discharge is coming out? Is it clear, or is it a bit more coloured?",
+   "t_start": 104.16,
+   "t_end": 116.87,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah yeah, it's uh it's clearing up . Sort of um, <INAUDIBLE_SPEECH/> sort of getting my nose stuffed all the time. It's very had to, uh to get it free.",
+   "t_start": 118.53,
+   "t_end": 128.9,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. You feel quite congested, do you?",
+   "t_start": 128.87,
+   "t_end": 130.81,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, quite congested.",
+   "t_start": 131.11,
+   "t_end": 132.55,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine. Um you also mentioned a cough as well. Can you tell me a bit more about that?",
+   "t_start": 132.5,
+   "t_end": 137.38,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Um yeah that started recently, like just uh um maybe yesterday. And um it's uh, it's dry for now, it's it's not very painful but it's sort of there, all the time.",
+   "t_start": 137.75,
+   "t_end": 150.79,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And is it worse any particular time of the day?",
+   "t_start": 147.18,
+   "t_end": 153.59,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 154.42,
+   "t_end": 155.16,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is it, is it worse any particular time of the day? For example in the evenings, night time, mornings?",
+   "t_start": 155.09,
+   "t_end": 160.48,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Um",
+   "t_start": 160.93,
+   "t_end": 161.68,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> throughout the day.",
+   "t_start": 161.86,
+   "t_end": 163.28,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "No it's it's um, it's sort of, it's sort of constant. Um I forgot to mention, that um I'm also having uh night sweats.",
+   "t_start": 164.89,
+   "t_end": 175.84,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Night first, OK.",
+   "t_start": 168.89,
+   "t_end": 176.94,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "That's, that's very odd actually. <INAUDIBLE_SPEECH/> makes me a bit tired, um makes my <INAUDIBLE_SPEECH/> uneasy.",
+   "t_start": 175.84,
+   "t_end": 185.73,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm. <INAUDIBLE_SPEECH/> I can imagine, yes. Uh and this has again, been going on for last uh three four days, has it?",
+   "t_start": 181.56,
+   "t_end": 190.78,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yes.",
+   "t_start": 190.7,
+   "t_end": 191.88,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um right, OK. Have you noticed any fevers or temperatures at all?",
+   "t_start": 192.03,
+   "t_end": 197.47,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um I I had some some fever in the beginning, but it's now sort of uh going down. I I've been taking some Paracetamol and Ibuprofen for that, and uh they, they help.",
+   "t_start": 198.6,
+   "t_end": 211.79,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. That's very sensible. Um very good. Um in terms of your chest otherwise, have you any difficulty breathing, or any pain in your chest?",
+   "t_start": 208.8,
+   "t_end": 221.17,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Um so no pain in chest, but uh I noticed that I um um so I feel a bit winded on exertion. So if I I I haven't been going, going to the gym thus uh, because of that.",
+   "t_start": 221.33,
+   "t_end": 237.88,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "When you say winded, do you feel, uh do you feel more short of breath would you say, on exertion? Is that when you, OK. Um and and that's mainly on exercise. But when you're resting, there's no problem.",
+   "t_start": 238.38,
+   "t_end": 249.65,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> yeah. <INAUDIBLE_SPEECH/> Yeah, yeah. When when when I'm resting it's OK. So I've been actually going to work, um sort of managing.",
+   "t_start": 242.62,
+   "t_end": 257.73,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK, fine. Just a couple other questions <INAUDIBLE_SPEECH/>, if you don't mind. Any pain in, in your ears at all?",
+   "t_start": 256.12,
+   "t_end": 263.3,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Um no.",
+   "t_start": 264.42,
+   "t_end": 266.59,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, you don't feel blocked, or any discharge coming out of your ears?",
+   "t_start": 266.8,
+   "t_end": 269.67,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> No, I don't think so.",
+   "t_start": 268.1,
+   "t_end": 273.17,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine. Um what I'm gonna do, I'm just gonna run through a few uh yes no questions, if you if you don't mind, just a review of your systems. Any, any headaches at all?",
+   "t_start": 273.08,
+   "t_end": 282.6,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, yeah. That that's still, that's still there.",
+   "t_start": 284.11,
+   "t_end": 289.19,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "Whereabouts are the head, headaches?",
+   "t_start": 289.29,
+   "t_end": 291.36,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Um it's sort of general. Uh and uh they're not, they're not always there, but you know every now and then they will come and go.",
+   "t_start": 291.91,
+   "t_end": 301.34,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And with those headaches have you had any problems with your, with your eyesight, your vision?",
+   "t_start": 301.44,
+   "t_end": 305.91,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Um no.",
+   "t_start": 307.22,
+   "t_end": 308.4,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh any difficulty with seeing bright lights?",
+   "t_start": 308.69,
+   "t_end": 311.83,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I don't think so.",
+   "t_start": 313.07,
+   "t_end": 314.88,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Um and just moving down now, in terms of any, any feeling nausea or any vomiting?",
+   "t_start": 314.46,
+   "t_end": 321.29,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "No, none of that.",
+   "t_start": 322.08,
+   "t_end": 323.22,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Tell me about your bowels. Are your bowels working OK?",
+   "t_start": 323.76,
+   "t_end": 326.54,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh yeah, yeah. Think so.",
+   "t_start": 327.55,
+   "t_end": 330.08,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're passing urine OK?",
+   "t_start": 330.17,
+   "t_end": 331.6,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah.",
+   "t_start": 332.57,
+   "t_end": 334.04,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "How's your appetite, sir?",
+   "t_start": 334.32,
+   "t_end": 335.62,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah I've been, I've been drinking a lot more than the usual. But uh so other than that, so",
+   "t_start": 335.79,
+   "t_end": 343.92,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um and you're eating and drinking, uh you're eating OK otherwise.",
+   "t_start": 341.8,
+   "t_end": 346.69,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Um maybe a bit less than uh than what I, I would usually have.",
+   "t_start": 347.05,
+   "t_end": 352.08,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um have you noticed any, any funny rashes at all, on your skin?",
+   "t_start": 352.15,
+   "t_end": 357.11,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Um no, no.",
+   "t_start": 357.79,
+   "t_end": 359.37,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. And any general muscle pain or aches, joint pain, <INAUDIBLE_SPEECH/>?",
+   "t_start": 359.21,
+   "t_end": 365.16,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah. Yeah that's, that sort of started in the past couple days.",
+   "t_start": 364.22,
+   "t_end": 368.27,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, OK. Alright um and uh just having a look at the rest of your history, are you otherwise fit and well? Or do you have any other medical problems I should be aware of?",
+   "t_start": 368.15,
+   "t_end": 376.39,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so otherwise that, uh, I'm I'm fine. There's um, there isn't anything that I'm taking or, I'm being treated for.",
+   "t_start": 377.35,
+   "t_end": 387.2,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um",
+   "t_start": 387.18,
+   "t_end": 389.41,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Um",
+   "t_start": 388.76,
+   "t_end": 389.27,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "So you are otherwise fit and well. Uh any, any allergies at all to any medications, I should be aware of?",
+   "t_start": 390.04,
+   "t_end": 395.38,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no <INAUDIBLE_SPEECH/>",
+   "t_start": 396.18,
+   "t_end": 398.44,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Um Any family history at all? So anything relevant in the family that I should be aware of? Anything like diabetes, high blood pressure?",
+   "t_start": 398.09,
+   "t_end": 407.8,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah my grandma has diabetes. Um, and, my grandma.",
+   "t_start": 408.52,
+   "t_end": 415.52,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Your brother? you say grandma, sorry my apologies. Grandma, OK. Uh do you know what type of diabetes it is? Is it type one, type two?",
+   "t_start": 409.16,
+   "t_end": 423.08,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> I think , I think it's type two.",
+   "t_start": 417.3,
+   "t_end": 424.61,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um anything else which you think is significant?",
+   "t_start": 424.59,
+   "t_end": 428.54,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I, I think um, one of my uh, great grandads had an eczema.",
+   "t_start": 429.14,
+   "t_end": 435.38,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Excellent, OK. OK. Um just moving on to what we social history, just to get to know you a bit more as a person. Tell me, who do you live with at home?",
+   "t_start": 435.72,
+   "t_end": 444.19,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh um, I live alone.",
+   "t_start": 445.6,
+   "t_end": 447.52,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And you said you're working at the moment?",
+   "t_start": 447.74,
+   "t_end": 451.07,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah.",
+   "t_start": 451.5,
+   "t_end": 452.72,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "What do you do for work?",
+   "t_start": 452.64,
+   "t_end": 453.73,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm an, I'm an accountant.",
+   "t_start": 455.02,
+   "t_end": 458.25,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and how's your work going at the moment? Uh over the last, has it, has it been affecting your work?",
+   "t_start": 458.53,
+   "t_end": 462.86,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, a little bit. I've been a bit slower. And you know, it's uh, it's, it's a bit of a stressful period just around the um, end of the year. Right.",
+   "t_start": 463.66,
+   "t_end": 472.22,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm, OK. Is that stress, is that affecting your um, your mood at all any, in any way?",
+   "t_start": 471.44,
+   "t_end": 477.38,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no I think I think it's, it's the, you know it's the good kind of stress. It's um, it's good work.",
+   "t_start": 478.22,
+   "t_end": 485.07,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. Well if there's anything you want to talk to me about, you can always come see me about your mood, um stress, anxiety. <INAUDIBLE_SPEECH/> happy to help.",
+   "t_start": 483.05,
+   "t_end": 491.65,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't know. I, I like my job. It's just you know, it's a bit more work than usual.",
+   "t_start": 491.4,
+   "t_end": 496.67,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And just very briefly, just in terms of smoking uh, do you smoke at all?",
+   "t_start": 495.65,
+   "t_end": 500.92,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah occasionally, you know, cigars and things on company parties.",
+   "t_start": 501.58,
+   "t_end": 506.63,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK so not, not regular. Um and what about alcohol?",
+   "t_start": 506.58,
+   "t_end": 510.79,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Um, occasionally yeah I would have some. I'm, I'm not a very big drinker.",
+   "t_start": 508.73,
+   "t_end": 515.88,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> socially with work.",
+   "t_start": 513.98,
+   "t_end": 517.78,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 518.99,
+   "t_end": 519.51,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um OK. Um so um just having listened to your story, um uh really just to summarize you know since the last four days you've been feeling generally quite unwell, sore throat, runny nose, bit of a dry cough, bit of muscle pain, weakness. Um had initial fever, but now settled. Um I don't think there's a lot to worry about. I think you probably have, you know a bit of a viral, what we say viral illness, maybe a viral upper respiratory tract infection, or maybe early signs of a flu. Um these normally last about seven to days and just gets better really, um over time. But things you can do to really help yourself, um is get plenty of rest. I'd probably advise you taking a day or two off work if you can. Um Making yourself, pushing fluids and make yourself well-hydrated. Continue with the regular Paracetamol, Ibuprofen. Um and and you should see how things go, really. Um if next week you're still not better, I'd like you to come back and see me. Um is that clear? Does that, does that make, does that make",
+   "t_start": 519.0,
+   "t_end": 584.39,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah, that's that's <INAUDIBLE_SPEECH/>, it makes sense. Uh, I think <INAUDIBLE_SPEECH/> I'll take a couple days off, and see how it goes.",
+   "t_start": 583.25,
+   "t_end": 592.21,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, yeah. and things to look out for if you're really not getting better, if you if you have a high fever, or your breathing is becoming a bit more labored, or chest pain, I'd like you to come back and see me much sooner, give me a call. Um and <INAUDIBLE_SPEECH/> we can help you out. OK?",
+   "t_start": 588.9,
+   "t_end": 604.83,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah, yeah I understand. Uh, I'll uh, I'll take care.",
+   "t_start": 603.04,
+   "t_end": 608.33,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. Have a great day. Good luck with your work. Thank you. Bye bye. Bye bye.",
+   "t_start": 608.34,
+   "t_end": 613.68,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. Thank you. You too. Bye bye.",
+   "t_start": 610.74,
+   "t_end": 613.84,
+   "turn": 99
+  }
+ ]
+}

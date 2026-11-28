@@ -1,0 +1,162 @@
+{
+ "case_id": "day5_consultation08",
+ "age": 29,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Wheeze and shortness of breath",
+  "hpi": {
+   "onset": "2-3 days",
+   "character": "Wheezy with shortness of breath; difficulty completing sentences at times",
+   "location": null,
+   "radiation": null,
+   "duration": "Recent episode over 2-3 days",
+   "frequency": "Intermittent, mainly with walking/exertion",
+   "severity": "No shortness of breath at rest; can still climb stairs; sometimes cannot finish sentences",
+   "triggers": [
+    "Walking to work",
+    "Exercise"
+   ],
+   "relief": [],
+   "associated": [
+    "Cough",
+    "Reported fever",
+    "Cold symptoms",
+    "Missed work",
+    "History of asthma",
+    "Hay fever",
+    "Eczema"
+   ]
+  },
+  "negatives": [
+   "No sputum",
+   "No haemoptysis",
+   "No chest pain",
+   "No night-time waking",
+   "No shortness of breath at rest",
+   "No problems walking upstairs",
+   "No peak flow meter at home",
+   "No medication allergies",
+   "Non-smoker"
+  ],
+  "pmh": [
+   "Asthma",
+   "Hay fever",
+   "Eczema"
+  ],
+  "medications": [
+   "Salbutamol"
+  ],
+  "allergies": [],
+  "family_history": [],
+  "social": {
+   "smoking": "Non-smoker",
+   "alcohol": "One glass of wine every 2-3 days",
+   "drugs": null,
+   "occupation": "Engineer",
+   "living": "Lives with partner",
+   "other": "Usually walks to work; currently working from home or taking sick leave because of symptoms"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Exacerbation of asthma",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   6
+  ],
+  "patient.hpi.onset": [
+   8
+  ],
+  "patient.hpi.character": [
+   6,
+   34,
+   96
+  ],
+  "patient.hpi.duration": [
+   8
+  ],
+  "patient.hpi.frequency": [
+   34,
+   42,
+   44,
+   60
+  ],
+  "patient.hpi.severity": [
+   34,
+   92,
+   94,
+   96
+  ],
+  "patient.hpi.triggers": [
+   34,
+   61,
+   62,
+   90,
+   92
+  ],
+  "patient.hpi.associated": [
+   18,
+   20,
+   30,
+   34,
+   68,
+   102,
+   106
+  ],
+  "patient.negatives": [
+   36,
+   38,
+   40,
+   42,
+   44,
+   48,
+   66,
+   72,
+   74
+  ],
+  "patient.pmh": [
+   18,
+   68
+  ],
+  "patient.medications": [
+   50,
+   52,
+   56,
+   58,
+   60,
+   62,
+   66
+  ],
+  "patient.allergies": [
+   72
+  ],
+  "patient.social.smoking": [
+   74
+  ],
+  "patient.social.alcohol": [
+   76,
+   78,
+   80
+  ],
+  "patient.social.occupation": [
+   88
+  ],
+  "patient.social.living": [
+   86
+  ],
+  "patient.social.other": [
+   90
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day5_consultation08",
+  "conversation_file": "data/primock57/conversations/day5_consultation08.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}

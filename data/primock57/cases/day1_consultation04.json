@@ -1,0 +1,196 @@
+{
+ "case_id": "day1_consultation04",
+ "age": null,
+ "sex": "M",
+ "patient": {
+  "chief_complaint": "Feeling under the weather for 4 days with sore throat, runny nose and cough",
+  "hpi": {
+   "onset": "4 days ago",
+   "character": "Sore throat improving; runny nose with congestion; dry constant cough; fatigue; myalgia and joint pain; night sweats; initial fever now improving with paracetamol/ibuprofen; exertional dyspnea; generalized intermittent headaches",
+   "location": "Throat; nose/sinuses; generalized headache; generalized muscles/joints",
+   "radiation": null,
+   "duration": "Symptoms ongoing for 4 days; cough since yesterday; night sweats for 3-4 days",
+   "frequency": "Constant cough; intermittent headaches; symptoms present daily",
+   "severity": null,
+   "triggers": [
+    "Exertion"
+   ],
+   "relief": [
+    "Paracetamol",
+    "Ibuprofen",
+    "Rest"
+   ],
+   "associated": [
+    "Fatigue",
+    "Night sweats",
+    "Fever at onset",
+    "Shortness of breath on exertion",
+    "Reduced appetite",
+    "Drinking fluids",
+    "Generalized muscle aches",
+    "Generalized joint pain"
+   ]
+  },
+  "negatives": [
+   "Chest pain",
+   "Visual symptoms",
+   "Photophobia",
+   "Nausea",
+   "Vomiting",
+   "Bowel symptoms",
+   "Urinary symptoms",
+   "Rash",
+   "Ear pain",
+   "Ear discharge",
+   "Ear blockage",
+   "Mood symptoms"
+  ],
+  "pmh": [],
+  "medications": [
+   "Paracetamol",
+   "Ibuprofen"
+  ],
+  "allergies": [],
+  "family_history": [
+   "Grandmother with type 2 diabetes",
+   "Great-grandfather with eczema"
+  ],
+  "social": {
+   "smoking": "Occasional smoker",
+   "alcohol": "Occasional alcohol use",
+   "drugs": null,
+   "occupation": "Accountant",
+   "living": "Lives alone",
+   "other": "Colleague exposure to sneezing/sick contacts; work stress"
+  }
+ },
+ "exam": {
+  "vitals": {},
+  "findings": []
+ },
+ "tests": {},
+ "diagnosis": "Viral upper respiratory tract infection / influenza",
+ "diagnosis_source": "doctor_note",
+ "evidence": {
+  "patient.chief_complaint": [
+   3,
+   5,
+   7
+  ],
+  "patient.hpi.onset": [
+   3,
+   27,
+   30
+  ],
+  "patient.hpi.character": [
+   5,
+   7,
+   11,
+   17,
+   19,
+   21,
+   27,
+   29,
+   33,
+   35,
+   43,
+   45,
+   63
+  ],
+  "patient.hpi.location": [
+   5,
+   43,
+   45,
+   63
+  ],
+  "patient.hpi.duration": [
+   3,
+   21,
+   27,
+   30,
+   31
+  ],
+  "patient.hpi.frequency": [
+   21,
+   27,
+   45
+  ],
+  "patient.hpi.triggers": [
+   35,
+   36
+  ],
+  "patient.hpi.relief": [
+   33,
+   94
+  ],
+  "patient.hpi.associated": [
+   7,
+   27,
+   29,
+   33,
+   35,
+   37,
+   57,
+   59,
+   63
+  ],
+  "patient.negatives": [
+   35,
+   39,
+   41,
+   47,
+   49,
+   51,
+   53,
+   55,
+   60,
+   61,
+   68,
+   75,
+   84
+  ],
+  "patient.pmh": [
+   65
+  ],
+  "patient.medications": [
+   33,
+   65
+  ],
+  "patient.allergies": [
+   69
+  ],
+  "patient.family_history": [
+   71,
+   73,
+   75
+  ],
+  "patient.social.smoking": [
+   89
+  ],
+  "patient.social.alcohol": [
+   91,
+   93
+  ],
+  "patient.social.occupation": [
+   81
+  ],
+  "patient.social.living": [
+   77
+  ],
+  "patient.social.other": [
+   9,
+   83,
+   85,
+   87,
+   89,
+   91
+  ]
+ },
+ "source": {
+  "dataset": "PriMock57",
+  "licence": "CC BY 4.0",
+  "consultation": "day1_consultation04",
+  "conversation_file": "data/primock57/conversations/day1_consultation04.json",
+  "extracted_by": "gpt-5.4-mini"
+ }
+}
