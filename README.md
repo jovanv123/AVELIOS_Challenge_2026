@@ -10,15 +10,27 @@ The shared plan and contracts live in [`CLAUDE.md`](CLAUDE.md).
 ## The voice app
 
 FastAPI serves the browser client and keeps the OpenAI API key on the backend.
-The voice path is cascaded per turn: the browser detects the end of student
-speech, OpenAI returns a transcript and voice analysis, a patient LLM returns
-structured reply text and delivery metadata, and text-to-speech speaks the
-reply. Text input remains a fallback. Downloaded dialogue JSON contains both
-sides of the conversation and the per-turn speech and response metadata.
+For each spoken turn, the server sends the WAV to two OpenAI calls in parallel:
+`gpt-4o-mini-transcribe` transcribes it, while `gpt-audio-1.5` returns a
+transcript plus structured language and audible-delivery observations. The
+transcript is sent to `gpt-4.1-mini` with recent conversation history, the
+sampled persona, and `patient_view`; raw audio and `examiner_view` are not sent
+to the patient model. The response is structured text plus emotion and
+voice-style metadata. `gpt-4o-mini-tts` turns that text into audio by default;
+ElevenLabs can be selected as an alternative. Text turns skip transcription
+and speech analysis but still use the patient model and TTS.
 
-The patient case and persona modules (`vip/backend/patient`, `vip/backend/cases`) are not wired
-into the app yet. Until they are, the session instructions explicitly tell the model not to invent
-a patient history.
+Speech analysis runs alongside the patient reply: it does not delay or inform
+that same reply, but updates the simulated patient's mood and is included in
+later conversation history when available. At session end, a separate OpenAI
+feedback call grades communication from the transcript; history and diagnosis
+points are calculated locally. Downloaded dialogue JSON contains both sides
+of the conversation and speech/response metadata, never raw student audio.
+
+The case and persona modules are wired into the game. The patient model gets
+only `patient_view`; `examiner_view` stays server-side for scoring. The
+teammate-owned personality-file generation integration remains a planned,
+replaceable adapter and is not currently called by the app.
 
 ### Product direction
 
