@@ -45,6 +45,7 @@ class GameSession:
     finished: dict[str, Any] | None = None
     clues: dict[str, dict[str, Any]] = field(default_factory=dict)  # fact id -> clue, in found order
     transcript: list[dict[str, Any]] = field(default_factory=list)   # one entry per turn, for feedback
+    turn_clues: dict[int, list[str]] = field(default_factory=dict)   # turn -> fact ids first revealed then
 
     @property
     def case(self) -> dict[str, Any]:
@@ -107,11 +108,14 @@ def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
 
 
 def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]],
-                 volunteered: bool = False) -> list[dict[str, Any]]:
+                 volunteered: bool = False, turn: int | None = None) -> list[dict[str, Any]]:
     """Keep the facts this reply revealed; return only the new ones, for the highlight."""
     with _lock:
+        before = set(session.clues)
         new = clues.collect(session.clues, session.case["patient_view"], text, tagged,
                             session.case.get("examiner_view"))
+        if turn is not None:
+            session.turn_clues[turn] = [f for f in session.clues if f not in before]
     known = clues.catalog(session.case["patient_view"])
     # what this reply talked about (repeats included) sets the topic for the next afterthought
     session.state.note_reply([t.get("fact_id") for t in tagged or [] if t.get("fact_id") in known], volunteered)
@@ -143,6 +147,38 @@ def record_speech(session: GameSession, turn: int, speech: dict[str, Any]) -> No
             if entry["turn"] == turn:
                 entry["speech"] = _speech_summary(speech)
                 return
+
+
+def interrupt(session: GameSession, turn: int, spoken_chars: int) -> list[str] | None:
+    """The student cut the patient off after `spoken_chars` characters of this turn's reply.
+
+    The logged reply is trimmed to what was actually heard, facts only in the unheard part are
+    un-revealed (no clue, not "already said"), and the patient is told it was interrupted.
+    Returns the browser ids of the clues taken back, or None if this isn't the latest reply.
+    """
+    with _lock:
+        if not session.transcript or session.transcript[-1]["turn"] != turn:
+            return None
+        entry = session.transcript[-1]
+        full = entry["patient"]
+        cut = max(0, min(spoken_chars, len(full)))
+        if entry.get("interrupted") or cut >= len(full):
+            return []  # already cut, or it had finished anyway
+        spoken = full[:cut].rstrip()
+        entry["patient"] = f"{spoken} —" if spoken else "—"
+        entry["interrupted"] = True
+        removed = []
+        for fact_id in session.turn_clues.get(turn, []):
+            clue = session.clues.get(fact_id)
+            if clue is None:
+                continue
+            at = full.lower().find(clue["phrase"].lower()) if clue.get("highlight") else -1
+            if at >= cut:  # only in the part the student never heard
+                del session.clues[fact_id]
+                session.state.forget_disclosed(fact_id)
+                removed.append(clue["id"])
+        session.state.interrupted = spoken
+    return removed
 
 
 def record_turn(session: GameSession, turn: int, student_text: str, speech: dict[str, Any] | None,

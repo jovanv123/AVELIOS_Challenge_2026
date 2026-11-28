@@ -149,6 +149,12 @@ class GameExamRequest(BaseModel):
     action: str = Field(min_length=1, max_length=32)
 
 
+class GameInterruptRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+    turn: int = Field(ge=0)
+    spoken_chars: int = Field(ge=0, le=MAX_TEXT_CHARS)
+
+
 class GameFinishRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=128)
     diagnosis: str = Field(min_length=1, max_length=500)
@@ -659,7 +665,7 @@ async def build_turn_result(
     offered = session.state.offered if session else None
     new_clues = (
         game.record_clues(session, patient_response["text"], patient_response.get("clues", []),
-                          bool(patient_response.get("volunteered", False)))
+                          bool(patient_response.get("volunteered", False)), turn)
         if session else []
     )
     if session and os.getenv("VIP_DEBUG_PATIENT") == "1":
@@ -725,6 +731,19 @@ async def game_exam(request: Request, payload: GameExamRequest) -> JSONResponse:
     if result is None:
         raise HTTPException(status_code=422, detail="Unknown examination")
     return JSONResponse(content=result)
+
+
+@app.post("/api/game/interrupt")
+async def game_interrupt(request: Request, payload: GameInterruptRequest) -> JSONResponse:
+    """The student talked over the patient: keep only what was heard of the latest reply."""
+    require_allowed_origin(request)
+    session = game.get(payload.session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
+    removed = game.interrupt(session, payload.turn, payload.spoken_chars)
+    if removed is None:
+        raise HTTPException(status_code=409, detail="Only the patient's latest reply can be interrupted")
+    return JSONResponse(content={"removed": removed})
 
 
 @app.post("/api/game/finish")
