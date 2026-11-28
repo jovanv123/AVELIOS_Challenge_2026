@@ -458,7 +458,10 @@ def test_scripted_showcase_uses_synthetic_statistics_without_persisting_them(mon
     })
     later_stats = client.post(
         "/api/game/statistics", headers=ORIGIN, json={"session_id": later["session_id"]})
-    assert later_stats.status_code == 404
+    # later showcase patients are practice runs: real statistics against earlier practice runs
+    # (none yet), never the synthetic players and never the daily log
+    assert later_stats.status_code == 200 and later_stats.json()["peer_count"] == 0
+    assert not daily.DAILY_GAMES_FILE.exists()
     assert session.state.concealed()
 
 
