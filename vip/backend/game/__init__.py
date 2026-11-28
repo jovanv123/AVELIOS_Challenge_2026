@@ -51,6 +51,8 @@ class GameSession:
     turn_brushed: dict[int, list[str]] = field(default_factory=dict)  # turn -> concealed facts denied then
     hood_log: list[dict[str, Any]] = field(default_factory=list)  # showcase: per-turn mood and secrets
     case_data: dict[str, Any] | None = None  # this session's own copy of the case, when a demo changes facts
+    device_id: str | None = None
+    challenge_date: str | None = None
 
     @property
     def case(self) -> dict[str, Any]:

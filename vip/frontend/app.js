@@ -1,6 +1,8 @@
 const startVoiceButton = document.querySelector("#start-voice");
 const startTextButton = document.querySelector("#start-text");
 const endSessionButton = document.querySelector("#end-session");
+const streakDisplay = document.querySelector("#streak-display");
+const dailyStatusElement = document.querySelector("#daily-status");
 const textForm = document.querySelector("#text-form");
 const textInput = document.querySelector("#text-input");
 const sendTextButton = document.querySelector("#send-text");
@@ -39,6 +41,7 @@ let pointsSpent = 0;
 const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "impatient", angry: "irritated" };
 let micPaused = false;
 let cluesFound = 0;
+let dailyStatus;
 // Push-to-talk: the student holds the Talk button (or Space) while speaking. Recording stops on
 // release, so no silence has to pass before the turn is sent.
 // Keep recording this long after release: people let go as the last word ends, not after it.
@@ -75,8 +78,9 @@ function nowMs() {
 }
 
 function setSessionControls(connected) {
-  startVoiceButton.disabled = connected;
-  startTextButton.disabled = connected;
+  const canStart = dailyStatus !== undefined && !dailyStatus.played_today;
+  startVoiceButton.disabled = connected || !canStart;
+  startTextButton.disabled = connected || !canStart;
   endSessionButton.disabled = !connected;
   const busy = isTurnInProgress && !isPatientSpeaking; // typing over the patient interrupts them
   textInput.disabled = !connected || busy;
@@ -143,7 +147,7 @@ function escapeHtml(value) {
 async function postJson(path, body) {
   const response = await fetch(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Device-ID": getDeviceId() },
     body: JSON.stringify(body),
   });
   const data = await response.json();
@@ -151,6 +155,39 @@ async function postJson(path, body) {
     throw new Error(data.detail ?? "Request failed");
   }
   return data;
+}
+
+function getDeviceId() {
+  const key = "vip-device-id";
+  let deviceId = localStorage.getItem(key);
+  if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem(key, deviceId);
+  }
+  return deviceId;
+}
+
+function renderDailyStatus(status) {
+  dailyStatus = status;
+  const streak = Number(status.streak) || 0;
+  streakDisplay.textContent = `Streak: ${streak}`;
+  streakDisplay.setAttribute("aria-label", `${streak} day streak`);
+  dailyStatusElement.textContent = status.played_today
+    ? "Today’s game is complete. Come back tomorrow."
+    : "";
+  setSessionControls(false);
+}
+
+async function refreshDailyStatus() {
+  startVoiceButton.disabled = true;
+  startTextButton.disabled = true;
+  dailyStatusElement.textContent = "Checking today’s game…";
+  try {
+    renderDailyStatus(await postJson("/api/game/status", {}));
+  } catch (error) {
+    dailyStatusElement.textContent = "Daily game status is unavailable. Please refresh to try again.";
+    setStatus(error instanceof Error ? error.message : String(error), "error");
+  }
 }
 
 async function startGame() {
@@ -272,37 +309,153 @@ async function submitDiagnosis() {
     <p>Checking your history, your diagnosis and how you communicated.</p></div>`;
   try {
     const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
+    renderDailyStatus({ ...dailyStatus, played_today: true, streak: result.streak });
     scoreSummary.textContent = result.correct ? "diagnosis correct" : "diagnosis missed";
     setStatus("Session finished");
-    modal.classList.add("wide");
-    modal.innerHTML = `
-      <div class="verdict" aria-hidden="true">${result.correct ? "✓" : "?"}</div>
-      <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
-      <p class="result-sub">${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
-      <div class="answer">${escapeHtml(result.diagnosis)}</div>
-      <div class="scores">
-        <div class="score-card"><span>Clinical</span><b>${result.score}<small> / 100</small></b>
-          <p>${result.history_points} history${result.correct ? " + 40 diagnosis" : ""}${result.spent ? ` − ${result.spent} tests` : ""}</p></div>
-        <div class="score-card"><span>Communication</span><b>${result.communication ? result.communication.overall : "–"}<small> / 100</small></b>
-          <p>${result.communication ? "how you talked with " + escapeHtml(patientName) : escapeHtml(result.communication_error ?? "nothing to assess")}</p></div>
-      </div>
-      ${communicationFeedback(result.communication, patientName)}
-      ${scoreBreakdown(result)}
-      <div class="modal-actions">
-        <button class="pill-button" id="review">Review conversation</button>
-        <button class="primary-button" id="next-patient">Next patient</button>
-      </div>`;
-    document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; openPanel("transcript-panel"); });
-    document.querySelector("#next-patient").addEventListener("click", () => {
-      overlay.hidden = true;
-      modal.classList.remove("wide");
-      showStartScreen();
-    });
+    renderResultScreen(result, answer, patientName, finishedSession);
   } catch (error) {
     modal.innerHTML = `<h2>Something went wrong</h2><p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>
       <button class="primary-button" id="close-modal">Close</button>`;
     document.querySelector("#close-modal").addEventListener("click", () => { overlay.hidden = true; showStartScreen(); });
   }
+}
+
+function renderResultScreen(result, answer, patientName, finishedSession) {
+  modal.classList.add("wide");
+  modal.innerHTML = `
+    <div class="verdict" aria-hidden="true">${result.correct ? "✓" : "?"}</div>
+    <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
+    <p class="result-sub">${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
+    <div class="answer">${escapeHtml(result.diagnosis)}</div>
+    <div class="scores">
+      <div class="score-card"><span>Clinical</span><b>${result.score}<small> / 100</small></b>
+        <p>${result.history_points} history${result.correct ? " + 40 diagnosis" : ""}${result.spent ? ` − ${result.spent} tests` : ""}</p></div>
+      <div class="score-card"><span>Communication</span><b>${result.communication ? result.communication.overall : "–"}<small> / 100</small></b>
+        <p>${result.communication ? "how you talked with " + escapeHtml(patientName) : escapeHtml(result.communication_error ?? "nothing to assess")}</p></div>
+    </div>
+    ${communicationFeedback(result.communication, patientName)}
+    ${scoreBreakdown(result)}
+    <div class="modal-actions">
+      <button class="pill-button" id="review">Review conversation</button>
+      <button class="pill-button" id="daily-statistics">Daily statistics</button>
+      <button class="primary-button" id="next-patient">Next patient</button>
+    </div>
+    <div class="share-result">
+      <label for="share-result-text">📋 Share your result</label>
+      <textarea id="share-result-text" rows="7" readonly aria-describedby="share-result-hint"></textarea>
+      <p id="share-result-hint">Click to select all, then press Ctrl+C to copy.</p>
+    </div>`;
+  const shareText = document.querySelector("#share-result-text");
+  shareText.value = resultShareText(result);
+  shareText.addEventListener("click", () => shareText.select());
+  shareText.addEventListener("focus", () => shareText.select());
+  document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; openPanel("transcript-panel"); });
+  document.querySelector("#daily-statistics").addEventListener(
+    "click",
+    () => void showDailyStatistics(result, answer, patientName, finishedSession),
+  );
+  document.querySelector("#next-patient").addEventListener("click", () => {
+    overlay.hidden = true;
+    modal.classList.remove("wide");
+    showStartScreen();
+  });
+}
+
+function scoreEmojiRow(value) {
+  const score = Math.max(0, Math.min(100, Math.round(value)));
+  const fullBlocks = Math.floor(score / 20);
+  const partialBlock = score % 20 > 0;
+  return `${"🟩".repeat(fullBlocks)}${partialBlock ? "🟨" : ""}${
+    "⬜".repeat(5 - fullBlocks - Number(partialBlock))}`;
+}
+
+function resultShareText(result) {
+  const date = dailyStatus?.challenge_date;
+  const communication = result.communication?.overall;
+  return [
+    "🏥 VIP · Daily",
+    date ? `📅 ${date}` : null,
+    `🎯 ${result.correct ? "✅ Diagnosis correct" : "❌ Diagnosis missed"}`,
+    `🩺 Clinical ${result.score}/100 ${scoreEmojiRow(result.score)}`,
+    communication === undefined ? null
+      : `💬 Communication ${communication}/100 ${scoreEmojiRow(communication)}`,
+  ].filter(Boolean).join("\n");
+}
+
+async function showDailyStatistics(result, answer, patientName, finishedSession) {
+  modal.innerHTML = `<div class="loading"><div class="spinner" aria-hidden="true"></div><h2>Loading daily statistics…</h2></div>`;
+  try {
+    const statistics = await postJson("/api/game/statistics", { session_id: finishedSession });
+    renderStatisticsScreen(statistics, result, answer, patientName, finishedSession);
+  } catch (error) {
+    modal.innerHTML = `<h2>Statistics unavailable</h2>
+      <p>${escapeHtml(error instanceof Error ? error.message : String(error))}</p>
+      <div class="modal-actions"><button class="pill-button" id="back-to-results">Back to results</button></div>`;
+    document.querySelector("#back-to-results").addEventListener(
+      "click",
+      () => renderResultScreen(result, answer, patientName, finishedSession),
+    );
+  }
+}
+
+function renderStatisticsScreen(statistics, result, answer, patientName, finishedSession) {
+  const { your_result: yours, other_players: others, peer_count: peerCount } = statistics;
+  const correctRate = others.diagnosis_correct_percentage === null
+    ? "Not enough data"
+    : `${others.diagnosis_correct_percentage}% (${others.diagnosis_correct_count}/${peerCount})`;
+  const averageTurns = others.average_turns === null ? "Not enough data" : `${others.average_turns} turns`;
+  const topPercentage = statistics.top_percentage === null ? "Not enough data" : `Top ${statistics.top_percentage}%`;
+  const diagnosisComparison = peerCount
+    ? `${correctRate} of other players got it right.`
+    : "No peer results for this patient yet.";
+  const turnsComparison = others.average_turns === null
+    ? "No peer turn data yet."
+    : `Other players averaged ${averageTurns}.`;
+  const moods = others.patient_moods.length
+    ? others.patient_moods.map(({ mood, count }) => `${escapeHtml(mood)}: ${count}`).join(" · ")
+    : "No other results yet";
+  const feedbackList = (items, threshold) => items.length
+    ? `<ul>${items.map((item) => `<li>${escapeHtml(item.label)} — ${item.score}/5; ${
+      item.other_players} of ${peerCount} other players ${threshold}</li>`).join("")}</ul>`
+    : "<p>Not enough communication feedback to compare.</p>";
+
+  modal.innerHTML = `
+    <h2>Daily statistics</h2>
+    <p class="statistics-intro">Compared with ${peerCount} other completed game${peerCount === 1 ? "" : "s"}
+      for this case on ${escapeHtml(statistics.challenge_date)}.</p>
+    <div class="statistics-grid">
+      <article class="statistics-card"><span>Your diagnosis</span>
+        <strong>${yours.diagnosis_correct ? "Correct" : "Missed"}</strong>
+        <p>${diagnosisComparison}</p></article>
+      <article class="statistics-card"><span>Turns taken</span>
+        <strong>${yours.turns ?? "–"}</strong><p>${turnsComparison}</p></article>
+      <article class="statistics-card"><span>Overall score rank</span>
+        <strong>${topPercentage}</strong>
+        <p>Your score: ${yours.score ?? "–"}/100. Lower top % means a higher rank.</p></article>
+      <article class="statistics-card"><span>Exams used</span>
+        <strong>${yours.exams ?? 0}</strong><p>${others.used_exams_count} of ${peerCount} other players used exams.</p></article>
+      <article class="statistics-card"><span>Missed diagnoses</span>
+        <strong>${others.missed_diagnosis_count}</strong><p>Other players who missed the diagnosis.</p></article>
+      <article class="statistics-card"><span>Patient mood</span>
+        <strong>${escapeHtml(yours.patient_mood ?? "Unknown")}</strong><p>Others: ${moods}</p></article>
+    </div>
+    <div class="statistics-feedback">
+      <section><h3>What went well</h3>${feedbackList(yours.went_well, "also scored this highly")}</section>
+      <section><h3>What could improve</h3>${feedbackList(yours.needs_work, "also had room to improve here")}</section>
+    </div>
+    <div class="modal-actions">
+      <button class="pill-button" id="back-to-results">Back to results</button>
+      <button class="primary-button" id="stats-next-patient">Next patient</button>
+    </div>`;
+  document.querySelector("#back-to-results").addEventListener(
+    "click",
+    () => renderResultScreen(result, answer, patientName, finishedSession),
+  );
+  document.querySelector("#stats-next-patient").addEventListener("click", () => {
+    overlay.hidden = true;
+    modal.classList.remove("wide");
+    showStartScreen();
+  });
 }
 
 // How each part of the consultation added to (or took from) the clinical score out of 100.
@@ -1452,6 +1605,7 @@ function cleanupSession() {
 startVoiceButton.addEventListener("click", () => void startSession(true));
 startTextButton.addEventListener("click", () => void startSession(false));
 endSessionButton.addEventListener("click", () => openFinish());
+void refreshDailyStatus();
 
 textForm.addEventListener("submit", (event) => {
   event.preventDefault();
