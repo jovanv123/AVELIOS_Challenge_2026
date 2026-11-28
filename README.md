@@ -70,7 +70,8 @@ exposing the API-key-backed voice-turn and text-turn endpoints publicly.
    root `.env`. Model defaults are `gpt-audio-1.5` for speech transcription and
    analysis, `gpt-4.1-mini` for the patient response, and `gpt-4o-mini-tts` for
    speech. Never put the key in frontend files or paste it into chat. The
-   `.env` file is git-ignored.
+   `.env` file is git-ignored. Save `.env` and any edited case, configuration,
+   or persona files as UTF-8, including on Windows.
    OpenAI currently lists `gpt-4o-mini-tts` for shutdown on January 6, 2027, so
    keep `OPENAI_TTS_MODEL` configurable and replace it before that date.
 

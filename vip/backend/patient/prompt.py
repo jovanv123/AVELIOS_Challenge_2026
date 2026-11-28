@@ -74,12 +74,13 @@ def render_facts(patient_view: dict[str, Any], complaint: str | None = None, ski
         "These are notes about you. Say them in the first person and in your own words, never read them out.",
         "Some notes use medical shorthand (e.g. 'hypertension', '20/day', 'sedentary'): you only know these the way "
         "a patient would, in everyday words that fit how much medical vocabulary you have.",
+        "The [ids] in brackets are only for tagging clues in your structured reply; never say them.",
         "",
     ]
     for fact in patient_view.get("facts", []):
         if skip_ice and is_ice_fact(fact):
             continue  # the persona's own ideas/concerns/expectations replace it
-        lines.append(f"- {fact['lay_text']}")
+        lines.append(f"- [{fact['id']}] {fact['lay_text']}")
         lines.append(f"  When to share: {_when_to_share(fact)}")
         if fact.get("first_answer"):
             lines.append(
@@ -89,7 +90,7 @@ def render_facts(patient_view: dict[str, Any], complaint: str | None = None, ski
     negatives = patient_view.get("pertinent_negatives", [])
     if negatives:
         lines += ["", "Things that are definitely NOT the case (say so clearly if asked):"]
-        lines += [f"- {n['lay_text']}" for n in negatives]
+        lines += [f"- [{n['id']}] {n['lay_text']}" for n in negatives]
     return "\n".join(lines)
 
 

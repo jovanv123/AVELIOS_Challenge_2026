@@ -43,14 +43,32 @@ def test_diagnosis_never_reaches_the_patient(cid):
         assert "exam" not in case["patient_view"] and "tests" not in case["patient_view"]
 
 
+def _is_real_person(case):
+    """PriMock-style cases describe one real patient: a single age (min == max)."""
+    lo, hi = case["age_range"]
+    return lo == hi
+
+
 @pytest.mark.parametrize("cid", CASES)
 def test_every_case_has_a_plausible_age_model(cid):
-    d = load_distributions()
-    assert match_condition(CASES[cid], d), f"{cid}: diagnosis not in the condition catalogue"
-    bad = [w for w in plausibility_warnings(CASES[cid], d) if "implausible" in w or "impossible" in w]
-    assert not bad, bad
+    case = CASES[cid]
     for seed in range(30):
-        assert sample_persona(CASES[cid], seed)["age"] >= 18
+        assert sample_persona(case, seed)["age"] >= 18
+    if _is_real_person(case):
+        return  # a real patient's age is a fact, not something the catalogue should second-guess
+    d = load_distributions()
+    assert match_condition(case, d), f"{cid}: template case whose diagnosis is not in the condition catalogue"
+    bad = [w for w in plausibility_warnings(case, d) if "implausible" in w or "impossible" in w]
+    assert not bad, bad
+
+
+def test_primock_cases_load_with_real_identity():
+    primock = [c for c in CASES.values() if c.get("source") == "primock_cases.json"]
+    assert len(primock) == 57
+    with_job = [c for c in primock if c["patient_view"].get("identity", {}).get("occupation")]
+    case = with_job[0]
+    persona = sample_persona(case, 1)
+    assert persona["occupation"] == case["patient_view"]["identity"]["occupation"].lower()
 
 
 @pytest.mark.parametrize("cid", SIMPLE)

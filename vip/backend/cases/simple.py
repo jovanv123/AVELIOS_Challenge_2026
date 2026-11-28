@@ -50,6 +50,7 @@ PROBE = {
 SOCIAL_TEXT = {
     "smoking": "Smoking: {v}.", "alcohol": "Alcohol: {v}.", "drugs": "Recreational drugs: {v}.",
     "activity": "Exercise and activity: {v}.", "diet": "Diet: {v}.", "sexual_history": "Sexual history: {v}.",
+    "occupation": "Work: {v}.", "living": "Home life: {v}.", "travel": "Recent travel: {v}.",
 }
 NONE_WORDS = re.compile(r"^\s*(none|no|never|nil|n/a)\b", re.I)
 
@@ -64,7 +65,7 @@ def _join(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def convert(simple: dict[str, Any]) -> dict[str, Any]:
+def convert(simple: dict[str, Any], source: str = "simple_cases.json") -> dict[str, Any]:
     p = simple["patient"]
     facts: list[dict[str, Any]] = []
 
@@ -116,6 +117,10 @@ def convert(simple: dict[str, Any]) -> dict[str, Any]:
     add("F_family", "family", f"Family history: {_join(family)}." if family else "Nothing runs in the family that they know of.")
 
     for key, value in (p.get("social") or {}).items():
+        if isinstance(value, list):  # e.g. "other": exposures and circumstances, one fact each
+            for i, item in enumerate(_as_list(value)):
+                add(f"F_{key}_{i + 1}", "social", f"{item[0].upper()}{item[1:]}.".replace("..", "."))
+            continue
         text = SOCIAL_TEXT.get(key, f"{key.replace('_', ' ').capitalize()}: {{v}}.").format(v=value)
         if key == "smoking" and not NONE_WORDS.match(str(value)):
             add(f"F_{key}", "social", text, first_answer="I smoke a bit.", probe_hint="asked how many a day and for how long")
@@ -127,17 +132,22 @@ def convert(simple: dict[str, Any]) -> dict[str, Any]:
     negatives = [{"id": f"N_{i + 1}", "topic": "ros", "lay_text": f"{n[0].upper()}{n[1:]}."}
                  for i, n in enumerate(_as_list(p.get("negatives")))]
 
+    social = p.get("social") or {}
+    # A real person's job and home life: the persona adopts them instead of sampling its own.
+    identity = {k: str(social[k]) for k in ("occupation", "living") if isinstance(social.get(k), str) and social[k].strip()}
+
     return {
         "case_id": simple["case_id"],
         "title": p.get("chief_complaint", simple["case_id"]).capitalize(),
         "age_range": simple["age_range"],
         "sex": simple["sex"],
-        "source": "simple_cases.json",
+        "source": source,
         "patient_view": {
             "chief_complaint_lay": p["chief_complaint"],
             "facts": facts,
             "pertinent_negatives": negatives,
             "unknown_default": "deny_or_unsure",
+            **({"identity": identity} if identity else {}),
         },
         "examiner_view": {
             "diagnosis": simple["diagnosis"],
@@ -149,5 +159,6 @@ def convert(simple: dict[str, Any]) -> dict[str, Any]:
             "exam": simple.get("exam", {}),
             "tests": simple.get("tests", {}),
             "author_notes": simple.get("notes", ""),
+            "simulated": simple.get("simulated", {}),
         },
     }

@@ -73,3 +73,38 @@ def test_voice_turn_in_a_game_feeds_speech_analysis_into_mood(monkeypatch):
     assert session.persona["name"] in calls[1]["messages"][0]["content"]
     assert session.state.turn == 1
     assert session.state.anxiety < before  # a warm voice calms the patient
+
+
+def test_patient_reply_reveals_clues_that_count_towards_the_score(monkeypatch):
+    calls, _ = install_openai_mocks(monkeypatch)
+    reply = {
+        "text": "Sometimes it goes down my left arm. Smoke? Twenty a day.",
+        "emotion": "concerned", "voice_style": "hesitant",
+        "clues": [
+            {"fact_id": "F_radiation", "phrase": "down my left arm"},
+            {"fact_id": "F_smoking", "phrase": "twenty a day"},       # casing differs: still found
+            {"fact_id": "F_family", "phrase": "my dad had a heart attack"},  # misquote: no highlight
+            {"fact_id": "examiner_secret", "phrase": "arm"},           # not a case fact: dropped
+        ],
+    }
+    monkeypatch.setattr("vip.backend.tests.test_main.make_patient_response", lambda: reply)
+    body = start()
+    turn = {"session_id": body["session_id"], "turn": 1, "text": "Does it spread? Do you smoke?", "history": []}
+    response = client.post("/api/text-turn", headers=ORIGIN, json=turn)
+    assert response.status_code == 200
+
+    tool = calls[0]["tools"][0]["function"]["parameters"]
+    assert "clues" in tool["required"] and "F_radiation" in json.dumps(tool["properties"]["clues"])
+    clues = response.json()["patient"]["clues"]
+    assert [c["phrase"] for c in clues] == ["down my left arm", "Twenty a day", "my dad had a heart attack"]
+    assert [c["highlight"] for c in clues] == [True, True, False]
+    assert all(c["id"].startswith("c") and "F_" not in json.dumps(c) for c in clues)  # opaque ids
+
+    again = client.post("/api/text-turn", headers=ORIGIN, json={**turn, "turn": 2})
+    assert again.json()["patient"]["clues"] == []  # already found: not new again
+
+    result = client.post("/api/game/finish", headers=ORIGIN,
+                         json={"session_id": body["session_id"], "diagnosis": "stable angina"}).json()
+    assert result["clues_found"] == 3 and result["clues_total"] > 3
+    assert 40 < result["score"] < 100 and result["history_points"] > 0
+    assert "Onset" in result["missed_topics"] and "Radiation" not in result["missed_topics"]

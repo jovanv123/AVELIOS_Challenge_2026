@@ -1,0 +1,992 @@
+{
+ "consultation_id": "day4_consultation02",
+ "presenting_complaint": "I'm feeling hot and have severe headaches",
+ "doctor_note": "PC. Headaches, loss of appetite, tingling, feel hot, palpitations,  acute onset, at random times of the day while at work (lawyer)\n\nHPC: \nPC started when started new job (lawer, high stress, works in front of a computer)\nHeadaches:\n-\tNo pre aura, \n-\tFrontal\n-\tNo radiation\n-\tSome nausea  no vomiting,\n-\tNo pmhx of headache.\n\nReduced appetite, with unintentional weight loss, loss of 5lbs \nPins and needles in both arms, no radiation to legs, maintains motor and sense, no loss of function\nFevers with headaches \nPalpitations with mild SOBOE and SOBAR.\n\n\nSymptoms occur at random times of the day while at work, with no pre-symptoms, sometimes together, sometimes individually.\n\nPMHx , hypothyroid. \n\nDHx allergies - nil\nThyroxine. \n\nSHx lawer , stressful job.\n\nDDx ??hypothyroid?\n\nPlans : requires further examination and blood tests.\n",
+ "audio": {
+  "doctor": "audio/day4_consultation02_doctor.wav",
+  "patient": "audio/day4_consultation02_patient.wav"
+ },
+ "duration_s": 502.76,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "You have to do it, part of your training as a doctor.",
+   "t_start": 0.0,
+   "t_end": 2.17,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello.",
+   "t_start": 2.19,
+   "t_end": 2.84,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. Hi. Can you hear me?",
+   "t_start": 3.83,
+   "t_end": 7.29,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": ". Yes, I can hear fine.",
+   "t_start": 6.75,
+   "t_end": 8.72,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. My name's Doctor Gohill, I'm one of the general practitioners, that works here. Can I check your name and date of birth please?",
+   "t_start": 8.53,
+   "t_end": 15.81,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I am, uh, Patrick Smith.",
+   "t_start": 16.69,
+   "t_end": 20.59,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi.",
+   "t_start": 20.57,
+   "t_end": 21.32,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, thirty five years old. Um, October, seventh. Uh. ninety , three something.",
+   "t_start": 21.85,
+   "t_end": 33.9,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. And Patrick, are you in a, space, that's private and quiet?",
+   "t_start": 31.44,
+   "t_end": 37.41,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 37.37,
+   "t_end": 38.05,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great, and so, we're OK to chat?",
+   "t_start": 38.11,
+   "t_end": 39.79,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, we are.",
+   "t_start": 40.91,
+   "t_end": 41.77,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So it says here, um, you are feeling hot, and have had severe headaches. Is that correct?",
+   "t_start": 41.77,
+   "t_end": 47.46,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. It's, it's really affecting my work. Uh, uh, it comes and goes. Uh. Uh, I kind of, feel like, uh, it's, it's hard 'cause I, I , kinda lose my appetite. Also. Uh, one thing that's kinda weird is, I just sometimes also get like some, tingling in my arms.",
+   "t_start": 49.41,
+   "t_end": 69.78,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 70.15,
+   "t_end": 71.02,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": ". And, like, especially if, for example when I, come into the elevator, in the morning.",
+   "t_start": 70.97,
+   "t_end": 78.63,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 78.49,
+   "t_end": 79.33,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "I, I can uh, of have, my heart is beating, kinda fast.",
+   "t_start": 79.2,
+   "t_end": 83.13,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, those are lots of things. Are they all happening at the same time?",
+   "t_start": 83.34,
+   "t_end": 88.43,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Almost randomly like. Yeah, it's, it's, it's at different , times.",
+   "t_start": 88.24,
+   "t_end": 93.32,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, do they all happen at the same time? Or is it one thing one time, and one <INAUDIBLE_SPEECH/>?",
+   "t_start": 93.66,
+   "t_end": 98.7,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>, one time, one thing at a time.",
+   "t_start": 97.59,
+   "t_end": 99.97,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, let's start with the headaches. When they do come, do you have any idea the headache is going to come?",
+   "t_start": 99.77,
+   "t_end": 106.99,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/> Uh, not really but, generally during, work times.",
+   "t_start": 100.79,
+   "t_end": 112.41,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, it's normally at work?",
+   "t_start": 113.66,
+   "t_end": 114.93,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm at work, I'm in a meeting, or on my laptop.",
+   "t_start": 116.02,
+   "t_end": 117.96,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, where does the headache sit in your head? Is it the front, or the back?",
+   "t_start": 117.88,
+   "t_end": 123.24,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I can't say, so like, kind of over.",
+   "t_start": 124.93,
+   "t_end": 129.81,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. OK. And, does it <INAUDIBLE_SPEECH/> else?",
+   "t_start": 128.13,
+   "t_end": 132.4,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/>",
+   "t_start": 131.0,
+   "t_end": 134.17,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Does it go anywhere else?",
+   "t_start": 134.08,
+   "t_end": 135.49,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": ", the headache? No, it's mostly in the front, and then yeah, it just kind of stays there.",
+   "t_start": 135.73,
+   "t_end": 140.11,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, when you have the headaches, specifically, do you feel sick?",
+   "t_start": 141.69,
+   "t_end": 146.38,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. , not, not, not really, but it's like, making it hard. I, yeah, I kind of feel a little bit nauseous maybe. Um.",
+   "t_start": 145.13,
+   "t_end": 156.97,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 155.99,
+   "t_end": 156.89,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "And sometimes I also feel like. Uh, yeah. It's like uh, maybe, probably, breathing or something.",
+   "t_start": 158.72,
+   "t_end": 168.1,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 168.22,
+   "t_end": 169.11,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 169.1,
+   "t_end": 169.67,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, do you normally get headaches, before all of this started?",
+   "t_start": 169.56,
+   "t_end": 173.43,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, so. No, I, I feel like my, like, health situation was mostly under control.",
+   "t_start": 175.26,
+   "t_end": 180.8,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK.",
+   "t_start": 178.14,
+   "t_end": 181.23,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 181.68,
+   "t_end": 182.23,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "And then let's.",
+   "t_start": 183.18,
+   "t_end": 184.11,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "But it <INAUDIBLE_SPEECH/>, it started roughly when I changed jobs.",
+   "t_start": 183.55,
+   "t_end": 186.93,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, talk to me about your job, what do you do?",
+   "t_start": 186.87,
+   "t_end": 189.7,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm a lawyer.",
+   "t_start": 189.93,
+   "t_end": 190.83,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, do you work in London at the moment?",
+   "t_start": 191.53,
+   "t_end": 194.64,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 195.14,
+   "t_end": 195.86,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, do you get these headaches on your commute in to work?",
+   "t_start": 196.04,
+   "t_end": 199.1,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Not really. I get it, mostly when I'm, at work.",
+   "t_start": 201.21,
+   "t_end": 205.0,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and tell me about what you do. Do you sit in front of a computer most of the time? Or do you speak to people?",
+   "t_start": 204.97,
+   "t_end": 211.04,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Like fifty-fifty. I go to meetings and then uh, sit in front of a computer.",
+   "t_start": 210.92,
+   "t_end": 214.52,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 214.69,
+   "t_end": 215.69,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "There's a lot of reading.",
+   "t_start": 215.1,
+   "t_end": 216.38,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, these things have happened mostly when you're sitting at your computer?",
+   "t_start": 216.98,
+   "t_end": 220.67,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. , yeah, it happens then, yeah.",
+   "t_start": 223.45,
+   "t_end": 229.45,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and tell me, what did you do, before being a lawyer?",
+   "t_start": 229.52,
+   "t_end": 232.53,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I was a lawyer at previous job as well.",
+   "t_start": 234.85,
+   "t_end": 237.01,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 236.9,
+   "t_end": 237.49,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 237.53,
+   "t_end": 237.93,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, talk to me about the stress that you're under at the moment. If, uh, ten out of ten is, extremely stressful, and one out of ten is being on vacation. Where would <INAUDIBLE_SPEECH/> moment?",
+   "t_start": 238.21,
+   "t_end": 248.71,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Think it's, seven, or eight.",
+   "t_start": 247.42,
+   "t_end": 251.38,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, is that normal for you?",
+   "t_start": 251.59,
+   "t_end": 253.11,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, it's like, a law firm, like, there's always pressure.",
+   "t_start": 255.34,
+   "t_end": 257.78,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you mentioned your headaches. You also mentioned your reduced appetite. So, you don't want to eat as much.",
+   "t_start": 258.74,
+   "t_end": 266.15,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 266.29,
+   "t_end": 266.92,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you lost weight?",
+   "t_start": 266.91,
+   "t_end": 268.21,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 269.6,
+   "t_end": 270.27,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can you remember how much you've lost?",
+   "t_start": 270.54,
+   "t_end": 272.42,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Five pounds.",
+   "t_start": 273.91,
+   "t_end": 274.74,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, is that because you're going to the gym? Or is that unintentional?",
+   "t_start": 275.88,
+   "t_end": 279.41,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "It's not intentional, no.",
+   "t_start": 279.43,
+   "t_end": 280.88,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, have you noticed your clothes feeling looser?",
+   "t_start": 280.71,
+   "t_end": 284.65,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>, not really, ah, no.",
+   "t_start": 285.84,
+   "t_end": 288.3,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, have people said, or commented that you've lost weight?",
+   "t_start": 289.02,
+   "t_end": 292.05,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 292.6,
+   "t_end": 293.27,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. And, another thing that you also mentioned. Is that you noticed tingling in your hand.",
+   "t_start": 294.8,
+   "t_end": 300.24,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 300.71,
+   "t_end": 301.39,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, talk to me about that. Is it in one hand? Or both hands?",
+   "t_start": 301.45,
+   "t_end": 304.56,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "Both.",
+   "t_start": 305.09,
+   "t_end": 305.69,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, do you get that in your legs as well?",
+   "t_start": 306.41,
+   "t_end": 308.61,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 308.97,
+   "t_end": 309.53,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, what does it feel like, the tingling?",
+   "t_start": 311.25,
+   "t_end": 313.27,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Quick picking, yeah.",
+   "t_start": 314.83,
+   "t_end": 316.67,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "And again, is this the first time you've noticed this?",
+   "t_start": 318.74,
+   "t_end": 321.59,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 322.68,
+   "t_end": 323.23,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And the other two things that I've just, jotted down. Is, you're feeling hot, but you didn't mention that. Is that correct?",
+   "t_start": 323.75,
+   "t_end": 332.84,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Uh, but like. I would say like, I get this like, feeling of, short, like, , short of breath, sometimes.",
+   "t_start": 332.15,
+   "t_end": 342.75,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 341.13,
+   "t_end": 341.86,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "So, like, that could be what, you we're, referring to.",
+   "t_start": 343.76,
+   "t_end": 346.78,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yes. So, do you feel short of breath while you're sitting at your desk?",
+   "t_start": 346.75,
+   "t_end": 350.24,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, no. Yes. Sorry, yeah.",
+   "t_start": 350.22,
+   "t_end": 353.1,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": ". OK. And, how about when you're exercising?",
+   "t_start": 352.25,
+   "t_end": 357.07,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 358.43,
+   "t_end": 359.02,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And the last thing is. You mentioned that you noticed your heart beating?",
+   "t_start": 359.14,
+   "t_end": 364.97,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 365.83,
+   "t_end": 366.47,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Again, how often do you get that?",
+   "t_start": 366.52,
+   "t_end": 368.46,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "I, I, when I like, it's maybe once a day, uh, maybe more. Uh. There's one more thing that I, I think I should mention, like, I do have like, some loss of libido at home.",
+   "t_start": 370.2,
+   "t_end": 382.26,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. How long has that been happening for?",
+   "t_start": 382.3,
+   "t_end": 385.45,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Same amount of time really, like, since I changed my job.",
+   "t_start": 387.35,
+   "t_end": 390.41,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "Fine. And, apart from all of these things that you've told me. Do you have any other medical problems?",
+   "t_start": 392.03,
+   "t_end": 397.49,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well I have, hyperthyroidism.",
+   "t_start": 398.22,
+   "t_end": 400.69,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, do you take medications for that?",
+   "t_start": 402.34,
+   "t_end": 405.08,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "Thyroxine.",
+   "t_start": 405.41,
+   "t_end": 406.23,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, are you remembering to take your medications?",
+   "t_start": 407.54,
+   "t_end": 410.07,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 410.68,
+   "t_end": 411.42,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, do you drink or smoke?",
+   "t_start": 411.38,
+   "t_end": 413.95,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 414.56,
+   "t_end": 415.14,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "How much do you drink?",
+   "t_start": 415.34,
+   "t_end": 416.71,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "Like, once a week, couple of glasses, of wine.",
+   "t_start": 418.12,
+   "t_end": 420.78,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, how about smoking?",
+   "t_start": 420.79,
+   "t_end": 422.63,
+   "turn": 110
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 422.81,
+   "t_end": 423.46,
+   "turn": 111
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, uh, I need to ask this to all of my patients, but do you do anything else recreational, in terms of drugs?",
+   "t_start": 424.95,
+   "t_end": 431.3,
+   "turn": 112
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 433.5,
+   "t_end": 434.15,
+   "turn": 113
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, you've never taken cocaine, or marijuana?",
+   "t_start": 435.61,
+   "t_end": 438.89,
+   "turn": 114
+  },
+  {
+   "speaker": "patient",
+   "text": ". No.",
+   "t_start": 437.22,
+   "t_end": 439.57,
+   "turn": 115
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, thank you. And, are you allergic to anything?",
+   "t_start": 440.38,
+   "t_end": 443.38,
+   "turn": 116
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 443.22,
+   "t_end": 443.77,
+   "turn": 117
+  },
+  {
+   "speaker": "doctor",
+   "text": "Good. So, you've told me lots of things happening to you at the moment, and I can understand, they probably feel quite strange and unusual.",
+   "t_start": 446.1,
+   "t_end": 453.29,
+   "turn": 118
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 453.28,
+   "t_end": 454.0,
+   "turn": 119
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, I think the best course of action is, you come and see, one of our doctors, in the clinic.",
+   "t_start": 454.32,
+   "t_end": 459.97,
+   "turn": 120
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 459.99,
+   "t_end": 460.56,
+   "turn": 121
+  },
+  {
+   "speaker": "doctor",
+   "text": "We can give you an examination, and what that means is, we check your heart and your breathing.",
+   "t_start": 460.23,
+   "t_end": 465.2,
+   "turn": 122
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 465.35,
+   "t_end": 465.83,
+   "turn": 123
+  },
+  {
+   "speaker": "doctor",
+   "text": "Make sure that those things are functioning correctly.",
+   "t_start": 465.62,
+   "t_end": 468.51,
+   "turn": 124
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 468.36,
+   "t_end": 469.01,
+   "turn": 125
+  },
+  {
+   "speaker": "doctor",
+   "text": "And probably do some blood tests, for your thyroxine.",
+   "t_start": 468.51,
+   "t_end": 472.01,
+   "turn": 126
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 472.11,
+   "t_end": 472.71,
+   "turn": 127
+  },
+  {
+   "speaker": "doctor",
+   "text": "And take it from there. How does that sound?",
+   "t_start": 472.93,
+   "t_end": 475.17,
+   "turn": 128
+  },
+  {
+   "speaker": "patient",
+   "text": "That sounds, uh, very good. Thank you.",
+   "t_start": 475.56,
+   "t_end": 477.67,
+   "turn": 129
+  },
+  {
+   "speaker": "doctor",
+   "text": "I think before we give you any medications, we should see you in person.",
+   "t_start": 477.35,
+   "t_end": 481.17,
+   "turn": 130
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. <INAUDIBLE_SPEECH/>.",
+   "t_start": 481.57,
+   "t_end": 482.99,
+   "turn": 131
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, what we're going to do is book an appointment. Or I think you can book an appointment through the app, to come and see us <INAUDIBLE_SPEECH/> clinic, and see one of my colleagues.",
+   "t_start": 482.1,
+   "t_end": 490.24,
+   "turn": 132
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Yep. Yep.",
+   "t_start": 487.2,
+   "t_end": 491.05,
+   "turn": 133
+  },
+  {
+   "speaker": "doctor",
+   "text": "I'll let them know what you've told me today, so you won't have to repeat exactly what you've said.",
+   "t_start": 491.12,
+   "t_end": 495.18,
+   "turn": 134
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you.",
+   "t_start": 495.45,
+   "t_end": 496.16,
+   "turn": 135
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. Do you have any questions?",
+   "t_start": 496.47,
+   "t_end": 499.11,
+   "turn": 136
+  },
+  {
+   "speaker": "patient",
+   "text": "Right. No, that was it. Thank you very much.",
+   "t_start": 497.3,
+   "t_end": 500.71,
+   "turn": 137
+  },
+  {
+   "speaker": "doctor",
+   "text": "Thank you very much.",
+   "t_start": 500.62,
+   "t_end": 501.66,
+   "turn": 138
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep, bye.",
+   "t_start": 501.71,
+   "t_end": 502.76,
+   "turn": 139
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+{
+ "consultation_id": "day4_consultation07",
+ "presenting_complaint": "I have a cold",
+ "doctor_note": "Name and DOB confirmed. \nFeeling unwell for 8 days. Started as a sore throat, then developed a cough, Dry. No sputum. Non productive. No blood. No chest pain. \nMild SOB \nNot at rest. Not concerning or holding him back. \nSlight fever symptoms. \nGradually improving. \nNo Asthma\nNo sig PHMx. \nReduced appatitie. No unintentional weight loss. \nNo sig travel history. \nNon smoker.\n\nNo Sig drug history\nFhx - Mother Lung Ca nil else. \nNKDA\nShx - No asbestos exposure. \n\nLooks well\n\nTime off worse cert - But can self certify\nSafety netted - If worsening symotoms esp SOB (sudden change) needs review. \nExpect to improve and be better in 5 days. If no better for further medical reveiw at that time. \n",
+ "audio": {
+  "doctor": "audio/day4_consultation07_doctor.wav",
+  "patient": "audio/day4_consultation07_patient.wav"
+ },
+ "duration_s": 625.49,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello. Can you hear me OK?",
+   "t_start": 2.34,
+   "t_end": 4.61,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yes, I can. Can you hear me?",
+   "t_start": 5.12,
+   "t_end": 6.89,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, good, good. So, my name is Joe. I'm a doctor, um, here at Babylon. Can I just confirm your name, please?",
+   "t_start": 6.76,
+   "t_end": 15.41,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my name's Vincent.",
+   "t_start": 15.71,
+   "t_end": 17.06,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, your date of birth?",
+   "t_start": 17.12,
+   "t_end": 18.74,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh. Uh, ninth of May, two thousand and sixteen.",
+   "t_start": 19.91,
+   "t_end": 27.01,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great.",
+   "t_start": 26.93,
+   "t_end": 28.07,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 27.48,
+   "t_end": 29.13,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "And are you in a, uh, a safe place, ohh sorry, a safe and , confidential place to talk and just, <INAUDIBLE_SPEECH/> happy to go ahead with the consultation?",
+   "t_start": 28.75,
+   "t_end": 37.71,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah, I am. Yes, yes I am.",
+   "t_start": 34.83,
+   "t_end": 39.55,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. So, how can I help?",
+   "t_start": 39.47,
+   "t_end": 41.43,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so, have a <INAUDIBLE_SPEECH/>. I've been having a cough and a sore throat, for about a week, and, it's been causing me problems. I've had to stay away from work, for about three or four of those days, because of how bad is.",
+   "t_start": 42.44,
+   "t_end": 53.63,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, I'm sorry to hear that. So, you've had a cough, and a sore throat, for about a week? And what came, what, what came first?",
+   "t_start": 53.96,
+   "t_end": 61.44,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. Uh, the, sore throat came first, and then, after a day or two, the cough.",
+   "t_start": 59.71,
+   "t_end": 67.18,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, OK. And, uh, are you coughing up anything?",
+   "t_start": 67.44,
+   "t_end": 71.45,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it's very dry.",
+   "t_start": 72.08,
+   "t_end": 73.53,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, So I'm, I'm just gonna ask a few questions about the, uh, your current symptoms. And a little bit about your background. Um, and, something else about what we can do, a little bit later on in the consultation, to help you. So, before we go on. anything you're particularly concerned about? Um, or have any ideas, what might be going on? You said that you had a cold.",
+   "t_start": 73.73,
+   "t_end": 93.39,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. , well. I mean, you , you know how, we all are. Once this happens, you Google it and, there seems to be, all kinds of bad things it could be. It could be, could be a cold or, flu obviously, but it could also be tuberculosis. It could be, cancer always comes up so. It'll be good if, none of those.",
+   "t_start": 86.33,
+   "t_end": 111.44,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great, so, so yeah. I can provide a bit of reassurance, um, and uh, we can talk about those a little bit, as well. And was there anything you were particularly expecting, or hoping to get out of this consultation? Um.",
+   "t_start": 112.07,
+   "t_end": 125.3,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Uh. Uh, well, uh yeah, so reassurance. So like, hopefully some sense that it's not anything too serious. But also, is there anything you can prescribe me to make it better? Or any advice? Or maybe even a sick note. So that, if I need to stay away from work for a bit longer, I can get one.",
+   "t_start": 120.04,
+   "t_end": 141.7,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure, sure, OK. All right, so, we'll talk a little bit about the symptoms, and I'm sure we can , get a, um, those things, uh, <INAUDIBLE_SPEECH/> and some reassurance, um, about your concerns.",
+   "t_start": 141.94,
+   "t_end": 154.32,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 152.41,
+   "t_end": 152.93,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, um, you mentioned that you started with sore throat about a week ago, developed into bit of a dry cough. Um, , I'll just ask a few questions around those. So, um, do you have any shortness of breath?",
+   "t_start": 154.32,
+   "t_end": 166.58,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Yes, yes, I've been having shortness of, . Yeah, I've been having shortness of breath, yeah.",
+   "t_start": 161.05,
+   "t_end": 171.34,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "You are short of breath. And, uh, do you have any wheeze? Or chest pain?",
+   "t_start": 171.2,
+   "t_end": 178.07,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, a bit of both .",
+   "t_start": 179.33,
+   "t_end": 181.35,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're, you're feeling a bit wheezy, with some chest pain as well.",
+   "t_start": 181.59,
+   "t_end": 185.33,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 185.85,
+   "t_end": 186.49,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, how, ah, when did you start to develop the shortness of breath?",
+   "t_start": 186.75,
+   "t_end": 192.2,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>. So, so the sore throat, so today's Friday, sore throat was about, last week, Friday or Thursday. Cough was Saturday or Sunday. So the, so the, shortness of breath was I think, shortly after the cough. So maybe a day or two later. So, three, four days ago.",
+   "t_start": 193.6,
+   "t_end": 208.49,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "Three or four days ago, you started develop . And is the cough worse at night-time?",
+   "t_start": 208.83,
+   "t_end": 213.33,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, it's the same throughout the whole day.",
+   "t_start": 214.25,
+   "t_end": 216.34,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "Same throughout the day. Um, and, uh, when you say you're short of breath. Just need to try and get an idea about how short of breath you are. So, are you able to, so , um, so, uh, like walk up a flight of stairs, for example? Um, or, or, are you short of breath at rest?",
+   "t_start": 216.07,
+   "t_end": 233.48,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yeah, it's, it's like, so when I'm doing walking. Um, and I do exercises now and then. So it, it hasn't been . Superbad like, hasn't stopped me from doing any of those things, but it's been pretty unusual, and a little bit worrying.",
+   "t_start": 234.13,
+   "t_end": 246.7,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you're a bit concerned about that, OK. So, I just need to ask a few, uh, things about your background as well. So, um, do you have any other medical conditions, or medical history?",
+   "t_start": 246.87,
+   "t_end": 257.01,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "No, just, no, no , past medical history, no.",
+   "t_start": 257.87,
+   "t_end": 260.97,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "No <INAUDIBLE_SPEECH/>. No history of asthma?",
+   "t_start": 261.01,
+   "t_end": 263.82,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 264.28,
+   "t_end": 264.81,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and any, uh, uh, history of, uh, clots on your legs, or your lungs? So these <INAUDIBLE_SPEECH/>. Uh, no one in your family's had those? Clots on the legs, or the lungs?",
+   "t_start": 265.01,
+   "t_end": 278.07,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Well, my mother had lung cancer.",
+   "t_start": 273.28,
+   "t_end": 280.64,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Your mother had lung cancer. Do you smoke?",
+   "t_start": 281.11,
+   "t_end": 283.45,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 283.98,
+   "t_end": 284.46,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "You ever smoked? Or been exposed to asbestos? That you know of?",
+   "t_start": 285.18,
+   "t_end": 289.1,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Don't know with asbestos. Ever smoked, . I mean, once or twice in Amsterdam, if that counts, but, not really.",
+   "t_start": 289.34,
+   "t_end": 296.19,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and, uh, this, so just going back to the, your symptoms of shortness of breath, with the cough. It's a dry cough, no, you're not coughing up any flem? Um, do, do you have, uh, and you don't, you say you don't have any chest pain, as such? Um. Uh, are you taking any medications, currently, at the moment?",
+   "t_start": 296.51,
+   "t_end": 319.64,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh. No, no.",
+   "t_start": 320.23,
+   "t_end": 322.2,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you allergic to any medications?",
+   "t_start": 322.46,
+   "t_end": 325.03,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "Not to any medication, but I'm allergic to peanuts.",
+   "t_start": 325.96,
+   "t_end": 328.55,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Peanuts. OK. Um, and, uh. You mentioned that your mother had, uh, lung cancer. Um, any other, family history of any significant illnesses, uh, run, running in your family?",
+   "t_start": 328.79,
+   "t_end": 343.85,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, that's the only one. Just lung cancer, from my mother.",
+   "t_start": 344.27,
+   "t_end": 347.44,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Just lung cancer. OK. And you say you have a cold. So, do you have , sinus congestion? Or, um.",
+   "t_start": 347.36,
+   "t_end": 355.39,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "No, it seems to be <INAUDIBLE_SPEECH/>, entirely with just my throat. So like, my nose is <INAUDIBLE_SPEECH/> like, .",
+   "t_start": 355.92,
+   "t_end": 362.48,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, , just your, just your throat. And, any recent travel? Or have you always lived in the UK?",
+   "t_start": 362.05,
+   "t_end": 367.82,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, so I, I, I haven't always lived in the UK. Like, so I was born in the US, and moved over. Well, it was twelve years ago, but, in terms of recent travel. Just to Europe, nowhere too exotic.",
+   "t_start": 369.71,
+   "t_end": 382.4,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so no, so no recent travel, no significant recent travel any, anywhere. Um, OK. And, are you coughing up anything other than, . Um, uh, so you, you're not coughing up blood, or anything like that? No, no. Um, good. And, uh, are you feeling feverish, hot, cold, sweaty?",
+   "t_start": 383.09,
+   "t_end": 401.62,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so, a little bit feverish, uh, um, at first. So the first three or so days of this, but then it, the fever's gone away.",
+   "t_start": 402.4,
+   "t_end": 410.53,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And in general, do you . Sorry? Yeah.",
+   "t_start": 410.51,
+   "t_end": 414.82,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah, I was just gonna say, also had a bit of a headache. But like, headaches that come and go rather, but like, right now it's fine.",
+   "t_start": 412.6,
+   "t_end": 421.3,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh. OK. And in general, would you say you're feeling, you're, you're beginning to, to feel better? Worse? Or, or sort of, um, staying the same?",
+   "t_start": 417.4,
+   "t_end": 429.13,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": ", so it's like, it's up and down. So, so let's see, so I, , it started last week, and I stayed home from work two days this week. I think it was maybe, Tuesday and then Thursday. So like, I felt better and then worse again, and then better and then worse again. So it's been, yeah, a kind of constant, but constant and being, variable, if that makes .",
+   "t_start": 429.49,
+   "t_end": 448.29,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And I just , need to ask any, other sort of risk factors. Um. That you may have. So, , um, no sort of significant weight loss? Um, or unexplained weight loss? Any <INAUDIBLE_SPEECH/>?",
+   "t_start": 448.65,
+   "t_end": 466.3,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "So no weight loss, but I have been, have been losing my appetite recently. And I mean, I usually eat a lot so, and I, and I enjoy eating as well, but like, so that's been a bit concerning.",
+   "t_start": 466.36,
+   "t_end": 476.39,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "You've been losing your appetite recently?",
+   "t_start": 477.08,
+   "t_end": 479.5,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 479.91,
+   "t_end": 480.59,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "And you're a little bit concerned about that? But you haven't, you haven't lost any weight, that you think of?",
+   "t_start": 480.43,
+   "t_end": 485.45,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. No. Not that .",
+   "t_start": 482.6,
+   "t_end": 486.33,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "And any, um, sort of rashes or anything? Or, uh, , and you.",
+   "t_start": 486.57,
+   "t_end": 491.14,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Not .",
+   "t_start": 492.2,
+   "t_end": 493.14,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "Not that, not that you can think of. OK. Um. So, I would ask to examine you now, but um, I, I don't know if I could sort of look inside your throat, at least. To see if there's a, probably, there's.",
+   "t_start": 492.28,
+   "t_end": 508.38,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, we can try <INAUDIBLE_SPEECH/>.",
+   "t_start": 507.88,
+   "t_end": 509.19,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh no, well, no, it's OK, I , might think about doing a. Have you got any lumps or bumps around your neck? That you can feel?",
+   "t_start": 509.02,
+   "t_end": 516.12,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Uh. No.",
+   "t_start": 510.82,
+   "t_end": 519.13,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "No that you, no, OK. Um. And, so finally, you, you were talking about, uh, . I mean, it sounds to me that, um, you've been a little bit up and down. Sore throat. Developed a dry cough. Um, you are slightly short of breath, but not too overly concerningly short of breath. What I would say, we're just coming to the end of consultation now, . If you feel significantly worse .",
+   "t_start": 519.22,
+   "t_end": 543.66,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 533.2,
+   "t_end": 533.71,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um. Uh, if you get more short of breath, or sudden change in your breathlessness. Um, or breathlessness that you are concerned about. Then I would advise you to see, no <INAUDIBLE_SPEECH/>, go and see a GP. Um, and actually see somebody physically. Um, uh, but I think, for now I can sort of, uh, try and reassure you that, um, if this clears up, as I expect it would. So, I expect this to sort of be getting better in the next, four or five days. Um, if it's not, please get in touch with a medical professional again. Um, and, uh, I would expect it to, and so therefore, I wouldn't be concerned about tuberculosis Um, your concerns about lung cancer, are. And, was that the other thing you're concerned about?",
+   "t_start": 543.66,
+   "t_end": 588.44,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yeah, yeah. Yeah.",
+   "t_start": 588.81,
+   "t_end": 590.7,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. So, so, um, again, if you're not getting better, please see somebody again. Um, I've just got four seconds now. So, nice talking to you. And, have we gotta? We gotta, tidy up, yeah. OK, so, uh.",
+   "t_start": 590.14,
+   "t_end": 604.64,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "All right.",
+   "t_start": 604.08,
+   "t_end": 604.61,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, and I'll provide you with a sick note, just to give you a few more days off work. Um, and paracetemol. Lots of fluids. Um, and, uh, rest up. And, as I say, if you're not feeling better, please get in touch. OK?",
+   "t_start": 605.64,
+   "t_end": 620.63,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Have a good day.",
+   "t_start": 620.28,
+   "t_end": 622.61,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": ". Thank you.",
+   "t_start": 621.97,
+   "t_end": 624.06,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "Bye.",
+   "t_start": 625.05,
+   "t_end": 625.49,
+   "turn": 81
+  }
+ ]
+}

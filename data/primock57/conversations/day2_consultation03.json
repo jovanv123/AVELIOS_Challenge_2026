@@ -1,0 +1,656 @@
+{
+ "consultation_id": "day2_consultation03",
+ "presenting_complaint": "I can't hear very well and my face is a bit numb",
+ "doctor_note": "Hx: 1 week history of left side difficulty hearing and facial numbness\nNo dysphagia, dysarthria, no unilateral weakness/numbness in the rest of the body, no visual disturbances \nNo ear pain, ear discharge, fever, itchiness or cotton bud use.\nSlight tinnitus at times in this period- not continuous\nNumbness and difficulty hearing present now \nPmhx: labyrinthitis, heart burn, nasal polyps\nDH: Rennies PRN OTC, nasal spray PRN (pt not sure of name)\nAllergies: latex allergy\nNo FH of note\nEx: no facial asymmetry, looks well, normal facial expressions and movements\nImp: ? Bell's Palsy- need to rule out any other focal neurology\nPlan: for face to face review today for neurological examination and ear examination\nPt to ring support line for GP F2f slot\nPt understands and is happy with plan\n",
+ "audio": {
+  "doctor": "audio/day2_consultation03_doctor.wav",
+  "patient": "audio/day2_consultation03_patient.wav"
+ },
+ "duration_s": 448.82,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hello?",
+   "t_start": 0.62,
+   "t_end": 1.49,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi there. Good morning!",
+   "t_start": 1.44,
+   "t_end": 2.97,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi. <INAUDIBLE_SPEECH/>. Nice to meet you. Hello.",
+   "t_start": 3.13,
+   "t_end": 9.51,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello. I, I'm Doctor <INAUDIBLE_SPEECH/>. Nice to see you. Hi. Um, so, before we start your appointment, could I confirm your full name and date of birth, if that's OK?",
+   "t_start": 3.62,
+   "t_end": 14.68,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. Uh, Mary Richards. Uh, and my, I'm forty years old. So.",
+   "t_start": 14.79,
+   "t_end": 22.58,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "You're <INAUDIBLE_SPEECH/> OK, fine. So, you're you're forty years old, you said, yeah?",
+   "t_start": 23.19,
+   "t_end": 26.75,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 23.28,
+   "t_end": 24.3,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "Perfect, OK. Um, are you in a private place where you're OK to speak at the moment?",
+   "t_start": 27.34,
+   "t_end": 30.99,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 31.04,
+   "t_end": 31.87,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. Um, so how can I help you today?",
+   "t_start": 31.66,
+   "t_end": 35.02,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so, just been having some, um, problems with my hearing, I can't really hear very well, and my , noticed that my face has been feeling a bit numb recently.",
+   "t_start": 35.32,
+   "t_end": 44.72,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. OK. And how long has this been going on for?",
+   "t_start": 44.91,
+   "t_end": 48.86,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's been, it's been a few weeks now. Um, been about three weeks or something.",
+   "t_start": 49.14,
+   "t_end": 54.81,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And, is this just on one side, or both sides?",
+   "t_start": 54.91,
+   "t_end": 59.01,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "Just one side, just on my left side, I've noticed that the hearing's kind of gone down a bit.",
+   "t_start": 59.52,
+   "t_end": 64.13,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And your face feeling numb, where exactly is that? Which part of your face? Can you, can you show me with your finger?",
+   "t_start": 64.59,
+   "t_end": 72.38,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah, so again it's the left side, it's kind of like around my left ear, and kind of, along here. So like, my jawline's just all feeling a bit numb round here.",
+   "t_start": 68.74,
+   "t_end": 81.59,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. OK. Um, has anything else happened, um, in this time? Any other symptoms you have at all?",
+   "t_start": 81.2,
+   "t_end": 88.56,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "Not that I, not that I've noticed, .",
+   "t_start": 88.94,
+   "t_end": 92.51,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> <INAUDIBLE_SPEECH/>",
+   "t_start": 89.12,
+   "t_end": 95.65,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "I think, occasionally noticed a, ringing in my ear. Um.",
+   "t_start": 93.56,
+   "t_end": 97.62,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "Some, some ringing in your ear. OK.",
+   "t_start": 96.94,
+   "t_end": 99.11,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": ", yeah it's <INAUDIBLE_SPEECH/>.",
+   "t_start": 98.92,
+   "t_end": 100.75,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure, OK. Um, and um, have you had any weakness or numbness, down the, in the rest of the body at all?",
+   "t_start": 101.26,
+   "t_end": 109.56,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, no, no, nothing like that.",
+   "t_start": 109.52,
+   "t_end": 111.51,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you had any difficulty swallowing?",
+   "t_start": 111.45,
+   "t_end": 114.0,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 114.41,
+   "t_end": 115.13,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, have you had any difficulty speaking?",
+   "t_start": 115.68,
+   "t_end": 117.66,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no.",
+   "t_start": 118.19,
+   "t_end": 119.03,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "Have you noticed any problems with your vision, at all?",
+   "t_start": 119.21,
+   "t_end": 121.78,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "No, that's all good.",
+   "t_start": 122.37,
+   "t_end": 123.65,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, and do you have the numbness present right now?",
+   "t_start": 123.65,
+   "t_end": 127.04,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah. It kind of, kind of, there quite often, so, all the time. So yeah, right now it feels very, doesn't feel like when I touch this side of my face.",
+   "t_start": 127.77,
+   "t_end": 137.23,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. Sure, OK. Alright, um, just going back to the kind of <INAUDIBLE_SPEECH/> feeling in, in the ear, um, do you have any discharge coming from that ear at all?",
+   "t_start": 136.9,
+   "t_end": 146.64,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "No, nothing, nothing coming out.",
+   "t_start": 146.93,
+   "t_end": 149.07,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "K. Any pain in the ear, or from the ear?",
+   "t_start": 147.9,
+   "t_end": 151.29,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, don't think so.",
+   "t_start": 151.92,
+   "t_end": 154.61,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. And um, have you had any fever at all?",
+   "t_start": 154.55,
+   "t_end": 158.65,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "No, nothing like that.",
+   "t_start": 159.14,
+   "t_end": 160.45,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, do you, um, have any itchiness in the ear?",
+   "t_start": 160.89,
+   "t_end": 164.26,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 163.81,
+   "t_end": 166.26,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Do you use cotton buds to kind of clean your ears out?",
+   "t_start": 165.38,
+   "t_end": 169.91,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Pardon? Ohh, no, no, no, don't use cottons buds, like that.",
+   "t_start": 170.57,
+   "t_end": 173.8,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. Alright. OK. Alright. Um, need to, need to ask a few other general questions. Um, do you have any other illnesses at all?",
+   "t_start": 172.05,
+   "t_end": 180.99,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I've, well I've got kind of, been told I have polyps in my nose in the past and, occasionally get them kind of <INAUDIBLE_SPEECH/>. Um, that, that's all fine and, you know I take a Rennie's if I need to, and if my nose polyps are playing up I've got a spray. Um.",
+   "t_start": 181.88,
+   "t_end": 199.13,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 190.83,
+   "t_end": 191.53,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Other than that I think they said, ages ago, I had something called, can't quite remember but, labyrinthitis, something like that, but again, nothing, nothing ongoing.",
+   "t_start": 199.13,
+   "t_end": 208.19,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Sure. Sure, OK. So, are you on any regular medication? You mentioned the spray for your nose.",
+   "t_start": 205.75,
+   "t_end": 212.32,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so, no, uh, I only take the, spray for my nose when I need it for, and um, sometimes take like Rennies, but I just get that from the chemist.",
+   "t_start": 211.87,
+   "t_end": 220.56,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sure. and, and the spray for your nose, where do you get that from? Is that from a doctor?",
+   "t_start": 220.26,
+   "t_end": 223.91,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, they gave me a prescription ages ago.",
+   "t_start": 224.09,
+   "t_end": 226.43,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Do you remember the name of the spray, at all?",
+   "t_start": 226.36,
+   "t_end": 229.2,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Unfortunately I don't, sorry.",
+   "t_start": 229.3,
+   "t_end": 231.19,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> that's alright. That's alright. Uh, and you're not on any other medication at all?",
+   "t_start": 230.3,
+   "t_end": 233.98,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 233.9,
+   "t_end": 234.66,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. Do you have any , any allergies to any medication?",
+   "t_start": 234.7,
+   "t_end": 237.88,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no just Latex.",
+   "t_start": 238.17,
+   "t_end": 239.87,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "Latex, OK. Alright, that's good to know. Um, and um, in terms of your family, are there any kind of illnesses within your family at all?",
+   "t_start": 240.07,
+   "t_end": 248.04,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "My brother had, Neurofibromatosis, I think it is. Um, other than that everyone else is OK.",
+   "t_start": 248.3,
+   "t_end": 254.91,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, OK. OK, good. That's good. Um, and in, in terms of your own kind of background now, are you, are you working at the moment?",
+   "t_start": 252.07,
+   "t_end": 261.93,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, so I'm a, I'm a jockey, um, but, because of all the kind of, these symptoms I've been getting, especially sometimes when I get a ringing, I can feel a bit dizzy. Ohh, I've just had to do far less training. So, kind of beginning to, yeah, impacting work, um, a little bit now.",
+   "t_start": 262.19,
+   "t_end": 280.36,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you have to excuse my ignorance, you mean, jockey like with horses? Is that what you're talking about? Yeah. Alright, OK. Fine. Um, great. Um, uh, and, uh, do you live alone?",
+   "t_start": 281.04,
+   "t_end": 290.84,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, yeah. Um, I, uh, live with my partner.",
+   "t_start": 284.72,
+   "t_end": 294.83,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, OK. Right, um, do you have any pets at all at home?",
+   "t_start": 294.73,
+   "t_end": 298.23,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no pets.",
+   "t_start": 298.2,
+   "t_end": 299.59,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, fine. OK so, alright. Um, Is there anything else that you wanted to tell me about what's been going on, recently?",
+   "t_start": 299.61,
+   "t_end": 306.46,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, just like, like I said, like the ringing um, occasionally and, when I get that I can sometimes feel a bit dizzy but, the main thing is really the, lack of hearing, and the numbness that's got me like, yeah, no idea what's going on there.",
+   "t_start": 306.96,
+   "t_end": 321.96,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK, fine. Alright. Um, So, <INAUDIBLE_SPEECH/>, what I think , go on.",
+   "t_start": 311.48,
+   "t_end": 328.26,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "I mean, there was just like, there was one thing I think just, 'cause I can panic and you can look online, <INAUDIBLE_SPEECH/> get a bit, frantic.",
+   "t_start": 326.67,
+   "t_end": 333.96,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 329.26,
+   "t_end": 330.31,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": ", I guess what I'm trying to think is, you know, is there something particularly serious that, you know, will need to be sorted and. Obviously, really, anything can just make you really frantic <INAUDIBLE_SPEECH/>. Hopefully nothing , so serious I will die from it, I don't know I just, I think got myself in a pickle.",
+   "t_start": 333.96,
+   "t_end": 350.96,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. so um, uh, obviously we're limited in terms of assessment via the video, uh, portal.",
+   "t_start": 345.45,
+   "t_end": 357.29,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm.",
+   "t_start": 357.19,
+   "t_end": 358.01,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "um, from what you've told me, this doesn't seem to be you know, anything um, that you're gonna die from. However, I would like you to be assessed in a clinic today.",
+   "t_start": 357.29,
+   "t_end": 367.75,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 363.3,
+   "t_end": 364.23,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK? I ,would like you to come to one of my clinics. I would like a GP to assess you. <INAUDIBLE_SPEECH/> what you're, what you're describing might be something called Bell's Palsy. OK? Um,",
+   "t_start": 367.75,
+   "t_end": 377.36,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah.",
+   "t_start": 372.27,
+   "t_end": 376.72,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "We can go into that, explaining what that is, if um, if that's confirmed on, on physical examination. But um, that's not usually a life-threatening problem.",
+   "t_start": 378.22,
+   "t_end": 387.88,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 384.03,
+   "t_end": 385.03,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "But, um, part of the reason why I'd like you to come in, it's just that we can do a, a what we call a, a neurological examination just to make sure there's nothing else going on, and confirm that might be the diagnosis. Have a look, have a look inside the ear, see if there's any, , anything to see within the ear.",
+   "t_start": 387.88,
+   "t_end": 402.14,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. <INAUDIBLE_SPEECH/>",
+   "t_start": 388.07,
+   "t_end": 399.75,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, um, um, so, in answer to your question. No, I don't think that you need to worry about that, I , think you know , preliminarily I can, I can reassure you.",
+   "t_start": 402.14,
+   "t_end": 411.31,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 402.23,
+   "t_end": 402.91,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "However, <INAUDIBLE_SPEECH/>, in order to definitively reassure you, I, I think you need a physical examination today, OK. <INAUDIBLE_SPEECH/>, so what I wanna do, is I'm gonna send a message to our admin team, I'll ask them, to book you in for a face-to-face appointment in one of our clinics.",
+   "t_start": 411.31,
+   "t_end": 423.83,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm. Yeah, that's fine. OK.",
+   "t_start": 411.42,
+   "t_end": 424.56,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, within Central London. OK, and then you can ring the , the support team number, I'll leave that number in your notes. And you can ring them after five minutes, and then they'll slot you in to a place that's convenient for you, OK.",
+   "t_start": 423.83,
+   "t_end": 434.69,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Yeah. , that's fine.",
+   "t_start": 429.29,
+   "t_end": 435.7,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right. So, someone <INAUDIBLE_SPEECH/> will see you, and hopefully you will be able to reassure further but, please make sure the appointment gets done today.",
+   "t_start": 435.69,
+   "t_end": 442.44,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, yep, I will do, that's fine. Thank you very much.",
+   "t_start": 442.52,
+   "t_end": 445.14,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right then. OK. Nice to see you. Take care.",
+   "t_start": 444.98,
+   "t_end": 447.25,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": "Bye bye.",
+   "t_start": 447.41,
+   "t_end": 448.41,
+   "turn": 90
+  },
+  {
+   "speaker": "doctor",
+   "text": "Bye.",
+   "t_start": 448.1,
+   "t_end": 448.82,
+   "turn": 91
+  }
+ ]
+}

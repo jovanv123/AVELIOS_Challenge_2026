@@ -18,6 +18,9 @@ const actionsElement = document.querySelector("#actions");
 const costElement = document.querySelector("#cost");
 const overlay = document.querySelector("#overlay");
 const modal = document.querySelector("#modal");
+const cluesList = document.querySelector("#clues");
+const cluesEmpty = document.querySelector("#clues-empty");
+const openCluesButton = document.querySelector("#open-clues");
 
 let microphone;
 let audioContext;
@@ -38,6 +41,7 @@ let patient;            // what the student may see about the patient (from /api
 let pointsSpent = 0;
 const FACES = { calm: "calm", uneasy: "uneasy", worried: "worried", annoyed: "impatient", angry: "irritated" };
 let micPaused = false;
+let cluesFound = 0;
 const AUDIO_BLOCK_SAMPLES = 2048;
 const VAD_SILENCE_MS = 650;
 
@@ -52,7 +56,9 @@ function setStatus(message, state = "idle") {
   const label = document.querySelector("#phase-label");
   if (label) {
     label.textContent = { listening: "Listening…", speaking: "Speaking", thinking: "Thinking…" }[phase]
-      ?? (state === "error" ? message : micPaused ? "Microphone paused" : isVoiceSession ? "Speak when you're ready" : "Type your question");
+      ?? (state === "error" ? message
+        : document.body.dataset.mode === "type" || !isVoiceSession ? "Type your question"
+        : micPaused ? "Microphone paused" : "Speak when you're ready");
   }
 }
 
@@ -124,21 +130,21 @@ function renderSpeechAnalysis(event, message) {
 
 function updateLatencySummary() {
   if (firstAudioLatencies.length === 0) {
-    latencySummary.textContent = "No measurements yet";
+    latencySummary.textContent = "";
     return;
   }
   const sorted = [...firstAudioLatencies].sort((a, b) => a - b);
   const p50 = sorted[Math.floor((sorted.length - 1) * 0.5)];
   const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1];
-  latencySummary.textContent = `p50 ${p50} ms · p95 ${p95} ms`;
+  latencySummary.textContent = `response ${(p50 / 1000).toFixed(1)} s (p95 ${(p95 / 1000).toFixed(1)} s)`;
 }
 
 function resetSessionView() {
   transcriptList.replaceChildren(emptyState);
   emptyState.textContent = "Start a session to begin.";
   downloadButton.disabled = true;
-  latencySummary.textContent = "–";
-  scoreSummary.textContent = "–";
+  latencySummary.textContent = "";
+  scoreSummary.textContent = "";
 }
 
 /* ---------- game: patient card, examinations, finish ---------- */
@@ -187,7 +193,8 @@ function renderPatient() {
   costElement.textContent = "0 points used";
   costElement.hidden = false;
   document.querySelector("#open-transcript").hidden = false;
-  updateLatest();
+  resetClues();
+  renderStack();
   applyDock();
   const groups = [...new Set(patient.actions.map((action) => action.group))];
   actionsElement.innerHTML = groups.map((group) => `<div class="tgroup">${escapeHtml(group)}</div><div class="tiles">${
@@ -218,7 +225,7 @@ async function examine(tile) {
     tile.classList.add("done");
     tile.insertAdjacentHTML("beforeend", `<span class="res">${result.result.map(escapeHtml).join(" · ")}</span>`);
     pointsSpent = result.spent;
-    costElement.textContent = `${pointsSpent} points used`;
+    costElement.textContent = `${pointsSpent} ${pointsSpent === 1 ? "point" : "points"} used`;
   } catch (error) {
     setStatus(error instanceof Error ? error.message : String(error), "error");
   } finally {
@@ -228,6 +235,7 @@ async function examine(tile) {
 
 function openFinish() {
   muteAudioCapture(true);
+  modal.classList.remove("wide");
   overlay.hidden = false;
   modal.innerHTML = `
     <h2>What's your diagnosis?</h2>
@@ -254,21 +262,35 @@ async function submitDiagnosis() {
   }
   document.querySelector("#submit-diagnosis").disabled = true;
   const finishedSession = sessionId;
+  const patientName = patient?.name.split(" ")[0] ?? "The patient";
   cleanupSession();
+  modal.innerHTML = `<div class="loading"><div class="spinner" aria-hidden="true"></div><h2>Reviewing your consultation…</h2>
+    <p>Checking your history, your diagnosis and how you communicated.</p></div>`;
   try {
     const result = await postJson("/api/game/finish", { session_id: finishedSession, diagnosis: answer });
     scoreSummary.textContent = result.correct ? "diagnosis correct" : "diagnosis missed";
     setStatus("Session finished");
+    modal.classList.add("wide");
     modal.innerHTML = `
       <div class="verdict" aria-hidden="true">${result.correct ? "✓" : "?"}</div>
       <h2>${result.correct ? "Correct diagnosis!" : "Not quite"}</h2>
-      <p>${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
+      <p class="result-sub">${result.correct ? "Well done." : `You said: “${escapeHtml(answer)}”`}</p>
       <div class="answer">${escapeHtml(result.diagnosis)}</div>
+      <div class="scores">
+        <div class="score-card"><span>Clinical</span><b>${result.score}<small> / 100</small></b>
+          <p>${result.history_points} history${result.correct ? " + 40 diagnosis" : ""}${result.spent ? ` − ${result.spent} tests` : ""}</p></div>
+        <div class="score-card"><span>Communication</span><b>${result.communication ? result.communication.overall : "–"}<small> / 100</small></b>
+          <p>${result.communication ? "how you talked with " + escapeHtml(patientName) : escapeHtml(result.communication_error ?? "nothing to assess")}</p></div>
+      </div>
+      ${communicationFeedback(result.communication, patientName)}
       <div class="stats">
+        <div class="stat"><b>${result.clues_found}/${result.clues_total}</b><span>clues</span></div>
         <div class="stat"><b>${result.questions}</b><span>questions</span></div>
         <div class="stat"><b>${result.exams}</b><span>exams & tests</span></div>
         <div class="stat"><b>−${result.spent}</b><span>points spent</span></div>
       </div>
+      ${result.missed_topics?.length ? `<p class="missed-title">Never came up</p><div class="missed">${
+        result.missed_topics.map((topic) => `<span>${escapeHtml(topic)}</span>`).join("")}</div>` : ""}
       <div class="modal-actions">
         <button class="pill-button" id="review">Review conversation</button>
         <button class="primary-button" id="next-patient">Next patient</button>
@@ -276,6 +298,7 @@ async function submitDiagnosis() {
     document.querySelector("#review").addEventListener("click", () => { overlay.hidden = true; openPanel("transcript-panel"); });
     document.querySelector("#next-patient").addEventListener("click", () => {
       overlay.hidden = true;
+      modal.classList.remove("wide");
       showStartScreen();
     });
   } catch (error) {
@@ -285,6 +308,28 @@ async function submitDiagnosis() {
   }
 }
 
+function communicationFeedback(feedback, patientName) {
+  if (!feedback) return "";
+  const dims = feedback.dimensions.map((dim) => `
+    <div class="dim">
+      <div class="dim-head"><span>${escapeHtml(dim.label)}</span><span>${dim.score}/5</span></div>
+      <div class="dim-bar" role="img" aria-label="${dim.score} out of 5"><i style="width:${dim.score * 20}%"></i></div>
+      <p>${escapeHtml(dim.comment)}</p>
+      ${dim.evidence.map((item) => `<span class="quote">“${escapeHtml(item.quote)}” · turn ${item.turn}</span>`).join("")}
+    </div>`).join("");
+  const list = (items) => items.length ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : "<p>–</p>";
+  return `
+    <p class="fb-section">How you communicated</p>
+    <div class="dims">${dims}</div>
+    <div class="fb-lists">
+      <div><p class="fb-section">What went well</p>${list(feedback.strengths)}</div>
+      <div><p class="fb-section">Try next time</p>${list(feedback.improvements)}</div>
+    </div>
+    ${feedback.patient_perspective ? `<p class="fb-section">How ${escapeHtml(patientName)} felt</p>
+      <p class="patient-view">“${escapeHtml(feedback.patient_perspective)}”<small>${escapeHtml(patientName)}</small></p>` : ""}
+    <p class="fb-section">Your consultation</p>`;
+}
+
 function showStartScreen() {
   closePanels();
   document.body.classList.remove("docked");
@@ -292,22 +337,57 @@ function showStartScreen() {
   startScreen.hidden = false;
   costElement.hidden = true;
   document.querySelector("#open-transcript").hidden = true;
+  openCluesButton.hidden = true;
   patient = undefined;
   setStatus("Not connected");
 }
 
 /* ---------- calm layout: latest exchange, panels, mic pause, text toggle ---------- */
 
-function updateLatest() {
-  const last = (speaker) => [...transcriptList.querySelectorAll(`.message-${speaker} .message-content`)].at(-1)?.textContent;
-  const question = last("student");
-  const answer = last("patient");
-  document.querySelector("#latest-question").textContent = question ? `You · “${question}”` : "";
-  document.querySelector("#latest-answer").textContent = answer
-    ? `“${answer}”`
-    : patient ? `Say hello to ${patient.name.split(" ")[0]}.` : "";
+// The stage shows the last few messages as a stack: the newest is big at the bottom, and each new
+// message pushes the older ones up, smaller and fainter (last in, first shown).
+const stackElement = document.querySelector("#stack");
+const STACK_SIZE = 4;
+const stackItems = new Map(); // transcript <li> -> stack <li>
+
+function renderStack() {
+  const messages = [...transcriptList.querySelectorAll(".message")].slice(-STACK_SIZE);
+  for (const [source, item] of stackItems) {
+    if (!messages.includes(source)) {
+      item.remove();
+      stackItems.delete(source);
+    }
+  }
+  stackElement.querySelector(".stack-hint")?.remove();
+  if (messages.length === 0) {
+    if (patient) {
+      stackElement.insertAdjacentHTML("beforeend", `<li class="stack-hint">Say hello to ${escapeHtml(patient.name.split(" ")[0])}.</li>`);
+    }
+    return;
+  }
+  messages.forEach((source, index) => {
+    let item = stackItems.get(source);
+    const isNew = !item;
+    if (isNew) {
+      item = document.createElement("li");
+      stackItems.set(source, item);
+    }
+    const speaker = source.classList.contains("message-student") ? "student" : "patient";
+    const label = document.createElement("span");
+    label.className = "stack-label";
+    label.textContent = speaker === "student" ? "You" : patient?.name.split(" ")[0] ?? "Patient";
+    const text = document.createElement("span");
+    text.className = "stack-text";
+    // Clone the nodes so the clue highlights in patient messages show here too.
+    const content = source.querySelector(".message-content");
+    text.append(...[...(content?.childNodes ?? [])].map((node) => node.cloneNode(true)));
+    item.replaceChildren(label, text);
+    item.className = `stack-item stack-${speaker} age-${messages.length - 1 - index}${isNew ? " entering" : ""}`;
+    stackElement.append(item);
+    if (isNew) requestAnimationFrame(() => requestAnimationFrame(() => item.classList.remove("entering")));
+  });
 }
-new MutationObserver(updateLatest).observe(transcriptList, { childList: true, subtree: true, characterData: true });
+new MutationObserver(renderStack).observe(transcriptList, { childList: true, subtree: true, characterData: true });
 
 const scrim = document.querySelector("#scrim");
 const wideScreen = window.matchMedia("(min-width: 1200px)");
@@ -327,29 +407,209 @@ function openPanel(id) {
 }
 document.querySelector("#open-exam").addEventListener("click", () => openPanel("exam-panel"));
 document.querySelector("#open-transcript").addEventListener("click", () => openPanel("transcript-panel"));
+openCluesButton.addEventListener("click", () => openPanel("clues-panel"));
 document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", closePanels));
 scrim.addEventListener("click", closePanels);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !scrim.hidden) closePanels();
 });
 
+/* ---------- Talk / Type: the chosen mode is the big button in the middle ---------- */
+
 const micToggle = document.querySelector("#mic-toggle");
+const typeToggle = document.querySelector("#toggle-text");
+const micControl = micToggle.closest(".control");
+const typeControl = typeToggle.closest(".control");
+const controlsNav = document.querySelector(".controls");
+let inputMode = "talk";
+
+function setMode(mode) {
+  inputMode = mode;
+  document.body.dataset.mode = mode;
+  const [main, other] = mode === "talk" ? [micControl, typeControl] : [typeControl, micControl];
+  main.classList.add("is-main");
+  other.classList.remove("is-main");
+  controlsNav.append(main, other); // Examine stays first, then the main mode, then the other one
+  textForm.hidden = mode !== "type";
+  micToggle.classList.toggle("paused", mode === "talk" && micPaused);
+  micToggle.setAttribute("aria-label", mode === "talk" ? (micPaused ? "Resume listening" : "Pause listening") : "Switch to talking");
+  typeToggle.setAttribute("aria-label", mode === "type" ? "Focus the text box" : "Switch to typing");
+  document.querySelector("#mic-label").textContent = mode === "talk" && micPaused ? "Paused" : "Talk";
+}
+
+async function switchToTalk() {
+  if (!microphone) {
+    try {
+      microphone = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+      await startAudioCapture(microphone);
+      connectVisualizerInput(microphone);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : String(error), "error");
+      return;
+    }
+  }
+  isVoiceSession = true;
+  micPaused = false;
+  muteAudioCapture(isPatientSpeaking || isTurnInProgress);
+  setMode("talk");
+  setStatus("Voice ready · speak when ready", "connected");
+}
+
+function switchToType() {
+  if (microphone) {
+    micPaused = true; // stop listening while typing
+    muteAudioCapture(true);
+  }
+  setMode("type");
+  setStatus("Type your question", "connected");
+  textInput.focus();
+}
+
 micToggle.addEventListener("click", () => {
-  if (!isVoiceSession) {
-    textForm.hidden = false;
-    textInput.focus();
+  if (inputMode !== "talk") {
+    void switchToTalk();
     return;
   }
   micPaused = !micPaused;
-  micToggle.setAttribute("aria-pressed", String(micPaused));
-  micToggle.setAttribute("aria-label", micPaused ? "Resume listening" : "Pause listening");
   muteAudioCapture(isPatientSpeaking || isTurnInProgress);
+  setMode("talk");
   setStatus(micPaused ? "Microphone paused" : "Voice ready · speak when ready", "connected");
 });
-document.querySelector("#toggle-text").addEventListener("click", () => {
-  textForm.hidden = !textForm.hidden;
-  if (!textForm.hidden) textInput.focus();
+typeToggle.addEventListener("click", () => {
+  if (inputMode !== "type") switchToType();
+  else textInput.focus();
 });
+
+/* ---------- live orb: follows the real audio of the microphone and the patient's voice ---------- */
+
+let vizContext;
+let outputAnalyser;
+let inputAnalyser;
+let inputSource;
+let smoothedLevel = 0;
+const orbElement = document.querySelector("#consult .orb");
+const barElements = [...document.querySelectorAll("#bars i")];
+const frequencyData = new Uint8Array(128);
+
+function ensureVisualizer() {
+  // Called from a click, so the audio context is allowed to start. Patient audio is routed through
+  // it only once it is running, so a blocked context can never silence the patient.
+  try {
+    if (!vizContext) {
+      vizContext = new AudioContext();
+    }
+    void vizContext.resume().then(() => {
+      if (!outputAnalyser && vizContext.state === "running") {
+        const source = vizContext.createMediaElementSource(audioElement);
+        outputAnalyser = vizContext.createAnalyser();
+        outputAnalyser.fftSize = 256;
+        source.connect(outputAnalyser);
+        outputAnalyser.connect(vizContext.destination);
+      }
+    });
+  } catch {
+    vizContext = undefined;
+  }
+}
+
+function connectVisualizerInput(stream) {
+  if (!vizContext) return;
+  inputSource?.disconnect();
+  inputSource = vizContext.createMediaStreamSource(stream);
+  inputAnalyser = vizContext.createAnalyser();
+  inputAnalyser.fftSize = 256;
+  inputSource.connect(inputAnalyser); // analysis only, never to the speakers
+}
+
+function audioBands(analyser) {
+  analyser.getByteFrequencyData(frequencyData);
+  const bands = barElements.map((_, index) => {
+    const from = 2 + index * 6;
+    let sum = 0;
+    for (let bin = from; bin < from + 6; bin += 1) sum += frequencyData[bin];
+    return sum / 6 / 255;
+  });
+  return { bands, level: bands.reduce((a, b) => a + b, 0) / bands.length };
+}
+
+function drawVisualizer() {
+  requestAnimationFrame(drawVisualizer);
+  if (consultView.hidden) return;
+  let analyser;
+  if (isPatientSpeaking) analyser = outputAnalyser;
+  else if (inputMode === "talk" && !micPaused && !isTurnInProgress) analyser = inputAnalyser;
+  const { bands, level } = analyser ? audioBands(analyser) : { bands: barElements.map(() => 0), level: 0 };
+  smoothedLevel = smoothedLevel * 0.7 + level * 0.3;
+  orbElement.style.setProperty("--lvl", Math.min(1, smoothedLevel * 2.2).toFixed(3));
+  document.body.dataset.audio = smoothedLevel > 0.045 ? "on" : "off";
+  bands.forEach((band, index) => {
+    barElements[index].style.transform = `scaleY(${(0.15 + Math.min(1, band * 1.6) * 0.85).toFixed(3)})`;
+  });
+}
+requestAnimationFrame(drawVisualizer);
+
+/* ---------- clues: what the patient gave away, highlighted as it is said ---------- */
+
+function resetClues() {
+  cluesFound = 0;
+  cluesList.replaceChildren(cluesEmpty);
+  document.querySelector("#clues-total").textContent = "0";
+  document.querySelector("#clue-count-number").textContent = "0";
+  openCluesButton.hidden = false;
+}
+
+const foldQuotes = (text) => text.toLowerCase().replace(/[’‘]/g, "'");
+
+function highlightPhrase(container, phrase) {
+  const needle = foldQuotes(phrase);
+  for (const node of [...container.childNodes]) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    const index = foldQuotes(node.data).indexOf(needle);
+    if (index < 0) continue;
+    const match = node.splitText(index);
+    match.splitText(needle.length);
+    const mark = document.createElement("mark");
+    mark.className = "clue-mark fresh";
+    match.replaceWith(mark);
+    mark.append(match);
+    setTimeout(() => mark.classList.remove("fresh"), 2000);
+    return true;
+  }
+  return false;
+}
+
+function addClue(clue) {
+  cluesEmpty.remove();
+  cluesFound += 1;
+  const item = document.createElement("li");
+  item.className = `clue fresh${clue.negative ? " clue-negative" : ""}`;
+  item.innerHTML = `<span class="clue-topic">${escapeHtml(clue.topic)}</span><span class="clue-phrase">“${escapeHtml(clue.phrase)}”</span>`;
+  cluesList.prepend(item);
+  cluesList.scrollTop = 0;
+  setTimeout(() => item.classList.remove("fresh"), 2000);
+  document.querySelector("#clues-total").textContent = String(cluesFound);
+  document.querySelector("#clue-count-number").textContent = String(cluesFound);
+  openCluesButton.classList.remove("bump");
+  void openCluesButton.offsetWidth; // restart the bump animation
+  openCluesButton.classList.add("bump");
+}
+
+// Reveal each clue roughly when its words are spoken: its position in the text, scaled to the audio.
+function revealClues(content, text, clues, durationSeconds) {
+  const owner = sessionId;
+  const spokenMs = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds * 1000 : 0;
+  for (const clue of clues) {
+    const index = clue.highlight ? foldQuotes(text).indexOf(foldQuotes(clue.phrase)) : -1;
+    const delay = index > 0 ? Math.max(0, (index / text.length) * spokenMs - 150) : 0;
+    setTimeout(() => {
+      if (sessionId !== owner) return;
+      if (clue.highlight) highlightPhrase(content, clue.phrase);
+      addClue(clue);
+    }, delay);
+  }
+}
 
 function encodeWav(chunks, sampleRate) {
   const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
@@ -594,9 +854,11 @@ async function addPatientResponse(result) {
     voice_style: patient.voice_style,
     voice: patient.voice,
   };
-  addMessage("patient", patient.text);
+  event.clues = patient.clues ?? [];
+  const message = addMessage("patient", patient.text);
   setFace(patient.face);
-  const firstAudioMs = await playPatientAudio(patient);
+  const firstAudioMs = await playPatientAudio(patient, (duration) =>
+    revealClues(message.content, patient.text, event.clues, duration));
   if (studentEvent && firstAudioMs !== undefined) {
     latency.e2e_ms = Math.max(0, firstAudioMs - studentEvent.t_end_ms);
     event.t_start_ms = firstAudioMs;
@@ -606,7 +868,7 @@ async function addPatientResponse(result) {
   event.t_end_ms = nowMs();
 }
 
-async function playPatientAudio(patient) {
+async function playPatientAudio(patient, onStart) {
   const audioBytes = Uint8Array.from(atob(patient.audio_base64), (char) =>
     char.charCodeAt(0),
   );
@@ -635,11 +897,14 @@ async function playPatientAudio(patient) {
     );
   });
   try {
+    await vizContext?.resume();
     await audioElement.play();
     playbackStartedMs = nowMs();
+    onStart?.(audioElement.duration);
     await playbackEnded;
   } catch (error) {
     playbackFailed = true;
+    if (playbackStartedMs === undefined) onStart?.(0);
   } finally {
     isPatientSpeaking = false;
     document.querySelector("#avatar")?.classList.remove("speaking");
@@ -667,6 +932,7 @@ async function startSession(withMicrophone) {
   audioRingBuffer = [];
   turnNumber = 0;
 
+  ensureVisualizer();
   try {
     sessionId = await startGame();
     startScreen.hidden = true;
@@ -681,11 +947,11 @@ async function startSession(withMicrophone) {
         },
       });
       await startAudioCapture(microphone);
+      connectVisualizerInput(microphone);
     }
     setSessionControls(true);
     micPaused = false;
-    micToggle.setAttribute("aria-pressed", "false");
-    textForm.hidden = withMicrophone;
+    setMode(withMicrophone ? "talk" : "type");
     setStatus(withMicrophone ? "Voice ready · speak when ready" : "Text ready", "connected");
     if (!withMicrophone) textInput.focus();
   } catch (error) {

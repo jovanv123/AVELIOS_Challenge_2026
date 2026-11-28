@@ -1,0 +1,705 @@
+{
+ "consultation_id": "day5_consultation11",
+ "presenting_complaint": "I have a pouring diarrhea",
+ "doctor_note": "PC: R knee pain\n\nHPC: 2/52 R knee pain. Training for marathon. Currently up to 7-8 miles few times a week. Gym few x week. Had to stop running at 20 min point due to pain this week. \nPain in front of knee and right side. No specific area tenderness. Has noticed puffiness of knee after exercise, used ice and this settled completely. No giving way/locking. No problems going up/downstairs or on normal walking. \nFROM. \nGenerally feels pain is getting worse. \nHas had previous ice hockey injury and bruising afterwards.\nNo other jt pains, no general unwell/fever.\nHas had tingling R side forefoot which settled down. Slight ankle swelling, indentation socks. No change in temp/colour.\nNo problems walking hard floors/pain in sole.\n\nPMH:  LASIK, ? kidney stones.\n\nDHx: Vit D, melatonin, ibuprofen. Xanax sometimes . \n\nSH: Has occ joint. \n\nPlan: Advised replace ibuprofen with naproxen which I will prescribe. Continue using ice as much as possible and reduce exercise. Do not continue to run with pain. No hx GI sx/asthma. Advise I will refer for physio for assessment and ongoing Rx. If persistent swelling/heat/redness/locking to see Dr asap.\n",
+ "audio": {
+  "doctor": "audio/day5_consultation11_doctor.wav",
+  "patient": "audio/day5_consultation11_patient.wav"
+ },
+ "duration_s": 665.7,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 0.95,
+   "t_end": 1.66,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi there. It's Doctor Smith from Babylon. Hi Doctor Smith. Hi, can you confirm your name, date of birth, and your home address please?",
+   "t_start": 1.52,
+   "t_end": 9.03,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi Doctor Smith. Yes. My name is Mary Jo. Date of birth is January first, nineteen eighty.",
+   "t_start": 4.24,
+   "t_end": 15.08,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 10.02,
+   "t_end": 12.42,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "And my address is uh, sixty Sloane Avenue, London.",
+   "t_start": 15.08,
+   "t_end": 19.33,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, I, are you in a private place where you can have a consultation today?",
+   "t_start": 19.29,
+   "t_end": 23.12,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Absolutely.",
+   "t_start": 22.81,
+   "t_end": 23.96,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "What can I do for you?",
+   "t_start": 23.83,
+   "t_end": 25.2,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "So, a couple of things. I, I, think I may have, overdone my workouts, and now my knees are hurting, and they're clicking a lot, and it's starting to worry me. Um, I can't run very far, um, any more without just feeling, pain in my knees. And then, sometimes I also get this weird tingling in my toes. Um. So yeah, that's, that's it. I'm just concerned and I figured you know I'd call and, see if you can, help me figure out what's going on.",
+   "t_start": 26.24,
+   "t_end": 55.06,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, that's fine. So when do you think it started?",
+   "t_start": 55.35,
+   "t_end": 57.85,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "So probably, it's been about two weeks.",
+   "t_start": 58.77,
+   "t_end": 61.35,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and, any joint problems before that?",
+   "t_start": 61.47,
+   "t_end": 66.45,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "You know not, not really. I mean I play a lot of sports. Um, and I had a , like I play some ice hockey, and I had this injury a few months ago. You know I just like, fell on the ice and, and, you know had a, huge bruise but, I think that's about it.",
+   "t_start": 67.68,
+   "t_end": 83.81,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, So, um, at the moment, just tell me about the exercise that you're doing, normally.",
+   "t_start": 84.13,
+   "t_end": 91.25,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "So I'm training, well, I'm currently training for a marathon, um, that's gonna happen in, June. And so, I'm trying to run like. I mean right now, I'm actually not even doing such long runs, maybe like seven or eight miles. And so, I started about uh, maybe a month ago.",
+   "t_start": 91.5,
+   "t_end": 110.39,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 110.22,
+   "t_end": 110.98,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, I've done like, you know, four or five miles, and I've just done like a couple of seven, mile runs. And then uh, uh, and then you know I go to the gym like few times a week and, kinda do my, usual routine.",
+   "t_start": 110.39,
+   "t_end": 122.8,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 120.82,
+   "t_end": 122.02,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, but, yeah, I think the only thing that's really different has, have been, the runs, the longer runs.",
+   "t_start": 122.8,
+   "t_end": 129.38,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, have you had, any times when the knee feels like it's giving way underneath you?",
+   "t_start": 129.52,
+   "t_end": 135.3,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well, I, what do you mean by that? I'm not sure what, what that means.",
+   "t_start": 137.37,
+   "t_end": 141.99,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, it means if you're, if you're there and uh, you just feel it sort of jolt, like give way, feel unstable underneath you.",
+   "t_start": 140.97,
+   "t_end": 148.81,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Not, not bad, I mean it just kinda starts hurting, you know. Um.",
+   "t_start": 149.58,
+   "t_end": 153.75,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "And does it hurt, uh, how far into the run does it generally hurt?",
+   "t_start": 152.72,
+   "t_end": 157.97,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "You know I would say probably starts off like after, uh, maybe, twenty minutes or so. Which is, probably I don't know like somewhere around mile, three maybe, two and a half or three miles.",
+   "t_start": 159.36,
+   "t_end": 171.17,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Ooh you're fast. Um.",
+   "t_start": 171.15,
+   "t_end": 174.72,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> switching my kilometres and miles, I'm not sure, all right.",
+   "t_start": 174.04,
+   "t_end": 178.32,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Um. And, um, do you have to stop running, or can you run through the pain?",
+   "t_start": 176.07,
+   "t_end": 183.25,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, that is a good question. So, um, you know the last few times, the last time I actually stopped, I mean I ran a little bit longer, but then I stopped, because it was um, I, I feel like it's getting worse.",
+   "t_start": 184.75,
+   "t_end": 197.2,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 197.01,
+   "t_end": 197.83,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, and, when I start doing my abs, that's, you know when I do my abs. It's kind of requiring me to move my you know, um, to kind of go from the flex position on my knees, and straighten my legs, then I feel all this clicking.",
+   "t_start": 197.2,
+   "t_end": 209.96,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 209.84,
+   "t_end": 210.72,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "And, I think that's also freaked me out, and uh, I just figured you know, something's wrong here.",
+   "t_start": 209.96,
+   "t_end": 215.02,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. And, you said before, it's both knees.",
+   "t_start": 212.9,
+   "t_end": 217.05,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "So it's more, um, it's actually my right knee that hurts.",
+   "t_start": 217.9,
+   "t_end": 222.02,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> And, any problems with your left one?",
+   "t_start": 221.4,
+   "t_end": 225.47,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 226.75,
+   "t_end": 227.36,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, can you just describe in the knee, or show me whereabouts the pain, is happening mainly?",
+   "t_start": 227.57,
+   "t_end": 233.8,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "So, ah, you know I, I feel it, it's kind of weird, I feel it in the middle, but I almost feel like maybe it kind of uh, um, moves to the right, to the right of my knee a little bit.",
+   "t_start": 234.26,
+   "t_end": 244.41,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Have you noticed any tenderness when you press over any areas in the knee?",
+   "t_start": 244.43,
+   "t_end": 249.36,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "So, yes, well it's, I have, probably some fluid. I googled it, and you know it says that sometimes fluid accumulates uh, I.",
+   "t_start": 249.67,
+   "t_end": 258.97,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. , does it look swollen to you?",
+   "t_start": 257.37,
+   "t_end": 260.09,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Sorry?",
+   "t_start": 260.5,
+   "t_end": 261.05,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "Does the knee look swollen?",
+   "t_start": 260.88,
+   "t_end": 262.54,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, well it did, like, the first time I ran, it was a little bit swollen, but then I just put some like ice on it, and it went away.",
+   "t_start": 262.55,
+   "t_end": 270.3,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 270.22,
+   "t_end": 270.89,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, but, right now, right now it's not swollen, and right now it doesn't hurt, you know. Um, but, it just kind of comes on when uh, um, or you know right now when I flex and extend my leg, it, there's no clicking but, I'll notice it in the gym and then, you know, when I run it'll start hurting.",
+   "t_start": 270.3,
+   "t_end": 287.12,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, if you're sitting, still for a while, do you have any problems when you stand up, any locking up of the knee?",
+   "t_start": 287.52,
+   "t_end": 295.4,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 296.11,
+   "t_end": 296.56,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Can't straighten it. Any problems going up and down stairs?",
+   "t_start": 296.54,
+   "t_end": 299.87,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 300.69,
+   "t_end": 301.18,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any problems just walking normally?",
+   "t_start": 302.26,
+   "t_end": 304.54,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "No, none, I don't.",
+   "t_start": 304.8,
+   "t_end": 306.63,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "And intervals of range of movement. Are you able to fully straighten the leg?",
+   "t_start": 306.72,
+   "t_end": 311.44,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 312.51,
+   "t_end": 313.21,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "And what about fully flex it?",
+   "t_start": 313.25,
+   "t_end": 315.39,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 316.31,
+   "t_end": 316.94,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Are you taking any medication for the knee?",
+   "t_start": 317.07,
+   "t_end": 320.84,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, um, since you're asking. Um, yes I , I take Ibuprofen, um, and I'll just kinda, use it sometime like uh, um, like sometimes I have some joint issues, but you know, that kind of, is not very frequent. So I'll take Ibuprofen for that. But you know it's nothing like major maybe, like, four hundred milligrams max, something like that. I also sometimes will um, you know, smoke a joint. Um, and, yeah, other than that, that's it.",
+   "t_start": 322.11,
+   "t_end": 352.67,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and any other joint problems, that you're getting? Any back pains? Small swelling of your, hands, feet, elbows, wrists? Any pain?",
+   "t_start": 352.71,
+   "t_end": 362.4,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "No. Uh, well I have sometimes, you know how sometimes like if you stand for a long time, your feet will kinda, or your legs will swell up. Like I noticed it because of my socks, I'll just kind of, notice this indentation.",
+   "t_start": 356.69,
+   "t_end": 372.59,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 370.77,
+   "t_end": 371.43,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "And then, another weird thing. I've felt this just once, but there was this tingling in my toes, like uh, um, after the run. There was tingling in my toes like on my, you know my right toes, um, so.",
+   "t_start": 372.59,
+   "t_end": 385.12,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "On your right side.",
+   "t_start": 385.05,
+   "t_end": 386.81,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 386.78,
+   "t_end": 387.37,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any change in colour, or temperature of your lower legs?",
+   "t_start": 387.65,
+   "t_end": 391.96,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 392.34,
+   "t_end": 392.79,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Any swelling which stays if you push in, and then you release it, that it stays there?",
+   "t_start": 392.92,
+   "t_end": 398.21,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "Well I don't know if I really try that, but I, I will tell you that, what I noticed is like if I, you know when my socks come off, I kind of notice that indentation a little bit, I mean it's not like major, right but, I. Uh, I mean do you mean I just need to like press and see what happens, if it like kind of stays or, .",
+   "t_start": 398.99,
+   "t_end": 416.4,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah, any, or any pain in the back of the calf or anything like that?",
+   "t_start": 415.43,
+   "t_end": 419.43,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, nothing like that, no.",
+   "t_start": 418.96,
+   "t_end": 420.97,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and, with your foot, has that gone back to normal now? Do you feel any altered senstation, tingling numbness, anything like that?",
+   "t_start": 420.65,
+   "t_end": 429.26,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "No it was just, it was that time, uh, but it was just really weird, because it kind of went on for a while.",
+   "t_start": 429.4,
+   "t_end": 435.44,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.And any pain in the joints of your foot or , on the underside in the arch? Any problems walking round on hard floors?",
+   "t_start": 435.73,
+   "t_end": 444.73,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "No. No.",
+   "t_start": 441.82,
+   "t_end": 445.74,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, have you had, any other medical problems before?",
+   "t_start": 446.16,
+   "t_end": 449.39,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, well, I had uh. You know what just, kind of your garden variety stuff, right, colds and, uh. I mean I, I do have, I'm far-sighted, and so I had uh, I had Lasik surgery. And then, once I had this really bad UTI, they thought it was kidney stones, and so they had me actually in ER. And if my GP didn't call them, tell them, that you know, they don't need to give me Morphine. Um, that was kind of an awful experience but, uh, other than that, you know, I'm, I'm, I'm pretty good. <INAUDIBLE_SPEECH/>",
+   "t_start": 450.75,
+   "t_end": 488.56,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and, do you take any other medications, apart from the ones you told me about?",
+   "t_start": 484.54,
+   "t_end": 488.07,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, I'll take uh, I take vitamin D. Uh, I take melatonin. Sometimes, you know, just for cramps, I'll take, like, uh, um, ibuprofen, or actually , uh, I'll take, what am I taking? Aleve. Whatever Aleve is. Think that's maybe um, Acetaminophen, or, I can't remember what class of drugs. You know occasionally, if I'm really having hard times, like I'll, I'll sleeping, I'll take Xanax. Um, but, I prefer Melatonin, it's just sometimes Melatonin doesn't work.",
+   "t_start": 488.56,
+   "t_end": 516.94,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, any problems with your stomach, or asthma, indigestion, acid reflux?",
+   "t_start": 517.91,
+   "t_end": 523.8,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, no problems.",
+   "t_start": 522.65,
+   "t_end": 524.78,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": ". And, what I would suggest is, definitely carrying on with the ice therapy that you've been using. So, as much as you can, 'cause that really does make a difference to injuries. Brings the healing blood into the area, and it gives it the best chance of, getting better. So, as much as you can, use the ice.",
+   "t_start": 525.22,
+   "t_end": 542.55,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm.",
+   "t_start": 535.85,
+   "t_end": 536.34,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, obviously you're trying to stick to a marathon programme, but. Um, I would, try and ease up on the running, if you can. And if it, if it's painful enough that you're, having to stop running, then it's not a good idea, to do that. Um. It's fine to take the Ibuprofen. Um, I can prescribe you a slightly stronger, anti-inflammatory that you can take regularly instead of the Ibuprofen, but not with the Ibuprofen.",
+   "t_start": 542.55,
+   "t_end": 567.33,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "Hmm.",
+   "t_start": 555.38,
+   "t_end": 555.87,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "But make sure that with food. Ultimately we probably need to, examine the knee.",
+   "t_start": 567.33,
+   "t_end": 573.06,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "I see.",
+   "t_start": 567.87,
+   "t_end": 568.48,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, so, the best thing I would, suggest, getting a appointment with the physiotherapist first, who can do like a long, assessment, and examination of the knee. And then we can make an assessment as to whether we need to do any, um, imagery to , have a look inside the knee, and see if there's any problem with the, cartilage.",
+   "t_start": 573.06,
+   "t_end": 593.94,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Well, you know I read, I read some stuff online that, that maybe like my ligaments there's, I think it's like ACL or, or something like that right, and so if that. I mean I'm kind of like freaked out that that may break. So do you think it's that, or?",
+   "t_start": 584.97,
+   "t_end": 610.14,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, it's, it's not really possible to, diagnose that over the , over the video. So we definitely would need to, see you. And, the, a physio is the best point of call, because they'll probably be the most likely initial treatment.",
+   "t_start": 610.05,
+   "t_end": 624.23,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": "Right.",
+   "t_start": 616.6,
+   "t_end": 616.95,
+   "turn": 90
+  },
+  {
+   "speaker": "doctor",
+   "text": "But certainly if the appointment time's too long to wait, then we can see, we can see you in our clinic as well.",
+   "t_start": 624.23,
+   "t_end": 629.88,
+   "turn": 91
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK. Can you, so are you going to send referral for that?",
+   "t_start": 624.58,
+   "t_end": 632.9,
+   "turn": 92
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yep, we can, we can do a referral before that. If in the meantime you develop like persistant swelling, heat, redness, um, of the knee, or high temperature, feel unwell, or it completely locks up and you can't bend and stretch it.",
+   "t_start": 632.8,
+   "t_end": 646.62,
+   "turn": 93
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Great.",
+   "t_start": 634.05,
+   "t_end": 635.13,
+   "turn": 94
+  },
+  {
+   "speaker": "doctor",
+   "text": "Then, you'd need to see a doctor urgently, so call us back <INAUDIBLE_SPEECH/> in that, case. .",
+   "t_start": 646.62,
+   "t_end": 653.5,
+   "turn": 95
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm. That sounds good. Thank you yeah. , sure I mean, give me the, stronger medicine, I'll give that a try.",
+   "t_start": 646.69,
+   "t_end": 658.65,
+   "turn": 96
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. I'll send it through to your pharmacy for you. OK? Thank you, bye.",
+   "t_start": 658.48,
+   "t_end": 663.96,
+   "turn": 97
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Sweet. Thanks so much. OK. Bye, bye.",
+   "t_start": 660.95,
+   "t_end": 665.7,
+   "turn": 98
+  }
+ ]
+}
