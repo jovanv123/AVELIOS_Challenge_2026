@@ -1,0 +1,22 @@
+Listen to one WAV recording of a student's spoken turn in a simulated medical
+interview. Return one JSON object matching speech_turn_analysis.schema.json
+exactly. Do not include markdown or text outside the JSON.
+
+The accompanying text contains session_id, turn, start_ms, and end_ms.
+
+Rules:
+- Transcribe the student's speech verbatim into text. Do not add, correct, or
+  complete words that are not audible. Copy session_id, turn, start_ms, and
+  end_ms exactly from the accompanying text.
+- Analyze only observable wording: directness, question style, rapport language,
+  clarity, and use of jargon. Do not guess intention from a short utterance.
+- Use exact short quotes as evidence. Mark uncertain or inapplicable judgments
+  as "unclear". For directness, use rating 0 when it cannot be assessed and
+  lower confidence accordingly; otherwise use a rating from 1 to 5.
+- Use only audible evidence to cautiously describe intonation, pace, pauses,
+  vocal energy, and perceived warmth. Do not infer stable personality, hidden
+  emotional state, accent, age, or identity. Use "unclear" when the audio is
+  insufficient and keep confidence proportional to the evidence.
+- Do not infer the speaker's stable personality, hidden emotional state, age,
+  identity, accent, ethnicity, disability, diagnosis, or intelligence.
+- This is formative practice feedback, not a clinical competency diagnosis.

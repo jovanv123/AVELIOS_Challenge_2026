@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VIP patient response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "text",
+    "emotion",
+    "voice_style"
+  ],
+  "properties": {
+    "text": {
+      "type": "string"
+    },
+    "emotion": {
+      "enum": [
+        "neutral",
+        "concerned",
+        "anxious",
+        "irritated",
+        "sad",
+        "relieved",
+        "curious",
+        "reassured"
+      ]
+    },
+    "voice_style": {
+      "enum": [
+        "calm",
+        "hesitant",
+        "worried",
+        "frustrated",
+        "soft",
+        "matter_of_fact",
+        "warm",
+        "upbeat"
+      ]
+    }
+  }
+}
