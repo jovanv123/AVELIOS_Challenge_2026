@@ -10,9 +10,11 @@ import time
 import wave
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import date
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -22,6 +24,7 @@ from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from vip.backend import feedback, game
+from vip.backend.game import daily
 from vip.backend.game import showcase
 from vip.backend.patient.prompt import build_patient_prompt
 from vip.backend.patient.voice import turn_delivery
@@ -159,6 +162,18 @@ class GameInterruptRequest(BaseModel):
 class GameFinishRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=128)
     diagnosis: str = Field(min_length=1, max_length=500)
+
+
+class GameStatisticsRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)
+
+
+def device_identifier(request: Request) -> str:
+    value = request.headers.get("x-device-id", "")
+    try:
+        return str(UUID(value))
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail="A valid device identifier is required") from error
 
 
 def allowed_origins() -> set[str]:
@@ -734,15 +749,36 @@ async def health() -> dict[str, str]:
 async def game_start(request: Request, payload: GameStartRequest) -> JSONResponse:
     """Start a consultation with a hidden case and patient. Use the returned session_id for turns."""
     require_allowed_origin(request)
+    device_id = device_identifier(request)
+    try:
+        daily_status = daily.status(device_id)
+    except RuntimeError as error:
+        logger.exception("Could not read local daily game status")
+        raise HTTPException(status_code=500, detail="Daily game status is unavailable.") from error
+    if daily_status["played_today"]:
+        raise HTTPException(status_code=409, detail="Today's game is already complete. Come back tomorrow.")
     if showcase.enabled() and not payload.case_id:
         # first patient of the run: the scripted demo one; after that, normal random patients
         session = game.start(**showcase.next_scenario())
     else:
         session = game.start(payload.case_id)
+    session.device_id = device_id
+    session.challenge_date = daily_status["challenge_date"]
     content = {"session_id": session.token, **game.public(session)}
     if showcase.enabled():
         content["showcase"] = showcase.intro(session)
     return JSONResponse(content=content)
+
+
+@app.post("/api/game/status")
+async def game_status(request: Request) -> JSONResponse:
+    require_allowed_origin(request)
+    device_id = device_identifier(request)
+    try:
+        return JSONResponse(content=daily.status(device_id))
+    except RuntimeError as error:
+        logger.exception("Could not read local daily game status")
+        raise HTTPException(status_code=500, detail="Daily game status is unavailable.") from error
 
 
 @app.post("/api/game/exam")
@@ -773,9 +809,14 @@ async def game_interrupt(request: Request, payload: GameInterruptRequest) -> JSO
 @app.post("/api/game/finish")
 async def game_finish(request: Request, payload: GameFinishRequest) -> JSONResponse:
     require_allowed_origin(request)
+    device_id = device_identifier(request)
     session = game.get(payload.session_id)
     if session is None:
         raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
+    if session.device_id != device_id or session.challenge_date is None:
+        raise HTTPException(status_code=403, detail="This consultation belongs to another device.")
+    if session.finished and "streak" in session.finished:
+        return JSONResponse(content=session.finished)
     result = dict(game.finish(session, payload.diagnosis))
     # How the student talked: scored from the transcript, judged against this patient's personality.
     result["communication"] = None
@@ -787,7 +828,43 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
         except (APIError, ValueError, json.JSONDecodeError):
             logger.exception("Communication feedback failed")
             result["communication_error"] = "Feedback on your communication couldn't be generated this time."
+    try:
+        saved_result = daily.record_result(
+            device_id,
+            session.challenge_date,
+            session.token,
+            result,
+            case_id=session.case_id,
+            patient_mood=session.state.face(),
+        )
+    except daily.DailyGameAlreadyPlayed as error:
+        raise HTTPException(status_code=409, detail="Today's game is already complete. Come back tomorrow.") from error
+    except (RuntimeError, ValueError) as error:
+        logger.exception("Could not save local daily game result")
+        raise HTTPException(status_code=500, detail="Your result could not be saved. Please try again.") from error
+    result["streak"] = saved_result["streak"]
+    session.finished = result
     return JSONResponse(content=result)
+
+
+@app.post("/api/game/statistics")
+async def game_statistics(request: Request, payload: GameStatisticsRequest) -> JSONResponse:
+    require_allowed_origin(request)
+    device_id = device_identifier(request)
+    session = game.get(payload.session_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="This consultation has expired.")
+    if session.device_id != device_id:
+        raise HTTPException(status_code=403, detail="This consultation belongs to another device.")
+    if not session.finished or "streak" not in session.finished:
+        raise HTTPException(status_code=409, detail="Finish the game before viewing statistics.")
+    try:
+        return JSONResponse(content=daily.statistics(device_id, session.token))
+    except daily.DailyResultNotFound as error:
+        raise HTTPException(status_code=404, detail="Statistics are not available for this game.") from error
+    except RuntimeError as error:
+        logger.exception("Could not read local daily game statistics")
+        raise HTTPException(status_code=500, detail="Daily game statistics are unavailable.") from error
 
 
 def apply_speech_analysis(task: asyncio.Task, session_id: str, turn: int) -> dict | None:
