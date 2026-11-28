@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic peer results for the scripted stable-angina downplayer showcase patient. These are demo data, not real users.",
+  "case_id": "stable_angina_01",
+  "peer_results": [
+    {
+      "patient_mood": "calm",
+      "score_report": {
+        "score": 93,
+        "correct": true,
+        "questions": 10,
+        "exams": 1,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 5},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 5},
+            {"id": "questioning", "label": "Questioning", "score": 5},
+            {"id": "clarity", "label": "Clarity & language", "score": 4},
+            {"id": "structure", "label": "Structure", "score": 4}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "calm",
+      "score_report": {
+        "score": 88,
+        "correct": true,
+        "questions": 12,
+        "exams": 2,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 4},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 5},
+            {"id": "questioning", "label": "Questioning", "score": 4},
+            {"id": "clarity", "label": "Clarity & language", "score": 4},
+            {"id": "structure", "label": "Structure", "score": 4}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "worried",
+      "score_report": {
+        "score": 84,
+        "correct": true,
+        "questions": 15,
+        "exams": 0,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 4},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 4},
+            {"id": "questioning", "label": "Questioning", "score": 4},
+            {"id": "clarity", "label": "Clarity & language", "score": 4},
+            {"id": "structure", "label": "Structure", "score": 4}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "uneasy",
+      "score_report": {
+        "score": 79,
+        "correct": true,
+        "questions": 11,
+        "exams": 2,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 4},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 4},
+            {"id": "questioning", "label": "Questioning", "score": 3},
+            {"id": "clarity", "label": "Clarity & language", "score": 4},
+            {"id": "structure", "label": "Structure", "score": 4}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "calm",
+      "score_report": {
+        "score": 73,
+        "correct": true,
+        "questions": 16,
+        "exams": 1,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 3},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 4},
+            {"id": "questioning", "label": "Questioning", "score": 4},
+            {"id": "clarity", "label": "Clarity & language", "score": 3},
+            {"id": "structure", "label": "Structure", "score": 3}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "worried",
+      "score_report": {
+        "score": 68,
+        "correct": false,
+        "questions": 18,
+        "exams": 2,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 3},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 3},
+            {"id": "questioning", "label": "Questioning", "score": 3},
+            {"id": "clarity", "label": "Clarity & language", "score": 3},
+            {"id": "structure", "label": "Structure", "score": 2}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "uneasy",
+      "score_report": {
+        "score": 61,
+        "correct": true,
+        "questions": 20,
+        "exams": 0,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 3},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 3},
+            {"id": "questioning", "label": "Questioning", "score": 3},
+            {"id": "clarity", "label": "Clarity & language", "score": 3},
+            {"id": "structure", "label": "Structure", "score": 3}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "annoyed",
+      "score_report": {
+        "score": 54,
+        "correct": false,
+        "questions": 19,
+        "exams": 3,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 2},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 3},
+            {"id": "questioning", "label": "Questioning", "score": 2},
+            {"id": "clarity", "label": "Clarity & language", "score": 3},
+            {"id": "structure", "label": "Structure", "score": 2}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "worried",
+      "score_report": {
+        "score": 47,
+        "correct": false,
+        "questions": 14,
+        "exams": 0,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 2},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 2},
+            {"id": "questioning", "label": "Questioning", "score": 2},
+            {"id": "clarity", "label": "Clarity & language", "score": 2},
+            {"id": "structure", "label": "Structure", "score": 2}
+          ]
+        }
+      }
+    },
+    {
+      "patient_mood": "worried",
+      "score_report": {
+        "score": 35,
+        "correct": false,
+        "questions": 22,
+        "exams": 4,
+        "communication": {
+          "dimensions": [
+            {"id": "professionalism", "label": "Professionalism & respect", "score": 1},
+            {"id": "empathy", "label": "Empathy & reassurance", "score": 2},
+            {"id": "questioning", "label": "Questioning", "score": 1},
+            {"id": "clarity", "label": "Clarity & language", "score": 2},
+            {"id": "structure", "label": "Structure", "score": 1}
+          ]
+        }
+      }
+    }
+  ]
+}
