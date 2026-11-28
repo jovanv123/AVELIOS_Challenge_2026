@@ -4,30 +4,120 @@ A voice-first virtual patient that medical students can take a history from: it 
 medical story, a distinct personality and voice, and reveals facts only when asked the right
 questions. Built at hackaTUM 2026 for the Avelios challenge.
 
-Team: **Jovan** (patient engine) · **Nikola** (cases & scoring) · **Luka** (app & realtime voice).
+Team: **Jovan** (patient engine) · **Nikola** (cases & scoring) · **Luka** (app & voice pipeline).
 The shared plan and contracts live in [`CLAUDE.md`](CLAUDE.md).
 
-## Quick start
+## The voice app
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env            # then fill in OPENAI_API_KEY (ask the team, never commit it)
+FastAPI serves the browser client and keeps the OpenAI API key on the backend.
+The voice path is cascaded per turn: the browser detects the end of student
+speech, OpenAI returns a transcript and voice analysis, a patient LLM returns
+structured reply text and delivery metadata, and text-to-speech speaks the
+reply. Text input remains a fallback. Downloaded dialogue JSON contains both
+sides of the conversation and the per-turn speech and response metadata.
 
-.venv/bin/python -m backend.apps.student   # the game, as a student sees it   → http://127.0.0.1:8766
-.venv/bin/python -m backend.apps.lab       # Patient Lab: debug view          → http://127.0.0.1:8765
-.venv/bin/python -m backend.patient --case migraine --seeds 1 2   # personas in the terminal
-```
+The patient case and persona modules (`vip/backend/patient`, `vip/backend/cases`) are not wired
+into the app yet. Until they are, the session instructions explicitly tell the model not to invent
+a patient history.
 
-Use `OPENAI_REALTIME_MODEL=gpt-realtime-2.1-mini` in `.env` while developing (about 3× cheaper);
-switch to `gpt-realtime-2.1` for the demo. Every call's tokens are logged to `logs/usage.jsonl`.
+### Product direction
 
-## How a patient is made
+The intended product is a daily game built around a virtual patient interview,
+with a one-time score/feedback result. The MVP runs locally for one user: it
+does not need accounts or a database. A daily streak can optionally be stored
+in that browser; this is not cross-device account history.
+
+The planned personality flow takes a `.txt` personality file and a user prompt
+and passes them through the teammate-owned OpenAI PI personality-generation
+integration. The app should consume its generated persona through a backend
+adapter once that integration's schema is agreed. The file and prompt describe
+personality, not medical ground truth; case facts remain separate.
+
+Later daily modes may include Wordle, Connections, and FourByThree. Keep result
+records date- and game-mode-keyed so those modes can share the statistics
+framework, but they are not part of this MVP.
+
+### Web and mobile
+
+The same responsive web UI is intended for desktop and mobile browsers; it
+adapts to narrow screens and touch input without maintaining separate layouts or
+game logic. It is not a native iOS/Android app. Browser microphone access on a
+deployed site requires HTTPS. For hosted use, set `APP_ALLOWED_ORIGINS` to the
+exact site origin and add appropriate access controls and request limits before
+exposing the API-key-backed voice-turn and text-turn endpoints publicly.
+
+## Run locally
+
+1. Create a Python 3.12 virtual environment and install dependencies.
+
+   Linux / macOS:
+
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+
+   Windows (PowerShell), with the environment under your local AppData directory:
+
+   ```powershell
+   $venv = Join-Path $env:LOCALAPPDATA 'venvs\samuraji2026-py312'
+   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $venv) | Out-Null
+   py -3.12 -m venv $venv
+   & "$venv\Scripts\python.exe" -m pip install -r requirements.txt
+   ```
+
+2. Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in the repository
+   root `.env`. Model defaults are `gpt-audio-1.5` for speech transcription and
+   analysis, `gpt-4.1-mini` for the patient response, and `gpt-4o-mini-tts` for
+   speech. Never put the key in frontend files or paste it into chat. The
+   `.env` file is git-ignored.
+   OpenAI currently lists `gpt-4o-mini-tts` for shutdown on January 6, 2027, so
+   keep `OPENAI_TTS_MODEL` configurable and replace it before that date.
+
+3. Start the voice app:
+
+   ```bash
+   .venv/bin/python -m uvicorn vip.backend.app.main:app --reload --host 127.0.0.1 --port 8000 --env-file .env
+   ```
+
+   ```powershell
+   & "$venv\Scripts\python.exe" -m uvicorn vip.backend.app.main:app --reload --host 127.0.0.1 --port 8000 --env-file .env
+   ```
+
+4. Open <http://localhost:8000>, choose a voice or text session, and speak or
+   type a question. Voice turns are captured in memory and sent to the backend
+   after a brief silence. Use **Download dialogue JSON** to save the transcript,
+   speech analysis, patient response, and voice-delivery metadata. Contracts
+   and prompts are in `vip/backend/grading/`.
+
+Microphone access is available on localhost in current browsers. The transcript
+download includes per-turn timestamps and any latency measurements observed by
+the browser.
+
+The voice turn passes through three backend stages: `gpt-audio-1.5` analyzes the
+student's WAV and produces the verbatim transcript plus observable language and
+voice metadata; `gpt-4.1-mini` receives that transcript, metadata, and
+conversation history and returns patient text with `emotion` and `voice_style`;
+`gpt-4o-mini-tts` speaks the reply using the returned style. The analysis,
+patient response, and TTS run sequentially, so their combined latency is
+visible in the end-of-turn-to-first-audio measurement.
+
+The browser retains only the current turn's microphone samples in memory,
+including a short pre-roll. Raw student audio is sent to OpenAI for analysis,
+but the app does not persist it as session data or include it in the downloaded
+JSON. OpenAI's API data policy says API inputs are not used to train models by
+default, but abuse-monitoring logs may retain content for up to 30 days. See
+<https://developers.openai.com/api/docs/guides/your-data> for current controls
+and exceptions.
+
+## The patient engine
+
+`vip/backend/patient` turns one of Nikola's cases into a believable, distinct patient:
 
 ```
 case (Nikola) ──► age + sex ──► life ──► personality ──► extras ──► voice ──► prompt ──► per-turn state
-                  P(age|dx)     job,      archetype +     worries,    Realtime   rules,      mood, openness
-                  inside the    family,   Beta traits     sleep/mood, voice,     persona,    dice, voice cue
+                  P(age|dx)     job,      archetype +     worries,    voice,     rules,      mood, openness
+                  inside the    family,   Beta traits     sleep/mood, speed,     persona,    dice, voice cue
                   case range    name                      quirks      delivery   case facts
 ```
 
@@ -37,50 +127,56 @@ case (Nikola) ──► age + sex ──► life ──► personality ──►
   it never reaches the patient prompt. Tests check this for every case.
 - Same case + same seed = same patient; different seeds = clearly different people.
 
-## Repository layout
+### Local tools
 
-```
-backend/
-  paths.py            every data/config/log location
-  patient/            persona engine (pure Python, no network)
-    sampler.py          case + seed → persona
-    epidemiology.py     P(age, sex | diagnosis), plausibility checks for case files
-    voice.py            persona + condition → Realtime voice, speed, delivery, audible cues
-    prompt.py           persona + patient_view → system prompt
-    state.py            per-conversation mood, openness dice, voice cue per turn
-    traits_text.py      trait levels → speaking instructions
-  cases/              case loading: full cases + simple_cases.json (converted), exam/test actions
-  llm/                everything that talks to OpenAI
-    session.py          session_config(persona, patient_view): the hand-off to the voice pipeline
-    chat.py · story.py  text chat with a patient · short patient portrait
-    usage.py            token usage log
-  apps/
-    student/            the game as a student sees it (no debug data reaches the browser)
-    lab/                Patient Lab: persona, script, answer key, chat, story
-data/
-  cases/*.json          full hand-written cases (Nikola)
-  simple_cases.json     simple medical-record cases (Nikola), converted on load
-  distributions/*.yaml  persona sampling tables: archetypes, demographics, pools, epidemiology
-  config/*.yaml         voices, exam/test costs, model pricing
-tests/                engine, cases, voice, student-app tests
-eval/                 case-file checks (Nikola); eval harness goes here
-docs/                 challenge material (gitignored)
+```bash
+.venv/bin/python -m vip.backend.apps.student   # the consultation as a student sees it → http://127.0.0.1:8766
+.venv/bin/python -m vip.backend.apps.lab       # Patient Lab: persona, script, answer key, chat → http://127.0.0.1:8765
+.venv/bin/python -m vip.backend.patient --case migraine --seeds 1 2   # personas in the terminal
 ```
 
-## For the voice pipeline (Luka)
+These use the OpenAI Realtime API in text mode. Set `OPENAI_REALTIME_MODEL=gpt-realtime-2.1-mini`
+in `.env` while developing (about 3× cheaper). Every call's tokens are logged to `logs/usage.jsonl`.
+
+### Plugging a patient into the voice app
 
 ```python
-from backend.cases import load_cases
-from backend.llm import session_config
-from backend.patient import sample_persona, SessionState
+from vip.backend.cases import load_cases
+from vip.backend.patient import SessionState, build_patient_prompt, sample_persona
 
 case = load_cases()["stable_angina_01"]
 persona = sample_persona(case, seed=42)
-conn.session.update(session=session_config(persona, case["patient_view"]))   # prompt + voice + speed
-state = SessionState(persona, case["patient_view"])
-# text turn:  send state.wrap_student_turn(text) as the user message
-# voice turn: after the student's audio, add state.next_turn(transcript) as a short text item
-#             (mood + voice cue for this turn), then response.create
+system_prompt = build_patient_prompt(persona, case["patient_view"])   # static: cache-friendly
+state = SessionState(persona, case["patient_view"])                    # one per conversation
+# each student turn:  state.wrap_student_turn(transcript)  → the user message (adds mood + voice cue)
+# TTS:                persona["voice"]["tts_voice"] (marin, cedar, ...) and, as delivery instructions,
+#                     persona["voice"]["delivery"] + ["presentation"] + this turn's voice cue
+```
+
+For a Realtime session, `vip.backend.llm.session_config(persona, patient_view)` returns the
+complete session (instructions, voice and speed).
+
+## Repository layout
+
+```
+vip/
+  frontend/              Luka: responsive browser UI
+  backend/
+    app/                 Luka: FastAPI voice-turn, patient, TTS, transcript/latency APIs
+    grading/             response and speech-analysis prompts + schemas; scoring goes here
+    patient/             persona engine: sampler, epidemiology, voice, prompt, per-turn state
+    cases/               case loading (full + simple_cases.json), exam/test actions
+    llm/                 OpenAI Realtime helpers: session_config, text chat, story, usage log
+    apps/                student preview and Patient Lab
+    paths.py             all data/config/log locations
+    tests/               pytest
+data/
+  cases/*.json           full hand-written cases (Nikola)
+  simple_cases.json      simple medical-record cases (Nikola), converted on load
+  distributions/*.yaml   persona sampling tables
+  config/*.yaml          voices, exam/test costs, model pricing
+eval/                    case-file checks; eval harness goes here
+docs/                    challenge material (gitignored)
 ```
 
 ## Tests
@@ -89,4 +185,8 @@ state = SessionState(persona, case["patient_view"])
 .venv/bin/python -m pytest
 ```
 
-If ROS (or anything else) sets `PYTHONPATH` on your machine, run `env -u PYTHONPATH .venv/bin/python -m pytest`.
+```powershell
+& "$venv\Scripts\python.exe" -m pytest
+```
+
+If something on your machine sets `PYTHONPATH` (e.g. ROS), run `env -u PYTHONPATH .venv/bin/python -m pytest`.
