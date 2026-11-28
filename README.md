@@ -23,9 +23,18 @@ a patient history.
 ### Product direction
 
 The intended product is a daily game built around a virtual patient interview,
-with a one-time score/feedback result. The MVP runs locally for one user: it
-does not need accounts or a database. A daily streak can optionally be stored
-in that browser; this is not cross-device account history.
+with a one-time score/feedback result. The MVP runs locally without accounts or
+a remote database. A random browser device ID is stored in local storage; the
+backend keeps completed results and each device’s streak in `logs/daily_games.json`.
+One completed game is allowed per device per server-local calendar day. This
+local data is not cross-device account history. Browsers do not expose a
+reliable MAC address, so this ID identifies the browser’s local storage and can
+be reset by clearing browser data or switching profiles.
+After a game, the Daily statistics view compares its result with other completed
+plays for the same case and challenge date on this server. It shows diagnosis
+accuracy, turn counts, score rank, communication rubric themes, patient mood,
+exam use, and missed diagnoses as aggregate counts. Each browser device counts
+once per challenge; this is not account-level user tracking.
 
 The planned personality flow takes a `.txt` personality file and a user prompt
 and passes them through the teammate-owned OpenAI PI personality-generation

@@ -30,6 +30,7 @@
         <span>Under the hood</span>
       </button>
       <span id="cost" hidden>0 points used</span>
+      <span id="streak-display" class="streak-display" aria-live="polite">Streak: 0</span>
       <button id="end-session" class="pill-button" disabled>Finish</button>
     </header>
 
@@ -42,9 +43,10 @@
           <h1 id="start-title">Your next patient is waiting</h1>
           <p class="lede">Take a history by voice, examine, and make your diagnosis. Every test costs points.</p>
           <div class="start-actions">
-            <button id="start-voice" class="primary-button">Start voice consultation</button>
-            <button id="start-text" class="pill-button">Text only</button>
+            <button id="start-voice" class="primary-button" disabled>Start voice consultation</button>
+            <button id="start-text" class="pill-button" disabled>Text only</button>
           </div>
+          <p id="daily-status" class="daily-status" role="status">Checking today’s game…</p>
           <ul class="features" aria-label="What to expect">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>Talk, like a real consultation</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" /></svg>Every patient has their own personality</li>

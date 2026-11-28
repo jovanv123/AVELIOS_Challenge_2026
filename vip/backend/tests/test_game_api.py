@@ -2,12 +2,21 @@
 
 import json
 
+import pytest
+
 from vip.backend import game
+from vip.backend.game import daily
 from vip.backend.tests.test_main import (
     LOCAL_ORIGIN, client, install_openai_mocks, make_analysis, make_wav, voice_turn_lines,
 )
 
-ORIGIN = {"origin": LOCAL_ORIGIN}
+DEVICE_ID = "c06d5d46-ea70-45e8-9672-0fc7c084a989"
+ORIGIN = {"origin": LOCAL_ORIGIN, "X-Device-ID": DEVICE_ID}
+
+
+@pytest.fixture(autouse=True)
+def isolate_daily_game_database(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, "DAILY_GAMES_FILE", tmp_path / "daily_games.json")
 
 
 def start(case_id="stable_angina_01"):
@@ -36,6 +45,45 @@ def test_exam_and_finish():
     assert exam.status_code == 200 and exam.json()["spent"] == action["cost"] and exam.json()["result"]
     finish = client.post("/api/game/finish", json={"session_id": body["session_id"], "diagnosis": "stable angina"}, headers=ORIGIN)
     assert finish.json()["correct"] is True and finish.json()["spent"] == action["cost"]
+
+
+def test_daily_result_blocks_another_game_and_updates_streak():
+    status = client.post("/api/game/status", headers=ORIGIN, json={})
+    assert status.status_code == 200 and status.json()["played_today"] is False
+    body = start()
+    result = client.post(
+        "/api/game/finish",
+        headers=ORIGIN,
+        json={"session_id": body["session_id"], "diagnosis": "stable angina"},
+    )
+
+    assert result.status_code == 200 and result.json()["streak"] == 1
+    statistics = client.post(
+        "/api/game/statistics",
+        headers=ORIGIN,
+        json={"session_id": body["session_id"]},
+    )
+    assert statistics.status_code == 200
+    assert statistics.json()["your_result"]["diagnosis_correct"] is True
+    assert statistics.json()["peer_count"] == 0
+    status = client.post("/api/game/status", headers=ORIGIN, json={})
+    assert status.json()["played_today"] is True
+    assert status.json()["streak"] == 1
+    blocked = client.post("/api/game/start", json={}, headers=ORIGIN)
+    assert blocked.status_code == 409
+
+
+def test_game_finish_is_bound_to_the_starting_device():
+    body = start()
+    other_device = {**ORIGIN, "X-Device-ID": "b86d1276-06fd-4a9d-bb65-3806525b1d93"}
+
+    response = client.post(
+        "/api/game/finish",
+        headers=other_device,
+        json={"session_id": body["session_id"], "diagnosis": "stable angina"},
+    )
+
+    assert response.status_code == 403
 
 
 def test_text_turn_in_a_game_uses_persona_prompt_and_voice(monkeypatch):

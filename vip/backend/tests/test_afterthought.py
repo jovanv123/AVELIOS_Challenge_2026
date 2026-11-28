@@ -18,7 +18,7 @@ from vip.backend.tests.test_main import LOCAL_ORIGIN, client, install_openai_moc
 
 CASE = load_cases()["stable_angina"]
 FACTS = {f["id"]: f for f in CASE["patient_view"]["facts"]}
-ORIGIN = {"origin": LOCAL_ORIGIN}
+ORIGIN = {"origin": LOCAL_ORIGIN, "X-Device-ID": "bd8872a2-913a-4cf4-8dd1-2dc89a9e3f63"}
 
 
 def state(openness: float = 1.0) -> SessionState:

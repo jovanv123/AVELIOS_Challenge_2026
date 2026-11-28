@@ -62,6 +62,8 @@ h1, h2, p { margin-top: 0; }
 .brand-mark { width: 30px; height: 30px; border-radius: var(--r-item); background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
 .status { font-size: 13px; color: var(--muted); }
 .status[data-state="error"] { color: var(--cost); }
+.streak-display { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.daily-status { min-height: 1.45em; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 560px) { #connection-status { display: none; } }
 
 /* ---------- layout: the stage fills the window and centres its content ---------- */
@@ -190,6 +192,10 @@ body.docked .scrim { display: none !important; }
 .verdict { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--ring-1); color: var(--accent); font-size: 28px; font-weight: 700; }
 .answer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; font-weight: 700; font-size: 17px; margin: 10px 0 16px; }
 .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.share-result { margin-top: 20px; }
+.share-result label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.modal textarea.share-result-text { min-height: 142px; margin: 0; resize: vertical; font-family: inherit; font-size: 14px; line-height: 1.55; text-align: left; }
+.share-result > p { margin: 6px 0 0 !important; font-size: 12px; }
 
 /* ---------- clues: golden sweep over the words that gave something away ---------- */
 .clue-mark {
@@ -341,6 +347,19 @@ body[data-audio="on"] .mode-glyph { display: none; }
 .patient-view small { display: block; font-style: normal; color: var(--muted); margin-top: 4px; }
 .modal.wide .modal-actions { justify-content: center; text-align: center; }
 @media (max-width: 560px) { .scores, .fb-lists { grid-template-columns: 1fr; } }
+.statistics-intro { text-align: center; margin: 8px 0 16px !important; }
+.statistics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.statistics-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.statistics-card span { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.statistics-card strong { font-size: 21px; line-height: 1.2; }
+.statistics-card p { margin: 0 !important; font-size: 13px; }
+.statistics-feedback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.statistics-feedback section { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.statistics-feedback h3 { margin: 0 0 8px; font-size: 14px; }
+.statistics-feedback ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.statistics-feedback li { margin: 0 0 6px; }
+.statistics-feedback p { margin: 0 !important; font-size: 13px; }
+@media (max-width: 560px) { .statistics-grid, .statistics-feedback { grid-template-columns: 1fr; } }
 
 /* Keep the chosen mode exactly under the orb: three columns, Examine left, main centre, other right. */
 .controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; column-gap: clamp(24px, 4vw, 44px); width: 100%; }
