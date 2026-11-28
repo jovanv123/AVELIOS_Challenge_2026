@@ -22,14 +22,15 @@ archetype_preference:
   irritable: { ash: 3, alloy: 2, sage: 1.5 }
 
 # Speaking speed (Realtime `speed`, 1.0 = normal). Kept in a narrow, natural range.
+# Base is below 1.0: at normal speed the TTS voices sounded rushed for a consultation.
 speed:
-  base: 1.0
+  base: 0.95
   verbosity: 0.10      # × (verbosity − 0.5): talkers speak a bit faster
   anxiety: 0.08        # × (anxiety − 0.5): nervous patients speed up
   age_55: -0.03
   age_70: -0.07
-  min: 0.85
-  max: 1.15
+  min: 0.82
+  max: 1.08
 
 # Delivery: HOW the voice sounds, never what is wrong.
 delivery:
