@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VIP speech turn analysis",
+  "description": "Verbatim transcript and grounded language and vocal observations for one student speech turn.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "turn",
+    "text",
+    "start_ms",
+    "end_ms",
+    "language_observations",
+    "audio_observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "vip.speech-turn-analysis.v1"
+      ]
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "turn": {
+      "type": "integer"
+    },
+    "text": {
+      "type": "string"
+    },
+    "start_ms": {
+      "type": "integer"
+    },
+    "end_ms": {
+      "type": "integer"
+    },
+    "language_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directness",
+        "question_style",
+        "rapport_language",
+        "clarity",
+        "jargon",
+        "evidence"
+      ],
+      "properties": {
+        "directness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rating",
+            "confidence"
+          ],
+          "properties": {
+            "rating": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "confidence": {
+              "type": "number"
+            }
+          }
+        },
+        "question_style": {
+          "enum": [
+            "open",
+            "closed",
+            "compound",
+            "leading",
+            "not_a_question",
+            "unclear"
+          ]
+        },
+        "rapport_language": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "respectful",
+              "warm",
+              "empathic_acknowledgement",
+              "introduces_self",
+              "explains_agenda",
+              "checks_understanding",
+              "summarizes",
+              "none_observed",
+              "unclear"
+            ]
+          }
+        },
+        "clarity": {
+          "enum": [
+            "clear",
+            "somewhat_ambiguous",
+            "unclear",
+            "not_assessable"
+          ]
+        },
+        "jargon": {
+          "enum": [
+            "none",
+            "some",
+            "frequent",
+            "not_assessable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quote",
+              "observation"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "observation": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "audio_observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "intonation",
+        "pace",
+        "pauses",
+        "vocal_energy",
+        "perceived_warmth",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "intonation": {
+          "enum": [
+            "mostly_falling",
+            "mostly_rising",
+            "varied",
+            "mostly_flat",
+            "unclear",
+            "not_available"
+          ]
+        },
+        "pace": {
+          "enum": [
+            "slow",
+            "moderate",
+            "fast",
+            "variable",
+            "unclear",
+            "not_available"
+          ]
+        },
+        "pauses": {
+          "enum": [
+            "few",
+            "natural",
+            "frequent",
+            "long",
+            "unclear",
+            "not_available"
+          ]
+        },
+        "vocal_energy": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "variable",
+            "unclear",
+            "not_available"
+          ]
+        },
+        "perceived_warmth": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "unclear",
+            "not_available"
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observation"
+            ],
+            "properties": {
+              "observation": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

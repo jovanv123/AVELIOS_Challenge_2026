@@ -43,7 +43,7 @@ A daily clinical-interview game where a medical student **talks (voice) to an LL
 |---|---|---|
 | **Jovan** | Persona & behaviour engine | Persona sampler (from distributions), `build_patient_prompt()`, guardrails, patient eval harness |
 | **Nikola** | Medical ground truth & scoring | Case files (patient view + examiner view), checklist/rubric, `score_session()` grader |
-| **Luka** | App & realtime pipeline | Responsive web UI, Realtime WebRTC session setup, turn-taking/barge-in, latency logging, post-session result screen |
+| **Luka** | App & spoken pipeline | Responsive web UI, per-turn audio capture/VAD, speech transcript and voice metadata, patient LLM adapter, TTS with response delivery metadata, latency logging, post-session result screen |
 
 Everyone: integration, demo recording, rehearsal.
 
@@ -55,18 +55,20 @@ Everyone: integration, demo recording, rehearsal.
 flowchart LR
   subgraph Browser["Responsive web app (desktop + mobile)"]
     FILE[Personality .txt + user prompt] --> FORM[Session setup]
-    FORM --> RTC
-    MIC[Microphone / touch controls] --> RTC
-    RTC[WebRTC audio + events] --> UI[Conversation + post-session result]
+    MIC[Microphone + local VAD] -->|per-turn WAV| API
+    API --> UI[Transcript + post-session result]
     UI --> LOCAL[Optional local daily streak]
   end
   FORM --> API[FastAPI]
   API --> GEN[Personality-generation adapter]
   GEN --> PI[Teammate-owned OpenAI PI model]
-  GEN --> CONFIG[Session configuration]
-  CASE[(case.patient_view)] --> CONFIG
-  CONFIG --> RTC
-  RTC <--> RT[OpenAI Realtime]
+  API --> SA[Speech transcription + voice analysis]
+  SA -->|transcript + speech metadata| PAT[Patient prompt builder]
+  CASE[(case.patient_view)] --> PAT
+  GEN --> PAT
+  PAT --> PL[Patient LLM]
+  PL -->|reply text + emotion/style metadata| TTS[Text to speech]
+  TTS -->|spoken reply| UI
   UI --> LOG[Transcript + latency events]
   LOG --> GRADER[score_session]
   EXAM[(case.examiner_view)] --> GRADER
@@ -75,10 +77,10 @@ flowchart LR
 ```
 
 **Two paths, kept separate:**
-- **Realtime path** (latency-critical): one Realtime session per interview. Sees only persona + `patient_view`.
+- **Spoken turn path:** browser detects each student turn and uploads a short WAV. A speech model returns its transcript and observable language/acoustic metadata. The patient prompt receives that result plus persona, `patient_view`, and conversation history. The patient LLM returns structured reply text and voice-delivery metadata; TTS speaks the reply using that metadata.
 - **Scoring path** (off the critical path): runs after the session and sees transcript + `examiner_view`. The MVP has no live score HUD.
 
-**Key design rule — ground truth cannot leak because the patient never has it.** The diagnosis, medical terms and checklist live only in `examiner_view`; the prompt builder physically never reads that block.
+**Key design rule — ground truth cannot leak because the patient never has it.** The diagnosis, medical terms and checklist live only in `examiner_view`; the prompt builder physically never reads that block. The patient LLM receives the transcript and speech metadata, not the student's raw audio.
 
 The browser UI is presentation only: it consumes transcript events and the result contract. The MVP's optional streak is local to that browser. Any future account-backed statistics belong behind a persistence boundary and must not be required by the local demo.
 
@@ -151,7 +153,13 @@ Sampler: `sample_persona(case, seed) -> Persona`. Demographics from `case.age_ra
 ### 4.3 Prompt builder (Jovan)
 
 ```python
-build_patient_prompt(persona: Persona, patient_view: dict) -> str
+build_patient_prompt(
+    persona: Persona,
+    patient_view: dict,
+    student_turn: dict,
+    speech_analysis: dict,
+    conversation: list[dict],
+) -> str
 ```
 - **Static prefix first** (rules → persona → facts), conversation appended after ⇒ provider prompt caching hits every turn.
 - Must not import / accept `examiner_view`.
@@ -161,9 +169,13 @@ build_patient_prompt(persona: Persona, patient_view: dict) -> str
 ```jsonc
 { "session_id": "...", "turn": 7, "speaker": "student", "text": "Does it spread anywhere?",
   "t_start_ms": 81234, "t_end_ms": 82990,
-  "latency": { "vad_end_ms": 0, "stt_final_ms": 180, "llm_ttft_ms": 410, "tts_first_audio_ms": 220, "e2e_ms": 810 } }
+  "speech_analysis": { "language_observations": {}, "audio_observations": {} },
+  "latency": { "vad_end_ms": 650, "speech_analysis_ms": 0, "patient_llm_ms": 0, "tts_first_audio_ms": 0, "e2e_ms": 0 } }
+{ "session_id": "...", "turn": 7, "speaker": "patient", "text": "It feels tight...",
+  "response_metadata": { "emotion": "concerned", "voice_style": "hesitant", "voice": "marin" } }
 ```
 Student actions that are not speech (submit diagnosis, order test) are events with `speaker: "student_action"`.
+The downloadable dialogue JSON includes student transcripts and speech metadata, patient text and delivery metadata, timestamps, and observed latency. Never include raw student audio in this JSON.
 
 ### 4.5 Score report (Nikola)
 
@@ -249,19 +261,20 @@ generate_persona(personality_text: str, user_prompt: str) -> Persona
 
 ---
 
-## 7. Realtime pipeline & latency (Luka)
+## 7. Spoken pipeline & latency (Luka)
 
-**Target:** end of student speech → first patient audio **≤ 1.0 s** (p50), ≤ 1.5 s (p95), measured end-to-end over the Realtime session.
+**Target:** end of student speech → first patient audio **≤ 1.0 s** (p50), ≤ 1.5 s (p95). This cascaded design must be measured end-to-end; the sequential analysis, patient, and TTS calls may exceed the target and should be optimized from observed timings.
 
-- Use Realtime WebRTC for microphone input and patient audio; use the Realtime input transcription events for the student transcript.
-- **Barge-in:** enable server VAD interruption, stop/truncate the in-progress patient response, and keep only content actually delivered in the transcript.
-- **Text fallback** always available (loud room, Avelios recommends it); send text turns over the Realtime data channel.
-- Log turn start/end, transcript completion, first patient audio, and end-to-end latency from the first prototype; show p50/p95 in a debug panel.
-- Use `gpt-realtime-2.1` for the demo and `gpt-realtime-2.1-mini` for development/eval. Verify model access and current pricing against the capped key.
+- Use browser VAD to capture a short per-turn WAV. Send it to the speech-analysis adapter, which returns a verbatim transcript plus observable language and audio metadata.
+- Send transcript, speech metadata, `patient_view`, persona, and conversation history to the patient LLM. The patient LLM returns structured reply text plus `emotion` and `voice_style`.
+- Pass the reply text and validated style metadata to TTS; return the audio and metadata to the browser. The patient LLM never receives `examiner_view` or raw audio.
+- **Text fallback** remains available; text turns skip speech analysis but still go through the patient LLM and TTS.
+- Log turn start/end, VAD end, speech-analysis time, patient-model time, TTS time, and end-to-end latency from the first prototype; show p50/p95 in a debug panel.
+- Defaults: `gpt-audio-1.5` for speech transcription/analysis, `gpt-4.1-mini` for the replaceable patient adapter, and `gpt-4o-mini-tts` for TTS. Verify model access, current availability, and pricing against the capped key.
 
-**MVP stack:** FastAPI serves the browser app and brokers WebRTC session setup for OpenAI Realtime. The current frontend is dependency-free HTML/CSS/JS and runs as a responsive web app on desktop and mobile browsers. Keep its rendering separate from API/data contracts so a later UI framework or native wrapper can replace the presentation without changing patient/scoring logic. Run locally for the demo.
+**MVP stack:** FastAPI serves the browser app and brokers per-turn audio, patient-response, and TTS requests. The current frontend is dependency-free HTML/CSS/JS and runs as a responsive web app on desktop and mobile browsers. Keep its rendering separate from API/data contracts so a later UI framework or native wrapper can replace the presentation without changing patient/scoring logic. Run locally for the demo.
 
-For hosted web/mobile-browser use, serve the same frontend over HTTPS and configure the backend's explicit allowed-origin list for the deployed site. Never expose the session endpoint with an API key to arbitrary origins or treat responsive mobile-web support as a native app.
+For hosted web/mobile-browser use, serve the same frontend over HTTPS and configure the backend's explicit allowed-origin list for the deployed site. Never expose the voice-turn or text-turn endpoints with an API key to arbitrary origins or treat responsive mobile-web support as a native app.
 
 ---
 
@@ -285,7 +298,7 @@ Output: one table → slide/screen for judges.
 vip/
   frontend/                 # Luka: responsive browser UI, shared styles, game result view
   backend/
-    app/                    # Luka: FastAPI session endpoint, Realtime setup, transcript/latency
+    app/                    # Luka: FastAPI voice-turn, patient, TTS, transcript/latency APIs
     patient/                # Jovan: persona sampler, prompt builder, guardrails
     grading/                # Nikola: score_session, rubric, grader prompts
   data/
@@ -306,7 +319,7 @@ vip/
 |---|---|---|---|---|
 | H0–2 | — Kickoff: freeze contracts §4, stack, scope; hand-write case 1 + persona 1 together — | | | |
 | H2–8 | Prompt builder v1, rules §5 | Case 1 full (facts, negatives, checklist) | Responsive browser app, text chat loop, daily result shape, latency logging | **M1: text chat with patient 1** |
-| H8–16 | Persona sampler + distributions, 2 personas/case | Case 2, grader v1 + test transcripts | Realtime WebRTC voice, text fallback, score screen | **M2: voice convo + score screen** |
+| H8–16 | Persona sampler + distributions, 2 personas/case | Case 2, grader v1 + test transcripts | Speech metadata → patient LLM → TTS, text fallback | **M2: voice convo + score screen** |
 | H16–24 | Eval harness: leak/consistency/hallucination | Grader calibration, feedback text | Barge-in, diagnosis/order UI, debug panel, one-time post-session result | **M3: feature freeze candidate** |
 | H24–30 | Tune personas from harness results | Validate cases with Avelios mentors | Polish, record **backup demo video** | |
 | H30–36 | — Freeze, bug fixes only, rehearse demo (live + video + text fallback) — | | | **Submit** |
@@ -324,9 +337,9 @@ vip/
 
 ## 12. Open decisions (kickoff)
 
-- [x] Cascaded vs Realtime voice pipeline → **Realtime speech-to-speech** (OpenAI Realtime API)
-- [x] STT / TTS providers → built into Realtime; one voice per persona. Student transcript comes from Realtime's input transcription (grader reads it — check accuracy)
-- [x] Patient LLM model → **`gpt-realtime-2.1`** for the demo, **`gpt-realtime-2.1-mini`** for dev + eval harness runs (≈$0.05 vs ≈$0.015 per conversation-minute, Nov 2026). Fallback if budget is tight: Gemini 3.8 Live (~$0.012/min, free tier, but ~10 min connections need session resumption). Grader model still open
+- [x] Voice pipeline → **cascaded per-turn audio analysis → patient LLM → TTS**; the patient turn consumes transcript and speech metadata, and returns voice-delivery metadata.
+- [x] Speech/TTS defaults → **`gpt-audio-1.5`** for transcript + voice observations and **`gpt-4o-mini-tts`** for styled patient speech. Keep both behind adapters/configuration.
+- [x] Patient response contract → structured patient text plus emotion/voice-style metadata; use **`gpt-4.1-mini`** until the teammate-owned patient model adapter is ready.
 - [ ] Case 2 topic
 - [x] Live score HUD → **no, post-session score only**
 - [ ] Backup video → deferred, revisit later
