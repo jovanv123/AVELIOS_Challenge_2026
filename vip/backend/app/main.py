@@ -303,8 +303,10 @@ def validate_patient_response(response: dict) -> dict:
 _openai_client: tuple[type, str, AsyncOpenAI] | None = None
 # Background voice-analysis tasks, kept referenced until they finish.
 _background: set[asyncio.Task] = set()
-# How long a finished reply waits for the voice analysis before going out without it.
-ANALYSIS_GRACE_SECONDS = 0.25
+# How long a finished reply waits for the voice analysis before going out without it. None: a late
+# analysis is applied in the background and still moves the mood for the next turn, and nothing on
+# screen shows it, so waiting only delayed every reply (it cost 0.25 s a turn).
+ANALYSIS_GRACE_SECONDS = 0.0
 
 
 @asynccontextmanager
