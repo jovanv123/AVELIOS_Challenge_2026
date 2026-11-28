@@ -34,7 +34,7 @@ def record_usage(kind: str, usage: dict[str, int]) -> None:
     row = {"ts": time.time(), "kind": kind, "model": model_name(), **usage}
     with _lock:
         USAGE_LOG.parent.mkdir(exist_ok=True)
-        with USAGE_LOG.open("a") as f:
+        with USAGE_LOG.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
 
 
@@ -42,7 +42,7 @@ def usage_totals() -> dict[str, int]:
     """Sum of every logged call (all runs of the lab and student apps on this machine)."""
     totals = {"calls": 0, **dict.fromkeys(TOKEN_KEYS, 0)}
     with _lock:
-        lines = USAGE_LOG.read_text().splitlines() if USAGE_LOG.exists() else []
+        lines = USAGE_LOG.read_text(encoding="utf-8").splitlines() if USAGE_LOG.exists() else []
     for line in filter(str.strip, lines):
         row = json.loads(line)
         totals["calls"] += 1

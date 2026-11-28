@@ -1,0 +1,789 @@
+{
+ "consultation_id": "day4_consultation08",
+ "presenting_complaint": "lately, I haven't had much appetite or energy",
+ "doctor_note": "Confirmed name \nDOB confrimed. \n\n\n8 weeks. \nNot able to get up in the morning \nNo energy during the day. \nNot eating \nDifficulty sleeping. \nMood is Distracted difficulty focusing. \nLower mood recently \nDecreased sex drive. \nNo suicidal ideation \n\nNew job - 2 months ago. \n\nICE - would like to get back to how he was. \n\n\nMarried - \n\nPMHx - Hypothyroidism. \n\nDHx - Thyroxine.\n\nNKDA \n\nShx - \n\nFhx \nFather - suicide. \nMother well \nNo brothers or sisters. \n\nImp- depression. Hypothyroidism. (Low T3/4) \n\nPlan \nTSH, FBC, \nExamination \nGP review. \n",
+ "audio": {
+  "doctor": "audio/day4_consultation08_doctor.wav",
+  "patient": "audio/day4_consultation08_patient.wav"
+ },
+ "duration_s": 718.28,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Hello.",
+   "t_start": 0.0,
+   "t_end": 4.04,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi there.",
+   "t_start": 5.75,
+   "t_end": 6.41,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi! Hi there. Uh, my name's Joe. I'm one of the doctors at Babylon. I, just, can I confirm your name please?",
+   "t_start": 6.86,
+   "t_end": 14.37,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": ", yeah. Uh, my name's <INAUDIBLE_SPEECH/>.",
+   "t_start": 14.54,
+   "t_end": 17.38,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "Makes sense. Yeah. So, . Sorry, your name is?",
+   "t_start": 15.69,
+   "t_end": 21.62,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Name was Brian.",
+   "t_start": 22.04,
+   "t_end": 23.32,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "Brian. Hi Brian. Nice to",
+   "t_start": 23.24,
+   "t_end": 25.56,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi.",
+   "t_start": 24.89,
+   "t_end": 25.56,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, uh, and your date of birth.",
+   "t_start": 25.83,
+   "t_end": 29.58,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, my date of birth is the eighth of August, nineteen eighty two.",
+   "t_start": 30.38,
+   "t_end": 34.49,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> Great. And uh, are you in a sort of, uh, confidential place where you can speak freely?",
+   "t_start": 30.64,
+   "t_end": 42.77,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. No, no one else can hear me.",
+   "t_start": 43.04,
+   "t_end": 44.7,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "Great. And you're happy to continue with the consultation.",
+   "t_start": 44.86,
+   "t_end": 47.37,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 47.43,
+   "t_end": 48.17,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "Marvelous. OK. So, um, how can i help today?",
+   "t_start": 48.37,
+   "t_end": 51.71,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, um. So basically it's, just been happening over the last few weeks or so. But I don't really feel like um, like, getting up in the morning's really difficult, and I don't have much energy at all, during the day, um. Often. Yeah just like, doing most things that I would normally find, easy , is become quite difficult.",
+   "t_start": 52.2,
+   "t_end": 75.32,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, things have become quite difficult for you.",
+   "t_start": 78.06,
+   "t_end": 81.0,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 81.18,
+   "t_end": 81.88,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is there anything else?",
+   "t_start": 81.73,
+   "t_end": 82.97,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no it's quite hard to say like. Things like, I'm not, I'm not eating very much at the moment. I just don't feel like I have a lot of energy.",
+   "t_start": 84.98,
+   "t_end": 94.01,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. I'm sorry to hear that. Um, so you had difficulty waking up. No energy, not eating. And that's been going on for a few weeks. When you say a few weeks, do you mean two or three or five? how many hours of sleep?",
+   "t_start": 95.23,
+   "t_end": 112.55,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "Actually, well, now I kind of think about it maybe, maybe even longer, um. I guess uh, , might be related to, so I also started a new job, um, slightly recently. Um. It might of even coincided, coincided with uh, with that, job, a couple of months ago.",
+   "t_start": 110.08,
+   "t_end": 129.14,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "When did you start your new job? Two months ago, did you say?",
+   "t_start": 129.23,
+   "t_end": 131.55,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 131.92,
+   "t_end": 132.48,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And, um, so this has been going on perhaps for um, sort of, six weeks or so?",
+   "t_start": 133.93,
+   "t_end": 141.22,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "More like, , two months, I would say, yeah.",
+   "t_start": 142.75,
+   "t_end": 145.07,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Alright. So, um, Is there anything that you're particularly, sort of concerned about, um, or hoping to get out of this consultation?",
+   "t_start": 147.66,
+   "t_end": 161.04,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, um, I, I know that it's not really normal for me, so, before this phase. So I'd have thing, you know I wouldn't have, uh, any problems sort of. , eating, what I want to eat, or you know, doing standard things in life, and, and, what I want, to do is just like, kind of return to that previous state. Uh, somehow. Um, I'm not sure how that is. Uh, what, what the best ways of doing that are, but, yeah. Do you have some advice or?",
+   "t_start": 161.81,
+   "t_end": 189.38,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 187.15,
+   "t_end": 187.86,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Whatever, that'd be really useful.",
+   "t_start": 190.49,
+   "t_end": 192.15,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Sure. OK. Um, well what would I like to do is just ask you a few more, sort of questions around what's been going on, um, and also around your background health and um, and things like that. And then we can go on to sort of what can be done from there. Is that alright?",
+   "t_start": 192.04,
+   "t_end": 208.37,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 209.1,
+   "t_end": 209.68,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, great. so you say you've been, um, feeling unwell with not a lot of energy, difficult waking up in the mornings. Do you tend to just on that , do you tend to wake up early, and then stay in bed in the morning?",
+   "t_start": 209.87,
+   "t_end": 222.08,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, actually I'm, just uh, not, not really waking up early. It's more like I'm just having trouble sleeping at all, really. I think that's probably closer.",
+   "t_start": 222.58,
+   "t_end": 235.42,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": ", difficulty sleeping as well.",
+   "t_start": 234.78,
+   "t_end": 237.18,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 238.36,
+   "t_end": 239.07,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and have you, and, how, how has your mood been over this period? Have you been feeling your usual self?",
+   "t_start": 238.39,
+   "t_end": 249.73,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Distracted, , I'd say. Uh, I, I kind of, um. Yeah, uh, finding it really hard to, quite, difficult to keep focusing, I would say. Um, not unhappy or, happy, but just uh, quite, just , not focused.",
+   "t_start": 246.42,
+   "t_end": 267.8,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So difficulty focusing, quite distracted. And, would you say you've been in good spirits? Or is your mood low?",
+   "t_start": 269.93,
+   "t_end": 277.41,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Actually uh, now you, you, you mention it like, my, mood is a bit lower recently. Um, and so I've noticed like, uh, my sex drive has kind of decreased, um, a bit over the, the past few months as well, so, yeah.",
+   "t_start": 278.64,
+   "t_end": 295.86,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. K. And uh, so lower mood, decreased sex drive recently as well. And, just on that note, just a few questions around that. Are you able to, uh, it may be slightly personal questions, but if you're O. O. K. to answer this, Do you tend to, to have morning erections like you, is that something that you've noticed, <INAUDIBLE_SPEECH/>?",
+   "t_start": 293.95,
+   "t_end": 323.25,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Um, I haven't noticed anything like that, specifically, no.",
+   "t_start": 315.98,
+   "t_end": 326.03,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, you've not, so you're saying you have not noticed morning erections, and usually you would. So, normal thing to have, uh, waking up in the morning with something. But you have not noticed those recently.",
+   "t_start": 326.22,
+   "t_end": 339.36,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes. I have not noticed those recently.",
+   "t_start": 336.03,
+   "t_end": 341.66,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So, and that's been a change, has it?",
+   "t_start": 342.06,
+   "t_end": 344.34,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Important one I don't think, um, yeah. Not, I don't think it's important to change, no.",
+   "t_start": 345.14,
+   "t_end": 353.96,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry? Uh, so you, you, you, you don't think there's been a change there. You",
+   "t_start": 350.22,
+   "t_end": 358.0,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "No, there hasn't been a change there.",
+   "t_start": 357.85,
+   "t_end": 359.59,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh OK, sorry. Right, so OK. So, um, Just going back to the mood symptoms as well. Uh, you have had uh, difficulty focusing, easily distracted. Your mood has been uh, slightly lower, with lower sex drive.",
+   "t_start": 359.77,
+   "t_end": 375.17,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Yeah.",
+   "t_start": 367.11,
+   "t_end": 375.95,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and in what way has your sex drive been lower? are you in a relationship at the moment?",
+   "t_start": 375.91,
+   "t_end": 382.52,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I, I'm married, um, have been for, many years.",
+   "t_start": 382.43,
+   "t_end": 386.4,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 386.38,
+   "t_end": 387.07,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "And, uh, yeah just, um. Over the last few months, just uh, been disinterested.",
+   "t_start": 386.4,
+   "t_end": 393.87,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Disinterested. OK. OK. Sorry, you froze there for a moment. Um, . So less interested as well, OK.",
+   "t_start": 394.45,
+   "t_end": 405.88,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Yeah.",
+   "t_start": 402.52,
+   "t_end": 406.62,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, just to ask you a few questions before we <INAUDIBLE_SPEECH/> uh, wrap up is, uh, any significant past medical history? Um, so do you suffer from any, uh, mental health problems in the past, or any, uh, physical health problems?",
+   "t_start": 405.88,
+   "t_end": 423.64,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so, in the past, um, I have a, a history of, hypothyroidism, um.",
+   "t_start": 422.98,
+   "t_end": 431.28,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hypo?",
+   "t_start": 431.08,
+   "t_end": 432.07,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "Hypothyroidism.",
+   "t_start": 432.86,
+   "t_end": 434.28,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hyperthyroid.",
+   "t_start": 434.69,
+   "t_end": 436.17,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 437.64,
+   "t_end": 438.35,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "K, so that's high thyroid, just to sort of confirm that.",
+   "t_start": 438.89,
+   "t_end": 442.06,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Sorry, can you say that again please?",
+   "t_start": 439.15,
+   "t_end": 444.36,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "hyper, as in high, hyperthyroid.",
+   "t_start": 443.3,
+   "t_end": 447.27,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "Hypo.",
+   "t_start": 447.78,
+   "t_end": 448.71,
+   "turn": 65
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hypo, OK. Hypothyroid. Thank you.",
+   "t_start": 448.86,
+   "t_end": 451.73,
+   "turn": 66
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you. Um. Yeah, and uh, also in the past, I mean, I haven't had any kind of specific, uh, medical diagnoses, along these lines.",
+   "t_start": 452.37,
+   "t_end": 465.12,
+   "turn": 67
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 455.87,
+   "t_end": 456.54,
+   "turn": 68
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, but the suspicion, that it may have uh, had an impact on me, but my father has commited suicide, um, about fifteen years ago.",
+   "t_start": 465.12,
+   "t_end": 475.81,
+   "turn": 69
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. OK. And um, Uh, do you take any medications?",
+   "t_start": 476.41,
+   "t_end": 485.5,
+   "turn": 70
+  },
+  {
+   "speaker": "patient",
+   "text": "I had a, a, drug history of Thyroxine.",
+   "t_start": 488.07,
+   "t_end": 491.68,
+   "turn": 71
+  },
+  {
+   "speaker": "doctor",
+   "text": "Mm-hmm.",
+   "t_start": 492.03,
+   "t_end": 493.06,
+   "turn": 72
+  },
+  {
+   "speaker": "patient",
+   "text": "So, maybe, yes.",
+   "t_start": 493.28,
+   "t_end": 495.71,
+   "turn": 73
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you, do you continue to take Thyrocsin now?",
+   "t_start": 495.69,
+   "t_end": 498.95,
+   "turn": 74
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes.",
+   "t_start": 501.33,
+   "t_end": 502.27,
+   "turn": 75
+  },
+  {
+   "speaker": "doctor",
+   "text": "You do. You're, so you're taking Thyrocsin at the moment?",
+   "t_start": 502.41,
+   "t_end": 505.49,
+   "turn": 76
+  },
+  {
+   "speaker": "patient",
+   "text": "Um. Yes.",
+   "t_start": 506.7,
+   "t_end": 511.56,
+   "turn": 77
+  },
+  {
+   "speaker": "doctor",
+   "text": "Cool. And any drug allergies? Are you allergic to any medications?",
+   "t_start": 511.83,
+   "t_end": 515.64,
+   "turn": 78
+  },
+  {
+   "speaker": "patient",
+   "text": "No, I have no uh, medication allergies, no.",
+   "t_start": 515.44,
+   "t_end": 519.13,
+   "turn": 79
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. No allergies. And you mentioned the , the suicide of your father fifteen years ago. I'm very sorry to hear that. Is there any other, um, uh, significant family history of medical conditions, or psychiatric conditions?",
+   "t_start": 517.52,
+   "t_end": 533.35,
+   "turn": 80
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 533.69,
+   "t_end": 534.4,
+   "turn": 81
+  },
+  {
+   "speaker": "doctor",
+   "text": "No depression or anything like that running in your family, or uh,",
+   "t_start": 534.69,
+   "t_end": 538.68,
+   "turn": 82
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, nothing, nothing, that sort.",
+   "t_start": 537.63,
+   "t_end": 539.78,
+   "turn": 83
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And your mother is, is well? Any brothers or sisters?",
+   "t_start": 539.88,
+   "t_end": 543.64,
+   "turn": 84
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah she's fine, um, and no, I'm an only child. Um.",
+   "t_start": 543.93,
+   "t_end": 547.05,
+   "turn": 85
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, OK. So, I just uh, uh, sorry it might seem like a slightly random question, but any uh, change in vision? No",
+   "t_start": 550.93,
+   "t_end": 563.69,
+   "turn": 86
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no, nothing like that.",
+   "t_start": 563.07,
+   "t_end": 564.55,
+   "turn": 87
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>. OK. And, just to go back to your, you were saying you had low mood. Some people who , who do have low mood, uh, and low sex drive can sometimes feel uh, suicidal as well. Have you had any thoughts of harming yourself or harming anyone else?",
+   "t_start": 564.38,
+   "t_end": 578.3,
+   "turn": 88
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 577.76,
+   "t_end": 578.52,
+   "turn": 89
+  },
+  {
+   "speaker": "doctor",
+   "text": "No.",
+   "t_start": 578.64,
+   "t_end": 579.2,
+   "turn": 90
+  },
+  {
+   "speaker": "patient",
+   "text": "No, not , not really, no.",
+   "t_start": 579.59,
+   "t_end": 581.41,
+   "turn": 91
+  },
+  {
+   "speaker": "doctor",
+   "text": "and are you able to get the usual enjoyment out of your daily activities, that you have done in the past?",
+   "t_start": 581.14,
+   "t_end": 587.19,
+   "turn": 92
+  },
+  {
+   "speaker": "patient",
+   "text": "Sometimes, I mean, I guess, um, most of the activites, but, when I've been doing sports as well, <INAUDIBLE_SPEECH/>, I find sometimes it's quite difficult to breathe, um. So, I have some kind of like, shortness of breath um, when doing, sports, compared to maybe a couple of months ago.",
+   "t_start": 588.04,
+   "t_end": 606.79,
+   "turn": 93
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So you, you've become more short of breath over the last few months.",
+   "t_start": 606.96,
+   "t_end": 610.96,
+   "turn": 94
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 610.93,
+   "t_end": 611.69,
+   "turn": 95
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, and you've had a OK. So uh, any other things around that? So, more fatigue, more shortness of breath, um, over the last few months?",
+   "t_start": 611.5,
+   "t_end": 623.65,
+   "turn": 96
+  },
+  {
+   "speaker": "patient",
+   "text": "Mmm.",
+   "t_start": 623.73,
+   "t_end": 624.41,
+   "turn": 97
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, with a low, lower mood, decreased sex drive. Um, is there, just before we wrap up, is there anything else that you would like to talk about?",
+   "t_start": 624.34,
+   "t_end": 632.78,
+   "turn": 98
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no, nothing specific, no.",
+   "t_start": 634.06,
+   "t_end": 637.27,
+   "turn": 99
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, um, We're getting a little bit towards the end now, but I would quite like to make a bit more of a plan for you. Um, I would like to, probably see you in person, and do an examination. And, and also, we would probably like to do some blood tests um, as well. So, do you think it would be possible to see uh, to to book an appointment in the next few days uh, with your GP? Or, or um, that would be ideal, I think here. Um, and then we can, we can probably do some more uh, we'll do an examination and uh, do some investigations really, to see what's going on here a little bit more.",
+   "t_start": 637.49,
+   "t_end": 677.96,
+   "turn": 100
+  },
+  {
+   "speaker": "patient",
+   "text": ", yes. That makes sense, yeah.",
+   "t_start": 670.11,
+   "t_end": 679.71,
+   "turn": 101
+  },
+  {
+   "speaker": "doctor",
+   "text": "Is that alright?",
+   "t_start": 679.76,
+   "t_end": 680.86,
+   "turn": 102
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, that's very useful, thank you, um.",
+   "t_start": 680.95,
+   "t_end": 683.06,
+   "turn": 103
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK.",
+   "t_start": 683.3,
+   "t_end": 684.09,
+   "turn": 104
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, it feels, better to have some kind of plan, uh.",
+   "t_start": 683.4,
+   "t_end": 686.92,
+   "turn": 105
+  },
+  {
+   "speaker": "doctor",
+   "text": "Yeah. Yeah, yeah. I think , I definitely think we need a plan here. Um, it's been nice talking to you. I'm sorry, we've run out of time now. Uh, but we've at least started the ball rolling with um, some further investigations and tests. I'm glad you're, you know, you're, you're , you're, although you have a low mood, um, you're, you're, um, you're not feeling suicidal, just to confirm that.",
+   "t_start": 686.21,
+   "t_end": 705.27,
+   "turn": 106
+  },
+  {
+   "speaker": "patient",
+   "text": "Mm-hmm, yes.",
+   "t_start": 705.01,
+   "t_end": 706.61,
+   "turn": 107
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, and you're, uh, and uh, we'll hopefully get to the bottom of some your tiredness, and your other symptoms, when we see you. OK?",
+   "t_start": 705.27,
+   "t_end": 714.97,
+   "turn": 108
+  },
+  {
+   "speaker": "patient",
+   "text": "Thank you very much, for taking the time. Thank you.",
+   "t_start": 715.19,
+   "t_end": 717.26,
+   "turn": 109
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Thank you. Thanks.",
+   "t_start": 716.54,
+   "t_end": 718.28,
+   "turn": 110
+  }
+ ]
+}

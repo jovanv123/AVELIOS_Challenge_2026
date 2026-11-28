@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "case_schema.json",
+  "title": "Patient case",
+  "description": "One patient case. Every case file is {\"cases\": [<case>, ...]}. Rules: (1) a missing or empty field means 'not known' -> the patient answers 'no / not that I've noticed'; (2) anything in patient.negatives is a clear 'no'; (3) 'patient' is all the patient model may see; 'exam', 'tests', 'diagnosis', 'notes' are examiner-only and must never reach the patient model; (4) fields are only ever added, never renamed.",
+  "type": "object",
+  "required": ["case_id", "age_range", "sex", "patient", "exam", "tests", "diagnosis"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Unique id, lowercase. Simulated cases keep short names (stable_angina); other datasets use a prefix (primock_day1_consultation01)."
+    },
+    "age_range": {
+      "type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2,
+      "description": "[min, max]. A real person has min == max, e.g. [41, 41]. A template allows a range, e.g. [55, 68]."
+    },
+    "sex": {
+      "type": "array", "items": {"enum": ["M", "F"]}, "minItems": 1, "uniqueItems": true,
+      "description": "Allowed sexes. A real person has exactly one, e.g. [\"F\"]. A template may allow both."
+    },
+
+    "patient": {
+      "type": "object",
+      "description": "What the patient knows and can say. Short medical-record phrases; the patient model turns them into speech.",
+      "required": ["chief_complaint"],
+      "additionalProperties": false,
+      "properties": {
+        "chief_complaint": {"type": "string"},
+        "hpi": {
+          "type": "object",
+          "description": "History of the presenting complaint.",
+          "additionalProperties": false,
+          "properties": {
+            "onset":      {"type": "string"},
+            "character":  {"type": "string"},
+            "location":   {"type": "string"},
+            "radiation":  {"type": "string"},
+            "duration":   {"type": "string"},
+            "frequency":  {"type": "string"},
+            "severity":   {"type": "string"},
+            "triggers":   {"type": "array", "items": {"type": "string"}, "description": "What brings it on or makes it worse."},
+            "relief":     {"type": "array", "items": {"type": "string"}, "description": "What makes it better."},
+            "associated": {"type": "array", "items": {"type": "string"}, "description": "Other symptoms the patient HAS."}
+          }
+        },
+        "negatives":      {"type": "array", "items": {"type": "string"}, "description": "Things the patient denies. Denials go only here."},
+        "pmh":            {"type": "array", "items": {"type": "string"}, "description": "Past medical history."},
+        "medications":    {"type": "array", "items": {"type": "string"}},
+        "allergies":      {"type": "array", "items": {"type": "string"}, "description": "Real allergies only. 'No known allergies' goes in negatives."},
+        "family_history": {"type": "array", "items": {"type": "string"}},
+        "social": {
+          "type": "object",
+          "description": "Lifestyle and background. Jovan's persona builds on these.",
+          "additionalProperties": false,
+          "properties": {
+            "smoking":        {"type": "string"},
+            "alcohol":        {"type": "string"},
+            "drugs":          {"type": "string"},
+            "occupation":     {"type": "string"},
+            "living":         {"type": "string", "description": "Who they live with / home situation."},
+            "diet":           {"type": "string"},
+            "activity":       {"type": "string", "description": "Exercise / physical activity."},
+            "sexual_history": {"type": "string"},
+            "travel":         {"type": "string"},
+            "other":          {"type": "array", "items": {"type": "string"}, "description": "Anything else: exposures, contacts, stress, hobbies, worries."}
+          }
+        }
+      }
+    },
+
+    "exam": {
+      "type": "object",
+      "description": "Examiner only. Examination findings, revealed when the student examines.",
+      "required": ["vitals", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "vitals":   {"type": "object", "additionalProperties": {"type": ["string", "number"]}},
+        "findings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "tests":     {"type": "object", "description": "Examiner only. Test name -> result (text, number or object)."},
+    "diagnosis": {"type": "string", "description": "Examiner only. The correct diagnosis."},
+    "notes":     {"type": "string", "description": "Examiner only, optional. Teaching points."},
+    "simulated": {
+      "type": "object",
+      "description": "Optional. Which values were invented (not from the source). Keys: 'exam.vitals' (vital names), 'exam.findings' (finding texts), 'tests' (test names), or any other dotted field path. Absent = nothing simulated. Whole simulated datasets (e.g. simple_cases.json) don't need it.",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

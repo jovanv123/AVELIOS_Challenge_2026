@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#2f7d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- plus -->
+  <path d="M34 18v28M20 32h28"/>
+  <!-- heart -->
+  <path d="M128 52l-14-14a8.5 8.5 0 0 1 14-9.5 8.5 8.5 0 0 1 14 9.5z"/>
+  <!-- four-point sparkle -->
+  <path d="M206 16c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z"/>
+  <!-- capsule -->
+  <g transform="rotate(-35 62 118)"><rect x="44" y="110" width="36" height="16" rx="8"/><path d="M62 110v16"/></g>
+  <!-- drop -->
+  <path d="M168 100c7 9 11 15 11 21a11 11 0 0 1-22 0c0-6 4-12 11-21z"/>
+  <!-- ring with plus -->
+  <circle cx="212" cy="190" r="13"/><path d="M212 183v14M205 190h14"/>
+  <!-- shield with plus -->
+  <path d="M42 176l16 6v12c0 10-7 16-16 20-9-4-16-10-16-20v-12z"/><path d="M42 188v12M36 194h12"/>
+  <!-- small plus in rounded square -->
+  <rect x="108" y="180" width="26" height="26" rx="7"/><path d="M121 186v14M114 193h14"/>
+  <!-- dots -->
+  <circle cx="96" cy="94" r="2.5"/><circle cx="226" cy="92" r="2.5"/><circle cx="16" cy="100" r="2.5"/><circle cx="168" cy="226" r="2.5"/>
+  <!-- tiny sparkle -->
+  <path d="M100 150c.8 4.5 2 5.8 6.5 6.5-4.5.8-5.8 2-6.5 6.5-.8-4.5-2-5.8-6.5-6.5 4.5-.8 5.8-2 6.5-6.5z"/>
+</svg>

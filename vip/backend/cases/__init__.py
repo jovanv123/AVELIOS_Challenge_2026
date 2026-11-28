@@ -1,8 +1,9 @@
-"""Case loading for every consumer (patient engine, viewer, eval).
+"""Case loading for every consumer (patient engine, apps, eval).
 
 Two sources, one shape:
     data/cases/*.json      full hand-written cases (Nikola's §4.1 format)
-    data/simple_cases.json simple medical-record cases, converted on load (simple.py)
+    data/*_cases.json      case sets in the shared record format (data/README.md), converted on load
+                           (simple.py): simple_cases.json, primock_cases.json, ...
 """
 
 from __future__ import annotations
@@ -11,22 +12,22 @@ import json
 from pathlib import Path
 from typing import Any
 
-from vip.backend.paths import CASES_DIR, SIMPLE_CASES_FILE
+from vip.backend.paths import CASE_SETS_GLOB, CASES_DIR, DATA_DIR
 
 from .actions import build_actions
 from .simple import convert
 
 
-def load_cases(cases_dir: Path = CASES_DIR, simple: Path = SIMPLE_CASES_FILE) -> dict[str, dict[str, Any]]:
+def load_cases(cases_dir: Path = CASES_DIR, data_dir: Path = DATA_DIR) -> dict[str, dict[str, Any]]:
     cases: dict[str, dict[str, Any]] = {}
     for path in sorted(cases_dir.glob("*.json")):
-        case = json.loads(path.read_text())
+        case = json.loads(path.read_text(encoding="utf-8"))
         cases[case["case_id"]] = case
-    if simple.exists():
-        for raw in json.loads(simple.read_text())["cases"]:
-            case = convert(raw)
+    for case_set in sorted(data_dir.glob(CASE_SETS_GLOB)):
+        for raw in json.loads(case_set.read_text(encoding="utf-8"))["cases"]:
+            case = convert(raw, source=case_set.name)
             if case["case_id"] in cases:
-                raise ValueError(f"case_id {case['case_id']} exists in both data/cases and simple_cases.json")
+                raise ValueError(f"case_id {case['case_id']} exists twice (second in {case_set.name})")
             cases[case["case_id"]] = case
     return cases
 

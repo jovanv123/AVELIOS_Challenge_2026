@@ -25,6 +25,8 @@ from vip.backend.patient.epidemiology import match_condition
 from vip.backend.patient.sampler import sample_persona
 from vip.backend.patient.state import SessionState
 
+from . import clues
+
 SESSION_TTL_S = 3 * 3600
 
 
@@ -41,6 +43,8 @@ class GameSession:
     done: list[str] = field(default_factory=list)
     turns: int = 0
     finished: dict[str, Any] | None = None
+    clues: dict[str, dict[str, Any]] = field(default_factory=dict)  # fact id -> clue, in found order
+    transcript: list[dict[str, Any]] = field(default_factory=list)   # one entry per turn, for feedback
 
     @property
     def case(self) -> dict[str, Any]:
@@ -102,6 +106,38 @@ def examine(session: GameSession, action_id: str) -> dict[str, Any] | None:
     return {"result": action["result"], "spent": session.spent}
 
 
+def record_clues(session: GameSession, text: str, tagged: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the facts this reply revealed; return only the new ones, for the highlight."""
+    with _lock:
+        new = clues.collect(session.clues, session.case["patient_view"], text, tagged)
+    for fact_id in session.clues:
+        session.state.mark_disclosed(fact_id)  # said already: no need to volunteer it again
+    return new
+
+
+def record_turn(session: GameSession, turn: int, student_text: str, speech: dict[str, Any] | None,
+                patient_text: str, emotion: str) -> None:
+    """Keep what was said each turn (the student's own words, never the hidden patient state)."""
+    audio = (speech or {}).get("audio_observations") or {}
+    language = (speech or {}).get("language_observations") or {}
+    entry = {
+        "turn": turn,
+        "student": student_text,
+        "speech": {
+            "question_style": language.get("question_style"),
+            "jargon": language.get("jargon"),
+            "rapport_language": language.get("rapport_language"),
+            "warmth": audio.get("perceived_warmth"),
+            "pace": audio.get("pace"),
+        } if speech else None,
+        "patient": patient_text,
+        "patient_emotion": emotion,
+        "patient_mood": session.state.mood_text(),
+    }
+    with _lock:
+        session.transcript.append(entry)
+
+
 def diagnosis_correct(case: dict[str, Any], answer: str) -> bool:
     answer = re.sub(r"\s+", " ", answer.lower()).strip()
     if len(answer) < 3:
@@ -114,10 +150,26 @@ def diagnosis_correct(case: dict[str, Any], answer: str) -> bool:
     return any(n in answer or (len(answer) >= 6 and answer in n) for n in names)
 
 
+HISTORY_POINTS = 60
+DIAGNOSIS_POINTS = 40
+
+
 def finish(session: GameSession, diagnosis: str) -> dict[str, Any]:
-    """Placeholder result until Nikola's score_session() exists: diagnosis match + effort."""
+    """Placeholder result until Nikola's score_session() exists.
+
+    Score out of 100: weighted clue coverage (60) + correct diagnosis (40) - points spent on exams.
+    """
+    correct = diagnosis_correct(session.case, diagnosis)
+    found = clues.summary(session.clues, session.case["patient_view"])
+    history = round(HISTORY_POINTS * found["coverage"])
+    score = max(0, history + (DIAGNOSIS_POINTS if correct else 0) - session.spent)
     session.finished = {
-        "correct": diagnosis_correct(session.case, diagnosis),
+        "correct": correct,
+        "score": score,
+        "history_points": history,
+        "clues_found": found["found"],
+        "clues_total": found["total"],
+        "missed_topics": found["missed_topics"],
         "diagnosis": session.case["examiner_view"]["diagnosis"],
         "spent": session.spent,
         "exams": len(session.done),

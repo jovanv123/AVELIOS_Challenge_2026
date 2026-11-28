@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from openai import APIError, AsyncOpenAI
 from pydantic import BaseModel, Field, ValidationError
 
-from vip.backend import game
+from vip.backend import feedback, game
 from vip.backend.patient.prompt import build_patient_prompt
 from vip.backend.patient.voice import turn_delivery
 
@@ -294,12 +294,22 @@ async def generate_patient_response(
     history: list[ConversationTurn],
     session: game.GameSession | None = None,
 ) -> dict:
+    response_schema = PATIENT_RESPONSE_SCHEMA
     if session is not None:
         # Real patient: persona + case facts; the turn carries the live mood/voice state.
         system_prompt = (
             build_patient_prompt(session.persona, session.case["patient_view"])
             + "\n\n" + PATIENT_CASE_RESPONSE_PROMPT
         )
+        # The reply also tags which case facts it revealed, for the clue highlight and score.
+        response_schema = {
+            **PATIENT_RESPONSE_SCHEMA,
+            "required": [*PATIENT_RESPONSE_SCHEMA["required"], "clues"],
+            "properties": {
+                **PATIENT_RESPONSE_SCHEMA["properties"],
+                "clues": game.clues.schema(session.case["patient_view"]),
+            },
+        }
         student_text = session.state.wrap_student_turn(student_text, speech_analysis)
         session.turns += 1
     else:
@@ -332,7 +342,7 @@ async def generate_patient_response(
                     "function": {
                         "name": "patient_response",
                         "description": "Return patient dialogue and the delivery metadata for TTS.",
-                        "parameters": function_parameters(PATIENT_RESPONSE_SCHEMA),
+                        "parameters": function_parameters(response_schema),
                         "strict": True,
                     },
                 }
@@ -461,6 +471,13 @@ async def build_turn_result(
     tts_started = time.perf_counter()
     audio_bytes, voice_used = await synthesize_patient_response(client, patient_response, session)
     tts_ms = round((time.perf_counter() - tts_started) * 1000)
+    new_clues = (
+        game.record_clues(session, patient_response["text"], patient_response.get("clues", []))
+        if session else []
+    )
+    if session:
+        game.record_turn(session, turn, student_text, speech_analysis,
+                         patient_response["text"], patient_response["emotion"])
     return {
         "schema_version": "vip.voice-turn.v1",
         "session_id": session_id,
@@ -475,6 +492,7 @@ async def build_turn_result(
             "voice_style": patient_response["voice_style"],
             "voice": voice_used,
             "face": session.state.face() if session else None,
+            "clues": new_clues,
             "audio_format": "audio/mpeg",
             "audio_base64": base64.b64encode(audio_bytes).decode("ascii"),
         },
@@ -521,7 +539,18 @@ async def game_finish(request: Request, payload: GameFinishRequest) -> JSONRespo
     session = game.get(payload.session_id)
     if session is None:
         raise HTTPException(status_code=404, detail="This consultation has expired. Start a new one.")
-    return JSONResponse(content=game.finish(session, payload.diagnosis))
+    result = dict(game.finish(session, payload.diagnosis))
+    # How the student talked: scored from the transcript, judged against this patient's personality.
+    result["communication"] = None
+    api_key = os.getenv("OPENAI_API_KEY")
+    if session.transcript and api_key:
+        try:
+            async with AsyncOpenAI(api_key=api_key) as client:
+                result["communication"] = await feedback.communication_feedback(client, session)
+        except (APIError, ValueError, json.JSONDecodeError):
+            logger.exception("Communication feedback failed")
+            result["communication_error"] = "Feedback on your communication couldn't be generated this time."
+    return JSONResponse(content=result)
 
 
 @app.post("/api/voice-turn")

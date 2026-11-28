@@ -1,0 +1,726 @@
+{
+ "consultation_id": "day1_consultation08",
+ "presenting_complaint": "I have dry, itchy skin",
+ "doctor_note": "3/7 hx of dry itchy skin, mainly on the hands and palms. No spread elsewhere. No bleeding/discharge. No cracked skin. Sx started after going swimming. No prev skin problems. \nNo fevers. No vomiting. \nAppetite maintained, nil nausea/vomiting \nNil bowel/urinary sx \n\nPMH: Lactose intolerance\nDH: microgynon\nNKDA\nFH:  Father - asthma, Mother - hayfever \nSH: - lives alone, nil smoker/etOH/recreational drugs , works as primary school teacher. Recent stress ++\n\nImp: dermatitis\n\nPlan:\n1.\tSteroid cream BD\n2.\tEmollients - regular use QDS\n3.\tAntihistamines \n4.\tReview sx in 1/52, or earlier if worsening sx/any concerns\n",
+ "audio": {
+  "doctor": "audio/day1_consultation08_doctor.wav",
+  "patient": "audio/day1_consultation08_patient.wav"
+ },
+ "duration_s": 464.73,
+ "turns": [
+  {
+   "speaker": "patient",
+   "text": "OK. Ohh, OK.",
+   "t_start": 1.34,
+   "t_end": 3.33,
+   "turn": 0
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello?",
+   "t_start": 4.14,
+   "t_end": 5.19,
+   "turn": 1
+  },
+  {
+   "speaker": "patient",
+   "text": "Hello, can you hear me?",
+   "t_start": 5.74,
+   "t_end": 7.14,
+   "turn": 2
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hello. Uh, just before we go any further, can I confirm your name and, age please?",
+   "t_start": 7.05,
+   "t_end": 12.45,
+   "turn": 3
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, my name's Itha, and I'm twenty six.",
+   "t_start": 12.93,
+   "t_end": 16.36,
+   "turn": 4
+  },
+  {
+   "speaker": "doctor",
+   "text": "Twenty six, OK. And how can I help you this afternoon?",
+   "t_start": 16.12,
+   "t_end": 18.43,
+   "turn": 5
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so basically, I've been really stressed at work for the past few days. And, I've realised that I've got, really dry itchy skin.",
+   "t_start": 19.11,
+   "t_end": 29.18,
+   "turn": 6
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, sorry to hear work's been so stressful. Um. Tell me more about your skin first, Lou. Tell me uh, you mentioned it's been dry and itchy. Um, whereabouts on your skin?",
+   "t_start": 29.46,
+   "t_end": 40.52,
+   "turn": 7
+  },
+  {
+   "speaker": "patient",
+   "text": "All over my arms, um, and my hands mainly.",
+   "t_start": 41.53,
+   "t_end": 45.6,
+   "turn": 8
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, and is this something you've had before?",
+   "t_start": 45.54,
+   "t_end": 48.85,
+   "turn": 9
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. Never had .",
+   "t_start": 49.67,
+   "t_end": 51.66,
+   "turn": 10
+  },
+  {
+   "speaker": "doctor",
+   "text": "So, uh, did it, did it come about quite suddenly, or was it more, kind of a gradual thing?",
+   "t_start": 52.16,
+   "t_end": 56.51,
+   "turn": 11
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it started a few days ago.",
+   "t_start": 57.09,
+   "t_end": 58.84,
+   "turn": 12
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, has this spread anywhere else? Has it spread to your, to your chest, your legs, your face?",
+   "t_start": 59.07,
+   "t_end": 66.42,
+   "turn": 13
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 65.94,
+   "t_end": 67.71,
+   "turn": 14
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK. So apart from being dry and itchy, um, any other symptoms? Has it been sore? Has it been, uh, have you noticed any cracked skin?",
+   "t_start": 68.2,
+   "t_end": 78.46,
+   "turn": 15
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so my skin's quite red, um, and I'm using coconut butter for the past few days.",
+   "t_start": 80.34,
+   "t_end": 87.76,
+   "turn": 16
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Has that.",
+   "t_start": 87.7,
+   "t_end": 89.38,
+   "turn": 17
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't have any spots, and no fever <INAUDIBLE_SPEECH/>, and I'm not sweating either.",
+   "t_start": 88.79,
+   "t_end": 94.22,
+   "turn": 18
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Thank you, for mentioning all those. Um, OK. Uh, so the coconut butter hasn't helped, with the itch?",
+   "t_start": 90.6,
+   "t_end": 101.32,
+   "turn": 19
+  },
+  {
+   "speaker": "patient",
+   "text": "No, <INAUDIBLE_SPEECH/>.",
+   "t_start": 101.13,
+   "t_end": 102.67,
+   "turn": 20
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> OK. And, uh, you mentioned work's been quite stressful. What do you do for work?",
+   "t_start": 101.32,
+   "t_end": 106.91,
+   "turn": 21
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I work as a teacher.",
+   "t_start": 108.35,
+   "t_end": 111.16,
+   "turn": 22
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And, uh, in what way has work been stressful?",
+   "t_start": 111.18,
+   "t_end": 115.62,
+   "turn": 23
+  },
+  {
+   "speaker": "patient",
+   "text": "I think the kids have been really annoying these days.",
+   "t_start": 117.09,
+   "t_end": 119.5,
+   "turn": 24
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. .",
+   "t_start": 120.7,
+   "t_end": 122.45,
+   "turn": 25
+  },
+  {
+   "speaker": "patient",
+   "text": "And, I've been working really long hours.",
+   "t_start": 121.71,
+   "t_end": 124.6,
+   "turn": 26
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Well I'm sorry to hear that, and I hope it gets better. Um, going back to your skin. I mean is it anything you've done perhaps, uh, which may have triggered your symptoms? Anything you've touched or, you know, for example shower gels, soaps, fabric , fabric cleaners?",
+   "t_start": 124.8,
+   "t_end": 141.65,
+   "turn": 27
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>, I went swimming a few days ago.",
+   "t_start": 140.82,
+   "t_end": 144.55,
+   "turn": 28
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is that the first time in your life or have you been before?",
+   "t_start": 144.12,
+   "t_end": 147.88,
+   "turn": 29
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I've been before.",
+   "t_start": 148.51,
+   "t_end": 150.11,
+   "turn": 30
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And did your symptoms start after you went swimming?",
+   "t_start": 150.05,
+   "t_end": 154.06,
+   "turn": 31
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yes, <INAUDIBLE_SPEECH/>.",
+   "t_start": 155.19,
+   "t_end": 156.43,
+   "turn": 32
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Um, you mentioned you've had no other fevers, is that right? No fevers? No vomiting?",
+   "t_start": 156.27,
+   "t_end": 162.69,
+   "turn": 33
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 163.53,
+   "t_end": 164.66,
+   "turn": 34
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. How's your health otherwise?",
+   "t_start": 164.48,
+   "t_end": 166.94,
+   "turn": 35
+  },
+  {
+   "speaker": "patient",
+   "text": "It's pretty good, yeah. I'm not on any medication.",
+   "t_start": 167.86,
+   "t_end": 170.53,
+   "turn": 36
+  },
+  {
+   "speaker": "doctor",
+   "text": "And all , we'll get to medication in just a second. Um, , do you, do you feel generally run-down? Do you feel tired?",
+   "t_start": 171.1,
+   "t_end": 178.33,
+   "turn": 37
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, yeah, I think I have been, quite tired.",
+   "t_start": 179.69,
+   "t_end": 183.03,
+   "turn": 38
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, OK. Are you eating and drinking OK?",
+   "t_start": 182.91,
+   "t_end": 187.16,
+   "turn": 39
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, I've been drinking, and eating as normal.",
+   "t_start": 188.47,
+   "t_end": 190.98,
+   "turn": 40
+  },
+  {
+   "speaker": "doctor",
+   "text": "Your appetite's fine is it? OK. And your bowels, are your bowels working OK?",
+   "t_start": 190.54,
+   "t_end": 194.26,
+   "turn": 41
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 195.03,
+   "t_end": 195.77,
+   "turn": 42
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh, no, no problems with vomiting, or loose stools?",
+   "t_start": 196.02,
+   "t_end": 199.51,
+   "turn": 43
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 200.3,
+   "t_end": 201.39,
+   "turn": 44
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And your waterworks are uh, all OK? You're passing urine OK?",
+   "t_start": 201.31,
+   "t_end": 205.35,
+   "turn": 45
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 205.7,
+   "t_end": 206.46,
+   "turn": 46
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Um, so just moving on. In terms of your other medical history, is there anything else I should be aware of?",
+   "t_start": 206.35,
+   "t_end": 213.17,
+   "turn": 47
+  },
+  {
+   "speaker": "patient",
+   "text": "I'm currently taking .",
+   "t_start": 214.61,
+   "t_end": 217.21,
+   "turn": 48
+  },
+  {
+   "speaker": "doctor",
+   "text": "Microgynon.",
+   "t_start": 217.4,
+   "t_end": 218.8,
+   "turn": 49
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah.",
+   "t_start": 219.23,
+   "t_end": 219.98,
+   "turn": 50
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Do you know what that is?",
+   "t_start": 220.02,
+   "t_end": 221.42,
+   "turn": 51
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 221.94,
+   "t_end": 222.97,
+   "turn": 52
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. , it's a contraceptive pill",
+   "t_start": 222.72,
+   "t_end": 225.09,
+   "turn": 53
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 226.84,
+   "t_end": 228.29,
+   "turn": 54
+  },
+  {
+   "speaker": "doctor",
+   "text": "Does that make sense? Is that something you're, is that, does that ring a bell now?",
+   "t_start": 227.21,
+   "t_end": 230.45,
+   "turn": 55
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh yeah.",
+   "t_start": 230.9,
+   "t_end": 231.69,
+   "turn": 56
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Is there, any other medications that you take?",
+   "t_start": 231.45,
+   "t_end": 235.74,
+   "turn": 57
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 236.03,
+   "t_end": 237.11,
+   "turn": 58
+  },
+  {
+   "speaker": "doctor",
+   "text": "No. So, in terms of your medical history, there's no, problems of skin problems in the past, things like eczema or, um, dermatitis?",
+   "t_start": 236.74,
+   "t_end": 245.84,
+   "turn": 59
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I think it might just be the weather.",
+   "t_start": 246.92,
+   "t_end": 249.23,
+   "turn": 60
+  },
+  {
+   "speaker": "doctor",
+   "text": "Sorry what was that? You think it's. The .",
+   "t_start": 251.2,
+   "t_end": 254.71,
+   "turn": 61
+  },
+  {
+   "speaker": "patient",
+   "text": "I think it might just be the weather.",
+   "t_start": 254.06,
+   "t_end": 255.68,
+   "turn": 62
+  },
+  {
+   "speaker": "doctor",
+   "text": "The weather?",
+   "t_start": 257.2,
+   "t_end": 258.14,
+   "turn": 63
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, <INAUDIBLE_SPEECH/>.",
+   "t_start": 258.77,
+   "t_end": 264.09,
+   "turn": 64
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh, you think the , OK. You think the weather, OK. OK. No that's OK, no, no problems. Well um, uh, move . Do you, do you suffer from allergies? Are you someone who suffers from allergies?",
+   "t_start": 259.26,
+   "t_end": 269.97,
+   "turn": 65
+  },
+  {
+   "speaker": "patient",
+   "text": "Um.",
+   "t_start": 270.56,
+   "t_end": 271.75,
+   "turn": 66
+  },
+  {
+   "speaker": "doctor",
+   "text": "Food allergies? Medication allergies?",
+   "t_start": 270.97,
+   "t_end": 273.56,
+   "turn": 67
+  },
+  {
+   "speaker": "patient",
+   "text": "I think, um, I might be lactose intolerant.",
+   "t_start": 273.67,
+   "t_end": 277.84,
+   "turn": 68
+  },
+  {
+   "speaker": "doctor",
+   "text": "Lactose intolerant, OK, that could be helpful to know. Um, fine. And tell me of family history, is there anything in the family that you're aware of?",
+   "t_start": 277.62,
+   "t_end": 285.65,
+   "turn": 69
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, yeah, so um, my dad has asthma, and, my mum has hayfever.",
+   "t_start": 287.18,
+   "t_end": 293.99,
+   "turn": 70
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hayfever, OK. Um, fine, but any, again, any skin problems that you're aware of?",
+   "t_start": 293.98,
+   "t_end": 301.8,
+   "turn": 71
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Uh, no.",
+   "t_start": 295.69,
+   "t_end": 303.37,
+   "turn": 72
+  },
+  {
+   "speaker": "doctor",
+   "text": "No, OK, all right. Socially, who do you live with at home?",
+   "t_start": 303.22,
+   "t_end": 307.52,
+   "turn": 73
+  },
+  {
+   "speaker": "patient",
+   "text": "Ohh, it's just me.",
+   "t_start": 308.36,
+   "t_end": 309.49,
+   "turn": 74
+  },
+  {
+   "speaker": "doctor",
+   "text": "Live alone?",
+   "t_start": 309.5,
+   "t_end": 310.57,
+   "turn": 75
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 311.06,
+   "t_end": 312.06,
+   "turn": 76
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, uh, do you smoke at all? Do you, can I ask? Do you smoke? Are you a smoker?",
+   "t_start": 311.7,
+   "t_end": 315.71,
+   "turn": 77
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no, I don't smoke.",
+   "t_start": 315.61,
+   "t_end": 317.53,
+   "turn": 78
+  },
+  {
+   "speaker": "doctor",
+   "text": "Do you drink much in the way of alcohol?",
+   "t_start": 317.49,
+   "t_end": 319.44,
+   "turn": 79
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 320.07,
+   "t_end": 320.94,
+   "turn": 80
+  },
+  {
+   "speaker": "doctor",
+   "text": "Recreational drugs?",
+   "t_start": 321.99,
+   "t_end": 323.4,
+   "turn": 81
+  },
+  {
+   "speaker": "patient",
+   "text": "No.",
+   "t_start": 323.87,
+   "t_end": 324.58,
+   "turn": 82
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And you said you , you work as a primary school teacher?",
+   "t_start": 324.86,
+   "t_end": 327.96,
+   "turn": 83
+  },
+  {
+   "speaker": "patient",
+   "text": "Yes, that's right.",
+   "t_start": 328.4,
+   "t_end": 329.81,
+   "turn": 84
+  },
+  {
+   "speaker": "doctor",
+   "text": "Uh , the reason I ask is sometimes stress can be a , contributing factor. Um, you felt, you noticed yourself, find, uh, , life's been more stressful recently. Is that right? Do you think that might have any correlation to your symptoms?",
+   "t_start": 329.0,
+   "t_end": 342.42,
+   "turn": 85
+  },
+  {
+   "speaker": "patient",
+   "text": "I don't. I certainly think so.",
+   "t_start": 344.11,
+   "t_end": 346.8,
+   "turn": 86
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. Um, fine. Um. OK, well, normally at this stage I like to proceed to examination, but um, based on your uh, story. Um, it's difficult. I think that, you know, , you've, essentially the story is you've got a dry itchy rash on your, mainly your hands. you mentioned. Um and your arms which started, perhaps after swimming a few days ago. Um, but no other symptoms, you're feeling otherwise, well, no fevers, no bleeding or discharge from skin.",
+   "t_start": 346.52,
+   "t_end": 382.07,
+   "turn": 87
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep.",
+   "t_start": 375.39,
+   "t_end": 376.0,
+   "turn": 88
+  },
+  {
+   "speaker": "doctor",
+   "text": "I wonder whether you may have something called dermatitis. Um, have you heard of that condition before?",
+   "t_start": 382.07,
+   "t_end": 388.36,
+   "turn": 89
+  },
+  {
+   "speaker": "patient",
+   "text": "I have, yeah.",
+   "t_start": 388.86,
+   "t_end": 389.98,
+   "turn": 90
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, great. Well I can give you a patient information leaflet about that, which gives a bit more information about the disease, but, um, it, it's something that we can readily treated. Um. With couple options, we have steroid creams I can give you, um, which will help with the inflammation. And, uh, something called emollients, which can help with the dry, dry skin. And that's something you just need to kind of paste on, uh, on to your skin, uh, , throughout the day for the next few days. Um, and hopefully that helps your symptoms.",
+   "t_start": 390.37,
+   "t_end": 420.76,
+   "turn": 91
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, it's cool. Thank you very much.",
+   "t_start": 422.78,
+   "t_end": 424.71,
+   "turn": 92
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um, , you can also try antihistamines, so you can get things over the counter, Piriton, Loratadine, they can sometimes help with the itchiness.",
+   "t_start": 424.5,
+   "t_end": 432.23,
+   "turn": 93
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah, that sounds good.",
+   "t_start": 436.14,
+   "t_end": 437.5,
+   "turn": 94
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. And um, that's probably what I recommend. Paracetamol on this occasion, wouldn't be helpful. Um, uh, uh, painkillers wouldn't be helpful , on this occasion, but let's, let's, let's see how the next few days go. And if it's still not getting better, come back and see me next week, and we can have another look again, at your symptoms.",
+   "t_start": 437.01,
+   "t_end": 453.91,
+   "turn": 95
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, perfect. Thank you very much.",
+   "t_start": 454.74,
+   "t_end": 456.59,
+   "turn": 96
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right. Do you have any questions for me?",
+   "t_start": 456.51,
+   "t_end": 458.0,
+   "turn": 97
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 458.57,
+   "t_end": 459.57,
+   "turn": 98
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Well, I wish you all the best. Have a good day.",
+   "t_start": 459.17,
+   "t_end": 461.97,
+   "turn": 99
+  },
+  {
+   "speaker": "patient",
+   "text": "Well, thank you very much. Bye.",
+   "t_start": 462.37,
+   "t_end": 464.24,
+   "turn": 100
+  },
+  {
+   "speaker": "doctor",
+   "text": "Thank you. Bye bye.",
+   "t_start": 463.38,
+   "t_end": 464.73,
+   "turn": 101
+  }
+ ]
+}

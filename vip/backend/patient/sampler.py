@@ -48,6 +48,29 @@ CASE_COVERS = {
 }
 
 
+def _case_living(text: str) -> dict[str, Any]:
+    """A case's own home life ("Lives with wife and two children") as a sampler living entry."""
+    low = text.lower()
+    nudger = next((who for word, who in (("wife", "wife"), ("husband", "husband"), ("partner", "partner"),
+                                          ("boyfriend", "boyfriend"), ("girlfriend", "girlfriend"), ("mum", "mum"),
+                                          ("mother", "mum"), ("parents", "mum"), ("daughter", "daughter"),
+                                          ("son", "son"), ("flatmate", "flatmate")) if re.search(rf"\b{word}\b", low)), "best friend")
+    tags = {t for t in ("married", "widowed", "divorced", "single") if t in low}
+    if re.search(r"\b(wife|husband)\b", low):
+        tags.add("married")
+    if re.search(r"\bpartner|boyfriend|girlfriend\b", low):
+        tags.add("partner")
+    if "alone" in low:
+        tags.add("alone")
+    if re.search(r"\bparents|mum|mother|father\b", low):
+        tags.add("parents")
+    if re.search(r"\bflat|house\s*mates?|flatmates?\b", low):
+        tags.add("shared")
+    if re.search(r"\bchild|children|kids|baby|toddler|son|daughter\b", low):
+        tags.add("young_kids" if re.search(r"baby|toddler|young|small", low) else "with_family")
+    return {"text": text[0].lower() + text[1:] if text[:2] != text[:2].upper() else text, "nudger": nudger, "tags": sorted(tags)}
+
+
 def case_covers(patient_view: dict[str, Any]) -> set[str]:
     text = " ".join(f["lay_text"] for f in [*patient_view.get("facts", []), *patient_view.get("pertinent_negatives", [])])
     return {part for part, pattern in CASE_COVERS.items() if pattern.search(text)}
@@ -157,6 +180,11 @@ def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None
 
     occupation = _weighted(rng, _lookup(d["occupations"], sex, band))
     living = _weighted(rng, _lookup(d["living"], sex, band))
+    identity = pv.get("identity") or {}
+    if identity.get("occupation"):
+        occupation = "case:" + identity["occupation"].strip().lower()  # real job: no sampled job-specific details
+    if identity.get("living"):
+        living = _case_living(identity["living"])
     archetype = _weighted(rng, _lookup(d["archetype_weights"], sex, band))
     arch = d["archetypes"][archetype]
 
@@ -206,7 +234,7 @@ def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None
         "name": name,
         "age": age,
         "sex": sex,
-        "occupation": occupation.replace("_", " "),
+        "occupation": occupation.removeprefix("case:") if occupation.startswith("case:") else occupation.replace("_", " "),
         "family": living["text"],
         "archetype": archetype,
         "traits": traits,
@@ -237,9 +265,9 @@ def sample_persona(case: dict[str, Any], seed: int, dists: dict[str, Any] | None
 def save_persona(persona: Persona, out_dir: Path = PERSONA_DIR) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{persona['persona_id']}.json"
-    path.write_text(json.dumps(persona, indent=2, ensure_ascii=False) + "\n")
+    path.write_text(json.dumps(persona, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
 
 def load_persona(path: Path) -> Persona:
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))

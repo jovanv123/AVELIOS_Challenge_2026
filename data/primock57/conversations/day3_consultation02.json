@@ -1,0 +1,474 @@
+{
+ "consultation_id": "day3_consultation02",
+ "presenting_complaint": "feeling hot and having severe headache",
+ "doctor_note": "You are having a headache for the past 4 days \nYou have been taking paracetamol and ibuprofen but no relief \nYou have just returned from Thailand a week ago and a friend of your is also unwell \nYou have had mosquito bites \nYou have a rash all over your body but this disappears when a glass is placed ( blanching)\nThere is no pain while you move your neck \nThere is no pain while looking at the light \nThere is no weakness of the muscles \nThere is no pins and needles \nYou do not have vomiting \nThere is no no cough, cold or ear pain\nThere is no bleeding spots over the skin \nYou have some generalized muscle aches \nPast medical history None\nNo allergies \nPlan : you have been advised to book an urgent appointment to see a doctor in the next few hours\nIf this is not possible you will need to go to A & E . WE will need to r/o more serious conditions like malaria, Dengue and meningitis \n",
+ "audio": {
+  "doctor": "audio/day3_consultation02_doctor.wav",
+  "patient": "audio/day3_consultation02_patient.wav"
+ },
+ "duration_s": 441.29,
+ "turns": [
+  {
+   "speaker": "doctor",
+   "text": "Hello, hi, I'm Doctor Jacob and welcome to Babylon.",
+   "t_start": 0.0,
+   "t_end": 4.44,
+   "turn": 0
+  },
+  {
+   "speaker": "patient",
+   "text": "Hi. <INAUDIBLE_SPEECH/>",
+   "t_start": 4.6,
+   "t_end": 6.16,
+   "turn": 1
+  },
+  {
+   "speaker": "doctor",
+   "text": "Hi. So, just before we start is it alright if you could confirm your name for me please?",
+   "t_start": 5.39,
+   "t_end": 10.96,
+   "turn": 2
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep, uh, John Doe.",
+   "t_start": 11.53,
+   "t_end": 13.84,
+   "turn": 3
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK and your date of birth?",
+   "t_start": 14.14,
+   "t_end": 18.67,
+   "turn": 4
+  },
+  {
+   "speaker": "patient",
+   "text": "Uhh, twenty-one twelve and nineteen uh eighty-six.",
+   "t_start": 16.4,
+   "t_end": 23.33,
+   "turn": 5
+  },
+  {
+   "speaker": "doctor",
+   "text": "And, your address for me, please?",
+   "t_start": 23.32,
+   "t_end": 25.28,
+   "turn": 6
+  },
+  {
+   "speaker": "patient",
+   "text": "Is, uh, number one London Street. Um, NW three six PQ.",
+   "t_start": 25.52,
+   "t_end": 32.96,
+   "turn": 7
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> That's correct. And just to confirm that you're in a secure location and we can have a confidential conversation?",
+   "t_start": 29.23,
+   "t_end": 38.85,
+   "turn": 8
+  },
+  {
+   "speaker": "patient",
+   "text": "We are, yes.",
+   "t_start": 38.83,
+   "t_end": 40.22,
+   "turn": 9
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So I understand you're having a a headache is that correct?",
+   "t_start": 39.95,
+   "t_end": 45.25,
+   "turn": 10
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh yeah, iIve had a, um a sort of a, a, a very sort of bad, severe headache, the past four days. Um, and um I've been sort of feeling a bit hot as well. Um, I've got, got a bit of a temperature, I think.",
+   "t_start": 44.84,
+   "t_end": 59.24,
+   "turn": 11
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/>",
+   "t_start": 51.01,
+   "t_end": 52.04,
+   "turn": 12
+  },
+  {
+   "speaker": "patient",
+   "text": "I haven't measured it but um, think I've, yeah, I think I've got a fever.",
+   "t_start": 59.24,
+   "t_end": 63.18,
+   "turn": 13
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Right. And um, so what started first, was it the headache or the fever?",
+   "t_start": 63.07,
+   "t_end": 69.64,
+   "turn": 14
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so um, headache started uh, first. Um, and then sort of yeah, fever sort of came along a bit afterwards.",
+   "t_start": 69.71,
+   "t_end": 78.21,
+   "turn": 15
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, afterwards, right. And what have you taken so far for your headache?",
+   "t_start": 77.9,
+   "t_end": 83.0,
+   "turn": 16
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, so I've had some Paracetamol and some Ibuprofen, but it's not really helping at the moment.",
+   "t_start": 83.19,
+   "t_end": 88.87,
+   "turn": 17
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. so just a few more questions, with regards to your headache So do you find it difficult to look at the light?",
+   "t_start": 88.96,
+   "t_end": 97.04,
+   "turn": 18
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Um no, <INAUDIBLE_SPEECH/> like um it, it's fine, light doesn't seem to bother me too much.",
+   "t_start": 92.59,
+   "t_end": 103.5,
+   "turn": 19
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Uh, and is it any pain when you try to move your neck from side to side, look up and down, is there any pain?",
+   "t_start": 103.36,
+   "t_end": 110.81,
+   "turn": 20
+  },
+  {
+   "speaker": "patient",
+   "text": "And I've got some general aching muscles. Um, not necessarily sort of in my neck. It's kind of a bit all over, really.",
+   "t_start": 110.84,
+   "t_end": 118.87,
+   "turn": 21
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all over. Right, and have you been sick with this headache?",
+   "t_start": 118.62,
+   "t_end": 124.52,
+   "turn": 22
+  },
+  {
+   "speaker": "patient",
+   "text": "No, no I haven't, I haven't been sick.",
+   "t_start": 124.58,
+   "t_end": 126.51,
+   "turn": 23
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and do you have a cough?",
+   "t_start": 126.75,
+   "t_end": 129.84,
+   "turn": 24
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh no, no cough.",
+   "t_start": 130.17,
+   "t_end": 131.65,
+   "turn": 25
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, so there's no cough or cold, yeah?",
+   "t_start": 132.16,
+   "t_end": 134.65,
+   "turn": 26
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. No.",
+   "t_start": 134.78,
+   "t_end": 136.16,
+   "turn": 27
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, and you your ears are OK? There's no earaches?",
+   "t_start": 135.91,
+   "t_end": 140.16,
+   "turn": 28
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, no it's, it seems to be OK. It, it's fine.",
+   "t_start": 140.63,
+   "t_end": 144.37,
+   "turn": 29
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK, all right. And with this headache have you experienced any pins and needles in your face, arms and legs?",
+   "t_start": 144.36,
+   "t_end": 153.29,
+   "turn": 30
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no.",
+   "t_start": 153.59,
+   "t_end": 155.07,
+   "turn": 31
+  },
+  {
+   "speaker": "doctor",
+   "text": "No pins and needles. Any muscle weaknesses at all?",
+   "t_start": 154.61,
+   "t_end": 158.41,
+   "turn": 32
+  },
+  {
+   "speaker": "patient",
+   "text": "Um just, I, I suppose general aching, body aching.",
+   "t_start": 158.59,
+   "t_end": 162.45,
+   "turn": 33
+  },
+  {
+   "speaker": "doctor",
+   "text": "Not, not any weakness but where you couldn't, you know, hold a cup or anything like that, that's what I mean.",
+   "t_start": 161.96,
+   "t_end": 167.74,
+   "turn": 34
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. I'm, I'm sort of, yeah, seem to be sort of fine with that sort of stuff but, yeah.",
+   "t_start": 167.61,
+   "t_end": 173.48,
+   "turn": 35
+  },
+  {
+   "speaker": "doctor",
+   "text": "Ohh Okay, and um just a few more questions to you, because I don't have any of your background history. Um, do you suffer from any medical conditions?",
+   "t_start": 170.81,
+   "t_end": 184.64,
+   "turn": 36
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh no, um general medical history is fine.",
+   "t_start": 184.45,
+   "t_end": 188.05,
+   "turn": 37
+  },
+  {
+   "speaker": "doctor",
+   "text": "Fine. And no surgical history then and no medical surgical complaints, yeah?",
+   "t_start": 187.51,
+   "t_end": 193.02,
+   "turn": 38
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. Um, I, I suppose uh I have been away to um, uh, Thailand. Um, uh week or so ago. Um had some, like, usual mosquito bites from sort of traveling around and a friend of mine has also been a bit unwell, but um, uh, yeah, that 's the only sort of, like, history per se.",
+   "t_start": 192.87,
+   "t_end": 214.61,
+   "turn": 39
+  },
+  {
+   "speaker": "doctor",
+   "text": "Right, and um, do you have any kind of shivering at all? Do you shivering with the fever?",
+   "t_start": 214.64,
+   "t_end": 220.84,
+   "turn": 40
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, I um, uh, I I do feel cold quite a lot. Uh, you know it's, um, I no sort of shivering, but definitely like a bit cold.",
+   "t_start": 220.76,
+   "t_end": 230.75,
+   "turn": 41
+  },
+  {
+   "speaker": "doctor",
+   "text": "<INAUDIBLE_SPEECH/> cold, yeah? OK, right. And are you using <INAUDIBLE_SPEECH/> you mentioned about the paracetamol and now, but are you on any regular, any medication, anything that you're using at all?",
+   "t_start": 229.89,
+   "t_end": 243.26,
+   "turn": 42
+  },
+  {
+   "speaker": "patient",
+   "text": "Yep. Uh, no.",
+   "t_start": 231.67,
+   "t_end": 244.47,
+   "turn": 43
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. Um, any allergies at all?",
+   "t_start": 244.45,
+   "t_end": 248.81,
+   "turn": 44
+  },
+  {
+   "speaker": "patient",
+   "text": "Uh, no. Um",
+   "t_start": 248.93,
+   "t_end": 250.6,
+   "turn": 45
+  },
+  {
+   "speaker": "doctor",
+   "text": "Alright. OK and... OK, so uh I, I believe that it is quite important for us to actually examine you, yeah? Um, it it's not <INAUDIBLE_SPEECH/> possible for us to do that online. I think you would need to come into one of our hubs to have a proper examination, and I, I think you would need one quite urgently, OK? So the thing that's running in the back of my mind are um, kind of a viral illnesses that can one can get with um, sort of mosquito bites or foreign travel.",
+   "t_start": 251.02,
+   "t_end": 289.56,
+   "turn": 46
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 264.0,
+   "t_end": 264.68,
+   "turn": 47
+  },
+  {
+   "speaker": "doctor",
+   "text": "Like , um the other common thing around Thailand, it will be like some dengue. But that would have, like you would have some, uh, blood spots or bleeding or something, which you don't have at the moment, do you?",
+   "t_start": 289.56,
+   "t_end": 302.92,
+   "turn": 48
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. Uh no. I mean I've got a bit of a rash, but nothing like, uh no, no, no, no bleeding.",
+   "t_start": 289.68,
+   "t_end": 310.81,
+   "turn": 49
+  },
+  {
+   "speaker": "doctor",
+   "text": "OK. So where is the rash?",
+   "t_start": 310.41,
+   "t_end": 313.19,
+   "turn": 50
+  },
+  {
+   "speaker": "patient",
+   "text": "Um, it's uh, the rash is kind of all over my body. Like it's not, it's not, it's not really localised.",
+   "t_start": 313.37,
+   "t_end": 322.63,
+   "turn": 51
+  },
+  {
+   "speaker": "doctor",
+   "text": "How would you describe, how would you describe the rash?",
+   "t_start": 320.1,
+   "t_end": 324.71,
+   "turn": 52
+  },
+  {
+   "speaker": "patient",
+   "text": "Um uh sort of red and itchy.",
+   "t_start": 324.62,
+   "t_end": 328.51,
+   "turn": 53
+  },
+  {
+   "speaker": "doctor",
+   "text": "Red and itchy. OK. So if you were to put a glass on top of the rash, does that rash go away?",
+   "t_start": 329.44,
+   "t_end": 337.74,
+   "turn": 54
+  },
+  {
+   "speaker": "patient",
+   "text": "Yeah. Uh, yes.",
+   "t_start": 330.97,
+   "t_end": 339.25,
+   "turn": 55
+  },
+  {
+   "speaker": "doctor",
+   "text": "It goes away. OK. OK. So what we need to do, need to urgently examine you. And that's sometime today. OK? And um, after our examination there is a high possibility that sometimes we might need to send you to hospital. But I'm not sure as yet. So I'd like you to be seen in one of our hubs as soon as possible?",
+   "t_start": 338.94,
+   "t_end": 362.89,
+   "turn": 56
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK.",
+   "t_start": 347.5,
+   "t_end": 363.76,
+   "turn": 57
+  },
+  {
+   "speaker": "doctor",
+   "text": "So um, I'll <INAUDIBLE_SPEECH/> recommend that you would need to be urgently seen by the doctor, preferably in the next few hours time. OK? And um, in any case if that's not available I'd like you to take yourself to <INAUDIBLE_SPEECH/>. Alright? Any questions at all?",
+   "t_start": 362.89,
+   "t_end": 382.3,
+   "turn": 58
+  },
+  {
+   "speaker": "patient",
+   "text": "OK. OK. Uh, no. Sounds serious.",
+   "t_start": 372.35,
+   "t_end": 385.06,
+   "turn": 59
+  },
+  {
+   "speaker": "doctor",
+   "text": ", you know obviously when I've spoken to you, you, you didn't tick the box for many theories, but you're in the middle somewhere. Let's put it that way.",
+   "t_start": 385.93,
+   "t_end": 394.2,
+   "turn": 60
+  },
+  {
+   "speaker": "patient",
+   "text": "OK.",
+   "t_start": 394.09,
+   "t_end": 394.93,
+   "turn": 61
+  },
+  {
+   "speaker": "doctor",
+   "text": "Um you know things like we have to rule out is Meningitis and all, but Ben, you just have a general muscle ache. You didn't say that you had things like, you had problems looking at the light or something Those are things when you think of Meningitis But and then, it's the uh, in meningitis you get a non-blanching rash. While in any kind of virus <INAUDIBLE_SPEECH/> the rash usually goes away. Saying that, we don't know whether these are the beginning stage. So that's why I'd rather, but I would rather you see a GP as soon as possible, if uh, we've got a slot available. But if not, I think you need to be seen, and maybe have some blood tests and examinations. OK?",
+   "t_start": 394.2,
+   "t_end": 436.1,
+   "turn": 62
+  },
+  {
+   "speaker": "patient",
+   "text": "OK, cool. Thank you very much.",
+   "t_start": 435.92,
+   "t_end": 438.23,
+   "turn": 63
+  },
+  {
+   "speaker": "doctor",
+   "text": "All right, you take care, Ben. Bye now. Cheers. Bye.",
+   "t_start": 437.93,
+   "t_end": 441.58,
+   "turn": 64
+  },
+  {
+   "speaker": "patient",
+   "text": "<INAUDIBLE_SPEECH/> Bye.",
+   "t_start": 439.63,
+   "t_end": 441.29,
+   "turn": 65
+  }
+ ]
+}
