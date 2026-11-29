@@ -46,10 +46,12 @@ The patient is built to behave like a real person, not a chatbot:
 
 ## In the app
 
-| A consultation in showcase mode | The result |
-|---|---|
-| <img src="docs/media/screenshots/under-the-hood.png" alt="Consultation with the Under the hood panel open" /> | <img src="docs/media/screenshots/result.png" alt="Result screen: correct diagnosis, 62/100" /> |
-| On the left, the examination panel: each check costs points, and results stay visible. In the centre, the live conversation, with the clue the reply revealed highlighted. On the right, the *Under the hood* panel shows the sampled persona, live mood, the patient's unspoken thought, and which of the five hidden facts were uncovered. | After the student commits to a diagnosis, the score breaks down into history taking (clues found), diagnosis, communication (graded by an LLM from the transcript) and examination cost. |
+<p align="center">
+  <img src="docs/media/screenshots/under-the-hood.png" alt="Consultation with the Under the hood panel open" height="270" />
+  <img src="docs/media/screenshots/result.png" alt="Result screen: correct diagnosis, 62/100" height="270" />
+  <img src="docs/media/screenshots/mobile.png" alt="The same consultation on a phone" height="270" />
+  <br /><sub>A consultation with the <i>Under the hood</i> panel (persona, live mood, unspoken thoughts, hidden facts) · the score breakdown · the same app on a phone.</sub>
+</p>
 
 ## How it works
 
