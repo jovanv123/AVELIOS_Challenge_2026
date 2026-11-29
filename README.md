@@ -44,26 +44,12 @@ The patient is built to behave like a real person, not a chatbot:
 - **No leaks by design.** The diagnosis and checklist live in an `examiner_view` that the patient
   prompt builder never reads, so the patient model cannot reveal them.
 
-## Screenshots
+## In the app
 
-| Consultation | Under the hood (showcase mode) |
+| A consultation in showcase mode | The result |
 |---|---|
-| ![Consultation](docs/media/screenshots/consultation.png) | ![Under the hood](docs/media/screenshots/under-the-hood.png) |
-| **Examination** — each check costs points | **Start screen** |
-| ![Examination](docs/media/screenshots/examination.png) | ![Start screen](docs/media/screenshots/start-screen.png) |
-
-| Result | Daily statistics |
-|---|---|
-| <img src="docs/media/screenshots/result.png" alt="Result" width="420" /> | <img src="docs/media/screenshots/daily-statistics.png" alt="Daily statistics" width="420" /> |
-
-<p align="center">
-  <img src="docs/media/screenshots/mobile-start.png" alt="Mobile start screen" width="230" />
-  &nbsp;
-  <img src="docs/media/screenshots/mobile-consultation.png" alt="Mobile consultation" width="230" />
-  &nbsp;
-  <img src="docs/media/screenshots/mobile-dark.png" alt="Mobile dark mode" width="230" />
-  <br /><sub>The same responsive web app on a phone, in light and dark mode.</sub>
-</p>
+| <img src="docs/media/screenshots/under-the-hood.png" alt="Consultation with the Under the hood panel open" /> | <img src="docs/media/screenshots/result.png" alt="Result screen: correct diagnosis, 62/100" /> |
+| On the left, the examination panel: each check costs points, and results stay visible. In the centre, the live conversation, with the clue the reply revealed highlighted. On the right, the *Under the hood* panel shows the sampled persona, live mood, the patient's unspoken thought, and which of the five hidden facts were uncovered. | After the student commits to a diagnosis, the score breaks down into history taking (clues found), diagnosis, communication (graded by an LLM from the transcript) and examination cost. |
 
 ## How it works
 
@@ -84,6 +70,46 @@ One spoken turn:
 
 The response streams as NDJSON, so the student sees their transcript before the patient answers.
 Every stage is timed, and the app shows the response latency as p50/p95.
+
+## The patient engine
+
+Every patient is generated from a case in a fixed order. The case supplies the medical facts; every
+other layer is sampled.
+
+```mermaid
+flowchart LR
+    C[("Case<br/>patient_view")] --> D["Age + sex<br/><sub>P(age | diagnosis)<br/>inside the case range</sub>"]
+    D --> L["Life<br/><sub>job, family, name</sub>"]
+    L --> P["Personality<br/><sub>archetype +<br/>Beta-sampled traits</sub>"]
+    P --> X["Extras<br/><sub>worries, quirks,<br/>reason for visit</sub>"]
+    X --> V["Voice<br/><sub>TTS voice, speed,<br/>delivery</sub>"]
+    V --> PR["System prompt<br/><sub>rules → persona → facts<br/>(static, cache-friendly)</sub>"]
+    PR --> S["Per-turn state<br/><sub>mood, openness roll,<br/>voice cue</sub>"]
+    E[("examiner_view<br/>diagnosis, checklist")] -. never read .-x PR
+    style E stroke-dasharray: 4 4
+```
+
+Each archetype draws its traits from its own Beta distribution. Two patients with the same disease
+can therefore differ a lot: a *downplayer* rarely volunteers anything, while an *anxious* patient
+talks a lot and worries out loud.
+
+<p align="center">
+  <img src="docs/media/persona-traits.svg" alt="Mean and 10th–90th percentile of openness, verbosity and anxiety for each of the seven archetypes" width="900" />
+  <br /><sub>Generated from <code>data/distributions/archetypes.yaml</code> by <code>scripts/docs/persona_traits_chart.py</code>.</sub>
+</p>
+
+Here is the same jargon-heavy question, *"Have you had any dyspnoea?"*, answered by each archetype
+(style lines from the persona tables):
+
+| Archetype | Reply |
+|---|---|
+| downplayer | "Any what? No idea what that is, doc." |
+| anxious | "I— sorry, I don't know what that is. Is that bad?" |
+| chatty | "Dis-what now? You'll have to say that in normal words for me." |
+| stoic | "I don't know that word. Can you put it plainly?" |
+| irritable | "Dys-what? Speak plain English, please." |
+| embarrassed | "Sorry, I don't... what does that mean?" |
+| researcher | "Dyspnoea... that's breathlessness, right? I saw that word on a forum." |
 
 ## Tech stack
 
@@ -112,7 +138,7 @@ Every stage is timed, and the app shows the response latency as p50/p95.
 ├── data/               cases, persona distributions, config   → data/README.md
 ├── tests/              pytest suite, grouped by area          → tests/README.md
 ├── launch/             app launchers (run.sh / run.cmd)       → launch/README.md
-├── scripts/            data pipeline                          → scripts/README.md
+├── scripts/            data pipeline, README chart generator  → scripts/README.md
 ├── docs/               team plan, architecture, media         → docs/README.md
 └── pyproject.toml      package metadata, dependencies, pytest config
 ```

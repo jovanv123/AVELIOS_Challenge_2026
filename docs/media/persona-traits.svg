@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="960" height="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Persona traits by archetype</title>
+<desc id="d">For each of seven patient archetypes, the mean and 10th to 90th percentile range of the Beta distribution each trait is sampled from.</desc>
+<style>
+  .ink { fill: #1f2328; } .muted { fill: #59636e; } .grid { stroke: #d1d9e0; }
+  .range { stroke: #1a8a6c; stroke-opacity: .28; } .dot { fill: #1a8a6c; stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #f0f6fc; } .muted { fill: #9198a1; } .grid { stroke: #3d444d; }
+    .range { stroke: #3aa98a; stroke-opacity: .35; } .dot { fill: #3aa98a; stroke: #0d1117; }
+  }
+</style>
+<text class="ink" x="0" y="24" font-size="18" font-weight="600">Same disease, different person: how each archetype is sampled</text>
+<text class="muted" x="0" y="46" font-size="13">Dot = mean · bar = 10th–90th percentile of the Beta(α, β) each trait is drawn from (data/distributions/archetypes.yaml)</text>
+<text class="ink" x="130" y="74" font-size="14" font-weight="600">Openness<tspan class="muted" font-weight="400" font-size="12"> · volunteers information</tspan></text>
+<line class="grid" x1="130.0" y1="86" x2="130.0" y2="350" stroke-width="1"/>
+<text class="muted" x="130.0" y="366" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="255.0" y1="86" x2="255.0" y2="350" stroke-width="1"/>
+<text class="muted" x="255.0" y="366" font-size="11" text-anchor="middle">0.5</text>
+<line class="grid" x1="380.0" y1="86" x2="380.0" y2="350" stroke-width="1"/>
+<text class="muted" x="380.0" y="366" font-size="11" text-anchor="middle">1</text>
+<line class="range" x1="149.7" y1="107.0" x2="243.1" y2="107.0" stroke-width="8" stroke-linecap="round"><title>downplayer · openness: 10–90% 0.08–0.45</title></line>
+<circle class="dot" cx="192.5" cy="107.0" r="5.5" stroke-width="2"><title>downplayer · openness: mean 0.25</title></circle>
+<text class="ink" x="114" y="111.5" font-size="13" text-anchor="end">downplayer</text>
+<line class="range" x1="245.5" y1="145.0" x2="343.5" y2="145.0" stroke-width="8" stroke-linecap="round"><title>anxious · openness: 10–90% 0.46–0.85</title></line>
+<circle class="dot" cx="296.7" cy="145.0" r="5.5" stroke-width="2"><title>anxious · openness: mean 0.67</title></circle>
+<text class="ink" x="114" y="149.5" font-size="13" text-anchor="end">anxious</text>
+<line class="range" x1="216.0" y1="183.0" x2="320.2" y2="183.0" stroke-width="8" stroke-linecap="round"><title>chatty · openness: 10–90% 0.34–0.76</title></line>
+<circle class="dot" cx="268.9" cy="183.0" r="5.5" stroke-width="2"><title>chatty · openness: mean 0.56</title></circle>
+<text class="ink" x="114" y="187.5" font-size="13" text-anchor="end">chatty</text>
+<line class="range" x1="172.5" y1="221.0" x2="279.0" y2="221.0" stroke-width="8" stroke-linecap="round"><title>stoic · openness: 10–90% 0.17–0.60</title></line>
+<circle class="dot" cx="223.8" cy="221.0" r="5.5" stroke-width="2"><title>stoic · openness: mean 0.38</title></circle>
+<text class="ink" x="114" y="225.5" font-size="13" text-anchor="end">stoic</text>
+<line class="range" x1="153.2" y1="259.0" x2="257.7" y2="259.0" stroke-width="8" stroke-linecap="round"><title>irritable · openness: 10–90% 0.09–0.51</title></line>
+<circle class="dot" cx="201.4" cy="259.0" r="5.5" stroke-width="2"><title>irritable · openness: mean 0.29</title></circle>
+<text class="ink" x="114" y="263.5" font-size="13" text-anchor="end">irritable</text>
+<line class="range" x1="153.1" y1="297.0" x2="257.8" y2="297.0" stroke-width="8" stroke-linecap="round"><title>embarrassed · openness: 10–90% 0.09–0.51</title></line>
+<circle class="dot" cx="201.4" cy="297.0" r="5.5" stroke-width="2"><title>embarrassed · openness: mean 0.29</title></circle>
+<text class="ink" x="114" y="301.5" font-size="13" text-anchor="end">embarrassed</text>
+<line class="range" x1="245.2" y1="335.0" x2="343.4" y2="335.0" stroke-width="8" stroke-linecap="round"><title>researcher · openness: 10–90% 0.46–0.85</title></line>
+<circle class="dot" cx="296.7" cy="335.0" r="5.5" stroke-width="2"><title>researcher · openness: mean 0.67</title></circle>
+<text class="ink" x="114" y="339.5" font-size="13" text-anchor="end">researcher</text>
+<text class="ink" x="405" y="74" font-size="14" font-weight="600">Verbosity<tspan class="muted" font-weight="400" font-size="12"> · how much they talk</tspan></text>
+<line class="grid" x1="405.0" y1="86" x2="405.0" y2="350" stroke-width="1"/>
+<text class="muted" x="405.0" y="366" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="530.0" y1="86" x2="530.0" y2="350" stroke-width="1"/>
+<text class="muted" x="530.0" y="366" font-size="11" text-anchor="middle">0.5</text>
+<line class="grid" x1="655.0" y1="86" x2="655.0" y2="350" stroke-width="1"/>
+<text class="muted" x="655.0" y="366" font-size="11" text-anchor="middle">1</text>
+<line class="range" x1="447.4" y1="107.0" x2="554.1" y2="107.0" stroke-width="8" stroke-linecap="round"><title>downplayer · verbosity: 10–90% 0.17–0.60</title></line>
+<circle class="dot" cx="498.8" cy="107.0" r="5.5" stroke-width="2"><title>downplayer · verbosity: mean 0.38</title></circle>
+<line class="range" x1="520.4" y1="145.0" x2="618.2" y2="145.0" stroke-width="8" stroke-linecap="round"><title>anxious · verbosity: 10–90% 0.46–0.85</title></line>
+<circle class="dot" cx="571.7" cy="145.0" r="5.5" stroke-width="2"><title>anxious · verbosity: mean 0.67</title></circle>
+<line class="range" x1="562.9" y1="183.0" x2="639.8" y2="183.0" stroke-width="8" stroke-linecap="round"><title>chatty · verbosity: 10–90% 0.63–0.94</title></line>
+<circle class="dot" cx="605.0" cy="183.0" r="5.5" stroke-width="2"><title>chatty · verbosity: mean 0.80</title></circle>
+<line class="range" x1="424.7" y1="221.0" x2="518.5" y2="221.0" stroke-width="8" stroke-linecap="round"><title>stoic · verbosity: 10–90% 0.08–0.45</title></line>
+<circle class="dot" cx="467.5" cy="221.0" r="5.5" stroke-width="2"><title>stoic · verbosity: mean 0.25</title></circle>
+<line class="range" x1="465.0" y1="259.0" x2="568.7" y2="259.0" stroke-width="8" stroke-linecap="round"><title>irritable · verbosity: 10–90% 0.24–0.65</title></line>
+<circle class="dot" cx="516.1" cy="259.0" r="5.5" stroke-width="2"><title>irritable · verbosity: mean 0.44</title></circle>
+<line class="range" x1="447.5" y1="297.0" x2="554.0" y2="297.0" stroke-width="8" stroke-linecap="round"><title>embarrassed · verbosity: 10–90% 0.17–0.60</title></line>
+<circle class="dot" cx="498.8" cy="297.0" r="5.5" stroke-width="2"><title>embarrassed · verbosity: mean 0.38</title></circle>
+<line class="range" x1="520.5" y1="335.0" x2="618.3" y2="335.0" stroke-width="8" stroke-linecap="round"><title>researcher · verbosity: 10–90% 0.46–0.85</title></line>
+<circle class="dot" cx="571.7" cy="335.0" r="5.5" stroke-width="2"><title>researcher · verbosity: mean 0.67</title></circle>
+<text class="ink" x="680" y="74" font-size="14" font-weight="600">Anxiety<tspan class="muted" font-weight="400" font-size="12"> · how worried they are</tspan></text>
+<line class="grid" x1="680.0" y1="86" x2="680.0" y2="350" stroke-width="1"/>
+<text class="muted" x="680.0" y="366" font-size="11" text-anchor="middle">0</text>
+<line class="grid" x1="805.0" y1="86" x2="805.0" y2="350" stroke-width="1"/>
+<text class="muted" x="805.0" y="366" font-size="11" text-anchor="middle">0.5</text>
+<line class="grid" x1="930.0" y1="86" x2="930.0" y2="350" stroke-width="1"/>
+<text class="muted" x="930.0" y="366" font-size="11" text-anchor="middle">1</text>
+<line class="range" x1="697.2" y1="107.0" x2="781.4" y2="107.0" stroke-width="8" stroke-linecap="round"><title>downplayer · anxiety: 10–90% 0.07–0.41</title></line>
+<circle class="dot" cx="735.6" cy="107.0" r="5.5" stroke-width="2"><title>downplayer · anxiety: mean 0.22</title></circle>
+<line class="range" x1="837.8" y1="145.0" x2="914.8" y2="145.0" stroke-width="8" stroke-linecap="round"><title>anxious · anxiety: 10–90% 0.63–0.94</title></line>
+<circle class="dot" cx="880.0" cy="145.0" r="5.5" stroke-width="2"><title>anxious · anxiety: mean 0.80</title></circle>
+<line class="range" x1="722.6" y1="183.0" x2="828.8" y2="183.0" stroke-width="8" stroke-linecap="round"><title>chatty · anxiety: 10–90% 0.17–0.60</title></line>
+<circle class="dot" cx="773.8" cy="183.0" r="5.5" stroke-width="2"><title>chatty · anxiety: mean 0.38</title></circle>
+<line class="range" x1="716.7" y1="221.0" x2="814.4" y2="221.0" stroke-width="8" stroke-linecap="round"><title>stoic · anxiety: 10–90% 0.15–0.54</title></line>
+<circle class="dot" cx="763.3" cy="221.0" r="5.5" stroke-width="2"><title>stoic · anxiety: mean 0.33</title></circle>
+<line class="range" x1="749.8" y1="259.0" x2="860.4" y2="259.0" stroke-width="8" stroke-linecap="round"><title>irritable · anxiety: 10–90% 0.28–0.72</title></line>
+<circle class="dot" cx="805.0" cy="259.0" r="5.5" stroke-width="2"><title>irritable · anxiety: mean 0.50</title></circle>
+<line class="range" x1="766.5" y1="297.0" x2="870.2" y2="297.0" stroke-width="8" stroke-linecap="round"><title>embarrassed · anxiety: 10–90% 0.35–0.76</title></line>
+<circle class="dot" cx="818.9" cy="297.0" r="5.5" stroke-width="2"><title>embarrassed · anxiety: mean 0.56</title></circle>
+<line class="range" x1="766.0" y1="335.0" x2="870.3" y2="335.0" stroke-width="8" stroke-linecap="round"><title>researcher · anxiety: 10–90% 0.34–0.76</title></line>
+<circle class="dot" cx="818.9" cy="335.0" r="5.5" stroke-width="2"><title>researcher · anxiety: mean 0.56</title></circle>
+</svg>
