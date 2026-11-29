@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f7f4" />
+    <meta name="color-scheme" content="light dark" />
+    <title>VIP · Virtual Interview Patient</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=46" />
+    <script src="/static/js/app.js?v=46" defer></script>
+  </head>
+  <body data-phase="idle">
+    <header class="topbar">
+      <button id="open-transcript" class="round transcript-button" aria-label="Show conversation" hidden>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+      </button>
+      <div class="brand-block">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 1h4v4h4v4H9v4H5V9H1V5h4z" fill="currentColor" /></svg></span>
+          VIP
+        </span>
+      </div>
+      <span id="connection-status" class="sr-only" role="status">Not connected</span>
+      <button id="open-clues" class="clue-count" aria-label="Clues found" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></svg>
+        <span id="clue-count-number">0</span>
+      </button>
+      <span id="streak-display" class="streak-display" aria-live="polite"></span>
+      <button id="open-hood" class="pill-button hood-button" aria-label="Under the hood" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+        <span>Under the hood</span>
+      </button>
+      <span id="cost" hidden>0 points used</span>
+      <button id="end-session" class="finish-button" disabled>Finish</button>
+      <button id="open-settings" class="pill-button settings-button" aria-label="Settings" aria-controls="settings-panel" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.58-.22l-2.39.96a7.3 7.3 0 0 0-1.66-.96l-.36-2.55A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.55a7.3 7.3 0 0 0-1.66.96l-2.39-.96a.5.5 0 0 0-.58.22L2.72 8.51a.5.5 0 0 0 .12.61l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32a.5.5 0 0 0 .58.22l2.39-.96a7.3 7.3 0 0 0 1.66.96l.36 2.55a.5.5 0 0 0 .49.42h3.76a.5.5 0 0 0 .49-.42l.36-2.55a7.3 7.3 0 0 0 1.66-.96l2.39.96a.5.5 0 0 0 .58-.22l1.92-3.32a.5.5 0 0 0-.12-.61z"/><circle cx="12" cy="12" r="2.8" fill="var(--surface)"/></svg>
+      </button>
+    </header>
+
+    <div class="layout">
+    <main class="stage">
+      <!-- start -->
+      <section id="start-screen" class="start" aria-labelledby="start-title">
+        <div class="orb orb-idle" aria-hidden="true"><div class="ring2"><div class="core"></div></div></div>
+        <div class="start-copy">
+          <h1 id="start-title">Your next patient is waiting</h1>
+          <p class="lede">Take a history by voice, examine, and make your diagnosis. Every test costs points.</p>
+          <div class="start-actions">
+            <button id="start-voice" class="primary-button" disabled>Start voice consultation</button>
+            <button id="start-text" class="pill-button" disabled>Text only</button>
+          </div>
+          <p id="daily-status" class="daily-status" role="status">Checking today’s game…</p>
+          <ul class="features" aria-label="What to expect">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>Talk, like a real consultation</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" /></svg>Every patient has their own personality</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" /></svg>Examine and order tests, for points</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- consultation -->
+      <section id="consult" class="consult" hidden>
+        <div id="patient-card" class="patient"></div>
+
+        <div class="orb" aria-hidden="true">
+          <div class="ring2">
+            <div id="avatar" class="core">
+              <div class="core-cross" aria-hidden="true"><i class="arm-v"></i><i class="arm-h"></i></div>
+              <div id="bars" class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <p id="phase-label" class="phase-label"></p>
+
+        <!-- newest message big at the bottom; older ones pushed up, smaller and fading -->
+        <ol id="stack" class="stack" aria-live="polite"></ol>
+
+        <form id="text-form" class="text-form" hidden>
+          <label class="sr-only" for="text-input">Your question</label>
+          <input id="text-input" name="message" type="text" placeholder="Type your question…" autocomplete="off" disabled />
+          <button id="send-text" class="primary-button" type="submit" disabled>Send</button>
+        </form>
+
+        <nav class="controls" aria-label="Consultation controls">
+          <span class="control">
+          <button id="open-exam" class="round round-big" aria-label="Examine">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v3a4 4 0 0 0 8 0v-2" /><circle cx="19" cy="13" r="2" /></svg>
+          </button>
+          <span class="control-label" aria-hidden="true">Examine</span>
+          </span>
+          <span class="control">
+          <button id="mic-toggle" class="mode-button" aria-label="Talk">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+          </button>
+          <span class="control-label" id="mic-label" aria-hidden="true">Talk</span>
+          </span>
+          <span class="control">
+          <button id="toggle-text" class="mode-button" aria-label="Type">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" /></svg>
+          </button>
+          <span class="control-label" id="type-label" aria-hidden="true">Type</span>
+          </span>
+        </nav>
+        <p class="meta-line"><span id="latency-summary"></span><span id="score-summary"></span></p>
+      </section>
+
+      <audio id="remote-audio" autoplay></audio>
+    </main>
+
+    <!-- panels: slide-overs on small screens, docked columns on wide ones -->
+    <aside id="exam-panel" class="panel" aria-labelledby="exam-title" hidden>
+      <div class="panel-head">
+        <h2 id="exam-title">Examine</h2>
+        <button class="round" data-close aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <div id="actions" class="panel-body"></div>
+    </aside>
+    <aside id="settings-panel" class="panel settings-panel" aria-labelledby="settings-title" hidden>
+      <div class="panel-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="round" data-close aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <div class="panel-body settings-body">
+        <section class="setting-group" aria-labelledby="appearance-label">
+          <h3 id="appearance-label">Appearance</h3>
+          <label class="setting-row" for="dark-mode-toggle">
+            <span>Dark mode</span>
+            <input id="dark-mode-toggle" class="setting-toggle-input" type="checkbox" />
+            <span class="setting-switch" aria-hidden="true"><span></span></span>
+          </label>
+        </section>
+        <section class="setting-group" aria-labelledby="voice-input-label">
+          <h3 id="voice-input-label">Voice input</h3>
+          <label class="setting-row" for="automatic-voice-toggle">
+            <span>Automatic voice detection</span>
+            <input id="automatic-voice-toggle" class="setting-toggle-input" type="checkbox" />
+            <span class="setting-switch" aria-hidden="true"><span></span></span>
+          </label>
+          <p class="setting-note">When on, speech starts a turn and a pause ends it. When off, hold Talk or Space.</p>
+        </section>
+      </div>
+    </aside>
+    <div class="side">
+    <aside id="clues-panel" class="panel clues-panel" aria-labelledby="clues-title" hidden>
+      <div class="panel-head">
+        <h2 id="clues-title">Clues <span id="clues-total" class="clues-total">0</span></h2>
+        <button class="round" data-close aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <ol id="clues" class="clues panel-body" aria-live="polite">
+        <li id="clues-empty" class="empty-state">Ask questions — what the patient reveals collects here.</li>
+      </ol>
+    </aside>
+    <aside id="transcript-panel" class="panel" aria-labelledby="conversation-title" hidden>
+      <div class="panel-head">
+        <h2 id="conversation-title">Conversation</h2>
+        <button class="round" data-close aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <ol id="transcript" class="transcript panel-body" aria-live="polite">
+        <li id="empty-state" class="empty-state">Nothing said yet.</li>
+      </ol>
+      <div class="panel-foot">
+        <button id="open-settings-side" class="pill-button settings-row" aria-controls="settings-panel" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.58-.22l-2.39.96a7.3 7.3 0 0 0-1.66-.96l-.36-2.55A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.55a7.3 7.3 0 0 0-1.66.96l-2.39-.96a.5.5 0 0 0-.58.22L2.72 8.51a.5.5 0 0 0 .12.61l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32a.5.5 0 0 0 .58.22l2.39-.96a7.3 7.3 0 0 0 1.66.96l.36 2.55a.5.5 0 0 0 .49.42h3.76a.5.5 0 0 0 .49-.42l.36-2.55a7.3 7.3 0 0 0 1.66-.96l2.39.96a.5.5 0 0 0 .58-.22l1.92-3.32a.5.5 0 0 0-.12-.61z"/><circle cx="12" cy="12" r="2.8" fill="var(--surface)"/></svg>
+          Settings
+        </button>
+      </div>
+    </aside>
+    </div>
+    <!-- showcase mode only (VIP_SHOWCASE=1): the patient's hidden side, live -->
+    <aside id="hood-panel" class="panel hood" aria-labelledby="hood-title" hidden>
+      <div class="panel-head">
+        <h2 id="hood-title"><span class="hood-live" aria-hidden="true"></span>Under the hood</h2>
+        <button id="open-diagnostics" class="diag-button" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+          Diagnostics
+        </button>
+        <button class="round" data-close aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+      </div>
+      <div id="hood-body" class="panel-body hood-body"></div>
+    </aside>
+    </div>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <div id="overlay" class="overlay" hidden><div id="modal" class="modal" role="dialog" aria-modal="true"></div></div>
+  </body>
+</html>

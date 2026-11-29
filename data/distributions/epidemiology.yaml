@@ -3,7 +3,7 @@
 # ROUGH, HAND-ESTIMATED NUMBERS (orders of magnitude from primary care), not registry data:
 # validate with the mentors before quoting them anywhere.
 #
-# Used by backend/patient/epidemiology.py to sample a patient's age and sex from the case's
+# Used by src/vip/patient/epidemiology.py to sample a patient's age and sex from the case's
 # diagnosis:
 #     P(age, sex | diagnosis)  ∝  age_curve(age) * sex[sex]  *  consultation_weights[band][sex]
 #                                 (how likely the diagnosis)    (who sees a doctor at all)

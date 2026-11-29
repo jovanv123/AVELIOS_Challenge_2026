@@ -10,24 +10,37 @@
 *credential*
 !**/*credential*.py
 service-account*.json
+.certs/
 .claude/settings.local.json
+CLAUDE.local.md
 
-# --- python / node ---
+# --- python ---
 .venv/
 venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-node_modules/
+*.egg-info/
+build/
 dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# --- not ours to publish (repo is public) ---
-docs/*.pdf
+# --- node ---
+node_modules/
 
-# --- generated ---
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- runtime output (local game results, token usage) ---
 logs/
 data/personas/
 
-# --- personal Claude notes ---
-CLAUDE.local.md
-.certs/
+# --- not ours to publish ---
+docs/*.pdf
+
+# --- local AI-assistant notes (not published) ---
+CLAUDE.md
