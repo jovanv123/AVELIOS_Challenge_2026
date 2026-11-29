@@ -1,4 +1,4 @@
-# How patients sound. Read by backend/patient/voice.py.
+# How patients sound. Read by src/vip/patient/voice.py.
 #
 # Voices are the OpenAI Realtime voices (gpt-realtime-2.1):
 #   alloy ash ballad coral echo sage shimmer verse marin cedar
