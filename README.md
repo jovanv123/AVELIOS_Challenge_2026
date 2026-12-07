@@ -2,7 +2,7 @@
   <img src="docs/media/logo.png" alt="VIP" width="280" />
 </p>
 
-<h3 align="center">VIP — Virtual Interview Patient</h3>
+<h3 align="center">VIP Daily- Virtual Interview Patient</h3>
 
 <p align="center">
   A voice-first virtual patient that medical students can take a history from.<br />
@@ -150,8 +150,8 @@ Here is the same jargon-heavy question, *"Have you had any dyspnoea?"*, answered
 **Requirements:** Python 3.11+ and an OpenAI API key.
 
 ```bash
-git clone https://github.com/jovanv123/samuraji2026.git
-cd samuraji2026
+git clone https://github.com/jovanv123/AVELIOS_Challenge_2026.git
+cd AVELIOS_Challenge_2026
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 cp .env.example .env          # then set OPENAI_API_KEY in .env
